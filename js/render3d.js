@@ -168,7 +168,7 @@
     g.userData = { bg: 0x1a0d2c, h: [0xf2e6ff, 0x6a4a70, 1.6], s: [0xfff0dc, 2.1] };
   }
   let cur = -1;
-  function setStage(i) { if (i === cur) return; if (!sets[i]) { sets[i] = grp(scene); [kitchen, roof, studio][i](sets[i]); bakeNode(sets[i], 1); } sets.forEach((s, n) => { if (s) s.visible = n === i; }); cur = i; const u = sets[i].userData; scene.background = new T.Color(u.bg); hemi.color.set(u.h[0]); hemi.groundColor.set(u.h[1]); hemi.intensity = u.h[2]; sun.color.set(u.s[0]); sun.intensity = u.s[1]; }
+  function setStage(i) { if (i === cur) return; if (!sets[i]) { sets[i] = grp(scene);[kitchen, roof, studio][i](sets[i]); bakeNode(sets[i], 1); } sets.forEach((s, n) => { if (s) s.visible = n === i; }); cur = i; const u = sets[i].userData; scene.background = new T.Color(u.bg); hemi.color.set(u.h[0]); hemi.groundColor.set(u.h[1]); hemi.intensity = u.h[2]; sun.color.set(u.s[0]); sun.intensity = u.s[1]; }
 
   // ---------- đạn (dùng lại theo loại vì rollback tạo lại đối tượng) ----------
   const shots = {}, fx = grp(scene);
@@ -187,11 +187,13 @@
     return g;
   }
   function drawShots(s) {
-    const n = {}; for (const q of s.pr) { const L = shots[q.k] || (shots[q.k] = []), i = n[q.k] = (n[q.k] || 0) + 1, g = L[i - 1] || (L[i - 1] = mkShot(q.k)); g.visible = true; g.position.set(wx(q.x), q.y / 100, .05); if (g.b) { g.rotation.y = q.d * .35; g.rotation.z = Math.sin(q.age * .3) * .08; } else if (q.k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * .08)); else if (q.k === 'carrot') g.rotation.y = q.age * .3; else if (q.k === 'vee' || q.k === 'bigvee') g.rotation.y = q.d * .3;
+    const n = {}; for (const q of s.pr) {
+      const L = shots[q.k] || (shots[q.k] = []), i = n[q.k] = (n[q.k] || 0) + 1, g = L[i - 1] || (L[i - 1] = mkShot(q.k)); g.visible = true; g.position.set(wx(q.x), q.y / 100, .05); if (g.b) { g.rotation.y = q.d * .35; g.rotation.z = Math.sin(q.age * .3) * .08; } else if (q.k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * .08)); else if (q.k === 'carrot') g.rotation.y = q.age * .3; else if (q.k === 'vee' || q.k === 'bigvee') g.rotation.y = q.d * .3;
       else if (q.k === 'quake') { g.rotation.y = q.d > 0 ? 0 : PI; g.children.forEach((m, j) => { if (j < 6) m.scale.y = .35 + Math.abs(Math.sin(q.age * .35 + j * 1.3)) * .9; }); if (!s.stop) burst(g.position.x, .1, 2, [0xd8c3b4, 0xff9a3c], 6); }
       else if (q.k === 'flask') { g.rotation.z = -q.d * q.age * .3; if (!s.stop) burst(g.position.x, g.position.y, 1, [0x7dff5a, 0xd8ff9a], 2); }
       else if (q.k === 'pool') { const r = Math.min(1, q.age / 8) * Math.min(1, q.life / 15); g.disc.scale.set(r, r * .75, 1); g.disc2.scale.set(r * (1 + Math.sin(now * .15) * .04), r * .72, 1); g.bub.forEach((b, j) => { const u = (q.age * .022 + j * .37) % 1; b.position.set(Math.cos(j * 2.4) * .8 * r, -.2 + u * .8, .1 + Math.sin(j * 2.4) * .5 * r); b.scale.setScalar(r * (1 - u)); }); }
-      else if (q.k === 'ball') { g.rotation.z = -q.d * q.age * .4; g.halo.scale.setScalar(1 + Math.sin(now * .8) * .15); if (!s.stop) burst(g.position.x, g.position.y, 3, [0xffd84a, 0xff7b2e, 0xff4a2e], 2.5); } else if (q.k === 'tornado') g.children.forEach((m, j) => { m.rotation.z = now * .4 + j; m.position.x = Math.sin(now * .25 + j * .7) * .12; }); }
+      else if (q.k === 'ball') { g.rotation.z = -q.d * q.age * .4; g.halo.scale.setScalar(1 + Math.sin(now * .8) * .15); if (!s.stop) burst(g.position.x, g.position.y, 3, [0xffd84a, 0xff7b2e, 0xff4a2e], 2.5); } else if (q.k === 'tornado') g.children.forEach((m, j) => { m.rotation.z = now * .4 + j; m.position.x = Math.sin(now * .25 + j * .7) * .12; });
+    }
     for (const k in shots) shots[k].forEach((g, i) => { if (i >= (n[k] || 0)) g.visible = false; });
   }
   // ---------- hiệu ứng ----------

@@ -4,50 +4,72 @@
   const WORLD = 1700, VIEW = 1280, GRAV = 0.9, MAXHP = 1000;
   // box = [x trước mặt, y thấp nhất, rộng, cao], gốc ở bàn chân, y hướng lên
   const BASE = {
-    punch:  { s: 5, a: 3, r: 9,  box: [20, 145, 95, 45], dmg: 45, stun: 17, bl: 12, push: 6, lv: 1, pose: 'punch' },
-    kick:   { s: 8, a: 4, r: 14, box: [20, 85, 125, 65], dmg: 70, stun: 20, bl: 14, push: 9, lv: 2, pose: 'kick' },
-    cpunch: { s: 5, a: 3, r: 8,  box: [20, 75, 95, 45], dmg: 40, stun: 16, bl: 11, push: 6, lv: 1, pose: 'cpunch', cr: 1 },
-    ckick:  { s: 8, a: 4, r: 18, box: [20, 0, 130, 45], dmg: 60, stun: 20, bl: 13, push: 7, lv: 2, pose: 'ckick', cr: 1, low: 1, kd: 1 },
+    punch: { s: 5, a: 3, r: 9, box: [20, 145, 95, 45], dmg: 45, stun: 17, bl: 12, push: 6, lv: 1, pose: 'punch' },
+    kick: { s: 8, a: 4, r: 14, box: [20, 85, 125, 65], dmg: 70, stun: 20, bl: 14, push: 9, lv: 2, pose: 'kick' },
+    cpunch: { s: 5, a: 3, r: 8, box: [20, 75, 95, 45], dmg: 40, stun: 16, bl: 11, push: 6, lv: 1, pose: 'cpunch', cr: 1 },
+    ckick: { s: 8, a: 4, r: 18, box: [20, 0, 130, 45], dmg: 60, stun: 20, bl: 13, push: 7, lv: 2, pose: 'ckick', cr: 1, low: 1, kd: 1 },
     jpunch: { s: 5, a: 9, r: 20, box: [5, 40, 90, 90], dmg: 60, stun: 19, bl: 13, push: 6, lv: 1, pose: 'jpunch', air: 1, high: 1 },
-    jkick:  { s: 6, a: 11, r: 20, box: [5, 5, 105, 85], dmg: 75, stun: 21, bl: 14, push: 7, lv: 2, pose: 'jkick', air: 1, high: 1 },
-    throw:  { s: 4, a: 2, r: 24, box: [0, 60, 95, 120], dmg: 115, stun: 20, bl: 0, push: 10, lv: 2, pose: 'throw', thr: 1, kd: 1 }
+    jkick: { s: 6, a: 11, r: 20, box: [5, 5, 105, 85], dmg: 75, stun: 21, bl: 14, push: 7, lv: 2, pose: 'jkick', air: 1, high: 1 },
+    throw: { s: 4, a: 2, r: 24, box: [0, 60, 95, 120], dmg: 115, stun: 20, bl: 0, push: 10, lv: 2, pose: 'throw', thr: 1, kd: 1 }
   };
   const CH = [
-    { id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1030, walk: 3.5, jump: 16.5, pow: 1.02, reach: 1.02,
+    {
+      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1030, walk: 3.5, jump: 16.5, pow: 1.02, reach: 1.02,
       sp: { name: 'Bong bóng chat', s: 14, a: 1, r: 20, pose: 'cast', lv: 3, spawn: [{ at: 14, k: 'chat', x: 80, y: 130, vx: 7, w: 74, h: 60, dmg: 72, stun: 22, bl: 16, push: 9 }] },
-      un: { name: 'Cối Đá Nghiền', s: 22, a: 5, r: 15, cd: 110, pose: 'slam', lv: 3, leap: { at: 4, vy: 8.5, vx: 5 }, box: [-40, 0, 170, 150], dmg: 56, stun: 22, bl: 17, push: 4, rng: [120, 420],
-        spawn: [{ at: 23, k: 'quake', x: 110, y: 27, vx: 10, w: 90, h: 50, dmg: 66, stun: 24, bl: 18, push: 7, low: 1, kd: 1, life: 48 }] },
-      su: { name: 'BÃO THÔNG BÁO', s: 8, a: 60, r: 22, pose: 'cast', lv: 4, spawn: [0, 1, 2, 3, 4, 5].map(i => ({ at: 10 + i * 9, k: 'noti', x: 70, y: [150, 95, 180, 70, 160, 110][i], vx: 13, w: 56, h: 50, dmg: 55, stun: 26, bl: 16, push: 4, kd: i === 5 ? 1 : 0, big: 1 })) } },
-    { id: 'vit', name: 'Vịt', tag: 'Bí ẩn – lướt xuyên người', hp: 910, walk: 4.2, jump: 17, pow: 1, reach: 1.05,
+      un: {
+        name: 'Cối Đá Nghiền', s: 22, a: 5, r: 15, cd: 110, pose: 'slam', lv: 3, leap: { at: 4, vy: 8.5, vx: 5 }, box: [-40, 0, 170, 150], dmg: 56, stun: 22, bl: 17, push: 4, rng: [120, 420],
+        spawn: [{ at: 23, k: 'quake', x: 110, y: 27, vx: 10, w: 90, h: 50, dmg: 66, stun: 24, bl: 18, push: 7, low: 1, kd: 1, life: 48 }]
+      },
+      su: { name: 'BÃO THÔNG BÁO', s: 8, a: 60, r: 22, pose: 'cast', lv: 4, spawn: [0, 1, 2, 3, 4, 5].map(i => ({ at: 10 + i * 9, k: 'noti', x: 70, y: [150, 95, 180, 70, 160, 110][i], vx: 13, w: 56, h: 50, dmg: 55, stun: 26, bl: 16, push: 4, kd: i === 5 ? 1 : 0, big: 1 })) }
+    },
+    {
+      id: 'vit', name: 'Vịt', tag: 'Bí ẩn – lướt xuyên người', hp: 910, walk: 4.2, jump: 17, pow: 1, reach: 1.05,
       sp: { name: 'Bóng ma lướt', s: 10, a: 16, r: 15, pose: 'dash', lv: 3, vx: 17, ghost: 1, box: [-30, 40, 110, 150], dmg: 90, stun: 22, bl: 14, push: 6, kd: 1 },
       un: { name: 'Hoán Ảnh', s: 26, a: 4, r: 24, cd: 130, pose: 'slash', lv: 3, van: [6, 18], tele: 16, box: [0, 50, 135, 140], dmg: 86, stun: 22, bl: 13, push: 8, kd: 1, rng: [180, 900] },
-      su: { name: 'NUỐT VÀO BÓNG TỐI', s: 12, a: 40, r: 28, pose: 'cast', lv: 4, box: [0, 0, 400, 260], n: 5, gap: 8, dmg: 72, stun: 24, bl: 16, push: 1, kd: 1, fx: 'dark' } },
-    { id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1090, walk: 5.3, jump: 18.5, pow: 1.08, reach: 1.03,
+      su: { name: 'NUỐT VÀO BÓNG TỐI', s: 12, a: 40, r: 28, pose: 'cast', lv: 4, box: [0, 0, 400, 260], n: 5, gap: 8, dmg: 72, stun: 24, bl: 16, push: 1, kd: 1, fx: 'dark' }
+    },
+    {
+      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1090, walk: 5.3, jump: 18.5, pow: 1.08, reach: 1.03,
       sp: { name: 'Thỏ đá liên hoàn', s: 8, a: 24, r: 11, pose: 'flurry', lv: 3, vx: 8, box: [10, 60, 130, 110], n: 4, gap: 6, dmg: 34, stun: 20, bl: 14, push: 5, kd: 1 },
       un: { name: 'Thỏ Đạp Trăng', s: 6, a: 14, r: 24, cd: 80, pose: 'moonkick', lv: 3, leap: { at: 6, vy: 14, vx: 4 }, box: [-10, 70, 125, 170], dmg: 88, stun: 22, bl: 13, push: 7, kd: 1, rng: [0, 120] },
-      su: { name: 'MƯA CÀ RỐT', s: 10, a: 50, r: 16, pose: 'cheer', lv: 4, spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({ at: 10 + i * 7, k: 'carrot', aim: 1, x: [0, -70, 70, 0, -40, 40, 0][i], y: 560, vx: 0, vy: -17, w: 70, h: 90, dmg: 66, stun: 30, bl: 14, push: 1, kd: i === 6 ? 1 : 0, big: 1 })) } },
-    { id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1000, walk: 4.1, jump: 16.5, pow: 1.02, reach: 1.03,
+      su: { name: 'MƯA CÀ RỐT', s: 10, a: 50, r: 16, pose: 'cheer', lv: 4, spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({ at: 10 + i * 7, k: 'carrot', aim: 1, x: [0, -70, 70, 0, -40, 40, 0][i], y: 560, vx: 0, vy: -17, w: 70, h: 90, dmg: 66, stun: 30, bl: 14, push: 1, kd: i === 6 ? 1 : 0, big: 1 })) }
+    },
+    {
+      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1000, walk: 4.1, jump: 16.5, pow: 1.02, reach: 1.03,
       sp: { name: 'Tia sáng', s: 12, a: 1, r: 19, pose: 'point', lv: 3, spawn: [{ at: 13, k: 'beam', x: 90, y: 160, vx: 15, w: 96, h: 24, dmg: 82, stun: 20, bl: 14, push: 8 }] },
-      un: { name: 'Bình Phản Ứng', s: 14, a: 1, r: 20, cd: 150, pose: 'toss', lv: 3, rng: [260, 600],
-        spawn: [{ at: 14, k: 'flask', x: 60, y: 190, vx: 8, vy: 10, g: 0.6, w: 44, h: 50, dmg: 48, stun: 20, bl: 13, push: 6 }] },
-      su: { name: 'THÍ NGHIỆM NỔ', s: 10, a: 46, r: 22, pose: 'cast', lv: 4, spawn: [0, 1, 2, 3].map(i => ({ at: 12 + i * 11, k: 'boom', x: 130 + i * 150, y: 100, vx: 0, w: 180, h: 200, dmg: 58, stun: 30, bl: 16, push: 9, n: 2, gap: 6, life: 16, kd: i === 3 ? 1 : 0, big: 1 })) } },
-    { id: 'moon', name: 'Moon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
+      un: {
+        name: 'Bình Phản Ứng', s: 14, a: 1, r: 20, cd: 150, pose: 'toss', lv: 3, rng: [260, 600],
+        spawn: [{ at: 14, k: 'flask', x: 60, y: 190, vx: 8, vy: 10, g: 0.6, w: 44, h: 50, dmg: 48, stun: 20, bl: 13, push: 6 }]
+      },
+      su: { name: 'THÍ NGHIỆM NỔ', s: 10, a: 46, r: 22, pose: 'cast', lv: 4, spawn: [0, 1, 2, 3].map(i => ({ at: 12 + i * 11, k: 'boom', x: 130 + i * 150, y: 100, vx: 0, w: 180, h: 200, dmg: 58, stun: 30, bl: 16, push: 9, n: 2, gap: 6, life: 16, kd: i === 3 ? 1 : 0, big: 1 })) }
+    },
+    {
+      id: 'moon', name: 'Moon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
       sp: { name: 'Sóng chữ V', s: 13, a: 1, r: 23, pose: 'vsign', lv: 3, spawn: [{ at: 12, k: 'vee', x: 80, y: 150, vx: 10, w: 62, h: 70, dmg: 70, stun: 21, bl: 15, push: 9 }] },
       un: { name: 'Khiên Nguyệt', s: 4, a: 20, r: 26, cd: 150, pose: 'guard', lv: 3, ctr: 1, rng: [0, 0] },
-      su: { name: 'DOUBLE PEACE', s: 10, a: 34, r: 24, pose: 'vsign', lv: 4, spawn: [0, 1].map(i => ({ at: 12 + i * 18, k: 'bigvee', x: 90, y: 130, vx: 12, w: 130, h: 180, dmg: 58, stun: 28, bl: 16, push: 5, n: 3, gap: 6, kd: i, big: 1 })) } },
-    { id: 'tiendao', name: 'Tiến Đào', tag: 'Tầm xa – đánh bật đạn', hp: 1000, walk: 4, jump: 16.5, pow: 1, reach: 1.05,
+      su: { name: 'DOUBLE PEACE', s: 10, a: 34, r: 24, pose: 'vsign', lv: 4, spawn: [0, 1].map(i => ({ at: 12 + i * 18, k: 'bigvee', x: 90, y: 130, vx: 12, w: 130, h: 180, dmg: 58, stun: 28, bl: 16, push: 5, n: 3, gap: 6, kd: i, big: 1 })) }
+    },
+    {
+      id: 'tiendao', name: 'Tiến Đào', tag: 'Tầm xa – đánh bật đạn', hp: 1000, walk: 4, jump: 16.5, pow: 1, reach: 1.05,
       sp: { name: 'Vung gậy', s: 15, a: 6, r: 23, pose: 'swing', lv: 3, vx: 3, box: [0, 50, 195, 160], dmg: 90, stun: 23, bl: 15, push: 13, kd: 1, reflect: 1 },
-      un: { name: 'Bóng Xoáy', s: 15, a: 4, r: 22, cd: 90, pose: 'swing', lv: 3, rng: [240, 900],
-        spawn: [{ at: 16, k: 'ball', x: 90, y: 140, vx: 11, vy: 2, g: 0.7, bn: 2, w: 46, h: 46, dmg: 68, stun: 21, bl: 14, push: 8 }] },
-      su: { name: 'HOME RUN', s: 14, a: 9, r: 28, pose: 'swing', lv: 4, vx: 15, box: [0, 20, 230, 230], dmg: 290, stun: 30, bl: 20, push: 22, kd: 1, reflect: 1 } },
-    { id: 'linhdau', name: 'Linh Đậu', tag: 'Áp sát – combo dồn dập', hp: 1130, walk: 5, jump: 17.5, pow: 1, reach: 0.98,
+      un: {
+        name: 'Bóng Xoáy', s: 15, a: 4, r: 22, cd: 90, pose: 'swing', lv: 3, rng: [240, 900],
+        spawn: [{ at: 16, k: 'ball', x: 90, y: 140, vx: 11, vy: 2, g: 0.7, bn: 2, w: 46, h: 46, dmg: 68, stun: 21, bl: 14, push: 8 }]
+      },
+      su: { name: 'HOME RUN', s: 14, a: 9, r: 28, pose: 'swing', lv: 4, vx: 15, box: [0, 20, 230, 230], dmg: 290, stun: 30, bl: 20, push: 22, kd: 1, reflect: 1 }
+    },
+    {
+      id: 'linhdau', name: 'Linh Đậu', tag: 'Áp sát – combo dồn dập', hp: 1130, walk: 5, jump: 17.5, pow: 1, reach: 0.98,
       sp: { name: 'Vồ mồi', s: 8, a: 18, r: 11, pose: 'pounce', lv: 3, vx: 13, hop: 8, box: [0, 20, 100, 150], dmg: 96, stun: 22, bl: 12, push: 8, kd: 1 },
       un: { name: 'Vuốt Bão', s: 8, a: 24, r: 8, cd: 110, pose: 'claw', lv: 3, vx: 4, box: [0, 40, 140, 140], n: 3, gap: 8, dmg: 38, stun: 22, bl: 18, push: 3, lift: 1, rng: [0, 170] },
-      su: { name: 'CUỒNG PHONG', s: 9, a: 48, r: 24, pose: 'spin', lv: 4, vx: 7.5, box: [-70, 20, 180, 200], n: 7, gap: 7, dmg: 60, stun: 24, bl: 14, push: 5, kd: 1, fx: 'wind' } },
-    { id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 1020, walk: 4.4, jump: 17, pow: 0.97, reach: 1.03,
+      su: { name: 'CUỒNG PHONG', s: 9, a: 48, r: 24, pose: 'spin', lv: 4, vx: 7.5, box: [-70, 20, 180, 200], n: 7, gap: 7, dmg: 60, stun: 24, bl: 14, push: 5, kd: 1, fx: 'wind' }
+    },
+    {
+      id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 1020, walk: 4.4, jump: 17, pow: 0.97, reach: 1.03,
       sp: { name: 'Quất nơ lụa', s: 11, a: 8, r: 17, pose: 'whip', lv: 3, box: [0, 90, 330, 70], dmg: 92, stun: 22, bl: 14, push: 9, fx: 'ribbon' },
       un: { name: 'Nơ Trói', s: 15, a: 6, r: 22, cd: 150, pose: 'whip', lv: 3, box: [0, 90, 420, 60], dmg: 40, stun: 34, bl: 13, push: 5, pull: 1, fx: 'ribbon', len: 4.2, rng: [170, 430] },
-      su: { name: 'LỐC XOÁY RUY BĂNG', s: 12, a: 6, r: 26, pose: 'cheer', lv: 4, spawn: [{ at: 12, k: 'tornado', x: 110, y: 130, vx: 7, w: 140, h: 260, dmg: 60, stun: 28, bl: 14, push: 5, n: 6, gap: 8, life: 130, kd: 1, big: 1 }] } }
+      su: { name: 'LỐC XOÁY RUY BĂNG', s: 12, a: 6, r: 26, pose: 'cheer', lv: 4, spawn: [{ at: 12, k: 'tornado', x: 110, y: 130, vx: 7, w: 140, h: 260, dmg: 60, stun: 28, bl: 14, push: 5, n: 6, gap: 8, life: 130, kd: 1, big: 1 }] }
+    }
   ];
   // un = chiêu độc nhất (Ngồi + Chiêu). leap: bật nhảy; van: khung tàng hình; tele: dịch chuyển; ctr: phản đòn; lift: hất tung; pull: kéo lại gần; rng: tầm máy dùng chiêu
   const RIPOSTE = { s: 5, a: 6, r: 18, pose: 'punch', lv: 3, van: [0, 8], vx: 20, box: [0, 10, 200, 230], dmg: 95, stun: 24, bl: 14, push: 14, kd: 1, fx: 'riposte' };
@@ -60,7 +82,8 @@
   const air = (pose, s, nx) => st(pose, s, 4, 16, [0, 50, 145, 190], 30, 26, 3, { lv: 2, jug: 5, nx, gap: 99 });
   const fin = pose => st(pose, 8, 4, 22, [0, 0, 155, 260], 56, 24, 12, END);
   const STR = {
-    daxay: { punch: { P: 'a2' }, kick: { K: 'b2', P: 'u1' },
+    daxay: {
+      punch: { P: 'a2' }, kick: { K: 'b2', P: 'u1' },
       a2: st('elbow', 7, 3, 13, [10, 100, 115, 80], 44, 20, 5, { nx: { K: 'a3' } }),
       a3: st('slam', 10, 4, 22, [0, 0, 140, 200], 72, 24, 9, END),
       b2: st('head', 9, 4, 22, [10, 80, 125, 100], 66, 24, 14, END),
@@ -68,16 +91,20 @@
       j1: air('elbow', 7, { P: 'j2' }),
       j2: air('head', 7, { P: 'j3' }),
       j3: air('elbow', 7, { K: 'je' }),
-      je: fin('slam') },
-    vit: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      je: fin('slam')
+    },
+    vit: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('cross', 5, 3, 12, [15, 100, 120, 80], 34, 18, 5, { nx: { P: 'a3' } }),
       a3: st('slash', 7, 4, 20, [0, 60, 145, 130], 50, 22, 10, END),
       b2: st('high', 8, 4, 20, [10, 80, 130, 130], 34, 21, 3, UP({ P: 'j1' })),
       j1: air('cross', 6, { P: 'j2' }),
       j2: air('slash', 7, { K: 'j3' }),
       j3: air('high', 7, { P: 'je' }),
-      je: fin('slash') },
-    nhatminh: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      je: fin('slash')
+    },
+    nhatminh: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('cross', 5, 3, 12, [15, 100, 115, 80], 37, 18, 4, { nx: { K: 'a3' } }),
       a3: st('high', 7, 4, 20, [10, 70, 125, 140], 45, 21, 3, UP({ K: 'j1' })),
       b2: st('knee', 5, 3, 13, [10, 70, 110, 90], 40, 19, 4, { lv: 2, nx: { K: 'b3' } }),
@@ -85,32 +112,40 @@
       j1: air('knee', 6, { K: 'j2' }),
       j2: air('high', 6, { K: 'j3' }),
       j3: Object.assign(air('knee', 6, { K: 'je' }), { stun: 44 }),
-      je: fin('axe') },
-    namtuan: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      je: fin('axe')
+    },
+    namtuan: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('hook', 6, 3, 12, [10, 100, 115, 80], 38, 19, 4, { nx: { P: 'a3' } }),
       a3: st('cast', 8, 4, 21, [10, 70, 140, 110], 64, 22, 20, END),
       b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP({ P: 'j1' })),
       j1: air('hook', 6, { K: 'j2' }),
       j2: air('knee', 7, { P: 'j3' }),
       j3: air('cross', 6, { P: 'je' }),
-      je: fin('cast') },
-    moon: { punch: { P: 'a2' }, kick: { P: 'b2' },
+      je: fin('cast')
+    },
+    moon: {
+      punch: { P: 'a2' }, kick: { P: 'b2' },
       a2: st('cross', 6, 3, 12, [15, 100, 118, 80], 36, 19, 5, { nx: { K: 'a3' } }),
       a3: st('high', 8, 4, 20, [10, 80, 135, 110], 60, 22, 11, END),
       b2: st('upper', 7, 4, 20, [5, 80, 115, 150], 40, 21, 3, UP({ K: 'j1' })),
       j1: air('high', 7, { P: 'j2' }),
       j2: air('cross', 6, { K: 'j3' }),
       j3: air('knee', 6, { K: 'je' }),
-      je: fin('high') },
-    tiendao: { punch: { P: 'a2' }, kick: { P: 'b2' },
+      je: fin('high')
+    },
+    tiendao: {
+      punch: { P: 'a2' }, kick: { P: 'b2' },
       a2: st('hook', 7, 3, 13, [10, 95, 140, 85], 36, 20, 4, { nx: { P: 'a3' } }),
       a3: st('swing', 9, 5, 22, [0, 60, 175, 130], 62, 24, 17, END),
       b2: st('upper', 8, 4, 21, [5, 60, 140, 170], 42, 22, 3, UP({ P: 'j1' })),
       j1: air('hook', 7, { P: 'j2' }),
       j2: air('upper', 7, { P: 'j3' }),
       j3: air('hook', 7, { K: 'je' }),
-      je: fin('swing') },
-    linhdau: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      je: fin('swing')
+    },
+    linhdau: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('claw2', 4, 3, 11, [5, 90, 115, 90], 40, 17, 3, { nx: { P: 'a3' } }),
       a3: st('claw', 5, 3, 12, [5, 90, 115, 90], 40, 18, 3, { gap: 99, nx: { P: 'a4', K: 'a5' } }),
       a4: st('claw2', 5, 3, 13, [5, 90, 115, 90], 36, 19, 3, { nx: { K: 'a5' } }),
@@ -120,34 +155,37 @@
       j2: air('claw', 5, { P: 'j3' }),
       j3: air('claw2', 5, { P: 'j4' }),
       j4: air('claw', 5, { K: 'je' }),
-      je: fin('axe') },
-    pe: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      je: fin('axe')
+    },
+    pe: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('whip', 7, 4, 13, [0, 90, 190, 80], 26, 20, 2, { fx: 'ribbon', len: 1.9, nx: { P: 'a3' } }),
       a3: st('upper', 8, 4, 20, [0, 70, 150, 160], 34, 22, 3, UP({ K: 'j1' })),
       b2: st('axe', 9, 4, 21, [0, 0, 140, 210], 48, 22, 11, END),
       j1: air('knee', 7, { P: 'j2' }),
       j2: air('whip', 7, { K: 'j3' }),
       j3: air('high', 7, { K: 'je' }),
-      je: fin('axe') }
+      je: fin('axe')
+    }
   };
   // combo mẫu cho hồ sơ võ sĩ, menu tạm dừng: P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
   const COMBO = {
     daxay: [['Chày Giã Cối', 'PPK', 'a3'], ['Húc Đổ Tường', 'PKK', 'b2'], ['Xay Nhuyễn', 'PPX'],
-      ['Cối Xay Gió', 'PKPPPPK', 'je'], ['Xay Trên Không', 'PKPPPS'], ['Nghiền Thành Bột', 'PKPPPPX']],
+    ['Cối Xay Gió', 'PKPPPPK', 'je'], ['Xay Trên Không', 'PKPPPS'], ['Nghiền Thành Bột', 'PKPPPPX']],
     vit: [['Ba Nhát Bóng Đêm', 'PPP', 'a3'], ['Bóng Hất Bóng Lướt', 'PKKS', 'b2'], ['Màn Đêm Khép Lại', 'PKX'],
-      ['Bảy Bóng Ma', 'PKKPPKP', 'je'], ['Bóng Đuổi Bóng', 'PKKPPKS'], ['Đêm Không Lối Thoát', 'PKKPPKX']],
+    ['Bảy Bóng Ma', 'PKKPPKP', 'je'], ['Bóng Đuổi Bóng', 'PKKPPKS'], ['Đêm Không Lối Thoát', 'PKKPPKX']],
     nhatminh: [['Thỏ Giã Bánh', 'PKKK', 'b3'], ['Thỏ Lên Cung Trăng', 'PPKD', 'a3'], ['Bão Chân Thỏ', 'PKKS'],
-      ['Thỏ Bay Bảy Bước', 'PPKKKKK', 'je'], ['Thỏ Nhảy Dây', 'PPKKKKS'], ['Mùa Cà Rốt', 'PPKKKKX']],
+    ['Thỏ Bay Bảy Bước', 'PPKKKKK', 'je'], ['Thỏ Nhảy Dây', 'PPKKKKS'], ['Mùa Cà Rốt', 'PPKKKKX']],
     namtuan: [['Phản Ứng Đẩy', 'PPP', 'a3'], ['Thăng Hoa', 'PKKS', 'b2'], ['Phản Ứng Dây Chuyền', 'PPX'],
-      ['Bảy Bước Thí Nghiệm', 'PKKPKPP', 'je'], ['Kết Tủa Ánh Sáng', 'PKKPKPS'], ['Nổ Dây Chuyền', 'PKKPKPX']],
+    ['Bảy Bước Thí Nghiệm', 'PKKPKPP', 'je'], ['Kết Tủa Ánh Sáng', 'PKKPKPS'], ['Nổ Dây Chuyền', 'PKKPKPX']],
     moon: [['Trăng Lưỡi Liềm', 'PPK', 'a3'], ['Trăng Lên', 'PKPS', 'b2'], ['Hai Lần Hoà Bình', 'PKX'],
-      ['Bảy Tuần Trăng', 'PKPKPKK', 'je'], ['Trăng Tròn', 'PKPKPKS'], ['Nguyệt Thực', 'PKPKPKX']],
+    ['Bảy Tuần Trăng', 'PKPKPKK', 'je'], ['Trăng Tròn', 'PKPKPKS'], ['Nguyệt Thực', 'PKPKPKX']],
     tiendao: [['Ba Lần Vung', 'PPP', 'a3'], ['Bóng Bổng', 'PKPS', 'b2'], ['Ăn Điểm Trực Tiếp', 'PPX'],
-      ['Tâng Bóng Bảy Nhịp', 'PKPPPPK', 'je'], ['Bóng Không Chạm Đất', 'PKPPPPS'], ['Ghi Điểm Quyết Định', 'PKPPPPX']],
+    ['Tâng Bóng Bảy Nhịp', 'PKPPPPK', 'je'], ['Bóng Không Chạm Đất', 'PKPPPPS'], ['Ghi Điểm Quyết Định', 'PKPPPPX']],
     linhdau: [['Mưa Vuốt', 'PPPPK', 'a5'], ['Mèo Vờn Chuột', 'PKKS', 'b2'], ['Vuốt Cuồng Phong', 'PPPX'],
-      ['Tám Vuốt Liên Hoàn', 'PKKPPPPK', 'je'], ['Mèo Vồ Trên Không', 'PKKPPPPS'], ['Cuồng Miêu', 'PKKPPPPX']],
+    ['Tám Vuốt Liên Hoàn', 'PKKPPPPK', 'je'], ['Mèo Vồ Trên Không', 'PKKPPPPS'], ['Cuồng Miêu', 'PKKPPPPX']],
     pe: [['Múa Lụa', 'PPPS', 'a3'], ['Gót Giày Vàng', 'PKK', 'b2'], ['Vũ Điệu Lốc', 'PKX'],
-      ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'], ['Lụa Bay', 'PPPKPKS'], ['Vòng Xoáy Dạ Hội', 'PPPKPKX']]
+    ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'], ['Lụa Bay', 'PPPKPKS'], ['Vòng Xoáy Dạ Hội', 'PPPKPKX']]
   };
   for (const c of CH) {
     c.mv = { special: c.sp, super: c.su, unique: c.un, riposte: RIPOSTE };

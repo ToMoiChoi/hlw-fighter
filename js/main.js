@@ -110,7 +110,7 @@
       ready: c => {
         if (screen !== 'wait') return; const web = /^https?:/.test(location.protocol), url = location.origin + location.pathname + '?room=' + c;
         show('wait', `<h2>Phòng đã sẵn sàng</h2><div class="code">${c}</div>${web ? `<div class="link">${url}</div><div class="row"><button data-a="cp">📋 Chép link mời</button>${navigator.share ? '<button class="alt" data-a="sh">Chia sẻ</button>' : ''}</div>` : '<p>Bạn đang mở game từ file trên máy nên chưa có link mời. Bạn của bạn cần mở game rồi nhập mã này.</p>'}<p>Giữ trang này mở và chờ đối thủ vào…</p><button class="sm off" data-a="b">Huỷ phòng</button>`,
-          { cp: async b => { try { await navigator.clipboard.writeText(url); b.textContent = '✔ Đã chép'; } catch (e) { b.textContent = 'Hãy chép link ở trên'; } }, sh: () => navigator.share({ title: 'HLW Fighter', text: 'Vào đánh nhau với tôi!', url }).catch(() => {}), b: () => home() });
+          { cp: async b => { try { await navigator.clipboard.writeText(url); b.textContent = '✔ Đã chép'; } catch (e) { b.textContent = 'Hãy chép link ở trên'; } }, sh: () => navigator.share({ title: 'HLW Fighter', text: 'Vào đánh nhau với tôi!', url }).catch(() => { }), b: () => home() });
       },
       joined: () => { lobIv = setInterval(tell, 250); lobby(); }, msg, fail: t => { room = null; home(t); }
     });
@@ -164,7 +164,7 @@
     else if (n) Render.draw(ctx, st, { stage: stageNo, ping: mode === 'net' && room ? room.rtt : 0, me, tags: mode === 'net' ? (me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null });
   }
   $('#bSnd').onclick = e => { Snd.init(); e.currentTarget.textContent = Snd.toggle() ? '🔊' : '🔇'; e.currentTarget.blur(); }; $('#bSnd').textContent = Snd.on ? '🔊' : '🔇';
-  $('#bFull').onclick = e => { e.currentTarget.blur(); if (document.fullscreenElement) document.exitFullscreen(); else if ($('html').requestFullscreen) $('html').requestFullscreen().then(() => screen && 0, () => {}); }; if (!$('html').requestFullscreen) $('#bFull').hidden = true;
+  $('#bFull').onclick = e => { e.currentTarget.blur(); if (document.fullscreenElement) document.exitFullscreen(); else if ($('html').requestFullscreen) $('html').requestFullscreen().then(() => screen && 0, () => { }); }; if (!$('html').requestFullscreen) $('#bFull').hidden = true;
   $('#bPause').onclick = pause; addEventListener('pagehide', () => room && room.close());
   document.addEventListener('visibilitychange', () => { if (document.hidden && !screen && mode !== 'net') pause(); });
   window.__hlw = { get st() { return st; }, set st(v) { st = v; }, get sess() { return sess; }, get room() { return room; }, get screen() { return screen; }, get pf() { return pf; } };
