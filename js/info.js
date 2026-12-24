@@ -33,9 +33,10 @@
     win: { name: 'Dáng thắng', key: 'Thắng một hiệp', text: 'Dáng ăn mừng khi hạ gục đối thủ.', gap: 200 }
   };
   const KEYS = { P: 'ĐẤM', K: 'ĐÁ', S: 'CHIÊU', D: 'Ngồi + CHIÊU', X: 'SIÊU' };
-  const combos = i => CH[i].cb.map(c => ({ name: c.name, key: [...c.keys].map(k => KEYS[k]).join(' → ') }));
+  const combos = i => CH[i].cb.map(c => ({ name: c.name, key: c.keys.match(/(.)\1*/g).map(k => KEYS[k[0]] + (k[1] ? ' ×' + k.length : '')).join(' → ') }));
   const comboText = i => k => {
     const keys = CH[i].cb[k].keys, end = keys[keys.length - 1];
+    if (k > 2) return `Combo dài ${keys.length} nút: hất đối thủ lên rồi đánh tiếp trên không. ` + (end === 'X' ? 'Cần đầy thanh NỘ để kết bằng SIÊU.' : end === 'S' ? 'Kết bằng CHIÊU.' : 'Đòn cuối đánh ngã.');
     return end === 'X' ? 'Cần đầy thanh NỘ. Bấm SIÊU ngay khi đòn trước vừa trúng.' : end === 'S' && CH[i].cb[k].name !== 'Bão Chân Thỏ' || end === 'D' ? 'Đòn áp chót hất đối thủ lên không, bấm chiêu ngay để đánh tiếp.' : end === 'S' ? 'Ba đòn chân rồi nối thẳng vào chiêu, không cho đối thủ thở.' : 'Đòn cuối đánh ngã. Bị đỡ thì dễ bị đánh trả, nên thấy trúng hãy đánh hết chuỗi.';
   };
   const move = (i, k) => /^c\d$/.test(k) ? Object.assign({ tag: 'Combo', text: comboText(i)(+k[1]), gap: 105 }, combos(i)[+k[1]]) : Object.assign({}, MOVES[k], CH[i][k] && MOVES[k].tag ? { name: CH[i][k].name, text: TEXT[CH[i].id][k], gap: TEXT[CH[i].id].gap[k] } : null);
@@ -58,7 +59,7 @@
     const s = arena(i, 105), press = presser(i, n); let f = 0, rest = 0;
     return { s, solo: false, keys() {
       f++; const calm = p => p.st === 'idle' || p.st === 'crouch'; rest = f > 30 && calm(s.p[0]) && calm(s.p[1]) && !s.pr.length ? rest + 1 : 0;
-      return rest > 25 || f > 480 ? null : [f < 14 ? 0 : press(s.p[0]), 0];
+      return rest > 25 || f > 600 ? null : [f < 14 ? 0 : press(s.p[0]), 0];
     } };
   }
   // diễn thử một đòn trên luật thật; keys() trả về null khi diễn xong

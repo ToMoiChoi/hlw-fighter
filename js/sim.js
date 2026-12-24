@@ -18,7 +18,7 @@
       un: { name: 'Cối Đá Nghiền', s: 22, a: 5, r: 15, cd: 110, pose: 'slam', lv: 3, leap: { at: 4, vy: 8.5, vx: 5 }, box: [-40, 0, 170, 150], dmg: 56, stun: 22, bl: 17, push: 4, rng: [120, 420],
         spawn: [{ at: 23, k: 'quake', x: 110, y: 27, vx: 10, w: 90, h: 50, dmg: 66, stun: 24, bl: 18, push: 7, low: 1, kd: 1, life: 48 }] },
       su: { name: 'BÃO THÔNG BÁO', s: 8, a: 60, r: 22, pose: 'cast', lv: 4, spawn: [0, 1, 2, 3, 4, 5].map(i => ({ at: 10 + i * 9, k: 'noti', x: 70, y: [150, 95, 180, 70, 160, 110][i], vx: 13, w: 56, h: 50, dmg: 55, stun: 26, bl: 16, push: 4, kd: i === 5 ? 1 : 0, big: 1 })) } },
-    { id: 'vit', name: 'Vịt', tag: 'Bí ẩn – lướt xuyên người', hp: 960, walk: 4.2, jump: 17, pow: 1, reach: 1.05,
+    { id: 'vit', name: 'Vịt', tag: 'Bí ẩn – lướt xuyên người', hp: 910, walk: 4.2, jump: 17, pow: 1, reach: 1.05,
       sp: { name: 'Bóng ma lướt', s: 10, a: 16, r: 15, pose: 'dash', lv: 3, vx: 17, ghost: 1, box: [-30, 40, 110, 150], dmg: 90, stun: 22, bl: 14, push: 6, kd: 1 },
       un: { name: 'Hoán Ảnh', s: 26, a: 4, r: 24, cd: 130, pose: 'slash', lv: 3, van: [6, 18], tele: 16, box: [0, 50, 135, 140], dmg: 86, stun: 22, bl: 13, push: 8, kd: 1, rng: [180, 900] },
       su: { name: 'NUỐT VÀO BÓNG TỐI', s: 12, a: 40, r: 28, pose: 'cast', lv: 4, box: [0, 0, 400, 260], n: 5, gap: 8, dmg: 72, stun: 24, bl: 16, push: 1, kd: 1, fx: 'dark' } },
@@ -55,54 +55,99 @@
   // ---- chuỗi đòn riêng: nx = nút bấm tiếp -> đòn kế; end = đòn kết, không huỷ được nữa ----
   // st(dáng, khởi động, hiệu lực, hồi, hộp đánh, sát thương, choáng, đẩy, thêm)
   const st = (pose, s, a, r, box, dmg, stun, push, o) => Object.assign({ pose, s, a, r, box, dmg, stun, bl: stun - 6, push, lv: 1, str: 1 }, o);
-  const END = { lv: 2, kd: 1, end: 1 }, UP = { lv: 2, lift: 1 };
+  const END = { lv: 2, kd: 1, end: 1 }, UP = nx => ({ lv: 2, lift: 1, nx });
+  // air: đòn giữ người đang bị hất tung (jug = độ nảy); fin: đòn kết trên không
+  const air = (pose, s, nx) => st(pose, s, 4, 16, [0, 50, 145, 190], 30, 26, 3, { lv: 2, jug: 5, nx, gap: 99 });
+  const fin = pose => st(pose, 8, 4, 22, [0, 0, 155, 260], 56, 24, 12, END);
   const STR = {
-    daxay: { punch: { P: 'a2' }, kick: { K: 'b2' },
+    daxay: { punch: { P: 'a2' }, kick: { K: 'b2', P: 'u1' },
       a2: st('elbow', 7, 3, 13, [10, 100, 115, 80], 44, 20, 5, { nx: { K: 'a3' } }),
       a3: st('slam', 10, 4, 22, [0, 0, 140, 200], 72, 24, 9, END),
-      b2: st('head', 9, 4, 22, [10, 80, 125, 100], 66, 24, 14, END) },
+      b2: st('head', 9, 4, 22, [10, 80, 125, 100], 66, 24, 14, END),
+      u1: st('upper', 8, 4, 21, [5, 60, 125, 170], 40, 22, 3, UP({ P: 'j1' })),
+      j1: air('elbow', 7, { P: 'j2' }),
+      j2: air('head', 7, { P: 'j3' }),
+      j3: air('elbow', 7, { K: 'je' }),
+      je: fin('slam') },
     vit: { punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('cross', 5, 3, 12, [15, 100, 120, 80], 34, 18, 5, { nx: { P: 'a3' } }),
       a3: st('slash', 7, 4, 20, [0, 60, 145, 130], 50, 22, 10, END),
-      b2: st('high', 8, 4, 20, [10, 80, 130, 130], 34, 21, 3, UP) },
+      b2: st('high', 8, 4, 20, [10, 80, 130, 130], 34, 21, 3, UP({ P: 'j1' })),
+      j1: air('cross', 6, { P: 'j2' }),
+      j2: air('slash', 7, { K: 'j3' }),
+      j3: air('high', 7, { P: 'je' }),
+      je: fin('slash') },
     nhatminh: { punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('cross', 5, 3, 12, [15, 100, 115, 80], 37, 18, 4, { nx: { K: 'a3' } }),
-      a3: st('high', 7, 4, 20, [10, 70, 125, 140], 45, 21, 3, UP),
+      a3: st('high', 7, 4, 20, [10, 70, 125, 140], 45, 21, 3, UP({ K: 'j1' })),
       b2: st('knee', 5, 3, 13, [10, 70, 110, 90], 40, 19, 4, { lv: 2, nx: { K: 'b3' } }),
-      b3: st('axe', 8, 4, 21, [0, 0, 135, 210], 64, 22, 9, END) },
+      b3: st('axe', 8, 4, 21, [0, 0, 135, 210], 64, 22, 9, END),
+      j1: air('knee', 6, { K: 'j2' }),
+      j2: air('high', 6, { K: 'j3' }),
+      j3: Object.assign(air('knee', 6, { K: 'je' }), { stun: 44 }),
+      je: fin('axe') },
     namtuan: { punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('hook', 6, 3, 12, [10, 100, 115, 80], 38, 19, 4, { nx: { P: 'a3' } }),
       a3: st('cast', 8, 4, 21, [10, 70, 140, 110], 64, 22, 20, END),
-      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP) },
+      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP({ P: 'j1' })),
+      j1: air('hook', 6, { K: 'j2' }),
+      j2: air('knee', 7, { P: 'j3' }),
+      j3: air('cross', 6, { P: 'je' }),
+      je: fin('cast') },
     moon: { punch: { P: 'a2' }, kick: { P: 'b2' },
       a2: st('cross', 6, 3, 12, [15, 100, 118, 80], 36, 19, 5, { nx: { K: 'a3' } }),
       a3: st('high', 8, 4, 20, [10, 80, 135, 110], 60, 22, 11, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 115, 150], 40, 21, 3, UP) },
+      b2: st('upper', 7, 4, 20, [5, 80, 115, 150], 40, 21, 3, UP({ K: 'j1' })),
+      j1: air('high', 7, { P: 'j2' }),
+      j2: air('cross', 6, { K: 'j3' }),
+      j3: air('knee', 6, { K: 'je' }),
+      je: fin('high') },
     tiendao: { punch: { P: 'a2' }, kick: { P: 'b2' },
       a2: st('hook', 7, 3, 13, [10, 95, 140, 85], 36, 20, 4, { nx: { P: 'a3' } }),
       a3: st('swing', 9, 5, 22, [0, 60, 175, 130], 62, 24, 17, END),
-      b2: st('upper', 8, 4, 21, [5, 60, 140, 170], 42, 22, 3, UP) },
+      b2: st('upper', 8, 4, 21, [5, 60, 140, 170], 42, 22, 3, UP({ P: 'j1' })),
+      j1: air('hook', 7, { P: 'j2' }),
+      j2: air('upper', 7, { P: 'j3' }),
+      j3: air('hook', 7, { K: 'je' }),
+      je: fin('swing') },
     linhdau: { punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('claw2', 4, 3, 11, [5, 90, 115, 90], 40, 17, 3, { nx: { P: 'a3' } }),
       a3: st('claw', 5, 3, 12, [5, 90, 115, 90], 40, 18, 3, { gap: 99, nx: { P: 'a4', K: 'a5' } }),
       a4: st('claw2', 5, 3, 13, [5, 90, 115, 90], 36, 19, 3, { nx: { K: 'a5' } }),
       a5: st('axe', 8, 4, 20, [0, 0, 130, 210], 72, 22, 9, END),
-      b2: st('knee', 6, 4, 18, [5, 70, 110, 130], 54, 21, 3, UP) },
+      b2: st('knee', 6, 4, 18, [5, 70, 110, 130], 54, 21, 3, UP({ P: 'j1' })),
+      j1: air('claw2', 5, { P: 'j2' }),
+      j2: air('claw', 5, { P: 'j3' }),
+      j3: air('claw2', 5, { P: 'j4' }),
+      j4: air('claw', 5, { K: 'je' }),
+      je: fin('axe') },
     pe: { punch: { P: 'a2' }, kick: { K: 'b2' },
       a2: st('whip', 7, 4, 13, [0, 90, 190, 80], 26, 20, 2, { fx: 'ribbon', len: 1.9, nx: { P: 'a3' } }),
-      a3: st('upper', 8, 4, 20, [0, 70, 150, 160], 34, 22, 3, UP),
-      b2: st('axe', 9, 4, 21, [0, 0, 140, 210], 48, 22, 11, END) }
+      a3: st('upper', 8, 4, 20, [0, 70, 150, 160], 34, 22, 3, UP({ K: 'j1' })),
+      b2: st('axe', 9, 4, 21, [0, 0, 140, 210], 48, 22, 11, END),
+      j1: air('knee', 7, { P: 'j2' }),
+      j2: air('whip', 7, { K: 'j3' }),
+      j3: air('high', 7, { K: 'je' }),
+      je: fin('axe') }
   };
   // combo mẫu cho hồ sơ võ sĩ, menu tạm dừng: P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
   const COMBO = {
-    daxay: [['Chày Giã Cối', 'PPK', 'a3'], ['Húc Đổ Tường', 'PKK', 'b2'], ['Xay Nhuyễn', 'PPX']],
-    vit: [['Ba Nhát Bóng Đêm', 'PPP', 'a3'], ['Bóng Hất Bóng Lướt', 'PKKS', 'b2'], ['Màn Đêm Khép Lại', 'PKX']],
-    nhatminh: [['Thỏ Giã Bánh', 'PKKK', 'b3'], ['Thỏ Lên Cung Trăng', 'PPKD', 'a3'], ['Bão Chân Thỏ', 'PKKS']],
-    namtuan: [['Phản Ứng Đẩy', 'PPP', 'a3'], ['Thăng Hoa', 'PKKS', 'b2'], ['Phản Ứng Dây Chuyền', 'PPX']],
-    moon: [['Trăng Lưỡi Liềm', 'PPK', 'a3'], ['Trăng Lên', 'PKPS', 'b2'], ['Hai Lần Hoà Bình', 'PKX']],
-    tiendao: [['Ba Lần Vung', 'PPP', 'a3'], ['Bóng Bổng', 'PKPS', 'b2'], ['Ăn Điểm Trực Tiếp', 'PPX']],
-    linhdau: [['Mưa Vuốt', 'PPPPK', 'a5'], ['Mèo Vờn Chuột', 'PKKS', 'b2'], ['Vuốt Cuồng Phong', 'PPPX']],
-    pe: [['Múa Lụa', 'PPPS', 'a3'], ['Gót Giày Vàng', 'PKK', 'b2'], ['Vũ Điệu Lốc', 'PKX']]
+    daxay: [['Chày Giã Cối', 'PPK', 'a3'], ['Húc Đổ Tường', 'PKK', 'b2'], ['Xay Nhuyễn', 'PPX'],
+      ['Cối Xay Gió', 'PKPPPPK', 'je'], ['Xay Trên Không', 'PKPPPS'], ['Nghiền Thành Bột', 'PKPPPPX']],
+    vit: [['Ba Nhát Bóng Đêm', 'PPP', 'a3'], ['Bóng Hất Bóng Lướt', 'PKKS', 'b2'], ['Màn Đêm Khép Lại', 'PKX'],
+      ['Bảy Bóng Ma', 'PKKPPKP', 'je'], ['Bóng Đuổi Bóng', 'PKKPPKS'], ['Đêm Không Lối Thoát', 'PKKPPKX']],
+    nhatminh: [['Thỏ Giã Bánh', 'PKKK', 'b3'], ['Thỏ Lên Cung Trăng', 'PPKD', 'a3'], ['Bão Chân Thỏ', 'PKKS'],
+      ['Thỏ Bay Bảy Bước', 'PPKKKKK', 'je'], ['Thỏ Nhảy Dây', 'PPKKKKS'], ['Mùa Cà Rốt', 'PPKKKKX']],
+    namtuan: [['Phản Ứng Đẩy', 'PPP', 'a3'], ['Thăng Hoa', 'PKKS', 'b2'], ['Phản Ứng Dây Chuyền', 'PPX'],
+      ['Bảy Bước Thí Nghiệm', 'PKKPKPP', 'je'], ['Kết Tủa Ánh Sáng', 'PKKPKPS'], ['Nổ Dây Chuyền', 'PKKPKPX']],
+    moon: [['Trăng Lưỡi Liềm', 'PPK', 'a3'], ['Trăng Lên', 'PKPS', 'b2'], ['Hai Lần Hoà Bình', 'PKX'],
+      ['Bảy Tuần Trăng', 'PKPKPKK', 'je'], ['Trăng Tròn', 'PKPKPKS'], ['Nguyệt Thực', 'PKPKPKX']],
+    tiendao: [['Ba Lần Vung', 'PPP', 'a3'], ['Bóng Bổng', 'PKPS', 'b2'], ['Ăn Điểm Trực Tiếp', 'PPX'],
+      ['Tâng Bóng Bảy Nhịp', 'PKPPPPK', 'je'], ['Bóng Không Chạm Đất', 'PKPPPPS'], ['Ghi Điểm Quyết Định', 'PKPPPPX']],
+    linhdau: [['Mưa Vuốt', 'PPPPK', 'a5'], ['Mèo Vờn Chuột', 'PKKS', 'b2'], ['Vuốt Cuồng Phong', 'PPPX'],
+      ['Tám Vuốt Liên Hoàn', 'PKKPPPPK', 'je'], ['Mèo Vồ Trên Không', 'PKKPPPPS'], ['Cuồng Miêu', 'PKKPPPPX']],
+    pe: [['Múa Lụa', 'PPPS', 'a3'], ['Gót Giày Vàng', 'PKK', 'b2'], ['Vũ Điệu Lốc', 'PKX'],
+      ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'], ['Lụa Bay', 'PPPKPKS'], ['Vòng Xoáy Dạ Hội', 'PPPKPKX']]
   };
   for (const c of CH) {
     c.mv = { special: c.sp, super: c.su, unique: c.un, riposte: RIPOSTE };
@@ -116,7 +161,7 @@
     c.cb = COMBO[c.id].map(([name, keys, last]) => { if (last) c.mv[last].name = name; return { name, keys }; });
   }
 
-  const player = (c, i) => ({ c, x: i ? 1100 : 600, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, hp: CH[c].hp, meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0, inv: 0, crb: 0, b2: 0, bm: 0, ch: 0 });
+  const player = (c, i) => ({ c, x: i ? 1100 : 600, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, hp: CH[c].hp, meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0, inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0 });
   function create(c0, c1, opt) {
     return { f: 0, ph: 'intro', t: 0, time: 60 * 60, round: 1, wins: [0, 0], p: [player(c0, 0), player(c1, 1)], pr: [], stop: 0, flash: -1, win: -1, tr: opt && opt.training ? 1 : 0, ev: [] };
   }
@@ -142,10 +187,13 @@
   const qBox = q => [q.x - q.w / 2, q.y - q.h / 2, q.w, q.h];
   const gain = (p, n) => { p.meter = Math.min(100, p.meter + n); };
 
+  // hàng đợi phím: mỗi nút 5 bit trong b2, nhớ tối đa 5 nút để bấm nhanh chuỗi dài không bị rơi
+  const queue = (p, e) => { let n = 0; while (p.b2 >> n) n += 5; if (n < 25) p.b2 |= (e >> 4 | (e & IN.D ? 16 : 0)) << n; };
+  const next = p => { const q = p.b2 & 31; p.b2 >>= 5; return (q & 15) << 4 | (q & 16 ? IN.D : 0); };
   const BUF = 12; // số khung hình nhớ phím bấm sớm
   function start(s, i, mv, ch) { // ch = nối từ đòn trước
     const p = s.p[i], m = CH[p.c].mv[mv];
-    p.st = 'atk'; p.sf = 0; p.mv = mv; p.nh = 0; p.hit = 0; p.b = p.b2; p.b2 = 0; p.bt = p.b ? BUF : 0; p.ch = ch ? 1 : 0;
+    p.st = 'atk'; p.sf = 0; p.mv = mv; p.nh = 0; p.hit = 0; p.b = next(p); p.bt = p.b ? BUF : 0; p.ch = ch ? 1 : 0;
     if (m.name && m.str) s.ev.push(['chain', i, mv]);
     if (!m.air) p.vx = 0;
     if (mv === 'super') { p.meter = 0; s.stop = 42; s.flash = i; s.ev.push(['super', i]); }
@@ -168,7 +216,7 @@
     p.sf++; if (p.cd > 0) p.cd--; if (p.uc > 0) p.uc--; if (p.inv > 0) p.inv--; if (p.bt > 0 && --p.bt === 0) p.b = p.b2 = 0;
     const R = inp & IN.R ? 1 : 0, L = inp & IN.L ? 1 : 0, dx = R - L;
     if (free(p)) {
-      p.combo = 0;
+      p.combo = 0; p.jg = 0;
       if (o.x !== p.x) p.dir = o.x > p.x ? 1 : -1;
       if (!pick(s, i, 0)) {
         if (inp & IN.U) { set(p, 'jump'); p.vy = c.jump; p.vx = dx * (c.walk + 1.6); p.y = 0.01; s.ev.push(['jump', i]); }
@@ -229,13 +277,13 @@
       if (h.chip) d.hp = Math.max(1, d.hp - Math.round(h.dmg * 0.12));
       gain(d, 3); gain(a, h.sup ? 0 : 3); s.stop = Math.max(s.stop, 4); s.ev.push(['block', di, hx, hy]);
     } else {
-      const dmg = Math.max(1, Math.round(h.dmg * Math.max(0.4, 1 - d.combo * 0.09)));
+      const dmg = Math.max(1, Math.round(h.dmg * (d.combo < 7 ? 1 - d.combo * 0.09 : Math.max(0.25, 0.4 - (d.combo - 7) * 0.02))));
       d.combo++; d.hp = Math.max(0, d.hp - dmg); gain(d, 5); if (!h.sup) gain(a, 8);
-      const jug = h.sup && d.st === 'hit' && d.y > 0; // siêu chiêu giữ được người đang bị hất tung
-      const kd = (h.kd && last) || (d.y > 0 && !jug) || d.hp === 0 || d.combo >= 12;
-      if (h.lift && last && !kd) { set(d, 'hit'); d.stun = 32; d.vy = 13; d.y = 0.01; d.vx = dir * 3; } // hất tung: còn đánh tiếp được
+      const jug = (h.sup || h.jug || !last) && d.st === 'hit' && d.y > 0; // giữ được người đang bị hất tung
+      const kd = (h.kd && last) || (d.y > 0 && !jug) || (d.jg && last && !h.jug && !h.sup) || d.hp === 0 || d.combo >= 20; // mỗi combo chỉ được hất tung một lần
+      if (h.lift && last && !kd) { set(d, 'hit'); d.jg = 1; d.stun = 32; d.vy = 13; d.y = 0.01; d.vx = dir * 3; } // hất tung: còn đánh tiếp được
       else if (kd) { set(d, 'knock'); d.vy = h.push > 18 ? 15 : 10; d.y = Math.max(d.y, 0.01); d.vx = dir * (4 + h.push * 0.4); }
-      else { set(d, 'hit'); d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2)); d.vx = dir * h.push; if (jug) d.vy = 4; }
+      else { set(d, 'hit'); d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2)); d.vx = dir * h.push; if (jug) d.vy = h.jug || 4; }
       if (h.pull) { const g = Math.abs(d.x - a.x) - 105; d.vx = -dir * Math.max(0, g) / (kd ? 24 : 6.1); s.ev.push(['bind', di, d.x, hy]); }
       s.stop = Math.max(s.stop, h.end ? 11 : h.dmg > 65 ? 9 : 6);
       s.ev.push([h.thr ? 'throw' : h.dmg > 65 || kd ? 'heavy' : 'light', di, hx, hy, dmg, d.combo]);
@@ -254,7 +302,7 @@
       if (m.thr && (o.y > 0 || o.st === 'hit' || o.st === 'block')) continue;
       p.nh = w + 1; p.hit = p.hit || p.sf;
       const y = Math.min(Math.max(p.y + m.box[1] + m.box[3] / 2, hb[1] + 25), hb[1] + hb[3] - 25);
-      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull, end: m.end }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
+      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull, end: m.end, jug: m.jug }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
     }
     for (const t of todo) strike(s, t[0], t[1], t[2], t[3], t[4], t[5]);
     for (const q of s.pr) {
@@ -301,7 +349,7 @@
       const p = s.p[i], n = fight ? (i ? i1 : i0) : 0, d = n & ~p.pi & 240, e = d & IN.S ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu
       if (p.bm > 0) p.bm--;
       if (e) { // bấm gần như cùng lúc thì gộp (Quật), bấm nối tiếp thì xếp hàng
-        if (p.b && p.bm === 0) p.b2 = e; else { p.b |= e; if (p.bm === 0) p.bm = 3; }
+        if (p.b && p.bm === 0) queue(p, e); else { p.b |= e; if (p.bm === 0) p.bm = 3; }
         p.bt = BUF;
       }
       p.pi = n;

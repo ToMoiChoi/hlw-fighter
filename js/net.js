@@ -49,7 +49,7 @@
     confirmed(ph) { return this.s.ph === ph && this.s.t > 20 && this.rem.length >= this.f - 15; }
   }
 
-  const PRE = 'hlw-fighter-v3-', AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const PRE = 'hlw-fighter-v4-', AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   class Room {
     constructor(code, cb) {
       this.host = !code; this.cb = cb; this.rtt = 0; this.last = 0; this.conn = null; this.ever = false; this.dead = false;
