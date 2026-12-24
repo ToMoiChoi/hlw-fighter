@@ -1,0 +1,27 @@
+---
+name: hlw-combo
+description: Thêm, sửa, cân bằng hoặc kiểm tra combo và đòn đánh của võ sĩ trong HLW Fighter. Dùng khi người dùng muốn thêm combo, đổi sát thương/máu, chỉnh độ mượt khi nối đòn, thêm võ sĩ, hoặc trước khi merge thay đổi trong js/sim.js.
+---
+
+# Combo của HLW Fighter
+
+## Dữ liệu nằm ở đâu
+Tất cả ở `js/sim.js`:
+- `STR.<võ sĩ>`: các đòn nối. `st(dáng, khởi động, hiệu lực, hồi, hộp đánh, sát thương, choáng, đẩy, thêm)`.
+  - `nx: { P: 'a2', K: 'b2' }`: bấm Đấm/Đá khi đòn này vừa trúng thì ra đòn nào.
+  - `UP(nx)`: đòn hất tung. `air(dáng, khởi động, nx)`: đòn đánh trên không. `fin(dáng)` và `END`: đòn kết, không nối tiếp được.
+- `COMBO.<võ sĩ>`: danh sách `[tên, phím, đòn mang tên]` cho tab Combo và bảng tạm dừng. Phím: `P` Đấm, `K` Đá, `S` Chiêu, `D` Ngồi + Chiêu, `X` Siêu.
+- Dáng mới: thêm vào `P` trong `js/render.js` (thế lấy đà khai báo ở `pre` trong `poseOf`); bản 3D dùng chung.
+
+## Quy tắc phải giữ
+- `nx` không được tạo vòng lặp. Mỗi combo chỉ hất tung một lần (`jg`), tối đa 20 đòn.
+- `sim.js` phải tất định: chỉ + - * /, không `Math.random`, không đụng DOM. Trường mới của người chơi phải khai báo trong `player()`.
+- Đổi luật trong `sim.js` thì tăng `PRE` trong `js/net.js` (bản cũ và mới không được vào chung phòng). Đổi file js/css nào cũng tăng `?v=` trong `index.html`.
+- Thêm hơn 6 combo một người thì thêm `c6`... vào `TABS` trong `js/main.js`; `Info.move` chỉ nhận tối đa `c9`.
+
+## Các bước
+1. Sửa `STR` và `COMBO`.
+2. Chạy `node .claude/skills/hlw-combo/scripts/check.js` (khoảng 15 giây). Chạy riêng một phần: thêm `combo`, `timing` hoặc `net`.
+3. Đạt khi: không có `RƠI`, timing đủ hết, net `khớp`, tỉ lệ thắng 40–60%. Lệch thì chỉnh sát thương trước, rồi mới tới `hp`.
+4. Mở game xem hình: Thông tin võ sĩ → Combo.
+5. Cập nhật mục "Hiện trạng" và "Nhật ký" trong `CLAUDE.md`.
