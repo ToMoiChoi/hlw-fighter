@@ -51,7 +51,7 @@
   const info = c => `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${CH[c].sp.name} · <b>Độc nhất (▼ + Chiêu): ${CH[c].un.name}</b> · Siêu chiêu: ${CH[c].su.name}</p>`;
   const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${n ? 'Sân thượng' : 'Căn bếp'}</button>`;
   // ---- hồ sơ võ sĩ: xoay 3D và diễn thử từng đòn ----
-  const TABS = [['Chiêu thức', ['sp', 'un', 'su']], ['Combo', ['c0', 'c1', 'c2']], ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]], VIEW0 = .5;
+  const TABS = [['Chiêu thức', ['sp', 'un', 'su']], ['Combo', ['c0', 'c1', 'c2', 'c3', 'c4', 'c5']], ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]], VIEW0 = .5;
   function profile(c, back) { pf = { c, back, k: '', play: false, tab: 0, loop: false, slow: false, n: 0, stage: stageNo, view: { yaw: VIEW0, to: null, zoom: 1, solo: true, hold: false } }; stand(); drawProfile(); }
   function stand() { act = Info.idle(pf.c); pf.play = false; stageSet(); }
   function perform(k) { pf.k = k; act = Info.preview(pf.c, k); pf.play = true; pf.n = 0; pf.view.to = k === 'win' ? VIEW0 : 0; stageSet(); }
@@ -89,7 +89,7 @@
     if (mode === 'demo' || (screen && screen !== 'pause')) return;
     if (screen === 'pause') { paused = false; return show(''); }
     paused = mode !== 'net'; const m = mode, who = m === 'two' ? [0, 1] : [m === 'net' ? me : 0];
-    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><table>${who.map(i => `<tr><th colspan="2">Combo của ${CH[st.p[i].c].name}</th></tr>` + Info.combos(st.p[i].c).map(k => `<tr><td>${k.name}</td><td>${k.key}</td></tr>`).join('')).join('')}</table><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
+    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><div class="row cbs">${who.map(i => `<table><tr><th colspan="2">Combo của ${CH[st.p[i].c].name}</th></tr>` + Info.combos(st.p[i].c).map(k => `<tr><td>${k.name}</td><td>${k.key}</td></tr>`).join('') + '</table>').join('')}</div><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
   }
   function result() {
     const w = st.win, m = mode, t = w < 0 ? 'HOÀ!' : m === 'net' ? (w === me ? 'BẠN THẮNG! 🏆' : 'BẠN THUA 😵') : CH[st.p[w].c].name + ' THẮNG!';

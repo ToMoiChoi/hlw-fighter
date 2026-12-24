@@ -30,3 +30,4 @@ table{border-collapse:collapse;font-size:max(11px,2.6cqh)}td,th{padding:.8cqh 1.
 .sts{display:grid;grid-template-columns:1fr 1fr;gap:.9cqh 2cqw}.st{display:flex;align-items:center;gap:1cqw;font-size:max(11px,2.4cqh)}.st span{width:8cqw;min-width:54px}.st u{flex:1;height:1.9cqh;background:#3a1626;border-radius:1cqh;overflow:hidden;text-decoration:none}.st s{display:block;height:100%;background:#ffb52e}
 .tabs{display:flex;gap:1cqw}.mvs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqh .8cqw}.mvs.n2{grid-template-columns:repeat(4,1fr)}.mvs button{padding-left:.5cqw;padding-right:.5cqw}.mvs .on{background:#ff5a4f;color:#fff}
 .desc{min-height:13.5cqh;background:rgba(27,16,32,.75);border-left:.5cqw solid #ff5fc8;border-radius:1cqh;padding:1.2cqh 1.3cqw}.desc b{color:#ffd83d}.desc i{font-style:normal;color:#cbb8e6}
+.cbs{align-items:flex-start;flex-wrap:nowrap}.cbs td,.cbs th{padding:.7cqh .9cqw;font-size:max(10px,2.3cqh)}
