@@ -23,14 +23,16 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
 ## Hiện trạng
-- 8 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v4`, file `?v=5`.
-- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 56, Nhật Minh 41, Nam Tuấn 45, Moon 55, Tiến Đào 50, Linh Đậu 48, Pe 54 (%).
+- 8 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v5`, file `?v=6`.
+- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 53, Nhật Minh 49 (đo 4.200 trận), Nam Tuấn 43, Moon 51, Tiến Đào 49, Linh Đậu 43, Pe 55 (%).
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh đang yếu nhất (41%), theo dõi thêm
+- [ ] Nhật Minh khắc Moon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-24: Buff Nhật Minh 1040 → 1090 máu, tỉ lệ thắng khoảng 43% → 49%.
 - 2026-12-24: Combo dài (PR #2): 24 combo 6–8 nút, hàng đợi phím, Vịt 960 → 910 máu.
 - 2026-12-24: Combo riêng (PR #1): 24 combo ngắn, nối đòn mượt hơn, Linh Đậu 1050 → 1130 máu. Kèm chiêu độc nhất và hồ sơ võ sĩ 3D.

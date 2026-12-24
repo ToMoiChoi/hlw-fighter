@@ -22,7 +22,7 @@
       sp: { name: 'Bóng ma lướt', s: 10, a: 16, r: 15, pose: 'dash', lv: 3, vx: 17, ghost: 1, box: [-30, 40, 110, 150], dmg: 90, stun: 22, bl: 14, push: 6, kd: 1 },
       un: { name: 'Hoán Ảnh', s: 26, a: 4, r: 24, cd: 130, pose: 'slash', lv: 3, van: [6, 18], tele: 16, box: [0, 50, 135, 140], dmg: 86, stun: 22, bl: 13, push: 8, kd: 1, rng: [180, 900] },
       su: { name: 'NUỐT VÀO BÓNG TỐI', s: 12, a: 40, r: 28, pose: 'cast', lv: 4, box: [0, 0, 400, 260], n: 5, gap: 8, dmg: 72, stun: 24, bl: 16, push: 1, kd: 1, fx: 'dark' } },
-    { id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1040, walk: 5.3, jump: 18.5, pow: 1.08, reach: 1.03,
+    { id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1090, walk: 5.3, jump: 18.5, pow: 1.08, reach: 1.03,
       sp: { name: 'Thỏ đá liên hoàn', s: 8, a: 24, r: 11, pose: 'flurry', lv: 3, vx: 8, box: [10, 60, 130, 110], n: 4, gap: 6, dmg: 34, stun: 20, bl: 14, push: 5, kd: 1 },
       un: { name: 'Thỏ Đạp Trăng', s: 6, a: 14, r: 24, cd: 80, pose: 'moonkick', lv: 3, leap: { at: 6, vy: 14, vx: 4 }, box: [-10, 70, 125, 170], dmg: 88, stun: 22, bl: 13, push: 7, kd: 1, rng: [0, 120] },
       su: { name: 'MƯA CÀ RỐT', s: 10, a: 50, r: 16, pose: 'cheer', lv: 4, spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({ at: 10 + i * 7, k: 'carrot', aim: 1, x: [0, -70, 70, 0, -40, 40, 0][i], y: 560, vx: 0, vy: -17, w: 70, h: 90, dmg: 66, stun: 30, bl: 14, push: 1, kd: i === 6 ? 1 : 0, big: 1 })) } },
