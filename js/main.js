@@ -3,14 +3,15 @@
   const { IN, CH } = Sim, $ = q => document.querySelector(q), ui = $('#ui'), ctx = $('#cv').getContext('2d');
   const KEY = [{ KeyA: 'L', KeyD: 'R', KeyW: 'U', KeyS: 'D', KeyF: 'P', KeyG: 'K', KeyH: 'S', KeyR: 'X' }, { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D', KeyJ: 'P', KeyK: 'K', KeyL: 'S', KeyI: 'X' }];
   const down = new Set(); let tDir = 0; const tBtn = new Map(); let press = [0, 0];
-  let mode = 'demo', st, sess = null, room = null, ai = [], paused = false, stageNo = 0, diff = 1, me = 0, picks = [4, 1], screen = '', over = 0;
+  let mode = 'demo', st, sess = null, room = null, ai = [], paused = false, stageNo = 0, diff = 1, me = 0, picks = [4, 1], screen = '', over = 0, act = null, pf = null; // pf: màn hồ sơ võ sĩ đang mở; act: đòn đang diễn trong đó
   const lob = { n: 0, c: 4, lock: 0, again: 0, stage: 0 }; let peer = null, lobIv = 0;
   const coarse = matchMedia('(pointer:coarse)').matches;
 
   // ---- nhập liệu: nhấn nhanh giữa 2 khung hình vẫn được ghi nhận qua press ----
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
-    if (e.code === 'Escape' && !e.repeat) return pause();
+    if (pf && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { e.preventDefault(); pf.view.to = null; pf.view.yaw += e.code === 'ArrowLeft' ? .12 : -.12; return; }
+    if (e.code === 'Escape' && !e.repeat) return pf ? closeProfile() : pause();
     const k = KEY.findIndex(m => m[e.code]); if (k < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!ui.firstChild) e.preventDefault(); if (!e.repeat) { down.add(e.code); press[k] |= IN[KEY[k][e.code]]; } Snd.init();
   });
@@ -35,32 +36,60 @@
     $('#touch').hidden = !(coarse && !html); $('#bPause').hidden = !!html || mode === 'demo'; if (!html) document.activeElement.blur();
   }
   const note = t => { const n = $('#net'); n.hidden = !t; if (t && n.textContent !== t) n.textContent = t; };
-  function demo() { mode = 'demo'; const a = Math.floor(Math.random() * 8); st = Sim.create(a, (a + 1 + Math.floor(Math.random() * 7)) % 8); stageNo = Math.random() < .5 ? 0 : 1; ai = [makeAI(0, 1), makeAI(1, 1)]; Render.reset(); }
+  function demo() { mode = 'demo'; act = pf = null; const a = Math.floor(Math.random() * 8); st = Sim.create(a, (a + 1 + Math.floor(Math.random() * 7)) % 8); stageNo = Math.random() < .5 ? 0 : 1; ai = [makeAI(0, 1), makeAI(1, 1)]; Render.reset(); }
   function leave() { if (room) { room.close(); room = null; } clearInterval(lobIv); sess = null; peer = null; note(''); if (location.search) history.replaceState(null, '', location.pathname); }
   function home(msg) {
     leave(); paused = false; if (mode !== 'demo') demo();
-    show('home', `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="help">❔ Cách chơi</button></div>`,
-      { net: online, cpu: () => pick('cpu'), two: () => pick('two'), train: () => pick('train'), help: () => help(() => home()) });
+    show('home', `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt wide" data-a="help">❔ Cách chơi</button></div>`,
+      { net: online, cpu: () => pick('cpu'), two: () => pick('two'), train: () => pick('train'), who: () => profile(picks[0], () => home()), help: () => help(() => home()) });
   }
   function help(back) {
-    show('help', `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Combo:</b> Đấm → Đá → Chiêu → Siêu chiêu. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`, { b: back });
+    show('help', `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`, { b: back });
   }
   const cards = (a, b) => `<div class="grid">${CH.map((c, i) => `<button class="card ${a === i ? 'a' : ''} ${b === i ? 'b' : ''}" data-a="c" data-i="${i}"><canvas width="240" height="${200}"></canvas><span>${c.name}</span></button>`).join('')}</div>`;
   const paint = () => ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, i));
-  const info = c => `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${CH[c].sp.name} · Siêu chiêu: ${CH[c].su.name}</p>`;
+  const info = c => `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${CH[c].sp.name} · <b>Độc nhất (▼ + Chiêu): ${CH[c].un.name}</b> · Siêu chiêu: ${CH[c].su.name}</p>`;
   const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${n ? 'Sân thượng' : 'Căn bếp'}</button>`;
+  // ---- hồ sơ võ sĩ: xoay 3D và diễn thử từng đòn ----
+  const TABS = [['Chiêu thức', ['sp', 'un', 'su']], ['Combo', ['c0', 'c1', 'c2']], ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]], VIEW0 = .5;
+  function profile(c, back) { pf = { c, back, k: '', play: false, tab: 0, loop: false, slow: false, n: 0, stage: stageNo, view: { yaw: VIEW0, to: null, zoom: 1, solo: true, hold: false } }; stand(); drawProfile(); }
+  function stand() { act = Info.idle(pf.c); pf.play = false; stageSet(); }
+  function perform(k) { pf.k = k; act = Info.preview(pf.c, k); pf.play = true; pf.n = 0; pf.view.to = k === 'win' ? VIEW0 : 0; stageSet(); }
+  function stageSet() { mode = 'demo'; st = act.s; pf.view.solo = act.solo; Render.reset(); }
+  function closeProfile() { const { back, stage } = pf; demo(); stageNo = stage; back(); }
+  function drawProfile() {
+    const c = pf.c, C = CH[c], T = Info.TEXT[C.id], m = pf.k ? Info.move(c, pf.k) : null, tog = (a, on, t) => `<button class="sm ${on ? '' : 'off'}" data-a="${a}" aria-pressed="${on}">${t}</button>`;
+    const go = d => () => { const o = pf; profile((c + d + 8) % 8, o.back); Object.assign(pf, { tab: o.tab, loop: o.loop, slow: o.slow, stage: o.stage }); pf.view.zoom = o.view.zoom; drawProfile(); };
+    show('profile', `<div class="pfv">${Render.is3d ? '<span>Kéo để xoay · cuộn hoặc chụm để phóng to</span>' : ''}<div class="row"><button class="sm alt" data-a="re" ${m ? '' : 'disabled'}>↻ Phát lại</button>${tog('loop', pf.loop, 'Lặp')}${tog('slow', pf.slow, 'Chậm')}</div></div>
+      <div class="pfr"><h2>${C.name}</h2><p>${C.tag}</p><div class="sts">${Info.stats(c).map(([n, v]) => `<div class="st"><span>${n}</span><u><s style="width:${v}%"></s></u></div>`).join('')}</div>
+      <div class="tabs">${TABS.map((t, i) => tog('t' + i, pf.tab === i, t[0])).join('')}</div><div class="mvs n${pf.tab}">${TABS[pf.tab][1].map(k => `<button class="sm ${pf.k === k ? 'on' : 'alt'}" data-a="m" data-k="${k}">${Info.move(c, k).name}</button>`).join('')}</div>
+      <p class="desc">${m ? `<b>${m.name}</b> <i>${m.tag ? m.tag + ' · ' : ''}${m.key}</i><br>${m.text}` : `<b>Cách đánh</b><br>${T.how}`}</p>
+      <div class="row"><button class="sm alt" data-a="l">◀ Trước</button><button class="sm off" data-a="b">Quay lại</button><button class="sm alt" data-a="n">Sau ▶</button></div></div>`,
+      { re: () => perform(pf.k), loop: () => { pf.loop = !pf.loop; if (pf.loop && pf.k && !pf.play) perform(pf.k); drawProfile(); }, slow: () => { pf.slow = !pf.slow; drawProfile(); }, t0: () => { pf.tab = 0; drawProfile(); }, t1: () => { pf.tab = 1; drawProfile(); }, t2: () => { pf.tab = 2; drawProfile(); }, m: b => { perform(b.dataset.k); drawProfile(); }, l: go(-1), n: go(1), b: closeProfile });
+    ui.firstChild.classList.add('pfs'); if (Render.is3d) orbit(ui.querySelector('.pfv'));
+  }
+  const zoomBy = k => { pf.view.zoom = Math.min(1.8, Math.max(.6, pf.view.zoom * k)); };
+  function orbit(el) {
+    const pts = new Map(), span = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    el.onpointerdown = e => { if (e.target.closest('button')) return; el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); };
+    el.onpointermove = e => {
+      const p = pts.get(e.pointerId); if (!p || !pf) return; const d0 = pts.size === 2 ? span() : 0, dx = e.clientX - p[0]; p[0] = e.clientX; p[1] = e.clientY;
+      if (d0) zoomBy(span() / d0); else if (pts.size === 1) { pf.view.to = null; pf.view.yaw -= dx / el.clientWidth * Math.PI * 1.6; }
+    };
+    el.onpointerup = el.onpointercancel = e => pts.delete(e.pointerId); el.onwheel = e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .001)); };
+  }
   function pick(m, step = 0) {
     const title = step ? (m === 'two' ? 'Người chơi 2 chọn võ sĩ' : 'Chọn đối thủ') : m === 'two' ? 'Người chơi 1 chọn võ sĩ' : 'Chọn võ sĩ của bạn', cur = picks[step];
-    show('pick', `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${stageBtn(stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][diff]}</button>` : ''}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
-      { c: b => { picks[step] = +b.dataset.i; pick(m, step); }, b: () => step ? pick(m) : home(), s: () => { stageNo ^= 1; pick(m, step); }, d: () => { diff = (diff + 1) % 3; pick(m, step); }, r: () => { picks[step] = Math.floor(Math.random() * 8); pick(m, step); }, ok: () => step ? local(m) : pick(m, 1) });
+    show('pick', `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${stageBtn(stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][diff]}</button>` : ''}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button class="sm alt" data-a="i">📖 Thông tin</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
+      { c: b => { picks[step] = +b.dataset.i; pick(m, step); }, i: () => profile(cur, () => pick(m, step)), b: () => step ? pick(m) : home(), s: () => { stageNo ^= 1; pick(m, step); }, d: () => { diff = (diff + 1) % 3; pick(m, step); }, r: () => { picks[step] = Math.floor(Math.random() * 8); pick(m, step); }, ok: () => step ? local(m) : pick(m, 1) });
     paint();
   }
   function local(m) { mode = m; st = Sim.create(picks[0], picks[1], { training: m === 'train' }); ai = [null, m === 'cpu' ? makeAI(1, diff) : null]; paused = false; over = 0; press = [0, 0]; Render.reset(); show(''); }
   function pause() {
     if (mode === 'demo' || (screen && screen !== 'pause')) return;
     if (screen === 'pause') { paused = false; return show(''); }
-    paused = mode !== 'net'; const m = mode;
-    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
+    paused = mode !== 'net'; const m = mode, who = m === 'two' ? [0, 1] : [m === 'net' ? me : 0];
+    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><table>${who.map(i => `<tr><th colspan="2">Combo của ${CH[st.p[i].c].name}</th></tr>` + Info.combos(st.p[i].c).map(k => `<tr><td>${k.name}</td><td>${k.key}</td></tr>`).join('')).join('')}</table><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
   }
   function result() {
     const w = st.win, m = mode, t = w < 0 ? 'HOÀ!' : m === 'net' ? (w === me ? 'BẠN THẮNG! 🏆' : 'BẠN THUA 😵') : CH[st.p[w].c].name + ' THẮNG!';
@@ -108,7 +137,7 @@
   }
 
   // ---- vòng lặp ----
-  const emit = e => { Render.event(e, st); if (mode !== 'demo') Snd.play(e[0]); };
+  const emit = e => { Render.event(e, st); if (mode !== 'demo' || pf && pf.play) Snd.play(e[0]); };
   function tick() {
     if (mode === 'net' && sess) {
       sess.rtt = room ? room.rtt : 0; sess.tick(screen ? 0 : solo()); st = sess.s; sess.events.splice(0).forEach(emit);
@@ -116,6 +145,11 @@
       if (over && screen !== 'result') note(''); else if (over) note(room && room.lost ? 'Đang nối lại với đối thủ…' : '');
       else note(room && room.lost ? 'Mất tín hiệu, đang nối lại…' : sess.waiting > 30 ? 'Đang chờ đối thủ…' : sess.desync ? 'Hai máy bị lệch nhau, hãy rời phòng và tạo lại.' : '');
       return;
+    }
+    if (pf) {
+      if (pf.play && pf.slow && pf.n++ % 3) return; // chậm: 3 khung hình mới tính luật 1 lần
+      pf.view.hold = false; const k = act.keys(); if (!k) return pf.loop ? perform(pf.k) : stand();
+      Sim.step(st, k[0], k[1]); return st.ev.forEach(emit);
     }
     if (paused) return;
     const a = mode === 'demo' ? ai[0](st) : mode === 'two' ? read(0) | touch() : solo(), b = ai[1] ? ai[1](st) : mode === 'two' ? read(1) : 0;
@@ -126,12 +160,13 @@
   function frame(t) {
     requestAnimationFrame(frame); // đặt trước để một lỗi vẽ không làm dừng trận
     acc = Math.min(acc + t - last, 100); last = t; let n = 0; while (acc >= 16.6 && n++ < 6) { acc -= 1000 / 60; tick(); }
-    if (n) Render.draw(ctx, st, { stage: stageNo, ping: mode === 'net' && room ? room.rtt : 0, me, tags: mode === 'net' ? (me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null });
+    if (n && pf) { const v = pf.view; if (v.to !== null) { const d = Math.atan2(Math.sin(v.to - v.yaw), Math.cos(v.to - v.yaw)); v.yaw += d * .15; if (Math.abs(d) < .01) v.to = null; } Render.draw(ctx, st, { stage: 2, view: v }); v.hold = true; }
+    else if (n) Render.draw(ctx, st, { stage: stageNo, ping: mode === 'net' && room ? room.rtt : 0, me, tags: mode === 'net' ? (me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null });
   }
   $('#bSnd').onclick = e => { Snd.init(); e.currentTarget.textContent = Snd.toggle() ? '🔊' : '🔇'; e.currentTarget.blur(); }; $('#bSnd').textContent = Snd.on ? '🔊' : '🔇';
   $('#bFull').onclick = e => { e.currentTarget.blur(); if (document.fullscreenElement) document.exitFullscreen(); else if ($('html').requestFullscreen) $('html').requestFullscreen().then(() => screen && 0, () => {}); }; if (!$('html').requestFullscreen) $('#bFull').hidden = true;
   $('#bPause').onclick = pause; addEventListener('pagehide', () => room && room.close());
   document.addEventListener('visibilitychange', () => { if (document.hidden && !screen && mode !== 'net') pause(); });
-  window.__hlw = { get st() { return st; }, set st(v) { st = v; }, get sess() { return sess; }, get room() { return room; }, get screen() { return screen; } };
+  window.__hlw = { get st() { return st; }, set st(v) { st = v; }, get sess() { return sess; }, get room() { return room; }, get screen() { return screen; }, get pf() { return pf; } };
   demo(); const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase(); home(); if (/^[A-Z0-9]{6}$/.test(code)) connect(code); requestAnimationFrame(frame);
 })();

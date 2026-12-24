@@ -11,15 +11,17 @@
       const threat = (o.st === 'atk' && d < 330) || s.pr.some(q => q.o !== me && Math.abs(q.x - p.x) < 220);
       if (threat) {
         const key = o.st === 'atk' ? s.f - o.sf : 1;
-        if (Math.abs(key - last) > 1) { last = key; guard = r() < L.block ? 1 : 0; }
+        if (Math.abs(key - last) > 1) { last = key; guard = r() < L.block ? 1 : 0; if (guard && c.un.ctr && p.uc === 0 && o.st === 'atk' && d < 240 && r() < 0.18) guard = 2; }
+        if (guard === 2) { guard = 1; if (p.st === 'idle' || p.st === 'crouch') return IN.D | IN.S; }
         if (guard && p.st !== 'atk' && p.st !== 'jump') { const m = o.st === 'atk' && CH[o.c].mv[o.mv]; return bk | (m && m.high ? 0 : IN.D); }
       } else last = -1;
-      if (p.st === 'atk' && p.hit && r() < L.combo * 0.3) { const x = p.meter >= 100 ? IN.X : p.mv === 'punch' || p.mv === 'cpunch' ? (r() < 0.6 ? IN.K : IN.S) : IN.S; return (tap = !tap) ? x : 0; }
+      if (p.st === 'atk' && p.hit && r() < L.combo * 0.3) { const nx = c.mv[p.mv].nx || {}, light = p.mv === 'punch' || p.mv === 'cpunch', way = []; if (nx.P) way.push(IN.P, IN.P); if (nx.K) way.push(IN.K, IN.K); if (light) way.push(IN.K); if (!way.length || r() < 0.15) way.push(IN.S); const x = p.meter >= 100 && r() < L.sup * 0.5 ? IN.X : way[Math.floor(r() * way.length)]; return (tap = !tap) ? x : 0; }
       if (s.f < until) { const h = hold; hold &= 15; return h; }
       until = s.f + L.think + Math.floor(r() * L.think);
       const go = r() < L.atk, spr = c.sp.spawn ? 900 : c.sp.vx ? c.sp.vx * c.sp.a + c.sp.box[2] - 20 : c.sp.box[2];
       const sur = c.su.spawn ? 600 : (c.su.vx || 0) * c.su.a + c.su.box[2] - 30;
       if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
+      else if (go && p.uc === 0 && !c.un.ctr && d >= c.un.rng[0] && d <= c.un.rng[1] && r() < 0.3) hold = IN.D | IN.S;
       else if (go && d < 85 && r() < 0.25) hold = IN.P | IN.K;
       else if (go && d < 125) hold = r() < 0.4 ? IN.P : r() < 0.6 ? IN.K : IN.D | (r() < 0.5 ? IN.K : IN.P);
       else if (go && d < 165) hold = r() < 0.6 ? IN.K : IN.D | IN.K;
