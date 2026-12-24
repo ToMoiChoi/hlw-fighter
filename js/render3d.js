@@ -159,8 +159,16 @@
     pumpkin(g, -4.2, -2.1, 1.1); pumpkin(g, 5.2, -2.1, 1); pumpkin(g, 4.4, -1.9, .7); const pl = new T.PointLight(0xffa04a, 26, 11, 1.7); pl.position.set(0, 3.4, -1.4); g.add(pl);
     g.userData = { bg: 0x2a1748, h: [0xc9b6ff, 0x5a3a60, 1.7], s: [0xffe6c0, 2] };
   }
+  function studio(g) { // phòng trưng bày cho màn Thông tin võ sĩ: tròn đều, xoay hướng nào cũng kín
+    const sky = tex(8, 256, c => { const q = c.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, '#150b2c'); q.addColorStop(.42, '#43206b'); q.addColorStop(.52, '#8a3f7e'); q.addColorStop(.56, '#2a1540'); q.addColorStop(1, '#1a0d2c'); c.fillStyle = q; c.fillRect(0, 0, 8, 256); });
+    add(g, new T.SphereGeometry(34, 32, 20), new T.MeshBasicMaterial({ map: sky, side: T.BackSide }), [0, 0, 0], null, null, false).castShadow = false;
+    const fl = tex(1024, 1024, c => { c.translate(512, 512); for (const [r, f] of [[512, '#4a3266'], [498, '#ffb347'], [488, '#5b3f7c'], [330, '#ffb347'], [324, '#6b4b8f'], [150, '#ffb347'], [145, '#7d59a6']]) { c.fillStyle = f; c.beginPath(); c.arc(0, 0, r, 0, PI * 2); c.fill(); } c.strokeStyle = 'rgba(27,16,32,.3)'; c.lineWidth = 4; for (let i = 0; i < 24; i++) { c.rotate(PI / 12); c.beginPath(); c.moveTo(150, 0); c.lineTo(486, 0); c.stroke(); } });
+    const top = new T.Mesh(new T.CircleGeometry(6, 64), new T.MeshLambertMaterial({ map: fl })); top.rotation.x = -PI / 2; top.receiveShadow = true; g.add(top); add(g, cyl(6, 6.3, .5, 64), 0x3a2452, [0, -.26, 0]); add(g, cyl(30, 30, .1, 48), 0x1d1030, [0, -.6, 0], null, null, false);
+    for (let i = 0; i < 10; i++) { const a = i * PI / 5 + .3, q = grp(g, Math.cos(a) * 7.6, -.55, Math.sin(a) * 7.6); q.rotation.y = -a - PI / 2; pumpkin(q, 0, 0, i % 2 ? 1.25 : .85); }
+    g.userData = { bg: 0x1a0d2c, h: [0xf2e6ff, 0x6a4a70, 1.6], s: [0xfff0dc, 2.1] };
+  }
   let cur = -1;
-  function setStage(i) { if (i === cur) return; if (!sets[i]) { sets[i] = grp(scene); (i ? roof : kitchen)(sets[i]); bakeNode(sets[i], 1); } sets.forEach((s, n) => { if (s) s.visible = n === i; }); cur = i; const u = sets[i].userData; scene.background = new T.Color(u.bg); hemi.color.set(u.h[0]); hemi.groundColor.set(u.h[1]); hemi.intensity = u.h[2]; sun.color.set(u.s[0]); sun.intensity = u.s[1]; }
+  function setStage(i) { if (i === cur) return; if (!sets[i]) { sets[i] = grp(scene); [kitchen, roof, studio][i](sets[i]); bakeNode(sets[i], 1); } sets.forEach((s, n) => { if (s) s.visible = n === i; }); cur = i; const u = sets[i].userData; scene.background = new T.Color(u.bg); hemi.color.set(u.h[0]); hemi.groundColor.set(u.h[1]); hemi.intensity = u.h[2]; sun.color.set(u.s[0]); sun.intensity = u.s[1]; }
 
   // ---------- đạn (dùng lại theo loại vì rollback tạo lại đối tượng) ----------
   const shots = {}, fx = grp(scene);
@@ -171,11 +179,19 @@
     else if (k === 'beam') { add(g, cap(.13, .75), glow(0x4fe0d0, .6), [0, 0, 0], [0, 0, PI / 2], null, false); add(g, cap(.06, .75), glow(0xffffff), [0, 0, 0], [0, 0, PI / 2], null, false); }
     else if (k === 'boom') for (const [r, c, o] of [[1.05, 0xff8a2e, .45], [.8, 0x8dff6a, .6], [.45, 0xffffff, 1]]) add(g, SP, glow(c, o), [0, 0, 0], null, [r, r, r], false);
     else if (k === 'vee' || k === 'bigvee') { const s = k === 'vee' ? 1 : 2.1; for (const q of [-1, 1]) { add(g, cap(.075 * s, .5 * s), glow(0xff4a4f), [q * .13 * s, 0, 0], [0, 0, -q * .42]); add(g, cap(.03 * s, .5 * s), glow(0xffe2c8), [q * .13 * s, 0, .07 * s], [0, 0, -q * .42], null, false); } }
+    else if (k === 'quake') { for (let i = 0; i < 6; i++) add(g, new T.ConeGeometry(.17, .75, 5), i % 2 ? 0x8b7a78 : 0x6e5c60, [(i - 2.5) * .17, .05, (i % 3 - 1) * .28], [0, i, -.25]); add(g, SP, glow(0xff8a2e, .6), [0, -.2, 0], null, [.6, .12, .5], false); }
+    else if (k === 'flask') { const m = new T.MeshToonMaterial({ color: 0xdffcf4, gradientMap: ramp, transparent: true, opacity: .55 }); add(g, cyl(.06, .26, .42), m, [0, -.05, 0]); add(g, cyl(.06, .06, .2), m, [0, .24, 0]); add(g, cyl(.13, .22, .2), glow(0x7dff5a), [0, -.14, 0], null, null, false); add(g, cyl(.075, .075, .08), 0x9a5732, [0, .36, 0]); }
+    else if (k === 'pool') { g.disc = add(g, new T.CircleGeometry(1, 36), glow(0x2f9c2a, .8), [0, -.225, .1], [-PI / 2, 0, 0], null, false); g.disc2 = add(g, new T.CircleGeometry(.8, 36), glow(0x8dff5a, .75), [0, -.215, .1], [-PI / 2, 0, 0], null, false); g.bub = Array.from({ length: 12 }, (_, i) => add(g, SP, glow(i % 3 ? 0xb8ff7a : 0x4fe0d0, .8), [0, 0, 0], null, [.09, .09, .09], false)); }
+    else if (k === 'ball') { add(g, SP, 0xffffff, [0, 0, 0], null, [.23, .23, .23]); for (const q of [-1, 1]) add(g, tor(.17, .014), glow(0xd3202e), [q * .13, 0, 0], [0, PI / 2, 0], null, false); g.halo = add(g, SP, glow(0xff8a2e, .35), [0, 0, 0], null, [.34, .34, .34], false); }
     else for (let i = 0; i < 9; i++) add(g, tor(.22 + i * .075, .05, 5.2), i % 2 ? 0xffffff : 0xffd05c, [0, -1.15 + i * .3, 0], [PI / 2, 0, 0]);
     return g;
   }
   function drawShots(s) {
-    const n = {}; for (const q of s.pr) { const L = shots[q.k] || (shots[q.k] = []), i = n[q.k] = (n[q.k] || 0) + 1, g = L[i - 1] || (L[i - 1] = mkShot(q.k)); g.visible = true; g.position.set(wx(q.x), q.y / 100, .05); if (g.b) { g.rotation.y = q.d * .35; g.rotation.z = Math.sin(q.age * .3) * .08; } else if (q.k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * .08)); else if (q.k === 'carrot') g.rotation.y = q.age * .3; else if (q.k === 'vee' || q.k === 'bigvee') g.rotation.y = q.d * .3; else if (q.k === 'tornado') g.children.forEach((m, j) => { m.rotation.z = now * .4 + j; m.position.x = Math.sin(now * .25 + j * .7) * .12; }); }
+    const n = {}; for (const q of s.pr) { const L = shots[q.k] || (shots[q.k] = []), i = n[q.k] = (n[q.k] || 0) + 1, g = L[i - 1] || (L[i - 1] = mkShot(q.k)); g.visible = true; g.position.set(wx(q.x), q.y / 100, .05); if (g.b) { g.rotation.y = q.d * .35; g.rotation.z = Math.sin(q.age * .3) * .08; } else if (q.k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * .08)); else if (q.k === 'carrot') g.rotation.y = q.age * .3; else if (q.k === 'vee' || q.k === 'bigvee') g.rotation.y = q.d * .3;
+      else if (q.k === 'quake') { g.rotation.y = q.d > 0 ? 0 : PI; g.children.forEach((m, j) => { if (j < 6) m.scale.y = .35 + Math.abs(Math.sin(q.age * .35 + j * 1.3)) * .9; }); if (!s.stop) burst(g.position.x, .1, 2, [0xd8c3b4, 0xff9a3c], 6); }
+      else if (q.k === 'flask') { g.rotation.z = -q.d * q.age * .3; if (!s.stop) burst(g.position.x, g.position.y, 1, [0x7dff5a, 0xd8ff9a], 2); }
+      else if (q.k === 'pool') { const r = Math.min(1, q.age / 8) * Math.min(1, q.life / 15); g.disc.scale.set(r, r * .75, 1); g.disc2.scale.set(r * (1 + Math.sin(now * .15) * .04), r * .72, 1); g.bub.forEach((b, j) => { const u = (q.age * .022 + j * .37) % 1; b.position.set(Math.cos(j * 2.4) * .8 * r, -.2 + u * .8, .1 + Math.sin(j * 2.4) * .5 * r); b.scale.setScalar(r * (1 - u)); }); }
+      else if (q.k === 'ball') { g.rotation.z = -q.d * q.age * .4; g.halo.scale.setScalar(1 + Math.sin(now * .8) * .15); if (!s.stop) burst(g.position.x, g.position.y, 3, [0xffd84a, 0xff7b2e, 0xff4a2e], 2.5); } else if (q.k === 'tornado') g.children.forEach((m, j) => { m.rotation.z = now * .4 + j; m.position.x = Math.sin(now * .25 + j * .7) * .12; }); }
     for (const k in shots) shots[k].forEach((g, i) => { if (i >= (n[k] || 0)) g.visible = false; });
   }
   // ---------- hiệu ứng ----------
@@ -185,8 +201,59 @@
   const starT = tex(256, 256, c => { c.translate(128, 128); for (const [r, f] of [[124, '#ffffff'], [70, '#ffffff']]) { c.fillStyle = f; c.globalAlpha = r > 100 ? .75 : 1; c.beginPath(); for (let i = 0; i < 20; i++) { const a = i * PI / 10, R = r * (i % 2 ? .38 : i % 4 ? .75 : 1); c.lineTo(Math.cos(a) * R, Math.sin(a) * R); } c.fill(); } });
   const stars = Array.from({ length: 8 }, () => { const m = new T.Sprite(new T.SpriteMaterial({ map: starT, transparent: true, depthTest: false, blending: T.AdditiveBlending })); m.visible = false; m.l = 0; scene.add(m); return m; }), rings = Array.from({ length: 5 }, () => { const m = new T.Mesh(new T.RingGeometry(.8, 1, 40), new T.MeshBasicMaterial({ transparent: true, side: T.DoubleSide, depthTest: false })); m.visible = false; m.l = 0; scene.add(m); return m; }); let si = 0, ri = 0;
   const star = (x, y, r, c, l) => { const m = stars[si++ % 8]; m.position.set(x, y, .6); m.material.color.set(c); m.material.rotation = Math.random() * 6; m.r = r; m.l = m.m = l; }, ring = (x, y, c, flat) => { const m = rings[ri++ % 5]; m.position.set(x, y, flat ? 0 : .5); m.rotation.x = flat ? -PI / 2 : 0; m.material.color.set(c); m.l = 16; };
+  // ---------- hiệu ứng của chiêu độc nhất: mỗi loại có sẵn vài bản, dùng xoay vòng ----------
+  const pops = {}, decal = (map, c, w, h) => new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map, color: c, transparent: true, depthWrite: false, side: T.DoubleSide }));
+  const crescT = tex(256, 256, c => { c.fillStyle = '#fff'; c.beginPath(); c.arc(110, 128, 120, 0, PI * 2); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(62, 128, 122, 0, PI * 2); c.fill(); });
+  const clawT = tex(256, 256, c => { for (let n = 0; n < 3; n++) { const y = n * 52; for (const [f, k] of [['#ff8a2e', 1], ['#fff4d0', .45]]) { c.fillStyle = f; c.beginPath(); c.moveTo(12, 14 + y); c.quadraticCurveTo(150, 34 + y, 244, 140 + y); c.quadraticCurveTo(130, 34 + y + 38 * k, 12, 14 + y); c.fill(); } } });
+  const pawT = tex(128, 128, c => { c.fillStyle = '#fff'; for (const [x, y, a, b] of [[64, 84, 26, 34], [34, 36, 11, 17], [64, 26, 12, 18], [94, 36, 11, 17]]) { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, PI * 2); c.fill(); } });
+  const crackT = tex(512, 512, c => { c.translate(256, 256); const g = c.createRadialGradient(0, 0, 10, 0, 0, 240); g.addColorStop(0, 'rgba(255,150,50,.85)'); g.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = g; c.fillRect(-256, -256, 512, 512); c.lineCap = c.lineJoin = 'round'; for (const [w, col] of [[16, '#1b1020'], [6, '#ffcf5c']]) for (let i = 0; i < 11; i++) { c.strokeStyle = col; c.beginPath(); c.moveTo(0, 0); for (let k = 1; k < 6; k++) { const a = i * PI * 2 / 11 + Math.sin(i * 7 + k * 5) * .22, r = k * (36 + i % 3 * 5); c.lineWidth = w * (1.15 - k * .1); c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.stroke(); } });
+  const moonT = tex(256, 256, c => { const g = c.createRadialGradient(128, 128, 80, 128, 128, 127); g.addColorStop(0, 'rgba(255,60,80,1)'); g.addColorStop(.25, 'rgba(255,60,80,.55)'); g.addColorStop(1, 'rgba(255,60,80,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.fillStyle = '#ff5a5f'; c.beginPath(); c.arc(128, 128, 88, 0, PI * 2); c.fill(); c.strokeStyle = '#ffe2c8'; c.lineWidth = 5; c.stroke(); c.fillStyle = 'rgba(150,20,45,.45)'; for (const [x, y, r] of [[98, 100, 20], [155, 140, 26], [120, 170, 13], [160, 88, 11]]) { c.beginPath(); c.arc(x, y, r, 0, PI * 2); c.fill(); } });
+  const flakes = (geo, cs) => { const g = new T.Group(); for (let i = 0; i < 18; i++) { const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: cs[i % cs.length], transparent: true, opacity: .95, side: T.DoubleSide })); g.add(m); } return g; };
+  const fly = (g, u, grav) => { const t = u * g.m; g.children.forEach((m, i) => { if (!m.v || u === 0) m.v = [(Math.random() - .5) * .16, (Math.random() - .25) * .13, (Math.random() - .3) * .1]; m.position.set(m.v[0] * t, m.v[1] * t - grav * t * t, m.v[2] * t); m.rotation.set(t * .13 + i, t * .17, i); }); };
+  const MK = {
+    crack: () => { const g = new T.Group(), m = decal(crackT, 0xffffff, 4.4, 3); m.rotation.x = -PI / 2; g.add(m); return g; },
+    cresc: () => { const g = new T.Group(); g.add(decal(crescT, 0xffffff, 2.6, 2.6)); return g; },
+    claw: () => { const g = new T.Group(); g.add(decal(clawT, 0xffffff, 1.7, 1.7)); return g; },
+    paw: () => { const g = new T.Group(); g.add(decal(pawT, 0xff8fb4, .5, .5)); return g; },
+    shade: () => { const g = new T.Group(); add(g, cap(.3, .75), glow(0x1a0f38, .8), [0, .95, 0], null, null, false); add(g, SP, glow(0x1a0f38, .8), [0, 1.85, 0], null, [.33, .36, .32], false); for (const z of [-.12, .12]) add(g, SP, glow(0xc9a8ff, .99), [z, 1.88, .33], [0, 0, z * 3], [.075, .035, .03], false); return g; },
+    glass: () => flakes(new T.CircleGeometry(.17, 3), [0xff4a4f, 0xffe2c8, 0xff8f98]),
+    petal: () => { const q = new T.CircleGeometry(.1, 10); q.scale(1, .6, 1); return flakes(q, [0xb8242f, 0xffd05c, 0xffffff]); },
+    wrap: () => { const g = new T.Group(); for (let i = 0; i < 4; i++) add(g, tor(.42, .055, 5.6), i % 2 ? 0xffd05c : 0xb8242f, [0, .6 + i * .33, 0], [PI / 2, 0, i], null, false); return g; }
+  };
+  const UP = {
+    crack: (g, u) => g.children[0].scale.setScalar(Math.min(1, .35 + u * 9)),
+    cresc: (g, u) => { g.scale.set(g.o.d * g.o.k * (.7 + u * .5), g.o.k * (.7 + u * .5), 1); g.rotation.z = g.o.d * (g.o.r - u * g.o.w); g.position.x += g.o.d * (g.o.vx || 0); },
+    claw: (g, u) => { g.scale.set(g.o.d * (.8 + u * .35), g.o.f * (.8 + u * .35), 1); }, paw: (g, u) => g.scale.setScalar(Math.min(1, .3 + u * 5)),
+    shade: (g, u) => { g.scale.set(1 + u * .35, 1 - u * .15, 1); g.position.y = u * .35; }, glass: (g, u) => fly(g, u, .0022), petal: (g, u) => fly(g, u, .0008),
+    wrap: (g, u, s) => { const p = s.p[g.o.i]; g.position.set(wx(p.x), p.y / 100, 0); g.children.forEach((m, i) => { m.rotation.z = now * .35 + i * 1.5; }); g.scale.set(1.5 - Math.min(1, u * 4) * .5, 1, 1.5 - Math.min(1, u * 4) * .5); }
+  };
+  function pop(k, x, y, z, life, o) {
+    const L = pops[k] || (pops[k] = []); let g = L.find(q => q.l <= 0);
+    if (!g) { if (L.length < 6) { g = MK[k](); scene.add(g); L.push(g); } else g = L.reduce((a, b) => a.l < b.l ? a : b); }
+    g.position.set(x, y, z); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.l = g.m = life; g.o = o || {}; g.visible = true;
+    g.traverse(m => { if (m.material && g.o.c !== undefined) m.material.color.set(g.o.c); });
+  }
+  function drawPops(s) {
+    for (const k in pops) for (const g of pops[k]) {
+      g.visible = g.l > 0; if (!g.visible) continue; const u = 1 - g.l / g.m, a = Math.min(1, g.l / (g.m * .45)); UP[k](g, u, s);
+      if (k !== 'wrap') g.traverse(m => { if (m.material) { if (m.userData.b === undefined) m.userData.b = m.material.opacity; m.material.opacity = m.userData.b * a; } }); if (s.flash < 0) g.l--;
+    }
+  }
+  function uniqueFx(t, i, x, y, e) { // sự kiện: [loại, người, x, hướng hoặc độ cao]
+    const X = wx(x), d = y;
+    if (t === 'quake') { pop('crack', X + d * .3, .025, .2, 95); ring(X, .05, 0xff9a3c, 1); burst(X, .15, 34, [0x8b7a78, 0xff9a3c, 0xd8c3b4], 12); shake = .2; }
+    else if (t === 'vanish') { pop('shade', X, 0, 0, 34); burst(X, 1.2, 34, [0x8d7bff, 0x4a2f94, 0x1b1826], 6); }
+    else if (t === 'appear') { burst(X, 1.2, 30, [0x8d7bff, 0x4a2f94, 0x1b1826], 8); ring(X, 1.2, 0x8d7bff); }
+    else if (t === 'moonkick') { pop('cresc', X + d * .35, 1.7, .5, 26, { d, k: 1.15, c: 0xffa6c8, r: -.5, w: -1.3 }); for (let n = 0; n < 3; n++) pop('paw', X + d * (.25 + n * .42), .9 + n * .75, -.4, 34 + n * 9); burst(X, .3, 16, [0xff8fb4, 0xffffff], 7); }
+    else if (t === 'splash') { ring(X, .05, 0x7dff5a, 1); burst(X, .15, 34, [0x7dff5a, 0xd8ff9a, 0x4fe0d0, 0xdffcf4], 10); shake = .06; }
+    else if (t === 'bounce') { ring(X, .05, 0xffd84a, 1); star(X, .2, .9, 0xff9a3c, 8); burst(X, .1, 14, [0xffd84a, 0xff7b2e], 8); }
+    else if (t === 'claw') { pop('claw', X + d * .95, 1.45, .55, 24, { d, f: e[4] % 2 ? -1 : 1 }); burst(X + d * .9, 1.4, 6, [0xff9a3c, 0xfff0c8], 7); }
+    else if (t === 'bind') { pop('wrap', X, 0, 0, 30, { i }); pop('petal', X, y / 100, .3, 60); }
+    else if (t === 'shield') { ring(X, y / 100, 0xff4a4f); burst(X, y / 100, 14, [0xff4a4f, 0xffe2c8], 7); }
+    else if (t === 'counter') { pop('glass', X, 1.4, .3, 55); ring(X, 1.4, 0xffe2c8); star(X, 1.4, 2.4, 0xff5a5f, 14); shake = .16; }
+  }
   function event(e, s) {
-    R2.event(e, s); R2.clearFx(); const [t, i, x, y] = e, X = wx(x), Y = y / 100;
+    R2.event(e, s); R2.clearFx(); const [t, i, x, y] = e, X = wx(x), Y = y / 100; uniqueFx(t, i, x, y, e);
     if (t === 'light' || t === 'heavy' || t === 'throw') { const b = t !== 'light'; star(X, Y, b ? 1.7 : 1, 0xffd84a, b ? 12 : 8); burst(X, Y, b ? 22 : 10, [0xffffff, 0xffe04a, 0xff7b2e], b ? 11 : 7); if (b) ring(X, Y, 0xffffff); shake = Math.max(shake, b ? .13 : .05); }
     else if (t === 'block') { star(X, Y, .8, 0x5ab4ff, 8); burst(X, Y, 8, [0xbfe9ff, 0x5ab4ff], 6); } else if (t === 'clash' || t === 'reflect') { burst(X, Y, 22, [0xffffff, 0xb9fff4, 0xffd05c], 10); ring(X, Y, 0xb9fff4); shake = .08; }
     else if (t === 'boom') shake = .11; else if (t === 'thud' || t === 'land') { const b = t === 'thud', a = wx(s.p[i].x); burst(a, .08, b ? 16 : 5, [0xd8c3b4, 0xa58d84], b ? 6 : 3); if (b) { shake = .08; ring(a, .03, 0xd8c3b4, 1); } } else if (t === 'ko') shake = .24;
@@ -195,7 +262,7 @@
   const rays = grp(scene); for (let i = 0; i < 14; i++) { const m = new T.Mesh(new T.ConeGeometry(.28, 5, 3), glow(0xffffff, .75)); m.position.y = -2.5; const h = grp(rays); h.rotation.z = i * PI / 7; h.add(m); } rays.position.z = -.9; rays.visible = false;
   const slots = [0, 1].map(() => ({ cache: {}, f: null, rib: null, extra: null }));
   function extras(k) { // ruy băng, bóng tối, gió, vệt gậy
-    const v = slots[k]; v.extra = grp(scene); v.rib = Array.from({ length: 26 }, () => add(v.extra, SP, 0xffffff, [0, 0, 0], null, [.085, .1, .05])); v.dark = Array.from({ length: 12 }, (_, i) => add(v.extra, SP, glow(i % 2 ? 0x120a26 : 0x4a2f94, .8), [0, 0, 0], null, [.5, .5, .5], false)); v.wind = Array.from({ length: 6 }, (_, i) => add(v.extra, tor(1 + i % 3 * .14, .035, 4), glow(i % 2 ? 0xffffff : 0xdcb283), [0, 0, 0], [PI / 2, 0, 0], null, false)); v.arc = add(v.extra, new T.RingGeometry(1.25, 1.65, 32, 1, -.9, 1.9), new T.MeshBasicMaterial({ color: 0xfff0be, transparent: true, opacity: .75, side: T.DoubleSide }), [0, 0, 0], null, null, false);
+    const v = slots[k]; v.extra = grp(scene); v.rib = Array.from({ length: 26 }, () => add(v.extra, SP, 0xffffff, [0, 0, 0], null, [.085, .1, .05])); v.dark = Array.from({ length: 12 }, (_, i) => add(v.extra, SP, glow(i % 2 ? 0x120a26 : 0x4a2f94, .8), [0, 0, 0], null, [.5, .5, .5], false)); v.wind = Array.from({ length: 6 }, (_, i) => add(v.extra, tor(1 + i % 3 * .14, .035, 4), glow(i % 2 ? 0xffffff : 0xdcb283), [0, 0, 0], [PI / 2, 0, 0], null, false)); v.moon = decal(moonT, 0xffffff, 3.6, 3.6); v.extra.add(v.moon); v.arc = add(v.extra, new T.RingGeometry(1.25, 1.65, 32, 1, -.9, 1.9), new T.MeshBasicMaterial({ color: 0xfff0be, transparent: true, opacity: .75, side: T.DoubleSide }), [0, 0, 0], null, null, false);
   }
   const RAISED = new Set(['vsign', 'cheer', 'spin']);
   function drawFighter(s, i) {
@@ -205,9 +272,12 @@
     if (!f.a) f.a = q.slice(); const kk = s.stop && s.flash < 0 ? 0 : k; for (let n = 0; n < 10; n++) f.a[n] += (q[n] - f.a[n]) * kk;
     const turn = p.st === 'win' ? 1.35 : up ? .85 : m ? .16 : p.st === 'hit' || p.st === 'knock' ? .3 : .45, ty = p.dir > 0 ? -turn : -PI + turn; if (f.yaw === null) f.yaw = ty; f.yaw += (ty - f.yaw) * .22; f.raise += ((up ? .75 : 0) - f.raise) * .3;
     const X = wx(p.x) + (s.stop && s.flash < 0 && p.st === 'hit' ? (now % 2 ? .05 : -.05) : 0), Y = p.y / 100, mood = ['hit', 'knock', 'down'].includes(p.st) ? 'hurt' : p.st === 'atk' || p.st === 'win' ? 'yell' : 'ok';
-    pose(f, f.a, X, Y, p.dir, { mood, alpha: m && m.ghost && on ? .4 : 0, spin: m && m.pose === 'spin' && on ? p.sf * .6 : 0, vee: CH[p.c].id === 'moon' && (up || p.st === 'win') }); f.root.visible = !(p.inv && now % 6 < 2);
+    pose(f, f.a, X, Y, p.dir, { mood, alpha: m && m.ghost && on ? .4 : 0, spin: m && m.pose === 'spin' && on ? p.sf * .6 : 0, vee: CH[p.c].id === 'moon' && (up || p.st === 'win') }); f.root.visible = !(p.inv && now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
+    v.moon.visible = !!(m && m.ctr && on); if (v.moon.visible) { const k = Math.min(1, (p.sf - m.s + 2) / 6); v.moon.scale.setScalar(k * (1 + Math.sin(now * .3) * .03)); v.moon.position.set(X, 1.45, -.75); v.moon.rotation.z = now * .01; }
+    if (m && on && !s.stop && m.pose === 'moonkick') burst(X + p.dir * .5, Y + 1.7, 3, [0xff8fb4, 0xffffff, 0xffd6e6], 3);
+    const cut = !!(m && on && (m.pose === 'slash' || m.fx === 'riposte')); if (cut && !v.cut) pop('cresc', X + p.dir * .45, 1.35, .5, 18, { d: p.dir, k: 1, c: m.fx ? 0xff5a5f : 0xa08bff, r: .5, w: 1, vx: .02 }); v.cut = cut;
     if (m && m.ghost && on && !s.stop) burst(X, Y + 1.1, 4, [0x8d7bff, 0x4a2f94, 0x1b1826], 4);
-    const rb = !!m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6, rk = rb ? Math.min(1, (p.sf - m.s + 4) / 5) : 0; if (rb) { f.root.updateMatrixWorld(true); f.aF.h.getWorldPosition(dm.position); const hx = dm.position.x, hy = dm.position.y; v.rib.forEach((b, n) => b.position.set(hx + p.dir * n * .1 * rk, hy + Math.sin(n * .5 - now * .6) * .013 * n, .2 + Math.cos(n * .5 - now * .6) * .012 * n)); } v.rib.forEach(b => { b.visible = rb; });
+    const rb = !!m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6, rk = rb ? Math.min(1, (p.sf - m.s + 4) / 5) : 0; if (rb) { f.root.updateMatrixWorld(true); f.aF.h.getWorldPosition(dm.position); const hx = dm.position.x, hy = dm.position.y; const o = s.p[1 - i], len = m.len ? Math.min(m.len * rk, o.st === 'hit' ? Math.abs(wx(o.x) - hx) : 9) : 2.5 * rk; v.rib.forEach((b, n) => { b.material = mat(!m.len ? 0xffffff : n % 6 < 3 ? 0xb8242f : 0xffd05c); }); v.rib.forEach((b, n) => b.position.set(hx + p.dir * n / 25 * len, hy + Math.sin(n * .5 - now * .6) * .013 * n, .2 + Math.cos(n * .5 - now * .6) * .012 * n)); } v.rib.forEach(b => { b.visible = rb; });
     const dk = !!m && m.fx === 'dark' && on; v.dark.forEach((b, n) => { b.visible = dk; if (dk) b.position.set(X + p.dir * ((now * 7 + n * 47) % 400) / 100, 1.1 + Math.sin(n * 2 + now * .2) * .75, Math.cos(n * 3) * .5); });
     const wd = !!m && m.fx === 'wind' && on; v.wind.forEach((b, n) => { b.visible = wd; if (wd) { b.position.set(X, .3 + n * .42, 0); b.rotation.z = -now * .5 - n; } });
     v.arc.visible = !!(m && m.pose === 'swing' && on); if (v.arc.visible) { v.arc.position.set(X, Y + 1.4, .3); v.arc.rotation.y = p.dir > 0 ? 0 : PI; }
@@ -218,24 +288,41 @@
   function adapt() { const t = performance.now(), d = t - lastT; lastT = t; if (d > 200) return; slow = slow * .98 + (d > 21 ? 1 : 0) * .02; if (slow > .6) { slow = 0; if (ratio > 1) { ratio = Math.max(1, ratio - .5); W = 0; } else if (gl.shadowMap.enabled && sun.shadow.mapSize.x > 512) { sun.shadow.mapSize.set(512, 512); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } else if (ratio > .6) { ratio -= .2; W = 0; } } }
   const V = new T.Vector3();
   function draw(c, s, o) {
-    now++; size(); adapt(); setStage(o.stage); const [a, b] = s.p, fl = s.flash >= 0;
-    drawFighter(s, 0); drawFighter(s, 1); drawShots(s);
+    const vo = o.view, hold = vo && vo.hold; if (!hold) now++; size(); adapt(); setStage(o.stage); const [a, b] = s.p, fl = s.flash >= 0;
+    if (!hold) { drawFighter(s, 0); drawFighter(s, 1); drawShots(s); drawPops(s); }
+    if (slots[1].f) { if (vo && vo.solo) slots[1].f.root.visible = false; slots[1].extra.visible = !(vo && vo.solo); }
     dark.material.opacity += ((fl ? .82 : 0) - dark.material.opacity) * .3; dark.visible = dark.material.opacity > .01; rays.visible = fl; if (fl) { const p = s.p[s.flash]; rays.position.x = wx(p.x); rays.position.y = 1.4; rays.rotation.z += .04; rays.children.forEach((h, i) => h.children[0].material.color.set(i % 2 ? LOOK[CH[p.c].id].col : 0xffffff)); }
     // máy quay: bám giữa hai võ sĩ, lại gần khi áp sát, cận cảnh khi tung siêu chiêu / K.O.
     const gap = Math.abs(a.x - b.x) / 100, koz = s.ph === 'ko' && s.t < 70, won = s.ph === 'ko' && s.t > 105 && s.win >= 0 || s.ph === 'over' && s.win >= 0; let vw = Math.min(12.8, Math.max(8.2, gap + 4.2)), tx = (wx(a.x) + wx(b.x)) / 2, ty = vw * .5625 * .5 - .42 + Math.max(a.y, b.y) / 100 * .25;
     if (fl) { vw = 6; tx = wx(s.p[s.flash].x) + s.p[s.flash].dir * .5; ty = 1.5; } else if (koz) { vw = Math.min(vw, 7.2); ty = 1.55; } else if (won) { vw = 6.2; tx = wx(s.p[s.win].x); ty = 1.55; }
     const L = Math.max(0, 8.9 - vw / 2); tx = Math.max(-L, Math.min(L, tx)); const e = fl ? .2 : .1; zoom += (vw - zoom) * e; cx += (tx - cx) * (fl ? .2 : .16); cy += (ty - cy) * e; yawCam += ((fl ? -s.p[s.flash].dir * .28 : koz ? .22 : 0) - yawCam) * .1;
+    if (vo) return drawView(c, s, vo, hold); if (cam.view && cam.view.enabled) { cam.clearViewOffset(); dark.position.set(0, 5, -1.1); dark.rotation.y = rays.rotation.y = 0; rays.position.z = -.9; }
     const D = zoom / 2 / Math.tan(15 * PI / 180) / (16 / 9), sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake; shake *= .86; cam.position.set(cx + Math.sin(yawCam) * D + sx, cy + .35 + sy, Math.cos(yawCam) * D); cam.lookAt(cx + sx, cy + sy, 0);
     sun.position.set(cx + 3.5, 9, 7); sun.target.position.set(cx, .5, 0);
+    drawDust();
+    gl.render(scene, cam); c.clearRect(0, 0, 1280, 720); let tag = null; if (o.tags && s.ph === 'intro') { V.set(wx(s.p[o.me].x), 3.05, 0).project(cam); tag = [(V.x + 1) * 640, (1 - V.y) * 360]; } R2.overlay(c, s, o, tag);
+  }
+  function drawDust() {
     parts = parts.filter(q => (q.l -= 1) > 0); parts.forEach((q, i) => { q.x += q.vx; q.y += q.vy; q.z += q.vz; q.vy -= q.g; dm.position.set(q.x, Math.max(.03, q.y), q.z); dm.scale.setScalar(q.r * Math.min(1, q.l / 10)); dm.updateMatrix(); dust.setMatrixAt(i, dm.matrix); dust.setColorAt(i, col.set(q.c)); }); dust.count = parts.length; dust.instanceMatrix.needsUpdate = true; dust.instanceColor.needsUpdate = true;
     for (const m of stars) { m.visible = m.l-- > 0; if (m.visible) { m.scale.setScalar(m.r * (1.25 - m.l / m.m * .5)); m.material.opacity = Math.min(1, m.l / 5); } } for (const m of rings) { m.visible = m.l-- > 0; if (m.visible) { m.scale.setScalar(.3 + (16 - m.l) * .1); m.material.opacity = m.l / 18; } }
-    gl.render(scene, cam); c.clearRect(0, 0, 1280, 720); let tag = null; if (o.tags && s.ph === 'intro') { V.set(wx(s.p[o.me].x), 3.05, 0).project(cam); tag = [(V.x + 1) * 640, (1 - V.y) * 360]; } R2.overlay(c, s, o, tag);
+  }
+  // màn Thông tin võ sĩ: máy quay xoay quanh nhân vật, đẩy hình sang nửa trái, không vẽ thanh máu
+  const eye = { w: 0, x: 0, y: 1.3 };
+  function drawView(c, s, v, hold) {
+    const [a, b] = s.p, gap = v.solo ? 0 : Math.abs(a.x - b.x) / 100, top = Math.max(a.y, v.solo ? 0 : b.y) / 100;
+    const w = Math.min(17, v.solo ? 7.2 : Math.max(8.4, (gap + 2.6) / .5)) + top * .8, x = v.solo ? wx(a.x) : (wx(a.x) + wx(b.x)) / 2, e = eye.w ? .1 : 1;
+    eye.w += (w - eye.w) * e; eye.x += (x - eye.x) * e; eye.y += (1.25 + top * .35 - eye.y) * e;
+    const D = eye.w / v.zoom / 2 / Math.tan(15 * PI / 180) / (16 / 9), sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake, sn = Math.sin(v.yaw), cs = Math.cos(v.yaw); if (!hold) shake *= .86;
+    cam.setViewOffset(1280, 720, 320, 0, 1280, 720); cam.position.set(eye.x + sn * D + sx, eye.y + .55 + sy, cs * D); cam.lookAt(eye.x + sx, eye.y + sy, 0);
+    dark.position.set(eye.x - sn * 1.6, 5, -cs * 1.6); dark.rotation.y = rays.rotation.y = v.yaw; if (s.flash >= 0) { rays.position.x = wx(s.p[s.flash].x) - sn * 1.2; rays.position.z = -cs * 1.2; }
+    sun.position.set(eye.x + 3.5, 9, 7); sun.target.position.set(eye.x, .5, 0); if (!hold) drawDust();
+    gl.render(scene, cam); c.clearRect(0, 0, 1280, 720);
   }
   // ---------- chân dung ở màn hình chọn ----------
   const faces = []; function portrait(cv, ci) {
     if (!faces[ci]) { const sc = new T.Scene(), f = build(ci), k = new T.PerspectiveCamera(24, 1.2, .1, 20), l = new T.DirectionalLight(0xffffff, 2.6), id = CH[ci].id; sc.background = new T.Color(LOOK[id].col).lerp(new T.Color(0x2a1438), .3); l.position.set(2, 3, 4); sc.add(new T.HemisphereLight(0xffffff, 0x80607a, 1.7), l, f.root); f.yaw = -1.05; pose(f, [0, .15, .5, .15, .5, 0, 0, 0, 0, 0], 0, 0, 1, { mood: 'ok' }); const y = f.root.position.y + 1.2 + (id === 'nhatminh' ? .14 : 0); k.position.set(0, y + .05, id === 'nhatminh' ? 4 : 3.4); k.lookAt(0, y - .02, 0); gl.setPixelRatio(1); gl.setSize(360, 300, false); gl.render(sc, k); const c = document.createElement('canvas'); c.width = 360; c.height = 300; c.getContext('2d').drawImage(gl.domElement, 0, 0); faces[ci] = c; W = 0; }
     cv.getContext('2d').drawImage(faces[ci], 0, 0, cv.width, cv.height);
   }
-  function reset() { R2.reset(); parts = []; shake = 0; cx = 0; zoom = 12; slots.forEach(v => { if (v.f) v.f.a = v.f.yaw = null; }); }
+  function reset() { R2.reset(); parts = []; for (const k in pops) for (const g of pops[k]) { g.l = 0; g.visible = false; } shake = 0; cx = 0; zoom = 12; slots.forEach(v => { if (v.f) v.f.a = v.f.yaw = null; }); }
   G.Render = { draw, event, reset, portrait, LOOK, is3d: true, get info() { return { calls: gl.info.render.calls, tris: gl.info.render.triangles, geos: gl.info.memory.geometries, ratio }; } };
 })(window);
