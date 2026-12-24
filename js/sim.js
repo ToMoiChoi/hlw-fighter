@@ -40,7 +40,7 @@
       un: { name: 'Bóng Xoáy', s: 15, a: 4, r: 22, cd: 90, pose: 'swing', lv: 3, rng: [240, 900],
         spawn: [{ at: 16, k: 'ball', x: 90, y: 140, vx: 11, vy: 2, g: 0.7, bn: 2, w: 46, h: 46, dmg: 68, stun: 21, bl: 14, push: 8 }] },
       su: { name: 'HOME RUN', s: 14, a: 9, r: 28, pose: 'swing', lv: 4, vx: 15, box: [0, 20, 230, 230], dmg: 290, stun: 30, bl: 20, push: 22, kd: 1, reflect: 1 } },
-    { id: 'linhdau', name: 'Linh Đậu', tag: 'Áp sát – combo dồn dập', hp: 1050, walk: 5, jump: 17.5, pow: 1, reach: 0.98,
+    { id: 'linhdau', name: 'Linh Đậu', tag: 'Áp sát – combo dồn dập', hp: 1130, walk: 5, jump: 17.5, pow: 1, reach: 0.98,
       sp: { name: 'Vồ mồi', s: 8, a: 18, r: 11, pose: 'pounce', lv: 3, vx: 13, hop: 8, box: [0, 20, 100, 150], dmg: 96, stun: 22, bl: 12, push: 8, kd: 1 },
       un: { name: 'Vuốt Bão', s: 8, a: 24, r: 8, cd: 110, pose: 'claw', lv: 3, vx: 4, box: [0, 40, 140, 140], n: 3, gap: 8, dmg: 38, stun: 22, bl: 18, push: 3, lift: 1, rng: [0, 170] },
       su: { name: 'CUỒNG PHONG', s: 9, a: 48, r: 24, pose: 'spin', lv: 4, vx: 7.5, box: [-70, 20, 180, 200], n: 7, gap: 7, dmg: 60, stun: 24, bl: 14, push: 5, kd: 1, fx: 'wind' } },
@@ -52,15 +52,71 @@
   // un = chiêu độc nhất (Ngồi + Chiêu). leap: bật nhảy; van: khung tàng hình; tele: dịch chuyển; ctr: phản đòn; lift: hất tung; pull: kéo lại gần; rng: tầm máy dùng chiêu
   const RIPOSTE = { s: 5, a: 6, r: 18, pose: 'punch', lv: 3, van: [0, 8], vx: 20, box: [0, 10, 200, 230], dmg: 95, stun: 24, bl: 14, push: 14, kd: 1, fx: 'riposte' };
   const POOL = { k: 'pool', y: 26, vx: 0, vy: 0, g: 0, w: 200, h: 48, life: 120, n: 3, gap: 34, wait: 0, dmg: 24, stun: 15, bl: 10, push: 2, age: 0 };
+  // ---- chuỗi đòn riêng: nx = nút bấm tiếp -> đòn kế; end = đòn kết, không huỷ được nữa ----
+  // st(dáng, khởi động, hiệu lực, hồi, hộp đánh, sát thương, choáng, đẩy, thêm)
+  const st = (pose, s, a, r, box, dmg, stun, push, o) => Object.assign({ pose, s, a, r, box, dmg, stun, bl: stun - 6, push, lv: 1, str: 1 }, o);
+  const END = { lv: 2, kd: 1, end: 1 }, UP = { lv: 2, lift: 1 };
+  const STR = {
+    daxay: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('elbow', 7, 3, 13, [10, 100, 115, 80], 44, 20, 5, { nx: { K: 'a3' } }),
+      a3: st('slam', 10, 4, 22, [0, 0, 140, 200], 72, 24, 9, END),
+      b2: st('head', 9, 4, 22, [10, 80, 125, 100], 66, 24, 14, END) },
+    vit: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('cross', 5, 3, 12, [15, 100, 120, 80], 34, 18, 5, { nx: { P: 'a3' } }),
+      a3: st('slash', 7, 4, 20, [0, 60, 145, 130], 50, 22, 10, END),
+      b2: st('high', 8, 4, 20, [10, 80, 130, 130], 34, 21, 3, UP) },
+    nhatminh: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('cross', 5, 3, 12, [15, 100, 115, 80], 37, 18, 4, { nx: { K: 'a3' } }),
+      a3: st('high', 7, 4, 20, [10, 70, 125, 140], 45, 21, 3, UP),
+      b2: st('knee', 5, 3, 13, [10, 70, 110, 90], 40, 19, 4, { lv: 2, nx: { K: 'b3' } }),
+      b3: st('axe', 8, 4, 21, [0, 0, 135, 210], 64, 22, 9, END) },
+    namtuan: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('hook', 6, 3, 12, [10, 100, 115, 80], 38, 19, 4, { nx: { P: 'a3' } }),
+      a3: st('cast', 8, 4, 21, [10, 70, 140, 110], 64, 22, 20, END),
+      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP) },
+    moon: { punch: { P: 'a2' }, kick: { P: 'b2' },
+      a2: st('cross', 6, 3, 12, [15, 100, 118, 80], 36, 19, 5, { nx: { K: 'a3' } }),
+      a3: st('high', 8, 4, 20, [10, 80, 135, 110], 60, 22, 11, END),
+      b2: st('upper', 7, 4, 20, [5, 80, 115, 150], 40, 21, 3, UP) },
+    tiendao: { punch: { P: 'a2' }, kick: { P: 'b2' },
+      a2: st('hook', 7, 3, 13, [10, 95, 140, 85], 36, 20, 4, { nx: { P: 'a3' } }),
+      a3: st('swing', 9, 5, 22, [0, 60, 175, 130], 62, 24, 17, END),
+      b2: st('upper', 8, 4, 21, [5, 60, 140, 170], 42, 22, 3, UP) },
+    linhdau: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('claw2', 4, 3, 11, [5, 90, 115, 90], 40, 17, 3, { nx: { P: 'a3' } }),
+      a3: st('claw', 5, 3, 12, [5, 90, 115, 90], 40, 18, 3, { gap: 99, nx: { P: 'a4', K: 'a5' } }),
+      a4: st('claw2', 5, 3, 13, [5, 90, 115, 90], 36, 19, 3, { nx: { K: 'a5' } }),
+      a5: st('axe', 8, 4, 20, [0, 0, 130, 210], 72, 22, 9, END),
+      b2: st('knee', 6, 4, 18, [5, 70, 110, 130], 54, 21, 3, UP) },
+    pe: { punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('whip', 7, 4, 13, [0, 90, 190, 80], 26, 20, 2, { fx: 'ribbon', len: 1.9, nx: { P: 'a3' } }),
+      a3: st('upper', 8, 4, 20, [0, 70, 150, 160], 34, 22, 3, UP),
+      b2: st('axe', 9, 4, 21, [0, 0, 140, 210], 48, 22, 11, END) }
+  };
+  // combo mẫu cho hồ sơ võ sĩ, menu tạm dừng: P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
+  const COMBO = {
+    daxay: [['Chày Giã Cối', 'PPK', 'a3'], ['Húc Đổ Tường', 'PKK', 'b2'], ['Xay Nhuyễn', 'PPX']],
+    vit: [['Ba Nhát Bóng Đêm', 'PPP', 'a3'], ['Bóng Hất Bóng Lướt', 'PKKS', 'b2'], ['Màn Đêm Khép Lại', 'PKX']],
+    nhatminh: [['Thỏ Giã Bánh', 'PKKK', 'b3'], ['Thỏ Lên Cung Trăng', 'PPKD', 'a3'], ['Bão Chân Thỏ', 'PKKS']],
+    namtuan: [['Phản Ứng Đẩy', 'PPP', 'a3'], ['Thăng Hoa', 'PKKS', 'b2'], ['Phản Ứng Dây Chuyền', 'PPX']],
+    moon: [['Trăng Lưỡi Liềm', 'PPK', 'a3'], ['Trăng Lên', 'PKPS', 'b2'], ['Hai Lần Hoà Bình', 'PKX']],
+    tiendao: [['Ba Lần Vung', 'PPP', 'a3'], ['Bóng Bổng', 'PKPS', 'b2'], ['Ăn Điểm Trực Tiếp', 'PPX']],
+    linhdau: [['Mưa Vuốt', 'PPPPK', 'a5'], ['Mèo Vờn Chuột', 'PKKS', 'b2'], ['Vuốt Cuồng Phong', 'PPPX']],
+    pe: [['Múa Lụa', 'PPPS', 'a3'], ['Gót Giày Vàng', 'PKK', 'b2'], ['Vũ Điệu Lốc', 'PKX']]
+  };
   for (const c of CH) {
     c.mv = { special: c.sp, super: c.su, unique: c.un, riposte: RIPOSTE };
     for (const k in BASE) {
       const b = BASE[k];
       c.mv[k] = Object.assign({}, b, { dmg: Math.round(b.dmg * c.pow), box: [b.box[0], b.box[1], b.thr ? b.box[2] : Math.round(b.box[2] * c.reach), b.box[3]] });
     }
+    const S = STR[c.id];
+    for (const k in S) if (S[k].pose) c.mv[k] = Object.assign({}, S[k], { dmg: Math.round(S[k].dmg * c.pow) }); else c.mv[k].nx = S[k];
+    c.mv.cpunch.nx = S.punch;
+    c.cb = COMBO[c.id].map(([name, keys, last]) => { if (last) c.mv[last].name = name; return { name, keys }; });
   }
 
-  const player = (c, i) => ({ c, x: i ? 1100 : 600, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, hp: CH[c].hp, meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0, inv: 0, crb: 0 });
+  const player = (c, i) => ({ c, x: i ? 1100 : 600, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, hp: CH[c].hp, meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0, inv: 0, crb: 0, b2: 0, bm: 0, ch: 0 });
   function create(c0, c1, opt) {
     return { f: 0, ph: 'intro', t: 0, time: 60 * 60, round: 1, wins: [0, 0], p: [player(c0, 0), player(c1, 1)], pr: [], stop: 0, flash: -1, win: -1, tr: opt && opt.training ? 1 : 0, ev: [] };
   }
@@ -68,7 +124,7 @@
   function hash(s) {
     let h = 7; const a = v => { h = (Math.imul(h, 31) + Math.round(v * 64)) | 0; };
     a(s.f); a(s.time); a(s.round); a(s.wins[0]); a(s.wins[1]); a(s.stop); a(s.pr.length);
-    for (const p of s.p) { a(p.x); a(p.y); a(p.vx); a(p.vy); a(p.hp); a(p.meter); a(p.sf); a(p.stun); a(p.b); a(p.uc); a(p.dir); a(p.st.length); }
+    for (const p of s.p) { a(p.x); a(p.y); a(p.vx); a(p.vy); a(p.hp); a(p.meter); a(p.sf); a(p.stun); a(p.b); a(p.b2); a(p.bt); a(p.uc); a(p.dir); a(p.st.length); }
     for (const q of s.pr) { a(q.x); a(q.y); a(q.o); a(q.life); a(q.n); }
     return h;
   }
@@ -86,27 +142,30 @@
   const qBox = q => [q.x - q.w / 2, q.y - q.h / 2, q.w, q.h];
   const gain = (p, n) => { p.meter = Math.min(100, p.meter + n); };
 
-  function start(s, i, mv) {
+  const BUF = 12; // số khung hình nhớ phím bấm sớm
+  function start(s, i, mv, ch) { // ch = nối từ đòn trước
     const p = s.p[i], m = CH[p.c].mv[mv];
-    p.st = 'atk'; p.sf = 0; p.mv = mv; p.nh = 0; p.hit = 0; p.b = 0; p.bt = 0;
+    p.st = 'atk'; p.sf = 0; p.mv = mv; p.nh = 0; p.hit = 0; p.b = p.b2; p.b2 = 0; p.bt = p.b ? BUF : 0; p.ch = ch ? 1 : 0;
+    if (m.name && m.str) s.ev.push(['chain', i, mv]);
     if (!m.air) p.vx = 0;
     if (mv === 'super') { p.meter = 0; s.stop = 42; s.flash = i; s.ev.push(['super', i]); }
     else s.ev.push([mv === 'special' || mv === 'unique' ? mv : 'whoosh', i]);
   }
   function pick(s, i, lv) { // lv = cấp chiêu hiện tại; chỉ được huỷ sang cấp cao hơn
-    const p = s.p[i], b = p.b, air = p.y > 0, cr = p.pi & IN.D;
-    if (!b) return false;
+    const p = s.p[i], b = p.b, air = p.y > 0, cr = p.pi & IN.D, m = p.st === 'atk' ? CH[p.c].mv[p.mv] : 0;
+    if (!b || (m && m.end)) return false;
     if (!air && (b & IN.X) && p.meter >= 100 && lv < 4) { start(s, i, 'super'); return true; }
-    if (!air && cr && (b & IN.S) && lv < 3) { if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) { start(s, i, 'unique'); p.uc = CH[p.c].un.cd; return true; } }
+    if (!air && (cr || (b & IN.D)) && (b & IN.S) && lv < 3) { if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) { start(s, i, 'unique'); p.uc = CH[p.c].un.cd; return true; } }
     else if (!air && (b & IN.S) && lv < 3 && p.cd === 0 && !(CH[p.c].sp.spawn && s.pr.some(q => q.o === i && q.k !== 'pool'))) { start(s, i, 'special'); p.cd = 50; return true; }
+    if (m && m.nx && !air) { const n = (b & IN.K) ? !cr && m.nx.K : (b & IN.P) && m.nx.P; if (n) { start(s, i, n, 1); return true; } }
     if (!air && lv === 0 && (b & IN.P) && (b & IN.K)) { start(s, i, 'throw'); return true; }
-    if ((b & IN.K) && lv < 2) { start(s, i, air ? 'jkick' : cr ? 'ckick' : 'kick'); return true; }
-    if ((b & IN.P) && lv < 1) { start(s, i, air ? 'jpunch' : cr ? 'cpunch' : 'punch'); return true; }
+    if ((b & IN.K) && lv < 2) { start(s, i, air ? 'jkick' : cr ? 'ckick' : 'kick', lv); return true; }
+    if ((b & IN.P) && lv < 1) { start(s, i, air ? 'jpunch' : cr ? 'cpunch' : 'punch', lv); return true; }
     return false;
   }
   function move(s, i) {
     const p = s.p[i], o = s.p[1 - i], c = CH[p.c], inp = p.pi;
-    p.sf++; if (p.cd > 0) p.cd--; if (p.uc > 0) p.uc--; if (p.inv > 0) p.inv--; if (p.bt > 0 && --p.bt === 0) p.b = 0;
+    p.sf++; if (p.cd > 0) p.cd--; if (p.uc > 0) p.uc--; if (p.inv > 0) p.inv--; if (p.bt > 0 && --p.bt === 0) p.b = p.b2 = 0;
     const R = inp & IN.R ? 1 : 0, L = inp & IN.L ? 1 : 0, dx = R - L;
     if (free(p)) {
       p.combo = 0;
@@ -119,10 +178,11 @@
     } else if (p.st === 'jump') pick(s, i, 0);
     else if (p.st === 'atk') {
       const m = c.mv[p.mv];
-      if (p.sf <= 3 && !m.air && m.lv <= 2 && !m.thr && (p.b & (IN.P | IN.K))) start(s, i, 'throw');
-      else if (!(p.hit && pick(s, i, m.lv))) {
+      if (p.sf <= 3 && !p.ch && !m.air && m.lv <= 2 && !m.thr && (p.b & (p.mv === 'punch' || p.mv === 'cpunch' ? IN.K : IN.P))) start(s, i, 'throw');
+      else if (!(p.hit && p.sf > p.hit + 1 && pick(s, i, m.lv))) {
         const on = p.sf >= m.s && p.sf < m.s + m.a;
         if (!m.air) p.vx = m.vx && on ? m.vx * p.dir : m.leap && p.y > 0 ? m.leap.vx * p.dir : p.vx * 0.7;
+        if (p.ch && p.sf < m.s && p.y === 0) p.vx = p.dir * Math.min(13, Math.max(0, (o.x - p.x) * p.dir - 122) / (m.s - p.sf)); // bước theo để đòn nối không hụt
         if (m.hop && p.sf === m.s) { p.vy = m.hop; p.y = 0.01; }
         if (m.leap && p.sf === m.leap.at) { p.vy = m.leap.vy; p.y = 0.01; if (m.pose === 'moonkick') s.ev.push(['moonkick', i, p.x, p.dir]); }
         if (m.van && m.tele && p.sf === m.van[0]) s.ev.push(['vanish', i, p.x, p.dir]);
@@ -131,6 +191,7 @@
           if (x < 45 || x > WORLD - 45) p.x = o.x - p.dir * 95; else { p.x = x; p.dir = -p.dir; }
           s.ev.push(['appear', i, p.x, p.dir]);
         }
+        if (m.pose === 'claw2' && p.sf === m.s) s.ev.push(['claw', i, p.x, p.dir, 1]);
         if (m.pose === 'claw' && on && (p.sf - m.s) % m.gap === 0) s.ev.push(['claw', i, p.x, p.dir, (p.sf - m.s) / m.gap]);
         if (m.spawn) for (const q of m.spawn) if (q.at === p.sf) {
           s.pr.push({ o: i, x: q.aim ? o.x + q.x : p.x + p.dir * q.x, y: q.y, vx: q.vx * p.dir, vy: q.vy || 0, w: q.w, h: q.h, k: q.k, dmg: q.dmg, stun: q.stun, bl: q.bl, push: q.push, kd: q.kd || 0, n: q.n || 1, gap: q.gap || 1, wait: 0, life: q.life || 170, big: q.big || 0, d: p.dir, age: 0, low: q.low || 0, g: q.g || 0, bn: q.bn || 0 });
@@ -170,12 +231,13 @@
     } else {
       const dmg = Math.max(1, Math.round(h.dmg * Math.max(0.4, 1 - d.combo * 0.09)));
       d.combo++; d.hp = Math.max(0, d.hp - dmg); gain(d, 5); if (!h.sup) gain(a, 8);
-      const kd = (h.kd && last) || d.y > 0 || d.hp === 0 || d.combo >= 12;
+      const jug = h.sup && d.st === 'hit' && d.y > 0; // siêu chiêu giữ được người đang bị hất tung
+      const kd = (h.kd && last) || (d.y > 0 && !jug) || d.hp === 0 || d.combo >= 12;
       if (h.lift && last && !kd) { set(d, 'hit'); d.stun = 32; d.vy = 13; d.y = 0.01; d.vx = dir * 3; } // hất tung: còn đánh tiếp được
       else if (kd) { set(d, 'knock'); d.vy = h.push > 18 ? 15 : 10; d.y = Math.max(d.y, 0.01); d.vx = dir * (4 + h.push * 0.4); }
-      else { set(d, 'hit'); d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2)); d.vx = dir * h.push; }
+      else { set(d, 'hit'); d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2)); d.vx = dir * h.push; if (jug) d.vy = 4; }
       if (h.pull) { const g = Math.abs(d.x - a.x) - 105; d.vx = -dir * Math.max(0, g) / (kd ? 24 : 6.1); s.ev.push(['bind', di, d.x, hy]); }
-      s.stop = Math.max(s.stop, h.dmg > 65 ? 9 : 6);
+      s.stop = Math.max(s.stop, h.end ? 11 : h.dmg > 65 ? 9 : 6);
       s.ev.push([h.thr ? 'throw' : h.dmg > 65 || kd ? 'heavy' : 'light', di, hx, hy, dmg, d.combo]);
     }
     if ((d.x < 60 || d.x > WORLD - 60) && !h.proj && !h.pull && a.y === 0) a.vx = -dir * h.push;
@@ -190,9 +252,9 @@
       const n = m.n || 1, w = n === 1 ? 0 : Math.min(n - 1, Math.floor((p.sf - m.s) / m.gap)); if (p.nh > w) continue;
       const hb = hurt(o); if (!hb || !hits(box, hb)) continue;
       if (m.thr && (o.y > 0 || o.st === 'hit' || o.st === 'block')) continue;
-      p.nh = w + 1; p.hit = 1;
+      p.nh = w + 1; p.hit = p.hit || p.sf;
       const y = Math.min(Math.max(p.y + m.box[1] + m.box[3] / 2, hb[1] + 25), hb[1] + hb[3] - 25);
-      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
+      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull, end: m.end }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
     }
     for (const t of todo) strike(s, t[0], t[1], t[2], t[3], t[4], t[5]);
     for (const q of s.pr) {
@@ -236,8 +298,13 @@
     s.f++; s.t++; s.ev = [];
     const fight = s.ph === 'fight';
     for (let i = 0; i < 2; i++) {
-      const p = s.p[i], n = fight ? (i ? i1 : i0) : 0, e = n & ~p.pi & 240;
-      if (e) { p.b |= e; p.bt = 8; } p.pi = n;
+      const p = s.p[i], n = fight ? (i ? i1 : i0) : 0, d = n & ~p.pi & 240, e = d & IN.S ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu
+      if (p.bm > 0) p.bm--;
+      if (e) { // bấm gần như cùng lúc thì gộp (Quật), bấm nối tiếp thì xếp hàng
+        if (p.b && p.bm === 0) p.b2 = e; else { p.b |= e; if (p.bm === 0) p.bm = 3; }
+        p.bt = BUF;
+      }
+      p.pi = n;
     }
     if (s.stop > 0) { s.stop--; if (s.stop === 0) s.flash = -1; }
     else if (!(s.ph === 'ko' && s.t < 70 && s.t % 3)) {

@@ -44,14 +44,14 @@
       { net: online, cpu: () => pick('cpu'), two: () => pick('two'), train: () => pick('train'), who: () => profile(picks[0], () => home()), help: () => help(() => home()) });
   }
   function help(back) {
-    show('help', `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Combo:</b> Đấm → Đá → Chiêu → Siêu chiêu. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`, { b: back });
+    show('help', `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`, { b: back });
   }
   const cards = (a, b) => `<div class="grid">${CH.map((c, i) => `<button class="card ${a === i ? 'a' : ''} ${b === i ? 'b' : ''}" data-a="c" data-i="${i}"><canvas width="240" height="${200}"></canvas><span>${c.name}</span></button>`).join('')}</div>`;
   const paint = () => ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, i));
   const info = c => `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${CH[c].sp.name} · <b>Độc nhất (▼ + Chiêu): ${CH[c].un.name}</b> · Siêu chiêu: ${CH[c].su.name}</p>`;
   const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${n ? 'Sân thượng' : 'Căn bếp'}</button>`;
   // ---- hồ sơ võ sĩ: xoay 3D và diễn thử từng đòn ----
-  const TABS = [['Chiêu thức', ['sp', 'un', 'su']], ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]], VIEW0 = .5;
+  const TABS = [['Chiêu thức', ['sp', 'un', 'su']], ['Combo', ['c0', 'c1', 'c2']], ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]], VIEW0 = .5;
   function profile(c, back) { pf = { c, back, k: '', play: false, tab: 0, loop: false, slow: false, n: 0, stage: stageNo, view: { yaw: VIEW0, to: null, zoom: 1, solo: true, hold: false } }; stand(); drawProfile(); }
   function stand() { act = Info.idle(pf.c); pf.play = false; stageSet(); }
   function perform(k) { pf.k = k; act = Info.preview(pf.c, k); pf.play = true; pf.n = 0; pf.view.to = k === 'win' ? VIEW0 : 0; stageSet(); }
@@ -65,7 +65,7 @@
       <div class="tabs">${TABS.map((t, i) => tog('t' + i, pf.tab === i, t[0])).join('')}</div><div class="mvs n${pf.tab}">${TABS[pf.tab][1].map(k => `<button class="sm ${pf.k === k ? 'on' : 'alt'}" data-a="m" data-k="${k}">${Info.move(c, k).name}</button>`).join('')}</div>
       <p class="desc">${m ? `<b>${m.name}</b> <i>${m.tag ? m.tag + ' · ' : ''}${m.key}</i><br>${m.text}` : `<b>Cách đánh</b><br>${T.how}`}</p>
       <div class="row"><button class="sm alt" data-a="l">◀ Trước</button><button class="sm off" data-a="b">Quay lại</button><button class="sm alt" data-a="n">Sau ▶</button></div></div>`,
-      { re: () => perform(pf.k), loop: () => { pf.loop = !pf.loop; if (pf.loop && pf.k && !pf.play) perform(pf.k); drawProfile(); }, slow: () => { pf.slow = !pf.slow; drawProfile(); }, t0: () => { pf.tab = 0; drawProfile(); }, t1: () => { pf.tab = 1; drawProfile(); }, m: b => { perform(b.dataset.k); drawProfile(); }, l: go(-1), n: go(1), b: closeProfile });
+      { re: () => perform(pf.k), loop: () => { pf.loop = !pf.loop; if (pf.loop && pf.k && !pf.play) perform(pf.k); drawProfile(); }, slow: () => { pf.slow = !pf.slow; drawProfile(); }, t0: () => { pf.tab = 0; drawProfile(); }, t1: () => { pf.tab = 1; drawProfile(); }, t2: () => { pf.tab = 2; drawProfile(); }, m: b => { perform(b.dataset.k); drawProfile(); }, l: go(-1), n: go(1), b: closeProfile });
     ui.firstChild.classList.add('pfs'); if (Render.is3d) orbit(ui.querySelector('.pfv'));
   }
   const zoomBy = k => { pf.view.zoom = Math.min(1.8, Math.max(.6, pf.view.zoom * k)); };
@@ -88,8 +88,8 @@
   function pause() {
     if (mode === 'demo' || (screen && screen !== 'pause')) return;
     if (screen === 'pause') { paused = false; return show(''); }
-    paused = mode !== 'net'; const m = mode;
-    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
+    paused = mode !== 'net'; const m = mode, who = m === 'two' ? [0, 1] : [m === 'net' ? me : 0];
+    show('pause', `<h2>${m === 'net' ? 'Trận online vẫn đang chạy' : 'Tạm dừng'}</h2><table>${who.map(i => `<tr><th colspan="2">Combo của ${CH[st.p[i].c].name}</th></tr>` + Info.combos(st.p[i].c).map(k => `<tr><td>${k.name}</td><td>${k.key}</td></tr>`).join('')).join('')}</table><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`, { go: pause, re: () => local(m), q: () => home() });
   }
   function result() {
     const w = st.win, m = mode, t = w < 0 ? 'HOÀ!' : m === 'net' ? (w === me ? 'BẠN THẮNG! 🏆' : 'BẠN THUA 😵') : CH[st.p[w].c].name + ' THẮNG!';

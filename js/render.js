@@ -49,11 +49,24 @@
     toss: { t: .3, F: [2, 1.7], B: [-.5, .2], f: [.6, 0], b: [-.5, -.7] },
     guard: { t: 0, F: [1.2, 2.5], B: [1.5, 2.2], f: [.5, -.15], b: [-.5, -.5] },
     claw: { t: .45, F: [1.8, 1.7], B: [.2, 1.6], f: [.7, 0], b: [-.6, -.7] },
-    claw2: { t: .5, F: [.2, 1.5], B: [1.8, 1.7], f: [.5, 0], b: [-.7, -.8] }
+    claw2: { t: .5, F: [.2, 1.5], B: [1.8, 1.7], f: [.5, 0], b: [-.7, -.8] },
+    hit2: { t: .5, F: [.5, 1.3], B: [.8, 1.6], f: [.55, -.1], b: [-.3, -.8] },
+    wind2: { t: .1, F: [.9, 2.3], B: [-.8, 1.2], f: [.45, -.05], b: [-.4, -.65] },
+    cross: { t: .4, F: [.4, 2.3], B: [1.57, 1.6], f: [.65, -.05], b: [-.7, -.85] },
+    hook: { t: .35, F: [1.45, 2.15], B: [.4, 2.3], f: [.6, 0], b: [-.6, -.75] },
+    elbow: { t: .45, F: [1.7, 2.95], B: [.2, 1.9], f: [.75, 0], b: [-.65, -.8] },
+    upw: { t: .45, F: [-.2, 1], B: [.8, 2.3], f: [.8, -.4], b: [-.2, -1.1] },
+    upper: { t: -.2, F: [2.5, 2.95], B: [.2, 1.8], f: [.4, 0], b: [-.35, -.45] },
+    headw: { t: -.35, F: [.9, 2], B: [.6, 1.8], f: [.5, 0], b: [-.3, -.6] },
+    head: { t: .85, F: [-.6, .1], B: [-.4, .2], f: [.8, 0], b: [-.7, -.9] },
+    knee: { t: -.12, F: [.3, 2.1], B: [.7, 2.3], f: [1.85, -.2], b: [-.05, -.12] },
+    high: { t: -.6, F: [-.5, .5], B: [.9, 2.1], f: [2.1, 2.05], b: [-.12, -.22] },
+    axew: { t: -.4, F: [.2, 1.6], B: [.8, 2.2], f: [2.75, 2.7], b: [-.1, -.2] },
+    axe: { t: .2, F: [-.5, .5], B: [.6, 1.9], f: [1.2, 1.1], b: [-.2, -.45] }
   };
   const call = [{ t: 0, n: '' }, { t: 0, n: '' }]; // tên chiêu độc nhất hiện dưới thanh máu
   const view = [0, 1].map(() => ({ a: null, trail: [] }));
-  let parts = [], shake = 0, camX = 210, texts = [], tick = 0, combo = [{ n: 0, t: 0 }, { n: 0, t: 0 }], dispHp = [1, 1];
+  let parts = [], shake = 0, camX = 210, texts = [], tick = 0, combo = [{ n: 0, t: 0, d: 0 }, { n: 0, t: 0, d: 0 }], dispHp = [1, 1];
 
   const flat = q => [q.t, q.F[0], q.F[1], q.B[0], q.B[1], q.f[0], q.f[1], q.b[0], q.b[1], q.rot || 0];
   function poseOf(p) {
@@ -64,13 +77,13 @@
     } else if (p.st === 'crouch' || p.st === 'getup') q = P.crouch;
     else if (p.st === 'jump') q = P.jump;
     else if (p.st === 'block') { q = p.crb ? P.cblock : P.block; k = .5; }
-    else if (p.st === 'hit') { q = P.hit; k = .55; }
+    else if (p.st === 'hit') { q = p.combo % 2 ? P.hit : P.hit2; k = .55; }
     else if (p.st === 'knock') { q = P.knock; k = .3; }
     else if (p.st === 'down') { q = P.down; k = .5; }
     else if (p.st === 'win') q = P.win;
     else if (p.st === 'atk') {
-      const m = CH[p.c].mv[p.mv], on = n >= m.s - 2 && n < m.s + m.a + 5; k = on ? .7 : .35;
-      const pre = { kick: 'kickw', cast: 'castw', swing: 'swingw', whip: 'swingw', ckick: 'crouch', cpunch: 'crouch', jpunch: 'jump', jkick: 'jump', slam: 'slamw', slash: 'slashw', toss: 'swingw', guard: 'guard' }[m.pose] || 'wind';
+      const m = CH[p.c].mv[p.mv], on = n >= m.s - 2 && n < m.s + m.a + 5; k = on ? .7 : p.ch ? .5 : .35; // đòn nối vào thế nhanh hơn
+      const pre = { kick: 'kickw', cast: 'castw', swing: 'swingw', whip: 'swingw', ckick: 'crouch', cpunch: 'crouch', jpunch: 'jump', jkick: 'jump', slam: 'slamw', slash: 'slashw', toss: 'swingw', guard: 'guard', cross: 'wind2', claw2: 'wind2', upper: 'upw', head: 'headw', knee: 'kickw', high: 'kickw', axe: 'axew' }[m.pose] || 'wind';
       if (n >= m.s + m.a + 5) q = m.cr ? P.crouch : m.air ? P.jump : P.idle;
       else if (!on) q = P[pre];
       else if (m.pose === 'flurry') q = Math.floor(n / 3) % 2 ? P.kick : P.kickw;
@@ -218,6 +231,7 @@
   function event(e, s) {
     const [t, i, x, y] = e, fy = FLOOR - y;
     if (t === 'unique') call[i] = { t: 75, n: CH[s.p[i].c].un.name };
+    else if (t === 'chain') call[i] = { t: 60, n: CH[s.p[i].c].mv[x].name };
     else if (t === 'quake') { burst(x, FLOOR - 8, 22, ['#8b7a78', '#ff9a3c', '#d8c3b4'], 12); shake = 15; }
     else if (t === 'vanish' || t === 'appear') burst(x, FLOOR - 130, 22, ['#8d7bff', '#4a2f94', '#1b1826'], 9);
     else if (t === 'moonkick') burst(x, FLOOR - 40, 14, ['#ff8fb4', '#fff', '#ffd6e6'], 8);
@@ -227,7 +241,7 @@
     else if (t === 'bind') burst(x, fy, 24, ['#b8242f', '#ffd05c', '#fff'], 9);
     else if (t === 'shield') burst(x, fy, 12, ['#ff4a4f', '#ffe2c8'], 7);
     else if (t === 'counter') { burst(x, fy, 30, ['#ff4a4f', '#ffe2c8', '#fff'], 14); shake = 14; }
-    if (t === 'light' || t === 'heavy' || t === 'throw') { const big = t !== 'light'; parts.push({ star: 1, x, y: fy, l: big ? 13 : 9, r: big ? 78 : 50, c: '#ffe04a' }); burst(x, fy, big ? 16 : 8, ['#fff', '#ffe04a', '#ff7b2e'], big ? 11 : 7); shake = Math.max(shake, big ? 13 : 5); if (e[5] > 1) combo[1 - i] = { n: e[5], t: 70 }; }
+    if (t === 'light' || t === 'heavy' || t === 'throw') { const big = t !== 'light'; parts.push({ star: 1, x, y: fy, l: big ? 13 : 9, r: big ? 78 : 50, c: '#ffe04a' }); burst(x, fy, big ? 16 : 8, ['#fff', '#ffe04a', '#ff7b2e'], big ? 11 : 7); shake = Math.max(shake, big ? 13 : 5); const k = combo[1 - i]; combo[1 - i] = { n: e[5], t: e[5] > 1 ? 70 : 0, d: e[5] > 1 ? k.d + e[4] : e[4], p: 8 }; }
     else if (t === 'block') { parts.push({ star: 1, x, y: fy, l: 8, r: 38, c: '#7fd0ff' }); burst(x, fy, 6, ['#bfe9ff', '#5ab4ff'], 6); }
     else if (t === 'clash' || t === 'reflect') { burst(x, fy, 18, ['#fff', '#b9fff4', '#ffd05c'], 10); shake = 8; }
     else if (t === 'boom') shake = 11;
@@ -247,7 +261,7 @@
       c.restore();
       const x = i ? W - 50 : 50, al = i ? 'right' : 'left'; txt(c, C.name + (o.tags && o.tags[i] ? '  ' + o.tags[i] : ''), x, 98, 27, i ? '#8fd0ff' : '#ff9a8f', al); txt(c, full ? 'SIÊU CHIÊU!' : 'NỘ', x, 664, 18, full ? '#ff9be0' : '#cfe8ff', al);
       if (call[i].t > 0) { const u = call[i].t--; c.globalAlpha = Math.min(1, u / 15); const z = Math.max(0, u - 68) * 9; txt(c, call[i].n, x + (i ? z : -z), 142, 34, LOOK[C.id].col, al); c.globalAlpha = 1; }
-      if (combo[i].t > 0) { combo[i].t--; txt(c, combo[i].n + ' HIT', x, 200, 54, '#ffe04a', al); }
+      if (combo[i].t > 0) { const k = combo[i]; k.t--; if (k.p > 0) k.p--; c.globalAlpha = Math.min(1, k.t / 12); txt(c, k.n + ' HIT', x, 200, 54 + k.p * 3, k.n > 4 ? '#ff7b2e' : '#ffe04a', al); txt(c, k.d + ' sát thương', x, 232, 22, '#fff', al); c.globalAlpha = 1; }
     }
     path(c, () => c.roundRect(588, 18, 104, 66, 12), '#2a1030', 6); txt(c, s.tr ? '∞' : String(Math.ceil(s.time / 60)), 640, 68, 46, s.time < 600 && !s.tr ? '#ff5a4a' : '#fff');
     if (s.ph === 'intro') txt(c, s.tr ? 'LUYỆN TẬP' : s.wins[0] === 1 && s.wins[1] === 1 ? 'HIỆP CUỐI' : 'HIỆP ' + s.round, W / 2, 330, 96, '#fff');
@@ -276,7 +290,7 @@
       const jx = s.stop && s.flash < 0 && p.st === 'hit' ? (tick % 2 ? 5 : -5) : 0;
       figure(c, p.c, v.a, p.x + jx, p.y, p.dir, { mood, alpha: m && m.ghost && on ? .5 : p.inv && tick % 6 < 3 ? .6 : 0, sx: m && m.pose === 'spin' && on ? Math.cos(p.sf * .55) * .9 + .1 : 1, ribCol: m && m.len ? '#d8303c' : 0, ribbon: m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6 ? Math.min(1, (p.sf - m.s + 4) / 5) * (m.len ? Math.min(m.len / 2.5, s.p[1 - i].st === 'hit' ? Math.abs(s.p[1 - i].x - p.x) / 300 : 9) : 1) : 0 });
       if (m && m.pose === 'swing' && on) { c.strokeStyle = 'rgba(255,240,190,.8)'; c.lineWidth = 26; c.beginPath(); const a0 = p.dir > 0 ? -1.5 : Math.PI + 1.5; c.arc(p.x, FLOOR - 140, 150, a0, a0 + p.dir * 1.9, p.dir < 0); c.stroke(); }
-      if (m && on && (m.pose === 'moonkick' || m.pose === 'slash' || m.fx === 'riposte')) { const up = m.pose === 'moonkick', y = FLOOR - p.y - (up ? 170 : 130), R = up ? 125 : 130; c.save(); c.translate(p.x, y); c.scale(p.dir, 1); if (up) c.rotate(-.5); c.globalAlpha = .9; c.fillStyle = up ? '#ffb3cf' : m.pose === 'slash' ? '#a08bff' : '#ff5a5f'; c.beginPath(); c.arc(0, 0, R, -1.4, 1.4); c.arc(-45, 0, R * 1.02, 1.25, -1.25, true); c.fill(); c.restore(); }
+      if (m && on && (m.pose === 'moonkick' || m.pose === 'slash' || m.fx === 'riposte' || m.str && !m.fx)) { const up = m.pose === 'moonkick', y = FLOOR - p.y - (up ? 170 : 130), R = up ? 125 : 130; c.save(); c.translate(p.x, y); c.scale(p.dir, 1); if (up) c.rotate(-.5); c.globalAlpha = .9; c.fillStyle = up ? '#ffb3cf' : m.str ? L.col : m.pose === 'slash' ? '#a08bff' : '#ff5a5f'; c.beginPath(); c.arc(0, 0, R, -1.4, 1.4); c.arc(-45, 0, R * 1.02, 1.25, -1.25, true); c.fill(); c.restore(); }
       if (o.tags && o.me === i && s.ph === 'intro') txt(c, '▼ BẠN', p.x, FLOOR - 320, 26, '#8dff9a');
     }
     for (const q of s.pr) shot(c, q);

@@ -32,7 +32,13 @@
     throw: { name: 'Quật', key: 'ĐẤM + ĐÁ (F + G) khi áp sát', text: 'Quật ngã người đang thủ. Không đỡ được, nhưng phải đứng sát.', gap: 90 },
     win: { name: 'Dáng thắng', key: 'Thắng một hiệp', text: 'Dáng ăn mừng khi hạ gục đối thủ.', gap: 200 }
   };
-  const move = (i, k) => Object.assign({}, MOVES[k], CH[i][k] && MOVES[k].tag ? { name: CH[i][k].name, text: TEXT[CH[i].id][k], gap: TEXT[CH[i].id].gap[k] } : null);
+  const KEYS = { P: 'ĐẤM', K: 'ĐÁ', S: 'CHIÊU', D: 'Ngồi + CHIÊU', X: 'SIÊU' };
+  const combos = i => CH[i].cb.map(c => ({ name: c.name, key: [...c.keys].map(k => KEYS[k]).join(' → ') }));
+  const comboText = i => k => {
+    const keys = CH[i].cb[k].keys, end = keys[keys.length - 1];
+    return end === 'X' ? 'Cần đầy thanh NỘ. Bấm SIÊU ngay khi đòn trước vừa trúng.' : end === 'S' && CH[i].cb[k].name !== 'Bão Chân Thỏ' || end === 'D' ? 'Đòn áp chót hất đối thủ lên không, bấm chiêu ngay để đánh tiếp.' : end === 'S' ? 'Ba đòn chân rồi nối thẳng vào chiêu, không cho đối thủ thở.' : 'Đòn cuối đánh ngã. Bị đỡ thì dễ bị đánh trả, nên thấy trúng hãy đánh hết chuỗi.';
+  };
+  const move = (i, k) => /^c\d$/.test(k) ? Object.assign({ tag: 'Combo', text: comboText(i)(+k[1]), gap: 105 }, combos(i)[+k[1]]) : Object.assign({}, MOVES[k], CH[i][k] && MOVES[k].tag ? { name: CH[i][k].name, text: TEXT[CH[i].id][k], gap: TEXT[CH[i].id].gap[k] } : null);
   function arena(i, gap) {
     const s = G.Sim.create(i, (i + 3) % 8, { training: 1 }); while (s.ph !== 'fight') G.Sim.step(s, 0, 0);
     if (!gap) { s.p[0].x = 850; s.p[1].x = 1400; return s; }
@@ -40,8 +46,24 @@
   }
   // đứng yên một mình; keys() cho phím từng khung hình
   const idle = i => ({ s: arena(i, 0), solo: true, keys: () => [0, 0] });
+  // bấm lần lượt từng nút của combo, nút sau bấm khi đòn trước vừa trúng
+  function presser(i, n) {
+    const { IN } = G.Sim, K = { P: IN.P, K: IN.K, S: IN.S, D: IN.D | IN.S, X: IN.X }, seq = CH[i].cb[n].keys; let at = 0, from = '';
+    return p => {
+      if (at >= seq.length || (at && (p.st !== 'atk' || !p.hit || p.mv === from))) return 0;
+      from = at ? p.mv : ''; return K[seq[at++]];
+    };
+  }
+  function previewCombo(i, n) {
+    const s = arena(i, 105), press = presser(i, n); let f = 0, rest = 0;
+    return { s, solo: false, keys() {
+      f++; const calm = p => p.st === 'idle' || p.st === 'crouch'; rest = f > 30 && calm(s.p[0]) && calm(s.p[1]) && !s.pr.length ? rest + 1 : 0;
+      return rest > 25 || f > 480 ? null : [f < 14 ? 0 : press(s.p[0]), 0];
+    } };
+  }
   // diễn thử một đòn trên luật thật; keys() trả về null khi diễn xong
   function preview(i, k) {
+    if (/^c\d$/.test(k)) return previewCombo(i, +k[1]);
     const { IN } = G.Sim, s = arena(i, move(i, k).gap), T0 = 14, jump = k[0] === 'j', down = k === 'un' || k === 'cpunch' || k === 'ckick'; let f = 0, rest = 0;
     const key = { sp: IN.S, un: IN.S | IN.D, su: IN.X, punch: IN.P, kick: IN.K, cpunch: IN.D | IN.P, ckick: IN.D | IN.K, jpunch: IN.P, jkick: IN.K, throw: IN.P | IN.K, win: 0 }[k], at = jump ? T0 + 21 : T0;
     if (k === 'win') { s.p[0].st = 'win'; s.p[0].sf = 0; }
@@ -52,5 +74,5 @@
       return [f >= at && f < at + 3 ? key : jump && f >= T0 && f < T0 + 2 ? IN.U : down && f > T0 - 6 && f < T0 ? IN.D : 0, CH[i].un.ctr && k === 'un' && f > T0 + 6 && f < T0 + 10 ? IN.K : 0];
     } };
   }
-  G.Info = { TEXT, stats, move, idle, preview };
+  G.Info = { TEXT, stats, move, combos, idle, preview };
 })(typeof window === 'undefined' ? globalThis : window);
