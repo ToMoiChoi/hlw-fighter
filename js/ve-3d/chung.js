@@ -7,7 +7,8 @@
     { CH, WORLD } = Sim,
     { LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, chieuCua, mauCua, mungCua, doBua, loaiDan, hoaTuyet } = R2,
     PI = Math.PI,
-    INK = 0x1b1020;
+    INK = 0x1b1020,
+    TAM = [0.02, 0.36, 0]; // tâm đầu so với cổ
   // Trạng thái hình ảnh dùng chung giữa các file ve-3d
   const tt = {
     now: 0, // số khung hình đã vẽ
@@ -285,7 +286,7 @@
 
   G.Ve3 = {
     tt, T, R2, CH, LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, chieuCua, mauCua, mungCua, doBua, loaiDan,
-    hoaTuyet, PI, gl, coarse, wx, ramp, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric,
+    hoaTuyet, PI, TAM, gl, coarse, wx, ramp, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric,
     giftBox, pillowOf, bakeNode
   };
 })(window);

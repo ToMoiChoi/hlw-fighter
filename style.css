@@ -1121,3 +1121,63 @@ th {
     font-weight: 600;
     font-size: max(10px, 2.2cqh)
 }
+
+/* màn loading */
+#tai {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: radial-gradient(circle at 50% 42%, #4a1d6b, #1a0a2a 62%, #0d0716)
+}
+
+#tai.xong {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s
+}
+
+#tai i {
+    font: 72px/1 system-ui;
+    animation: nay .7s ease-in-out infinite alternate
+}
+
+#tai b {
+    font: 900 clamp(30px, 8vh, 64px)/1 "Segoe UI Black", "Arial Black", Arial;
+    color: #ffd83d;
+    text-shadow: 0 4px 0 #d3222e
+}
+
+#tai u {
+    width: min(320px, 60vw);
+    height: 14px;
+    border: 3px solid #1b1020;
+    border-radius: 9px;
+    background: #1b1020;
+    overflow: hidden
+}
+
+#tai s {
+    display: block;
+    width: 4%;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(#ffe27a, #ff9d2e);
+    transition: width .2s
+}
+
+@keyframes nay {
+    to {
+        transform: translateY(-16px) rotate(8deg)
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tai i {
+        animation: none
+    }
+}

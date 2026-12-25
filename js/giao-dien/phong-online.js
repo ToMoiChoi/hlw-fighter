@@ -6,6 +6,7 @@
 
   // ---- online ----
   function online() {
+    taiPeer().catch(() => {}); // tải trước trong lúc người chơi đọc màn này
     show(
       'net',
       `<h2>Chơi online</h2><p>Tạo phòng rồi gửi link cho bạn của bạn, hoặc nhập mã phòng.</p><button data-a="new">➕ Tạo phòng</button><div class="row"><input id="code" maxlength="6" placeholder="MÃ PHÒNG" autocomplete="off"><button class="alt" data-a="in">Vào phòng</button></div><button class="sm off" data-a="b">◀ Lại</button>`,
@@ -20,8 +21,25 @@
       }
     );
   }
+  // Thư viện PeerJS chỉ tải khi chơi online lần đầu
+  let peerjs = null;
+  const taiPeer = () =>
+    peerjs ||
+    (peerjs = new Promise((xong, hong) => {
+      const s = document.createElement('script');
+      s.dataset.sau = 1;
+      s.src = 'js/vendor/peerjs.min.js';
+      s.onload = xong;
+      s.onerror = () => {
+        peerjs = null; // lần bấm sau thử tải lại
+        s.remove();
+        hong();
+      };
+      document.head.append(s);
+    }));
+  let luot = 0; // bấm Huỷ hoặc vào phòng khác trong lúc đang tải thì lượt cũ bỏ
   function connect(code) {
-    if (!window.Peer) return home('Chưa tải được phần chơi online, hãy tải lại trang.');
+    const l = ++luot;
     leave();
     lob.n = 0;
     tt.me = code ? 1 : 0;
@@ -30,6 +48,13 @@
       `<h2>${code ? 'Đang vào phòng ' + code : 'Đang tạo phòng'}…</h2><p>Mất vài giây, lần đầu có thể lâu hơn.</p><button class="off" data-a="b">Huỷ</button>`,
       { b: () => home() }
     );
+    const con = () => l === luot && tt.screen === 'wait';
+    taiPeer().then(
+      () => con() && moPhong(code),
+      () => con() && home('Chưa tải được phần chơi online, hãy kiểm tra mạng rồi thử lại.')
+    );
+  }
+  function moPhong(code) {
     tt.room = new Net.Room(code, {
       ready: c => {
         if (tt.screen !== 'wait') return;

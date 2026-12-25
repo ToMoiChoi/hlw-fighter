@@ -2,7 +2,7 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, CH, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
+    tt, T, CH, LOOK, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
     build, pose, scene, dm, burst, decal, moonT, pop, MK, doBua, doiMu, bayQuanh
   } = G.Ve3;
 
@@ -82,7 +82,7 @@
       mood,
       alpha: m && m.ghost && on ? 0.4 : 0,
       spin: m && m.pose === 'spin' && on ? p.sf * 0.6 : won && won.spin ? p.sf * won.spin : 0,
-      vee: CH[p.c].id === 'moon' && !chieuCua(s, i) && (up || p.st === 'win')
+      vee: LOOK[CH[p.c].id].tayV && !chieuCua(s, i) && (up || p.st === 'win')
     });
     f.root.visible = !(p.inv && tt.now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
     doiMu(f, (doBua(i, 'doi') || {}).id);

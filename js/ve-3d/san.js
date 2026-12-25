@@ -629,5 +629,5 @@
     sun.intensity = u.s[1];
   }
 
-  Object.assign(G.Ve3, { scene, cam, sun, setStage });
+  Object.assign(G.Ve3, { scene, cam, sun, setStage, coSan: i => !!sets[i] });
 })(window);

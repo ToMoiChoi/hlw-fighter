@@ -56,12 +56,23 @@
     }
   }
   let last = performance.now(),
+    dau = 1, // chưa vẽ xong khung hình đầu tiên
     acc = 0;
   // Mỗi lần màn hình vẽ lại: chạy đủ số nhịp tick đã trôi qua, rồi vẽ
   function frame(t) {
     requestAnimationFrame(frame); // đặt trước để một lỗi vẽ không làm dừng trận
     acc = Math.min(acc + t - last, 100);
     last = t;
+    // vào trận mới: dựng xong sân và võ sĩ rồi mới cho chạy (trận nền ở trang chủ thì dựng lặng lẽ)
+    if (Render.chuanBi && !tt.pf && !G.GD.dangMoQua()) {
+      const con = Render.chuanBi(tt.st, tt.stageNo);
+      if (con) {
+        if (dau) taiMan(100 - con * 3, 'Đang dựng sân đấu…');
+        else if (tt.mode !== 'demo') taiMan(100 - con * 30, 'Đang vào trận…');
+        acc = 0;
+        return;
+      }
+    }
     let n = 0;
     while (acc >= 16.6 && n++ < 6) {
       acc -= 1000 / 60;
@@ -86,6 +97,12 @@
         ai: tt.mode === 'leo' ? G.GD.tenAi() : '',
         tags: tt.mode === 'net' ? (tt.me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null
       });
+    if (n) {
+      // vẽ thử một chân dung khi còn màn loading: lần vẽ đầu luôn chậm, để đến màn chọn võ sĩ thì bị khựng
+      if (dau) Render.portrait(document.createElement('canvas'), G.GD.picks[0], G.GD.worn(0, G.GD.picks[0]));
+      dau = 0;
+      taiMan();
+    }
   }
   $('#bSnd').onclick = e => {
     Snd.init();

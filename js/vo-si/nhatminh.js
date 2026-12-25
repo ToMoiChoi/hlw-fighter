@@ -62,7 +62,9 @@
     // Màu và kiểu trang phục gốc
     hinh: {
       col: '#ff8fb4', skin: '#f6cdb0', hair: '#43271f', top: '#a9c8ec', sl: '#a9c8ec', fore: '#f6cdb0',
-      leg: '#23222f', shoe: '#5a3528', skirt: '#23222f'
+      leg: '#23222f', shoe: '#5a3528', skirt: '#23222f',
+      toc: 're', ao: 'caVat', taiTho: 1, tayNgan: 1,
+      mat: { iris: '#b04a7c', to: 1.1, mi: 1, may: 0.75, xech: 0.1, ma: 1 }
     },
 
     // Trang phục chọn thêm

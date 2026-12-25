@@ -64,7 +64,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/do-bua.js` | Danh sách đồ gacha và tỉ lệ từng bậc |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
-| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): mặt, tóc, đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
+| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): người (đầu, mắt, tóc, mũ, áo, đồ cầm), sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/audio.js` | Âm thanh |
 | `js/giao-dien/` | Phím bấm, menu, đi ải, màn hồ sơ võ sĩ, phòng online |
@@ -78,7 +78,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v8`, file `?v=18`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v8`, file `?v=20`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,6 +91,8 @@ Phòng online `v8`, file `?v=18`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không
 
 ## Nhật ký
+- 2026-12-25: Cấu trúc lại phần vẽ nhân vật. Kiểu tóc, kiểu áo, nét mặt và các nét riêng của mỗi võ sĩ khai báo trong `hinh` ở `js/vo-si/<tên>.js`, không còn xét theo tên võ sĩ trong file vẽ. Tách đầu, tóc, mặt, mũ, áo gốc, đồ cầm thành file riêng, bản 2D và 3D trùng tên file. Hình và luật đánh không đổi.
+- 2026-12-25: Thêm màn loading khi mở game và khi vào trận; ảnh võ sĩ, sân đấu và thư viện online chỉ tải khi cần nên đỡ khựng.
 - 2026-12-25: Nhân vật 3D sắc nét hơn cho cả 10 võ sĩ: mắt, miệng kiểu anime, tóc từng lọn, viền và ánh sáng viền, độ phân giải cao hơn. Luật đánh không đổi.
 - 2026-12-25: Đi ải có cốt truyện "Ai trộm Hũ Kẹo?": 10 chương, thoại trước và sau mỗi trận, mỗi ải một manh mối, sổ tay xem lại. Câu mở đầu và câu kết riêng cho từng võ sĩ. Luật đánh không đổi.
 - 2026-12-25: Đỡ đòn hiệu quả hơn. Đỡ chuẩn (bấm lùi trong 8 khung trước lúc đòn chạm): không mất máu, người đánh gần bị khựng. Quật ra chậm hơn (4 → 7 khung) và gỡ được bằng đấm + đá. Đỡ thường hồi sớm hơn, thêm nộ, ít bị đẩy lùi; chiêu bào 12% → 5%. Cân bằng lại Tiến Đào, Pe, Nam Tuấn, Đá Xay, Nhật Minh. Phòng online lên `v8`.

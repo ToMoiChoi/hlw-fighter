@@ -4,8 +4,7 @@
 
   function figure(c, ci, a, x, y, dir, o) {
     // y = độ cao so với sàn (dương là lên)
-    const id = CH[ci].id,
-      L = lookOf(ci, o.sk),
+    const L = lookOf(ci, o.sk),
       fy = (t, s) => Math.cos(t) * 54 + Math.cos(s) * 54 + 9;
     const rot = a[9],
       up = Math.max(
@@ -23,18 +22,18 @@
       co = Math.cos(t);
     const B = [sh[0] - 18 * co, sh[1] - 18 * s],
       F = [sh[0] + 20 * co, sh[1] + 20 * s],
-      wide = id === 'daxay' && !L.fit ? 1.9 : 1;
+      wide = L.vaiRong && !L.fit ? 1.9 : 1;
     B[0] -= (wide - 1) * 20;
     F[0] += (wide - 1) * 20;
     leg(c, -9, 0, a[7], a[8], L);
-    const hb = arm(c, B[0], B[1], a[3], a[4], L, id, 0);
+    const hb = arm(c, B[0], B[1], a[3], a[4], L, 0);
     leg(c, 9, 0, a[5], a[6], L);
     c.save();
     c.rotate(t);
-    torso(c, id, L, dir);
+    torso(c, L, dir);
     c.translate(3, -92);
     c.rotate(-t * 0.6);
-    head(c, id, L, o.mood);
+    head(c, L, o.mood);
     if (o.doi) {
       // đồ bựa đội đầu: bản 2D vẽ bằng biểu tượng
       c.font = '58px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
@@ -43,7 +42,7 @@
       c.fillText(o.doi, 5, -84);
     }
     c.restore();
-    const hf = arm(c, F[0], F[1], a[1], a[2], L, id, 1);
+    const hf = arm(c, F[0], F[1], a[1], a[2], L, 1);
     if (o.ribbon) {
       c.strokeStyle = INK;
       const rb = w => {
@@ -62,11 +61,10 @@
   }
   function portrait(cv, ci, sk) {
     const c = cv.getContext('2d'),
-      id = CH[ci].id,
       L = lookOf(ci, sk);
     c.setTransform(1, 0, 0, 1, 0, 0);
     const g = c.createLinearGradient(0, 0, 0, cv.height);
-    g.addColorStop(0, LOOK[id].col);
+    g.addColorStop(0, LOOK[CH[ci].id].col);
     g.addColorStop(1, '#241433');
     c.fillStyle = g;
     c.fillRect(0, 0, cv.width, cv.height);
@@ -74,9 +72,9 @@
     c.setTransform(k, 0, 0, k, cv.width / 2 - 6 * k, cv.height * 0.78);
     c.save();
     c.translate(0, 90);
-    torso(c, id, L, 1);
+    torso(c, L, 1);
     c.restore();
-    head(c, id, L, 'ok');
+    head(c, L, 'ok');
     c.setTransform(1, 0, 0, 1, 0, 0);
   }
 

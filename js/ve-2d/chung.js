@@ -8,6 +8,7 @@
     H = 720,
     FLOOR = 640,
     INK = '#1b1020',
+    TAM = [5, -40], // tâm mặt so với cổ
     TAU = Math.PI * 2;
   // Trạng thái hình ảnh dùng chung giữa các file ve-2d
   const tt = {
@@ -74,7 +75,7 @@
   };
 
   Object.assign(G.Ve2, {
-    tt, CH, WORLD, W, H, FLOOR, INK, TAU, LOOK, WIN, skin, skins, dress, lookOf, chieuCua, mauCua, mungCua, doBua,
+    tt, CH, WORLD, W, H, FLOOR, INK, TAU, TAM, LOOK, WIN, skin, skins, dress, lookOf, chieuCua, mauCua, mungCua, doBua,
     tenChieu, loaiDan, pt, path, ell
   });
 })(window);
