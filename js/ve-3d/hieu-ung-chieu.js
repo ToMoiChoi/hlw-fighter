@@ -362,6 +362,12 @@
     } else if (t === 'block') {
       star(X, Y, 0.8, 0x5ab4ff, 8);
       burst(X, Y, 8, [0xbfe9ff, 0x5ab4ff], 6);
+    } else if (t === 'parry' || t === 'tech') {
+      const mau = t === 'parry' ? 0xffd84a : 0x9affc8;
+      star(X, Y, 1.8, mau, 14);
+      ring(X, Y, mau);
+      burst(X, Y, 22, [0xffffff, mau, 0x5ab4ff], 10);
+      tt.shake = Math.max(tt.shake, 0.09);
     } else if (t === 'clash' || t === 'reflect') {
       burst(X, Y, 22, [0xffffff, 0xb9fff4, 0xffd05c], 10);
       ring(X, Y, 0xb9fff4);

@@ -78,19 +78,21 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v7`, file `?v=16`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v8`, file `?v=17`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
-| 53 | 52 | 45 | 43 | 48 | 56 | 46 | 55 | 49 | 52 |
+| 52 | 47 | 49 | 49 | 47 | 54 | 49 | 53 | 52 | 47 |
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 25%), theo dõi thêm
-- [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
+- [ ] Nhật Minh kỵ Mon (thắng khoảng 22%) nhưng khắc Tiến Đào (khoảng 67%) sau khi đổi luật đỡ, mới đo 40 trận mỗi kèo, theo dõi thêm
+- [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không
 
 ## Nhật ký
+- 2026-12-25: Đỡ đòn hiệu quả hơn. Đỡ chuẩn (bấm lùi trong 8 khung trước lúc đòn chạm): không mất máu, người đánh gần bị khựng. Quật ra chậm hơn (4 → 7 khung) và gỡ được bằng đấm + đá. Đỡ thường hồi sớm hơn, thêm nộ, ít bị đẩy lùi; chiêu bào 12% → 5%. Cân bằng lại Tiến Đào, Pe, Nam Tuấn, Đá Xay, Nhật Minh. Phòng online lên `v8`.
+- 2026-12-25: Máy gacha có ô nhập mã quà. Mã `VITVANG` cho 9.999.999 kẹo, mỗi máy dùng một lần. Danh sách mã ở `MA_QUA` trong `js/giao-dien/gacha.js`.
 - 2026-12-25: Gộp gacha thành một máy và một kho chung 46 món. Màn mở quà 3D: võ sĩ tự tay đập quà, 6 kịch bản (hộp la làng, vịt đẻ trứng, bồn cầu tràn, dép phang, chó tha quà, thầy bói hoá ếch), có cú lừa hộp rỗng, vịt thần rơi xuống khi ra huyền thoại, lật từng thẻ và đeo thử ngay.
 - 2026-12-25: Thêm Gacha bựa: 4 máy quay, 46 món (đồ đội đầu, vật bay quanh, câu hô, danh hiệu). Quay bằng kẹo kiếm từ đánh trận, không có tiền thật. Chỉ để làm trò, luật đánh không đổi.
 - 2026-12-25: Thêm hai sân Nghĩa địa và Hang rồng lửa. Vịt có thêm trang phục đặc biệt Tử Thần (cánh dơi, lưỡi hái, mắt đỏ) và trang phục huyền thoại Vịt Vàng (đồ con vịt, siêu chiêu gọi đàn vịt con). Chỉ đổi hình và tên chiêu.

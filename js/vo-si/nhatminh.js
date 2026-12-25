@@ -4,7 +4,7 @@
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1090, walk: 5.3, jump: 18.5, pow: 1.08,
+      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1080, walk: 5.3, jump: 18.5, pow: 1.08,
       reach: 1.03,
       sp: {
         name: 'Thỏ đá liên hoàn', s: 8, a: 24, r: 11, pose: 'flurry', lv: 3, vx: 8, box: [10, 60, 130, 110],

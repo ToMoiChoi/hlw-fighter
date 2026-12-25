@@ -40,7 +40,7 @@
     },
     throw: {
       name: 'Quật', key: 'ĐẤM + ĐÁ (F + G) khi áp sát',
-      text: 'Quật ngã người đang thủ. Không đỡ được, nhưng phải đứng sát.', gap: 90
+      text: 'Quật ngã người đang thủ. Không đỡ được, nhưng phải đứng sát và đối thủ bấm ĐẤM + ĐÁ kịp thì gỡ được.', gap: 90
     },
     win: { name: 'Dáng thắng', key: 'Thắng một hiệp', text: 'Dáng ăn mừng khi hạ gục đối thủ.', gap: 200 }
   };

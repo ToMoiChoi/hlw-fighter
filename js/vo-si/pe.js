@@ -4,7 +4,7 @@
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 1020, walk: 4.4, jump: 17, pow: 0.97,
+      id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 970, walk: 4.4, jump: 17, pow: 0.94,
       reach: 1.03,
       sp: {
         name: 'Quất nơ lụa', s: 11, a: 8, r: 17, pose: 'whip', lv: 3, box: [0, 90, 330, 70], dmg: 92,

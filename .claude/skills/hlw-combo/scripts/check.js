@@ -1,9 +1,9 @@
-// Kiểm tra luật đánh, không cần trình duyệt. Chạy: node .claude/skills/hlw-combo/scripts/check.js [combo|timing|net|balance]
+// Kiểm tra luật đánh, không cần trình duyệt. Chạy: node .claude/skills/hlw-combo/scripts/check.js [combo|timing|do|net|balance]
 // Không ghi tên phần nào thì chạy tất cả song song. Mã thoát 1 = có lỗi.
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.resolve(__dirname, '../../../..'), [part, arg] = process.argv.slice(2);
 if (!part) {
-  load('sim'); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
+  load('sim'); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing', 'do'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
   const run = j => new Promise(done => {
     const c = spawn(process.execPath, [__filename, ...j.split(' ')]); let out = '';
     c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d); c.on('close', code => done({ j, code, out }));
@@ -33,6 +33,15 @@ if (!part) {
       n++; const s = arena(i, (i + 1) % CH.length), mv = []; for (let f = 0; f < 320; f++) { const q = Math.floor(f / iv); Sim.step(s, q < cb.keys.length && f % iv < 3 ? KEY[cb.keys[q]] : 0, 0); const p = s.p[0]; if (p.st === 'atk' && mv[mv.length - 1] !== p.mv) mv.push(p.mv); }
       const last = LAST[cb.keys.slice(-1)]; if (mv.length !== cb.keys.length || last && mv[mv.length - 1] !== last) bad.push(`${c.id} ${cb.keys}`);
     })); if (bad.length) process.exitCode = 1; console.log(`${iv} khung hình/nút: ${n - bad.length}/${n}`, bad.join(', ')); }
+  } else if (part === 'do') { // luật đỡ: đỡ thường, đỡ chuẩn rồi trả đòn, bấm lùi liên tục, gỡ quật
+    const ev = (a, f1, f2, n = 90) => { const s = arena(a, (a + 1) % CH.length), out = []; for (let f = 0; f < n; f++) { Sim.step(s, f1(f, s), f2(f, s)); for (const e of s.ev) out.push(e[0] + e[1]); } return out; };
+    const bao = (ten, ok) => { if (!ok) process.exitCode = 1; console.log(ok ? 'đạt' : 'LỖI', ten); }, P = f => f === 5 ? IN.P : 0, moi = g => CH.every((_, i) => g(i));
+    bao('giữ lùi từ sớm là đỡ thường', moi(i => { const o = ev(i, f => f === 20 ? IN.P : 0, () => IN.R | IN.D); return o.includes('block1') && !o.includes('parry1'); }));
+    bao('bấm lùi sát lúc chạm là đỡ chuẩn, đấm trả chắc chắn trúng', moi(i => { let t = 0; const o = ev(i, (f, s) => P(f) || (f > 30 && IN.L), (f, s) => { const d = s.p[1]; if (d.st === 'block') t = 1; return t && d.st === 'idle' ? IN.P : f >= 6 && !t ? IN.R : 0; }); return o.includes('parry1') && o.includes('light0'); }));
+    bao('đỡ thường cú đá rồi đấm trả là trúng', moi(i => { let t = 0; const o = ev(i, (f, s) => f === 20 ? IN.K : f > 50 && s.p[0].st !== 'atk' ? IN.L : 0, (f, s) => { const d = s.p[1]; if (d.st === 'block') t = 1; return t && d.st !== 'block' ? (t++ < 4 ? IN.P : 0) : IN.R | IN.D; }); return o.includes('block1') && !o.includes('parry1') && o.includes('light0'); }));
+    bao('bấm lùi liên tục không được đỡ chuẩn', moi(i => !ev(i, f => f === 40 ? IN.P : 0, f => f % 4 < 2 ? IN.R : 0).includes('parry1')));
+    const quat = (i, go) => ev(i, f => f === 5 ? IN.P | IN.K : 0, (f, s) => s.p[1].tv && s.stop === go ? IN.P | IN.K : 0);
+    bao('quật trúng khi không gỡ, gỡ được khi bấm kịp', moi(i => { const a = quat(i, -1), b = quat(i, 3); return a.includes('grab1') && a.includes('throw1') && b.includes('tech1') && !b.includes('throw1'); }));
   } else if (part === 'net') { // hai phiên rollback, độ trễ 3-7 khung hình
     for (let r = 0; r < CH.length; r++) { const q = [[], []]; let t = 0; const S = [0, 1].map(m => new Net.Session(Sim.create(r, (r + 3) % CH.length), m, 1, x => q[1 - m].push([t + 3 + Math.floor(Math.random() * 5), JSON.stringify(x)]))), ai = [makeAI(0, 2), makeAI(1, 2)];
       for (; t < 5000; t++) for (let m = 0; m < 2; m++) { q[m] = q[m].filter(e => e[0] > t || (S[m].recv(JSON.parse(e[1])), false)); S[m].tick(ai[m](S[m].s)); }

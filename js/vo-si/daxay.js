@@ -4,7 +4,7 @@
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1030, walk: 3.5, jump: 16.5, pow: 1.02,
+      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1060, walk: 3.5, jump: 16.5, pow: 1.05,
       reach: 1.02,
       sp: {
         name: 'Bong bóng chat', s: 14, a: 1, r: 20, pose: 'cast', lv: 3,

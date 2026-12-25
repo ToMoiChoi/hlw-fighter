@@ -984,3 +984,10 @@ th {
         display: none
     }
 }
+
+/* ô nhập mã quà ở máy gacha */
+.maqua input {
+    padding: 1.2cqh 1.4cqw;
+    font-size: max(12px, 2.4cqh);
+    letter-spacing: .12em
+}

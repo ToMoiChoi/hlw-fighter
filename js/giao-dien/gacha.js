@@ -6,9 +6,11 @@
   const GIA = 20, // kẹo cho một lượt
     GIA10 = 180,
     BAO_HIEM = 40; // quay ngần này lượt chưa ra huyền thoại thì lượt sau chắc chắn ra
+  // Mã quà: { MÃ: số kẹo }, viết hoa không dấu không cách. Mỗi mã dùng một lần trên mỗi máy
+  const MA_QUA = { VITVANG: 9999999 };
   const KHOA = 'hlw-gacha';
-  // keo: số kẹo, co: { máy: [mã đã có] }, deo: đồ đang đeo, xui: số lượt chưa ra huyền thoại, ngay: ngày bới rác gần nhất
-  const luu = { keo: 200, co: {}, deo: {}, xui: 0, ngay: '' };
+  // keo: số kẹo, co: { máy: [mã đã có] }, deo: đồ đang đeo, xui: số lượt chưa ra huyền thoại, ngay: ngày bới rác gần nhất, ma: các mã quà đã dùng
+  const luu = { keo: 200, co: {}, deo: {}, xui: 0, ngay: '', ma: [] };
   try {
     const d = JSON.parse(localStorage.getItem(KHOA)) || {};
     if (Number.isFinite(d.keo) && d.keo >= 0) luu.keo = Math.floor(d.keo);
@@ -18,6 +20,7 @@
       luu.co[m] = Array.isArray(co) ? co.filter(id => tim(m, id)) : [];
     }
     luu.deo = loc(d.deo);
+    if (Array.isArray(d.ma)) luu.ma = d.ma.filter(m => Object.hasOwn(MA_QUA, m));
     // bản cũ đếm riêng cho bốn máy: giữ số lớn nhất để không ai bị thiệt
     const x = d.xui && typeof d.xui === 'object' ? Math.max(0, ...Object.values(d.xui)) : d.xui;
     if (Number.isFinite(x)) luu.xui = x;
@@ -28,12 +31,13 @@
       localStorage.setItem(KHOA, JSON.stringify(luu));
     } catch (e) {} // trình duyệt chặn lưu thì vẫn chơi được tới khi đóng trang
   };
+  const so = n => n.toLocaleString('vi-VN'); // 9999999 → 9.999.999
   const deoToi = () => ({ ...luu.deo });
   // Cộng kẹo sau trận, trả về dòng chữ cho màn kết quả
   function thuongKeo(n) {
     luu.keo += n;
     ghi();
-    return `<p>+${n} 🍬 kẹo ${n <= 8 ? 'an ủi' : ''} (đang có ${luu.keo})</p>`;
+    return `<p>+${n} 🍬 kẹo ${n <= 8 ? 'an ủi' : ''} (đang có ${so(luu.keo)})</p>`;
   }
 
   // ---- quay ----
@@ -63,13 +67,31 @@
       co = Object.values(luu.co).reduce((t, v) => t + v.length, 0);
     show(
       'gacha',
-      `<h2>🎰 GACHA BỰA · ${luu.keo} 🍬</h2><div class="maygap"><div class="kinh">${Array.from({ length: 16 }, () => boc(TAT))
+      `<h2>🎰 GACHA BỰA · ${so(luu.keo)} 🍬</h2><div class="maygap"><div class="kinh">${Array.from({ length: 16 }, () => boc(TAT))
         .map((x, i) => `<i style="--i:${i}">${x.icon}</i>`)
         .join(
           ''
-        )}</div><b>MỘT MÁY · ${TAT.length} MÓN · 0 LIÊM SỈ</b></div><p class="info">Đã gom ${co}/${TAT.length} món: đồ đội đầu, vật bay quanh, câu hô, danh hiệu<br>${BAC.map(b => `<span style="color:${b.mau}">${b.ten} ${b.ti}%</span>`).join(' · ')}<br>Quay 10 chắc chắn có món từ "${BAC[1].ten}" trở lên. Chậm nhất ${BAO_HIEM - luu.xui} lượt nữa là ra huyền thoại.${tin ? `<br><b>${tin}</b>` : ''}</p><div class="row"><button class="sm off" data-a="b">◀ Lại</button><button class="sm alt" data-a="kho">🎒 Kho đồ</button><button class="sm alt" data-a="rac" ${nhat ? '' : 'disabled'}>${nhat ? '🗑️ Bới rác miễn phí' : '🗑️ Mai bới tiếp'}</button><button data-a="q1" ${luu.keo < GIA ? 'disabled' : ''}>Quay 1 (${GIA} 🍬)</button><button data-a="q10" ${luu.keo < GIA10 ? 'disabled' : ''}>Quay 10 (${GIA10} 🍬)</button></div><p>Hết kẹo thì đi đánh nhau là có. Không bán kẹo bằng tiền thật.</p>`,
-      { b: () => home(), kho: () => kho(), rac: boiRac, q1: () => quay(1), q10: () => quay(10) }
+        )}</div><b>MỘT MÁY · ${TAT.length} MÓN · 0 LIÊM SỈ</b></div><p class="info">Đã gom ${co}/${TAT.length} món: đồ đội đầu, vật bay quanh, câu hô, danh hiệu<br>${BAC.map(b => `<span style="color:${b.mau}">${b.ten} ${b.ti}%</span>`).join(' · ')}<br>Quay 10 chắc chắn có món từ "${BAC[1].ten}" trở lên. Chậm nhất ${BAO_HIEM - luu.xui} lượt nữa là ra huyền thoại.${tin ? `<br><b>${tin}</b>` : ''}</p><div class="row"><button class="sm off" data-a="b">◀ Lại</button><button class="sm alt" data-a="kho">🎒 Kho đồ</button><button class="sm alt" data-a="rac" ${nhat ? '' : 'disabled'}>${nhat ? '🗑️ Bới rác miễn phí' : '🗑️ Mai bới tiếp'}</button><button data-a="q1" ${luu.keo < GIA ? 'disabled' : ''}>Quay 1 (${GIA} 🍬)</button><button data-a="q10" ${luu.keo < GIA10 ? 'disabled' : ''}>Quay 10 (${GIA10} 🍬)</button></div><div class="row maqua"><input id="maqua" maxlength="20" placeholder="MÃ QUÀ" aria-label="Mã quà" autocomplete="off"><button class="sm alt" data-a="ma">🎟️ Nhận kẹo</button></div><p>Hết kẹo thì đi đánh nhau là có. Không bán kẹo bằng tiền thật.</p>`,
+      { b: () => home(), kho: () => kho(), rac: boiRac, ma: nhapMa, q1: () => quay(1), q10: () => quay(10) }
     );
+    const o = ui.querySelector('#maqua');
+    o.onkeydown = e => e.key === 'Enter' && !e.isComposing && nhapMa();
+  }
+  function nhapMa() {
+    // bỏ dấu và khoảng trắng: "Vịt Vàng" cũng tính là VITVANG
+    const m = ui
+      .querySelector('#maqua')
+      .value.normalize('NFD')
+      .replace(/[^a-z0-9]/gi, '')
+      .toUpperCase();
+    if (!m) return may('Chưa gõ mã mà đòi kẹo à?');
+    if (!Object.hasOwn(MA_QUA, m)) return may('Mã sai rồi. Máy cười vào mặt bạn.');
+    if (luu.ma.includes(m)) return may('Mã này bạn dùng rồi, đừng tham.');
+    luu.ma.push(m);
+    luu.keo += MA_QUA[m];
+    ghi();
+    Snd.play('win');
+    may(`🎉 Nhận ${so(MA_QUA[m])} 🍬! Coi chừng sâu răng.`);
   }
   function boiRac() {
     if (luu.ngay === homNay()) return may();
@@ -258,7 +280,7 @@
         )
         .join(
           ''
-        )}</div><div class="row"><button class="sm off" data-a="b">◀ Về máy</button>${n === 1 ? '<button class="alt" data-a="deo" disabled>Đeo luôn</button>' : '<button class="sm alt" data-a="het">Lật hết</button><button class="sm alt" data-a="kho">🎒 Kho đồ</button>'}<button data-a="nua" ${luu.keo < (n === 10 ? GIA10 : GIA) ? 'disabled' : ''}>Quay nữa · còn ${luu.keo} 🍬</button></div>`,
+        )}</div><div class="row"><button class="sm off" data-a="b">◀ Về máy</button>${n === 1 ? '<button class="alt" data-a="deo" disabled>Đeo luôn</button>' : '<button class="sm alt" data-a="het">Lật hết</button><button class="sm alt" data-a="kho">🎒 Kho đồ</button>'}<button data-a="nua" ${luu.keo < (n === 10 ? GIA10 : GIA) ? 'disabled' : ''}>Quay nữa · còn ${so(luu.keo)} 🍬</button></div>`,
       {
         lat: b => lat(b),
         het: () => the.forEach(lat),
