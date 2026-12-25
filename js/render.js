@@ -9,8 +9,28 @@
     moon:     { col: '#ff4a4f', skin: '#ecba92', hair: '#1a1418', top: '#d3222e', sl: '#d3222e', fore: '#ecba92', leg: '#2b3350', shoe: '#f4f6fb' },
     tiendao:  { col: '#e2a33c', skin: '#efc09a', hair: '#141218', top: '#6d5a3c', sl: '#6d5a3c', fore: '#efc09a', leg: '#2d2a30', shoe: '#8a4b2a', bat: 1 },
     linhdau:  { col: '#c98a4e', skin: '#f5ccb0', hair: '#33201f', top: '#7c5836', sl: '#573a28', fore: '#573a28', leg: '#3b2f33', shoe: '#cdb193', skirt: '#4a3a3c' },
-    pe:       { col: '#ffd05c', skin: '#f3c6a6', hair: '#f0b95e', top: '#1f2440', sl: '#f7f1ea', fore: '#f7f1ea', leg: '#20202e', shoe: '#8c1f2b', skirt: '#b8242f' }
+    pe:       { col: '#ffd05c', skin: '#f3c6a6', hair: '#f0b95e', top: '#1f2440', sl: '#f7f1ea', fore: '#f7f1ea', leg: '#20202e', shoe: '#8c1f2b', skirt: '#b8242f' },
+    urin:     { col: '#ff9ec4', skin: '#f3c9ab', hair: '#1d161c', fit: 1, top: '#f7b8cb', sl: '#f7b8cb', fore: '#f7b8cb', leg: '#8d8a96', shoe: '#f4f6fb', nk: 'crew', nkc: '#e58fab', pr: '#f08a2c' },
+    den:      { col: '#8fa8d8', skin: '#f5ccb2', hair: '#5a2a26', fit: 1, top: '#c99aa8', sl: '#c99aa8', fore: '#c99aa8', leg: '#c99aa8', shoe: '#55525e', nk: 'collar', nkc: '#8094b8', btn: 1, pt: ['plaid', '#d3a3b0', '#7f93b8', '#f1e4e6'], ps: 1, pl: 1, pillow: 1, mask: '#5b6fa8' }
   };
+  // Trang phục chọn thêm: chỉ đổi hình, không đụng luật đánh. fit = thân áo vẽ theo thông số thay cho bộ gốc
+  // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung
+  const wearing = (n, top, leg, o) => Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);
+  const noel = (top, o) => wearing('Noel', top, top, Object.assign({ santa: 1, hat: 'santa', shoe: '#2a2028' }, o)), deer = (top, o) => noel(top, Object.assign({ hat: 'sung' }, o));
+  const SKINS = {
+    daxay: [wearing('Hoodie đua xe', '#b9bcc4', '#25232b', { nk: 'hood', nkc: '#a4a7b0' }), noel('#2467c4')],
+    vit: [wearing('Áo len đêm', '#26304a', '#6f8fb8', { nk: 'crew', nkc: '#1b2338' }), noel('#4a3a8f')],
+    nhatminh: [wearing('Cổ lọ quần kẻ', '#221f26', '#6b2737', { nk: 'turtle', nkc: '#f3eee6', pl: ['plaid', '#6b2737', '#2a1a26', '#d9b8a0'] }), noel('#ee86ac')],
+    namtuan: [wearing('Áo len sinh viên', '#c9ccd2', '#7a2733', { nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb'] }), noel('#1f8f7d')],
+    moon: [wearing('Quần kẻ ở nhà', '#1f2a44', '#8f2432', { nk: 'crew', nkc: '#162036', pl: ['plaid', '#8f2432', '#1b2748', '#f0e6e0'] }), noel('#d3222e')],
+    tiendao: [wearing('Hoodie xanh', '#27365e', '#7d9cc4', { nk: 'hood', nkc: '#1e2b4d' }), deer('#8a5a34')],
+    linhdau: [wearing('Áo khoác sọc', '#f1ece2', '#efeae4', { nk: 'crew', nkc: '#5b6470', btn: 1, pt: ['stripe', '#f1ece2', '#5b6470', '#c9cdd2'], ps: 1 }), deer('#b07a48')],
+    pe: [wearing('Áo len xanh lá', '#24503c', '#4a4a56', { nk: 'crew', nkc: '#1a3c2d' }), noel('#c9971f')],
+    urin: [wearing('Hoodie oải hương', '#8f7fd0', '#4a4658', { nk: 'hood', nkc: '#7a6abb' }), noel('#d63a64')],
+    den: [wearing('Đồ ngủ sao đêm', '#33407a', '#33407a', { nk: 'collar', nkc: '#f0c65a', btn: 1, pt: null, ps: 0, pl: 0, pr: '#ffd84a' }), noel('#2f8a4c', { pt: null, ps: 0, pl: 0, btn: 0 })]
+  };
+  const skin = [0, 0], looks = {}, skins = ci => ['Gốc', ...SKINS[CH[ci].id].map(k => k.n)], dress = (a, b) => { skin[0] = a || 0; skin[1] = b || 0; };
+  function lookOf(ci, sk) { const id = CH[ci].id, k = id + (sk || 0); return looks[k] || (looks[k] = Object.assign({}, LOOK[id], sk ? { pr: 0, mask: 0 } : null, sk ? SKINS[id][sk - 1] : null)); }
   const P = {
     idle: { t: .08, F: [.45, 2.15], B: [.95, 2.35], f: [.34, -.06], b: [-.34, -.6] },
     crouch: { t: .3, F: [.6, 2.2], B: [1, 2.4], f: [1.35, -.4], b: [.35, -1.45] },
@@ -64,6 +84,28 @@
     axew: { t: -.4, F: [.2, 1.6], B: [.8, 2.2], f: [2.75, 2.7], b: [-.1, -.2] },
     axe: { t: .2, F: [-.5, .5], B: [.6, 1.9], f: [1.2, 1.1], b: [-.2, -.45] }
   };
+  // Ăn mừng khi thắng. say: câu nói; k: đồ vật bay quanh; go: rain rơi | orbit bay vòng | fount phun lên; p: [dáng 1, dáng 2, số khung hình mỗi dáng]
+  // hop: độ nhảy, spin: tốc độ xoay, up: giơ hai tay sang bên; cs: màu pháo giấy
+  const WIN = {
+    daxay:    { say: 'Đã xem, không trả lời!', k: 'chat', go: 'orbit', p: ['cheer', 'slam', 26], hop: .12, cs: ['#2f8fe8', '#ffffff', '#8fd0ff'] },
+    vit:      { say: '… … …', k: 'ghost', go: 'orbit', p: ['guard', 'idle', 40], hop: .35, slow: 1, cs: ['#8d7bff', '#4a2f94', '#f0eef4'] },
+    nhatminh: { say: 'Thỏ về đích trước nhé!', k: 'carrot', go: 'rain', p: ['cheer', 'jump', 13], hop: .7, up: 1, cs: ['#ff8fb4', '#ff8a24', '#ffffff'] },
+    namtuan:  { say: 'Đúng như tính toán!', k: 'flask', go: 'fount', p: ['point', 'toss', 32], hop: 0, cs: ['#7dff5a', '#4fe0d0', '#ffffff'] },
+    moon:     { say: 'Hoà bình nhé!', k: 'vee', go: 'fount', p: ['vsign', 'cheer', 30], hop: .15, up: 1, cs: ['#ff4a4f', '#ffe2c8', '#ffd84a'] },
+    tiendao:  { say: 'Bóng ra khỏi sân rồi!', k: 'ball', go: 'fount', p: ['swingw', 'swing', 20], hop: 0, cs: ['#ffd84a', '#ff7b2e', '#ffffff'] },
+    linhdau:  { say: 'Meo! Dễ như vờn chuột.', k: 'paw', go: 'orbit', p: ['claw', 'claw2', 14], hop: .3, cs: ['#c98a4e', '#ff9a3c', '#fff0c8'] },
+    pe:       { say: 'Cảm ơn khán giả!', k: 'bow', go: 'rain', p: ['cheer', 'vsign', 36], hop: 0, spin: .13, up: 1, cs: ['#b8242f', '#ffd05c', '#ffffff'] },
+    urin:     { say: 'Ai cũng có quà!', k: 'gift', go: 'rain', p: ['cheer', 'toss', 24], hop: .3, cs: ['#e2475f', '#ffd84a', '#3f9c5a'] },
+    den:      { say: 'Xong rồi, ngủ tiếp đây… Zzz', k: 'pillow', go: 'rain', p: ['cheer', 'lose', 55], hop: 0, slow: 1, cs: ['#9db4e6', '#f6f3ff', '#d3a3b0'] }
+  };
+  const winHop = p => { const w = WIN[CH[p.c].id]; return w.hop * (w.slow ? .5 + .5 * Math.sin(p.sf * .07) : Math.abs(Math.sin(p.sf * .13))); };
+  // vị trí đồ vật thứ j lúc t khung hình, so với chân người thắng (1 đơn vị = 100px): [x, y, z, độ lớn]
+  function winAt(go, j, n, t) {
+    const grow = Math.min(1, Math.max(0, (t - j * 2) / 14));
+    if (go === 'orbit') { const a = t * .045 + j * TAU / n; return [Math.cos(a) * 1.55, 1.45 + Math.sin(t * .07 + j * 1.9) * .55, Math.sin(a) * 1.1, grow]; }
+    if (go === 'rain') { const side = j % 2 ? 1 : -1; return [side * (.75 + (j * .618 % 1) * 2), 3.7 - (t * (.03 + j % 3 * .006) + j * 1.31) % 3.9, -.5 + j % 3 * .3, grow]; }
+    const u = ((t + j * 60 / n) % 60) / 60, side = j % 2 ? 1 : -1; return [side * (.4 + u * (1 + j % 4 * .45)), .6 + 9 * u * (1 - u), -.4, grow * Math.min(1, (1 - u) * 5)];
+  }
   const call = [{ t: 0, n: '' }, { t: 0, n: '' }]; // tên chiêu độc nhất hiện dưới thanh máu
   const view = [0, 1].map(() => ({ a: null, trail: [] }));
   let parts = [], shake = 0, camX = 210, texts = [], tick = 0, combo = [{ n: 0, t: 0, d: 0 }, { n: 0, t: 0, d: 0 }], dispHp = [1, 1];
@@ -80,7 +122,7 @@
     else if (p.st === 'hit') { q = p.combo % 2 ? P.hit : P.hit2; k = .55; }
     else if (p.st === 'knock') { q = P.knock; k = .3; }
     else if (p.st === 'down') { q = P.down; k = .5; }
-    else if (p.st === 'win') q = P.win;
+    else if (p.st === 'win') { const w = WIN[CH[p.c].id].p; q = P[w[Math.floor(n / w[2]) % 2]]; k = .22; }
     else if (p.st === 'atk') {
       const m = CH[p.c].mv[p.mv], on = n >= m.s - 2 && n < m.s + m.a + 5; k = on ? .7 : p.ch ? .5 : .35; // đòn nối vào thế nhanh hơn
       const pre = { kick: 'kickw', cast: 'castw', swing: 'swingw', whip: 'swingw', ckick: 'crouch', cpunch: 'crouch', jpunch: 'jump', jkick: 'jump', slam: 'slamw', slash: 'slashw', toss: 'swingw', guard: 'guard', cross: 'wind2', claw2: 'wind2', upper: 'upw', head: 'headw', knee: 'kickw', high: 'kickw', axe: 'axew' }[m.pose] || 'wind';
@@ -102,11 +144,13 @@
     c.strokeStyle = c2; c.lineWidth = w2; c.beginPath(); c.moveTo(...b); c.lineTo(...d); c.stroke(); c.strokeStyle = c1; c.lineWidth = w1; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
   }
   function arm(c, x, y, u, f, L, id, front) {
-    const e = pt(x, y, u, 42), h = pt(e[0], e[1], f, 40), short = id === 'nhatminh' || id === 'moon' || id === 'tiendao' || id === 'daxay' || id === 'vit';
+    const e = pt(x, y, u, 42), h = pt(e[0], e[1], f, 40), short = !L.fit && (id === 'nhatminh' || id === 'moon' || id === 'tiendao' || id === 'daxay' || id === 'vit');
     limb(c, [x, y], e, h, 21, 17, L.sl, L.fore);
     if (short) { const m = [(x + e[0] * 3) / 4, (y + e[1] * 3) / 4]; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); const n = [Math.cos(u) * 11, -Math.sin(u) * 11]; c.moveTo(m[0] - n[0], m[1] - n[1]); c.lineTo(m[0] + n[0], m[1] + n[1]); c.stroke(); }
-    if (id === 'pe' || id === 'linhdau') { const w = pt(e[0], e[1], f, 30); path(c, () => ell(c, w[0], w[1], 13, 7, -f), id === 'pe' ? '#fff' : '#e2cbb0', 3); }
+    if (L.santa) { const w = pt(e[0], e[1], f, 28); path(c, () => ell(c, w[0], w[1], 13, 7, -f), '#fff', 3); }
+    if (!L.fit && (id === 'pe' || id === 'linhdau')) { const w = pt(e[0], e[1], f, 30); path(c, () => ell(c, w[0], w[1], 13, 7, -f), id === 'pe' ? '#fff' : '#e2cbb0', 3); }
     path(c, () => ell(c, h[0], h[1], 14, 14), L.skin);
+    if (L.pillow && front) { c.save(); c.translate(...pt(h[0], h[1], f, 26)); c.rotate(-f); pillow(c, 60, 46); c.restore(); }
     if (L.bat && front) { c.save(); c.translate(h[0], h[1]); c.rotate(-f + Math.PI / 2 - .1); path(c, () => c.roundRect(-14, -9, 122, 18, 9), '#2b2830'); c.fillStyle = '#6a6472'; c.fillRect(20, -5, 76, 4); c.restore(); }
     if (id === 'namtuan' && front) { c.save(); c.translate(h[0], h[1]); c.rotate(-f + Math.PI / 2); path(c, () => c.roundRect(2, -9, 26, 18, 4), '#4d2f26', 4); c.fillStyle = '#8ffff2'; c.beginPath(); c.arc(29, 0, 5, 0, TAU); c.fill(); c.restore(); }
     if (id === 'moon' && f > 2.2) for (const k of [-.3, .3]) { c.strokeStyle = INK; c.lineWidth = 13; c.beginPath(); c.moveTo(...h); c.lineTo(...pt(h[0], h[1], f + k, 26)); c.stroke(); c.strokeStyle = L.skin; c.lineWidth = 7; c.beginPath(); c.moveTo(...h); c.lineTo(...pt(h[0], h[1], f + k, 26)); c.stroke(); }
@@ -116,10 +160,31 @@
     const k = pt(x, y, t, 54), a = pt(k[0], k[1], s, 54); limb(c, [x, y], k, a, 27, 21, L.leg, L.leg);
     c.save(); c.translate(...a); c.rotate(-s * .75); path(c, () => { c.moveTo(-13, 9); c.lineTo(-12, -8); c.lineTo(8, -8); c.quadraticCurveTo(28, -4, 27, 9); c.closePath(); }, L.shoe); c.restore();
   }
+  function pillow(c, w, h) { path(c, () => { c.moveTo(-w / 2, -h / 2); c.quadraticCurveTo(0, -h / 2 + 7, w / 2, -h / 2); c.quadraticCurveTo(w / 2 - 6, 0, w / 2, h / 2); c.quadraticCurveTo(0, h / 2 - 7, -w / 2, h / 2); c.quadraticCurveTo(-w / 2 + 6, 0, -w / 2, -h / 2); }, '#f6f3ff', 4); c.strokeStyle = '#9db4e6'; c.lineWidth = 4; c.beginPath(); for (const x of [-.2, 0, .2]) { c.moveTo(w * x, -h / 2 + 8); c.lineTo(w * x, h / 2 - 8); } c.stroke(); }
+  function gift(c, w, h, a = '#e2475f', b = '#fff3d6') { const x = w / 2, y = h / 2, t = w * .09; path(c, () => c.rect(-x, -y, w, h), a, 5); c.fillStyle = b; c.fillRect(-t, -y + 2, t * 2, h - 4); c.fillRect(-x + 2, -t, w - 4, t * 2); path(c, () => c.rect(-x - w * .05, -y - h * .06, w * 1.1, h * .2), a, 4); c.fillStyle = b; c.fillRect(-t, -y - h * .04, t * 2, h * .16); for (const k of [-1, 1]) path(c, () => ell(c, k * w * .15, -y - h * .16, w * .16, h * .1, k * -.5), b, 4); }
+  function fitted(c, L, body) { // thân áo theo thông số trong SKINS
+    body(L.top); c.save(); c.beginPath(); c.rect(-31, -90, 62, 94); c.clip();
+    if (L.pt) { const [kind, , band, thin] = L.pt; c.globalAlpha = .75; c.fillStyle = band; for (let y = -84; y < 4; y += 26) c.fillRect(-26, y, 52, 11); if (kind === 'plaid') for (const x of [-20, 6]) c.fillRect(x, -90, 11, 94); c.globalAlpha = .9; c.fillStyle = thin; for (let y = -66; y < 4; y += 26) c.fillRect(-26, y, 52, 2.5); if (kind === 'plaid') for (const x of [-3, 22]) c.fillRect(x, -90, 2.5, 94); }
+    c.restore();
+    if (L.pr) { c.fillStyle = L.pr; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 8 : 18; c.lineTo(6 + Math.cos(a) * r, -46 + Math.sin(a) * r); } c.fill(); }
+    if (L.santa) { c.fillStyle = '#fff'; c.beginPath(); c.roundRect(1, -90, 12, 92, 5); c.fill(); path(c, () => c.roundRect(-31, -4, 62, 14, 7), '#fff', 4); path(c, () => c.rect(-27, -30, 54, 11), '#2a2028', 3); path(c, () => c.rect(0, -32, 15, 15), '#ffd05c', 3); }
+    if (L.btn) { c.strokeStyle = 'rgba(27,16,32,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -88); c.lineTo(7, 4); c.stroke(); c.fillStyle = '#fff'; for (const y of [-68, -46, -24]) { c.beginPath(); c.arc(7, y, 3, 0, TAU); c.fill(); } }
+    const n = L.nkc || L.top;
+    if (L.nk === 'hood') { path(c, () => ell(c, -10, -88, 27, 11), n, 4); path(c, () => { c.moveTo(-14, -26); c.lineTo(24, -26); c.lineTo(28, -6); c.lineTo(-18, -6); c.closePath(); }, n, 3); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -84); c.lineTo(-1, -62); c.moveTo(12, -84); c.lineTo(13, -62); c.stroke(); }
+    else if (L.nk === 'turtle') path(c, () => c.roundRect(-13, -102, 28, 15, 5), n, 4);
+    else if (L.nk === 'collar') for (const k of [-1, 1]) path(c, () => { c.moveTo(6, -84); c.lineTo(6 + k * 18, -96); c.lineTo(6 + k * 17, -78); c.closePath(); }, n, 3);
+    else { c.strokeStyle = n; c.lineWidth = 6; c.beginPath(); c.arc(4, -95, 14, .2, 2.9); c.stroke(); }
+  }
+  function hat(c, L, X, Y) {
+    if (L.mask) { path(c, () => c.roundRect(X - 30, Y - 38, 64, 19, 9), L.mask, 4); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); for (const x of [-10, 16]) { c.moveTo(X + x - 7, Y - 31); c.quadraticCurveTo(X + x, Y - 24, X + x + 7, Y - 31); } c.stroke(); }
+    if (L.hat === 'santa') { path(c, () => { c.moveTo(X - 38, Y - 28); c.quadraticCurveTo(X - 22, Y - 84, X + 8, Y - 78); c.quadraticCurveTo(X + 34, Y - 62, X + 36, Y - 28); c.closePath(); }, L.top); path(c, () => { c.moveTo(X + 8, Y - 78); c.quadraticCurveTo(X - 46, Y - 104, X - 58, Y - 54); c.lineTo(X - 48, Y - 52); c.quadraticCurveTo(X - 38, Y - 74, X - 22, Y - 62); c.closePath(); }, L.top); path(c, () => c.roundRect(X - 44, Y - 38, 86, 16, 8), '#fff', 4); path(c, () => ell(c, X - 54, Y - 48, 11, 11), '#fff', 4); }
+    if (L.hat === 'sung') { for (const k of [-1, 1]) for (const [w, col] of [[13, INK], [6, '#7a4a28']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(X + k * 14, Y - 46); c.lineTo(X + k * 26, Y - 84); c.moveTo(X + k * 20, Y - 64); c.lineTo(X + k * 40, Y - 76); c.stroke(); } path(c, () => ell(c, X + 12, Y + 11, 7, 6), '#f0323c', 3); }
+  }
   function torso(c, id, L, dir) { // gốc = hông, vai ở y=-88
     const body = (col, b = 27, s = 33) => path(c, () => { c.moveTo(-b, 6); c.quadraticCurveTo(-b + 2, -45, -s, -80); c.quadraticCurveTo(-s + 5, -93, -12, -94); c.lineTo(12, -94); c.quadraticCurveTo(s - 5, -93, s, -80); c.quadraticCurveTo(b - 2, -45, b, 6); c.closePath(); }, col);
     const skirt = plaid => { path(c, () => { c.moveTo(-26, -8); c.lineTo(26, -8); c.lineTo(42, 40); c.quadraticCurveTo(0, 50, -42, 40); c.closePath(); }, L.skirt); c.strokeStyle = plaid ? '#2a0d18' : 'rgba(255,255,255,.18)'; c.lineWidth = plaid ? 4 : 2; c.beginPath(); for (const i of [-1, 0, 1]) { c.moveTo(i * 13, -5); c.lineTo(i * 22, 42); } if (plaid) { c.moveTo(-34, 18); c.lineTo(34, 18); } c.stroke(); };
-    if (id === 'daxay') {
+    if (L.fit) fitted(c, L, body);
+    else if (id === 'daxay') {
       path(c, () => c.roundRect(-64, -98, 104, 142, 34), '#1e78d2'); path(c, () => c.roundRect(-44, -102, 104, 146, 36), '#f7f9ff');
       c.save(); c.translate(8, -22); c.scale(dir, 1); c.rotate(.05); c.fillStyle = '#2f8fe8'; c.font = '900 40px "Arial Black",Arial'; c.textAlign = 'center'; c.fillText('Zola', 0, 10); c.restore();
     } else if (id === 'vit') {
@@ -137,7 +202,8 @@
     const X = 5, Y = -40, hair = L.hair, glass = (r, sq) => { c.strokeStyle = '#141018'; c.lineWidth = 4; c.beginPath(); for (const x of [-7, 23]) { if (sq) c.roundRect(X + x - 12, Y - 8, 24, 19, 5); else { c.moveTo(X + x + r, Y + 1); c.arc(X + x, Y + 1, r, 0, TAU); } } c.moveTo(X + 5, Y); c.lineTo(X + 11, Y); c.moveTo(X - 19, Y - 2); c.lineTo(X - 33, Y - 5); c.stroke(); };
     // tóc sau
     if (id === 'nhatminh') { for (const [x, r] of [[-14, -.25], [14, .12]]) { c.save(); c.translate(X + x, Y - 32); c.rotate(r + Math.sin(tick * .08) * .04); path(c, () => ell(c, 0, -30, 12, 34), '#a08b84'); c.fillStyle = '#ff8fb4'; c.beginPath(); c.ellipse(0, -28, 6, 24, 0, 0, TAU); c.fill(); c.restore(); } path(c, () => { c.moveTo(-34, Y - 10); c.quadraticCurveTo(-44, 20, -36, 52); c.lineTo(-10, 46); c.lineTo(20, 0); c.closePath(); }, hair); }
-    if (id === 'linhdau') path(c, () => { c.moveTo(-34, Y - 8); c.quadraticCurveTo(-56, 8, -40, 26); c.quadraticCurveTo(-54, 44, -30, 56); c.quadraticCurveTo(-8, 52, 10, 0); c.closePath(); }, hair);
+    if (id === 'urin') path(c, () => { c.moveTo(-34, Y - 10); c.quadraticCurveTo(-46, 20, -38, 58); c.lineTo(-12, 50); c.lineTo(20, 0); c.closePath(); }, hair);
+    if (id === 'linhdau' || id === 'den') path(c, () => { c.moveTo(-34, Y - 8); c.quadraticCurveTo(-56, 8, -40, 26); c.quadraticCurveTo(-54, 44, -30, 56); c.quadraticCurveTo(-8, 52, 10, 0); c.closePath(); }, hair);
     if (id === 'pe') { for (const [x, y, r] of [[-34, -20, 17], [-40, 6, 16], [-30, 30, 15], [34, -10, 13], [-24, -38, 17]]) path(c, () => ell(c, X + x, Y + y, r, r), hair); }
     if (id === 'daxay' || id === 'tiendao') path(c, () => { c.moveTo(-34, Y - 12); c.quadraticCurveTo(-44, 2, -30, 10); c.lineTo(-6, 0); c.closePath(); }, hair);
     path(c, () => c.roundRect(-9, -12, 20, 18, 5), L.skin, 4);
@@ -148,26 +214,27 @@
     eye(X - 6, Y + 2); eye(X + 22, Y + 2);
     c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(X - 14, Y - 13); c.lineTo(X + 1, Y - 10); c.moveTo(X + 15, Y - 10); c.lineTo(X + 29, Y - 13); c.stroke();
     c.lineWidth = 3.5; c.beginPath(); if (mood === 'hurt') c.ellipse(X + 9, Y + 22, 6, 5, 0, 0, TAU); else if (mood === 'yell') { c.fillStyle = '#7a1c2a'; c.ellipse(X + 9, Y + 21, 9, 8, 0, 0, TAU); c.fill(); } else if (id === 'daxay') { c.moveTo(X + 1, Y + 23); c.quadraticCurveTo(X + 9, Y + 18, X + 17, Y + 23); } else { c.moveTo(X + 1, Y + 19); c.quadraticCurveTo(X + 10, Y + 25, X + 18, Y + 18); } c.stroke();
-    if (['nhatminh', 'linhdau', 'pe'].includes(id)) { c.fillStyle = 'rgba(255,95,120,.38)'; for (const x of [-15, 28]) { c.beginPath(); c.ellipse(X + x, Y + 13, 7, 5, 0, 0, TAU); c.fill(); } }
-    if (id === 'daxay' || id === 'namtuan' || id === 'moon') glass(0, 1); if (id === 'tiendao') glass(12);
+    if (['nhatminh', 'linhdau', 'pe', 'urin', 'den'].includes(id)) { c.fillStyle = 'rgba(255,95,120,.38)'; for (const x of [-15, 28]) { c.beginPath(); c.ellipse(X + x, Y + 13, 7, 5, 0, 0, TAU); c.fill(); } }
+    if (id === 'daxay' || id === 'namtuan' || id === 'moon') glass(0, 1); if (id === 'tiendao' || id === 'urin') glass(12);
     // tóc trước
     const fr = f => path(c, f, hair);
     if (id === 'daxay') fr(() => { c.moveTo(X - 38, Y + 6); c.quadraticCurveTo(X - 46, Y - 48, X, Y - 50); c.quadraticCurveTo(X + 44, Y - 48, X + 37, Y - 2); c.lineTo(X + 27, Y - 20); c.lineTo(X + 18, Y - 9); c.lineTo(X + 8, Y - 24); c.lineTo(X - 6, Y - 9); c.lineTo(X - 18, Y - 20); c.closePath(); });
     if (id === 'vit') fr(() => { c.moveTo(X - 38, Y + 4); c.quadraticCurveTo(X - 46, Y - 50, X, Y - 49); c.quadraticCurveTo(X + 40, Y - 48, X + 36, Y - 10); c.lineTo(X - 20, Y - 16); c.closePath(); });
-    if (id === 'nhatminh') fr(() => { c.moveTo(X - 37, Y + 20); c.quadraticCurveTo(X - 46, Y - 46, X, Y - 47); c.quadraticCurveTo(X + 44, Y - 44, X + 37, Y + 18); c.quadraticCurveTo(X + 32, Y - 22, X + 8, Y - 32); c.quadraticCurveTo(X - 24, Y - 20, X - 24, Y + 18); c.closePath(); });
+    if (id === 'nhatminh' || id === 'urin') fr(() => { c.moveTo(X - 37, Y + 20); c.quadraticCurveTo(X - 46, Y - 46, X, Y - 47); c.quadraticCurveTo(X + 44, Y - 44, X + 37, Y + 18); c.quadraticCurveTo(X + 32, Y - 22, X + 8, Y - 32); c.quadraticCurveTo(X - 24, Y - 20, X - 24, Y + 18); c.closePath(); });
     if (id === 'namtuan') fr(() => { c.moveTo(X - 36, Y - 4); c.quadraticCurveTo(X - 44, Y - 46, X - 4, Y - 50); c.quadraticCurveTo(X + 40, Y - 54, X + 36, Y - 12); c.lineTo(X + 26, Y - 24); c.quadraticCurveTo(X, Y - 16, X - 24, Y - 24); c.closePath(); });
     if (id === 'moon') fr(() => { c.moveTo(X - 36, Y - 2); for (const [x, y] of [[-46, -30], [-34, -46], [-16, -56], [6, -58], [26, -52], [42, -38], [38, -14]]) c.lineTo(X + x, Y + y); c.lineTo(X + 24, Y - 24); c.lineTo(X + 10, Y - 18); c.lineTo(X - 8, Y - 25); c.lineTo(X - 24, Y - 17); c.closePath(); });
     if (id === 'tiendao') fr(() => { c.moveTo(X - 39, Y + 4); c.lineTo(X - 46, Y - 24); c.lineTo(X - 36, Y - 42); c.lineTo(X - 18, Y - 53); c.lineTo(X + 4, Y - 50); c.lineTo(X + 22, Y - 54); c.lineTo(X + 40, Y - 36); c.lineTo(X + 38, Y - 8); c.lineTo(X + 24, Y - 14); c.lineTo(X + 12, Y - 10); c.lineTo(X, Y - 16); c.lineTo(X - 14, Y - 10); c.closePath(); });
-    if (id === 'linhdau') fr(() => { c.moveTo(X - 38, Y + 26); c.quadraticCurveTo(X - 50, Y - 44, X, Y - 48); c.quadraticCurveTo(X + 48, Y - 44, X + 38, Y + 14); c.lineTo(X + 32, Y - 14); c.quadraticCurveTo(X + 8, Y - 6, X - 20, Y - 14); c.quadraticCurveTo(X - 28, Y + 6, X - 26, Y + 26); c.closePath(); });
+    if (id === 'linhdau' || id === 'den') fr(() => { c.moveTo(X - 38, Y + 26); c.quadraticCurveTo(X - 50, Y - 44, X, Y - 48); c.quadraticCurveTo(X + 48, Y - 44, X + 38, Y + 14); c.lineTo(X + 32, Y - 14); c.quadraticCurveTo(X + 8, Y - 6, X - 20, Y - 14); c.quadraticCurveTo(X - 28, Y + 6, X - 26, Y + 26); c.closePath(); });
     if (id === 'pe') for (const [x, y, r, k] of [[-30, -24, 14, 1], [-16, -40, 16, 1], [6, -46, 16, 1], [26, -36, 15, 1], [36, -18, 11, 0], [14, -30, 10, 0], [-8, -28, 10, 0]]) path(c, () => ell(c, X + x, Y + y, r, r), k ? '#8a5230' : hair, 4);
     if (id === 'vit') { path(c, () => ell(c, X + 9, Y + 1, 30, 41), '#f8f7fb'); c.fillStyle = INK; for (const x of [-4, 22]) { c.beginPath(); c.ellipse(X + x, Y - 3, 6.5, mood === 'hurt' ? 2 : 5, 0, 0, TAU); c.fill(); } c.fillStyle = '#8a86b8'; for (const x of [-4, 22]) { c.beginPath(); c.moveTo(X + x - 4, Y - 13); c.lineTo(X + x + 4, Y - 13); c.lineTo(X + x, Y - 28); c.moveTo(X + x - 4, Y + 7); c.lineTo(X + x + 4, Y + 7); c.lineTo(X + x, Y + 20); c.fill(); } c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(X + 1, Y + 27); c.quadraticCurveTo(X + 9, Y + 30, X + 17, Y + 27); c.stroke(); }
+    hat(c, L, X, Y);
   }
   function figure(c, ci, a, x, y, dir, o) { // y = độ cao so với sàn (dương là lên)
-    const id = CH[ci].id, L = LOOK[id], fy = (t, s) => Math.cos(t) * 54 + Math.cos(s) * 54 + 9;
+    const id = CH[ci].id, L = lookOf(ci, o.sk), fy = (t, s) => Math.cos(t) * 54 + Math.cos(s) * 54 + 9;
     const rot = a[9], up = Math.max(24, Math.max(fy(a[5], a[6]), fy(a[7], a[8])) * Math.max(0, Math.cos(rot)) + Math.abs(Math.sin(rot)) * 30);
     c.save(); c.translate(x, FLOOR - y - up); c.scale(dir * (o.sx || 1), 1); c.rotate(rot); if (o.alpha) c.globalAlpha = o.alpha;
     const t = a[0], sh = [Math.sin(t) * 80, -Math.cos(t) * 80], s = Math.sin(t), co = Math.cos(t);
-    const B = [sh[0] - 18 * co, sh[1] - 18 * s], F = [sh[0] + 20 * co, sh[1] + 20 * s], wide = id === 'daxay' ? 1.9 : 1;
+    const B = [sh[0] - 18 * co, sh[1] - 18 * s], F = [sh[0] + 20 * co, sh[1] + 20 * s], wide = id === 'daxay' && !L.fit ? 1.9 : 1;
     B[0] -= (wide - 1) * 20; F[0] += (wide - 1) * 20;
     leg(c, -9, 0, a[7], a[8], L); const hb = arm(c, B[0], B[1], a[3], a[4], L, id, 0); leg(c, 9, 0, a[5], a[6], L);
     c.save(); c.rotate(t); torso(c, id, L, dir); c.translate(3, -92); c.rotate(-t * .6); head(c, id, L, o.mood); c.restore();
@@ -175,7 +242,7 @@
     if (o.ribbon) { c.strokeStyle = INK; const rb = w => { c.lineWidth = w; c.beginPath(); c.moveTo(...hf); for (let i = 1; i <= 20; i++) c.lineTo(hf[0] + i * 12 * o.ribbon, hf[1] + Math.sin(i * .7 - tick * .6) * 22 * (i / 14)); c.stroke(); }; rb(19); c.strokeStyle = o.ribCol || '#fff'; rb(11); }
     c.restore();
   }
-  function portrait(cv, ci) { const c = cv.getContext('2d'), id = CH[ci].id; c.setTransform(1, 0, 0, 1, 0, 0); const g = c.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, LOOK[id].col); g.addColorStop(1, '#241433'); c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height); const k = cv.width / 150; c.setTransform(k, 0, 0, k, cv.width / 2 - 6 * k, cv.height * .78); c.save(); c.translate(0, 90); torso(c, id, LOOK[id], 1); c.restore(); head(c, id, LOOK[id], 'ok'); c.setTransform(1, 0, 0, 1, 0, 0); }
+  function portrait(cv, ci, sk) { const c = cv.getContext('2d'), id = CH[ci].id, L = lookOf(ci, sk); c.setTransform(1, 0, 0, 1, 0, 0); const g = c.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, LOOK[id].col); g.addColorStop(1, '#241433'); c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height); const k = cv.width / 150; c.setTransform(k, 0, 0, k, cv.width / 2 - 6 * k, cv.height * .78); c.save(); c.translate(0, 90); torso(c, id, L, 1); c.restore(); head(c, id, L, 'ok'); c.setTransform(1, 0, 0, 1, 0, 0); }
 
   // ---------- sân đấu ----------
   const stages = [];
@@ -220,6 +287,13 @@
     else if (q.k === 'boom') { const k = Math.min(1, q.age / 6), n = 14; for (const [r, col] of [[105, '#ff8a2e'], [78, '#8dff6a'], [45, '#fff']]) path(c, () => { for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + q.age * .05, R = r * k * (i % 2 ? .72 : 1); c.lineTo(Math.cos(a) * R, Math.sin(a) * R); } c.closePath(); }, col, 4); }
     else if (q.k === 'vee' || q.k === 'bigvee') { const k = q.k === 'vee' ? 1 : 2.1; c.shadowColor = '#ff3355'; c.shadowBlur = 24; c.lineCap = c.lineJoin = 'round'; for (const [w, col] of [[24, INK], [15, '#ff4a4f'], [6, '#ffe2c8']]) { c.strokeStyle = col; c.lineWidth = w * k; c.beginPath(); c.moveTo(-24 * k, -28 * k); c.lineTo(0, 26 * k); c.lineTo(24 * k, -28 * k); c.stroke(); } }
     else if (q.k === 'tornado') for (let i = 0; i < 9; i++) { const y = 125 - i * 31, r = 22 + i * 8, o = Math.sin(tick * .3 + i) * 12; c.strokeStyle = INK; c.lineWidth = 17; c.beginPath(); c.ellipse(o, y, r, 10, 0, tick * .4 + i, tick * .4 + i + 4.9); c.stroke(); c.strokeStyle = i % 2 ? '#fff' : '#ffd05c'; c.lineWidth = 10; c.stroke(); }
+    else if (q.k === 'ghost') { c.globalAlpha = .8; path(c, () => { c.moveTo(-24, 34); c.lineTo(-24, -8); c.arc(0, -8, 24, Math.PI, 0); c.lineTo(24, 34); c.lineTo(12, 24); c.lineTo(0, 34); c.lineTo(-12, 24); c.closePath(); }, '#4a2f94', 4); c.fillStyle = '#e4d6ff'; for (const x of [-9, 9]) { c.beginPath(); c.ellipse(x, -8, 5, 7, 0, 0, TAU); c.fill(); } }
+    else if (q.k === 'paw') { c.fillStyle = '#ff9a3c'; for (const [x, y, a, b] of [[0, 10, 15, 13], [-17, -8, 6, 9], [-6, -16, 6, 9], [7, -16, 6, 9], [18, -8, 6, 9]]) path(c, () => ell(c, x, y, a, b), '#ff9a3c', 3); }
+    else if (q.k === 'bow') { c.rotate(Math.sin(q.age * .08) * .5); for (const k of [-1, 1]) path(c, () => ell(c, k * 17, 0, 17, 11, k * .35), '#b8242f', 4); path(c, () => ell(c, 0, 0, 8, 8), '#ffd05c', 4); }
+    else if (q.k === 'gift') { c.rotate(q.age * .12 * d); gift(c, q.w, q.h); }
+    else if (q.k === 'trap') { c.translate(0, 0); c.globalAlpha = q.wait > 0 ? .6 : Math.min(1, q.life / 15); c.rotate(Math.sin(q.age * .5) * (q.age % 40 < 12 ? .08 : 0)); gift(c, 66, 52, '#3f9c5a', '#ffd84a'); }
+    else if (q.k === 'bigbox') { c.globalAlpha = Math.min(1, q.life / 10); gift(c, q.w, q.h, '#d3222e', '#ffd84a'); }
+    else if (q.k === 'pillow' || q.k === 'pil') { c.rotate(q.age * .3 * d); pillow(c, q.w, q.h); }
     else if (q.k === 'quake') for (let i = 0; i < 5; i++) { const h = 28 + 34 * Math.abs(Math.sin(q.age * .35 + i)), x = (i - 2) * 22; path(c, () => { c.moveTo(x - 15, 27); c.lineTo(x + d * 8, 27 - h); c.lineTo(x + 15, 27); c.closePath(); }, i % 2 ? '#8b7a78' : '#ff9a3c', 4); }
     else if (q.k === 'flask') { c.rotate(q.age * .3); path(c, () => { c.moveTo(-6, -28); c.lineTo(6, -28); c.lineTo(6, -8); c.lineTo(24, 22); c.lineTo(-24, 22); c.lineTo(-6, -8); c.closePath(); }, '#dffcf4', 4); c.fillStyle = '#7dff5a'; c.beginPath(); c.moveTo(-14, 6); c.lineTo(14, 6); c.lineTo(20, 19); c.lineTo(-20, 19); c.fill(); }
     else if (q.k === 'pool') { c.globalAlpha = Math.min(1, q.life / 20); path(c, () => ell(c, 0, 26, 100 * Math.min(1, q.age / 8), 15), '#5fe83c', 4); c.fillStyle = '#d8ff9a'; for (let i = 0; i < 7; i++) { const u = (q.age * .025 + i * .37) % 1; c.beginPath(); c.arc((i - 3) * 26, 22 - u * 70, 9 * (1 - u), 0, TAU); c.fill(); } }
@@ -230,7 +304,8 @@
   const say = (t, l, col, sz) => { texts = [{ t, l, m: l, col: col || '#ffe04a', sz: sz || 110 }]; };
   function event(e, s) {
     const [t, i, x, y] = e, fy = FLOOR - y;
-    if (t === 'unique') call[i] = { t: 75, n: CH[s.p[i].c].un.name };
+    if (t === 'win') texts = [];
+    else if (t === 'unique') call[i] = { t: 75, n: CH[s.p[i].c].un.name };
     else if (t === 'chain') call[i] = { t: 60, n: CH[s.p[i].c].mv[x].name };
     else if (t === 'quake') { burst(x, FLOOR - 8, 22, ['#8b7a78', '#ff9a3c', '#d8c3b4'], 12); shake = 15; }
     else if (t === 'vanish' || t === 'appear') burst(x, FLOOR - 130, 22, ['#8d7bff', '#4a2f94', '#1b1826'], 9);
@@ -238,6 +313,9 @@
     else if (t === 'splash') { burst(x, FLOOR - 15, 22, ['#7dff5a', '#d8ff9a', '#4fe0d0'], 10); shake = 6; }
     else if (t === 'bounce') burst(x, FLOOR - 10, 10, ['#ffd84a', '#ff7b2e'], 7);
     else if (t === 'claw') parts.push({ claw: 1, x: x + y * 90, y: FLOOR - 140, d: e[4] % 2 ? -y : y, l: 16 });
+    else if (t === 'giftpop') burst(x, fy, 26, ['#e2475f', '#ffd84a', '#3f9c5a', '#fff'], 11);
+    else if (t === 'boxland') { burst(x, FLOOR - 8, 24, ['#d3222e', '#ffd84a', '#fff'], 12); shake = 16; }
+    else if (t === 'blanket') burst(x, fy, 20, ['#d8c4a0', '#f1e6cc', '#fff'], 8);
     else if (t === 'bind') burst(x, fy, 24, ['#b8242f', '#ffd05c', '#fff'], 9);
     else if (t === 'shield') burst(x, fy, 12, ['#ff4a4f', '#ffe2c8'], 7);
     else if (t === 'counter') { burst(x, fy, 30, ['#ff4a4f', '#ffe2c8', '#fff'], 14); shake = 14; }
@@ -265,6 +343,7 @@
     }
     path(c, () => c.roundRect(588, 18, 104, 66, 12), '#2a1030', 6); txt(c, s.tr ? '∞' : String(Math.ceil(s.time / 60)), 640, 68, 46, s.time < 600 && !s.tr ? '#ff5a4a' : '#fff');
     if (s.ph === 'intro') txt(c, s.tr ? 'LUYỆN TẬP' : s.wins[0] === 1 && s.wins[1] === 1 ? 'HIỆP CUỐI' : 'HIỆP ' + s.round, W / 2, 330, 96, '#fff');
+    for (const p of s.p) if (p.st === 'win') { const id = CH[p.c].id, k = Math.min(1, p.sf / 10); c.globalAlpha = k; txt(c, WIN[id].say, W / 2, 610 + (1 - k) * 30, 44, LOOK[id].col); c.globalAlpha = 1; }
     if (o.ping) txt(c, Math.round(o.ping) + ' ms', 640, 108, 17, o.ping < 90 ? '#8dff9a' : o.ping < 180 ? '#ffe04a' : '#ff7a5a');
     texts = texts.filter(t => t.l-- > 0); for (const t of texts) { const k = Math.min(1, (t.m - t.l) / 7); txt(c, t.t, W / 2, 380, t.sz * (2.2 - 1.2 * k), t.col); }
   }
@@ -276,19 +355,20 @@
     if (s.flash >= 0) { c.fillStyle = 'rgba(12,4,30,.72)'; c.fillRect(-60, -40, WORLD + 120, H + 80); }
     for (const p of solo ? [p0] : s.p) { c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(p.x, FLOOR + 6, 58 * (1 - Math.min(.5, p.y / 500)), 11, 0, 0, TAU); c.fill(); }
     const ord = solo ? [0] : p0.st === 'atk' ? [1, 0] : [0, 1];
+    for (const i of ord) if (s.p[i].st === 'win') { const p = s.p[i], w = WIN[CH[p.c].id]; for (let j = 0; j < 9; j++) { const [x, y, , k] = winAt(w.go, j, 9, p.sf); if (k <= 0) continue; c.save(); c.translate(p.x + x * 100, FLOOR - y * 100); c.scale(k * .8, k * .8); shot(c, { k: w.k, x: 0, y: FLOOR, d: j % 2 ? 1 : -1, vx: 0, vy: 0, w: w.k === 'chat' ? 74 : 60, h: w.k === 'chat' ? 60 : 50, age: p.sf + j * 9, life: 99, wait: 0 }); c.restore(); } if (p.sf % 9 === 1) burst(p.x + (Math.random() - .5) * 420, FLOOR - 230 - Math.random() * 130, 9, w.cs, 6); }
     for (const i of ord) {
       const p = s.p[i], v = view[i], [q, k] = poseOf(p); if (!v.a) v.a = q.slice(); const kk = s.stop && s.flash < 0 ? 0 : k; for (let n = 0; n < 10; n++) v.a[n] += (q[n] - v.a[n]) * kk;
       const m = p.st === 'atk' ? CH[p.c].mv[p.mv] : null, on = m && p.sf >= m.s && p.sf < m.s + m.a, L = LOOK[CH[p.c].id];
       if (m && m.fx === 'dark' && on) { c.save(); c.globalAlpha = .85; for (let n = 0; n < 9; n++) { const u = (tick * 7 + n * 47) % 400; c.fillStyle = n % 2 ? '#120a26' : '#3a2470'; c.beginPath(); c.arc(p.x + p.dir * u, FLOOR - 110 + Math.sin(n * 2 + tick * .2) * 75, 58, 0, TAU); c.fill(); } c.restore(); }
       if (m && m.ghost || m && p.mv === 'super' && m.vx) { v.trail.push([p.x, p.y, v.a.slice(), p.dir]); } else v.trail.shift(); if (v.trail.length > 8) v.trail.shift();
-      v.trail.forEach((t, n) => { if (n % 3 === 0) figure(c, p.c, t[2], t[0], t[1], t[3], { alpha: .22 }); });
+      v.trail.forEach((t, n) => { if (n % 3 === 0) figure(c, p.c, t[2], t[0], t[1], t[3], { alpha: .22, sk: skin[i] }); });
       if (s.flash === i) { c.save(); c.translate(p.x, FLOOR - 140); c.globalAlpha = .75; for (let n = 0; n < 16; n++) { c.rotate(TAU / 16); c.fillStyle = n % 2 ? L.col : '#fff'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-22, -300); c.lineTo(22, -300); c.fill(); } c.restore(); }
       if (m && m.fx === 'wind' && on) for (let n = 0; n < 6; n++) { c.strokeStyle = n % 2 ? '#fff' : '#dcb283'; c.lineWidth = 7; c.beginPath(); c.ellipse(p.x, FLOOR - 30 - n * 42, 105 + (n % 3) * 14, 20, 0, tick * .5 + n, tick * .5 + n + 3.6); c.stroke(); }
       if (m && m.van && p.sf >= m.van[0] && p.sf < m.van[1] && m.tele) continue;
       if (m && m.ctr && on) { c.save(); c.shadowColor = '#ff3355'; c.shadowBlur = 30; c.globalAlpha = .75; c.fillStyle = '#ff4a4f'; c.beginPath(); c.arc(p.x, FLOOR - 145, 125 * Math.min(1, (p.sf - m.s + 2) / 6), 0, TAU); c.fill(); c.strokeStyle = '#ffe2c8'; c.lineWidth = 6; c.stroke(); c.restore(); }
       const mood = ['hit', 'knock', 'down'].includes(p.st) ? 'hurt' : p.st === 'atk' || p.st === 'win' ? 'yell' : 'ok';
       const jx = s.stop && s.flash < 0 && p.st === 'hit' ? (tick % 2 ? 5 : -5) : 0;
-      figure(c, p.c, v.a, p.x + jx, p.y, p.dir, { mood, alpha: m && m.ghost && on ? .5 : p.inv && tick % 6 < 3 ? .6 : 0, sx: m && m.pose === 'spin' && on ? Math.cos(p.sf * .55) * .9 + .1 : 1, ribCol: m && m.len ? '#d8303c' : 0, ribbon: m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6 ? Math.min(1, (p.sf - m.s + 4) / 5) * (m.len ? Math.min(m.len / 2.5, s.p[1 - i].st === 'hit' ? Math.abs(s.p[1 - i].x - p.x) / 300 : 9) : 1) : 0 });
+      figure(c, p.c, v.a, p.x + jx, p.y + (p.st === 'win' ? winHop(p) * 100 : 0), p.dir, { mood, sk: skin[i], alpha: m && m.ghost && on ? .5 : p.inv && tick % 6 < 3 ? .6 : 0, sx: m && m.pose === 'spin' && on ? Math.cos(p.sf * .55) * .9 + .1 : p.st === 'win' && WIN[CH[p.c].id].spin ? Math.cos(p.sf * WIN[CH[p.c].id].spin) * .9 + .1 : 1, ribCol: m && m.len ? '#d8303c' : 0, ribbon: m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6 ? Math.min(1, (p.sf - m.s + 4) / 5) * (m.len ? Math.min(m.len / 2.5, s.p[1 - i].st === 'hit' ? Math.abs(s.p[1 - i].x - p.x) / 300 : 9) : 1) : 0 });
       if (m && m.pose === 'swing' && on) { c.strokeStyle = 'rgba(255,240,190,.8)'; c.lineWidth = 26; c.beginPath(); const a0 = p.dir > 0 ? -1.5 : Math.PI + 1.5; c.arc(p.x, FLOOR - 140, 150, a0, a0 + p.dir * 1.9, p.dir < 0); c.stroke(); }
       if (m && on && (m.pose === 'moonkick' || m.pose === 'slash' || m.fx === 'riposte' || m.str && !m.fx)) { const up = m.pose === 'moonkick', y = FLOOR - p.y - (up ? 170 : 130), R = up ? 125 : 130; c.save(); c.translate(p.x, y); c.scale(p.dir, 1); if (up) c.rotate(-.5); c.globalAlpha = .9; c.fillStyle = up ? '#ffb3cf' : m.str ? L.col : m.pose === 'slash' ? '#a08bff' : '#ff5a5f'; c.beginPath(); c.arc(0, 0, R, -1.4, 1.4); c.arc(-45, 0, R * 1.02, 1.25, -1.25, true); c.fill(); c.restore(); }
       if (o.tags && o.me === i && s.ph === 'intro') txt(c, '▼ BẠN', p.x, FLOOR - 320, 26, '#8dff9a');
@@ -304,5 +384,5 @@
   }
   function reset() { view.forEach(v => { v.a = null; v.trail = []; }); parts = []; texts = []; shake = 0; camX = 210; combo.forEach(k => k.t = 0); call.forEach(k => k.t = 0); dispHp = [1, 1]; }
   const overlay = (c, s, o, tag) => { tick++; banner(c, s); hud(c, s, o); if (tag) txt(c, '▼ BẠN', tag[0], tag[1], 26, '#8dff9a'); };
-  G.Render = { draw, event, reset, portrait, LOOK, poseOf, overlay, clearFx: () => { parts = []; shake = 0; } };
+  G.Render = { draw, event, reset, portrait, LOOK, lookOf, skin, skins, dress, WIN, winAt, winHop, poseOf, overlay, clearFx: () => { parts = []; shake = 0; } };
 })(window);

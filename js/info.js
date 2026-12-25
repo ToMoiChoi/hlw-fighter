@@ -33,6 +33,14 @@
     pe: {
       how: 'Giữ đối thủ ở tầm ruy băng. Muốn áp sát thì kéo họ lại rồi đánh Đấm → Đá → Chiêu.', gap: { sp: 260, un: 380, su: 350 },
       sp: 'Quất dải lụa thật xa về phía trước.', un: 'Phóng ruy băng trói và kéo đối thủ lại sát mình để đánh tiếp.', su: 'Thả lốc xoáy ruy băng chạy tới, đánh 6 lần.'
+    },
+    urin: {
+      how: 'Đặt hộp quà lò xo giữ đất, rồi ném quà ép đối thủ bước vào bẫy. Bẫy bật lên thì chạy tới đánh tiếp trên không.', gap: { sp: 380, un: 120, su: 380 },
+      sp: 'Ném hộp quà bay cong, chạm đất thì nảy lên một lần.', un: 'Đặt hộp quà lò xo trước mặt trong khoảng 3 giây. Ai chạm vào sẽ bị hất tung.', su: 'Hộp quà khổng lồ rơi xuống đầu đối thủ, đánh 5 lần.'
+    },
+    den: {
+      how: 'Ném gối giữ khoảng cách. Đối thủ cứ đứng đỡ thì bước tới trùm chăn, vì chăn không đỡ được.', gap: { sp: 330, un: 130, su: 380 },
+      sp: 'Ném gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.', un: 'Bước tới trùm chăn quật ngã. Không đỡ được, nhưng ra chậm và nhảy lên là né được.', su: 'Ném liền 7 chiếc gối ở nhiều độ cao, chiếc cuối đánh ngã.'
     }
   };
   const STAT = [['Máu', c => c.hp], ['Sức đánh', c => c.pow], ['Tốc độ', c => c.walk], ['Sức nhảy', c => c.jump], ['Tầm tay', c => c.reach]];
@@ -57,7 +65,7 @@
   };
   const move = (i, k) => /^c\d$/.test(k) ? Object.assign({ tag: 'Combo', text: comboText(i)(+k[1]), gap: 105 }, combos(i)[+k[1]]) : Object.assign({}, MOVES[k], CH[i][k] && MOVES[k].tag ? { name: CH[i][k].name, text: TEXT[CH[i].id][k], gap: TEXT[CH[i].id].gap[k] } : null);
   function arena(i, gap) {
-    const s = G.Sim.create(i, (i + 3) % 8, { training: 1 }); while (s.ph !== 'fight') G.Sim.step(s, 0, 0);
+    const s = G.Sim.create(i, (i + 3) % CH.length, { training: 1 }); while (s.ph !== 'fight') G.Sim.step(s, 0, 0);
     if (!gap) { s.p[0].x = 850; s.p[1].x = 1400; return s; }
     s.p[0].x = 850 - gap / 2; s.p[1].x = 850 + gap / 2; return s;
   }
@@ -88,7 +96,7 @@
     if (k === 'win') { s.p[0].st = 'win'; s.p[0].sf = 0; }
     return {
       s, solo: k === 'win', keys() {
-        f++; if (k === 'win') return f > 110 ? null : [0, 0];
+        f++; if (k === 'win') return f > 200 ? null : [0, 0];
         const calm = p => p.st === 'idle' || p.st === 'crouch'; rest = f > at + 6 && calm(s.p[0]) && calm(s.p[1]) && !s.pr.length ? rest + 1 : 0;
         if (rest > 25 || f > 330) return null;
         return [f >= at && f < at + 3 ? key : jump && f >= T0 && f < T0 + 2 ? IN.U : down && f > T0 - 6 && f < T0 ? IN.D : 0, CH[i].un.ctr && k === 'un' && f > T0 + 6 && f < T0 + 10 ? IN.K : 0];

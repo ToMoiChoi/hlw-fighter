@@ -1,0 +1,91 @@
+# 🎃 HLW Fighter
+
+Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt hay build. Gửi link là đánh nhau được liền.
+
+**▶ Chơi ngay:** https://tomoichoi.github.io/hlw-fighter/ (GitHub Pages, tự cập nhật từ nhánh `main`)
+
+## Chế độ chơi
+- 🌐 **Chơi online với bạn**: tạo phòng, chép link mời, hai bên bấm sẵn sàng. Mạng dùng PeerJS với rollback netcode.
+- 🤖 **Đấu máy**: ba mức Dễ, Vừa, Khó.
+- 👥 **2 người chung máy**
+- 🥊 **Luyện tập**
+- 📖 **Thông tin võ sĩ**: hồ sơ 3D, diễn thử chiêu và combo.
+- 2 sân: Căn bếp và Sân thượng.
+- Chơi được trên điện thoại (xoay ngang, có nút cảm ứng).
+
+## Võ sĩ
+| Võ sĩ | Phong cách |
+|---|---|
+| Đá Xay | Đô vật, chậm mà trâu |
+| Vịt | Bí ẩn, lướt xuyên người |
+| Nhật Minh | Tốc độ, nhảy cao |
+| Nam Tuấn | Đánh xa, khoa học |
+| Moon | Cân bằng, dễ chơi |
+| Tiến Đào | Tầm xa, đánh bật đạn |
+| Linh Đậu | Áp sát, combo dồn dập |
+| Pe | Kiểm soát khoảng cách |
+| Urin | Ném quà, gài bẫy |
+| Dền | Ngái ngủ, phá thế thủ |
+
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn và màn ăn mừng riêng khi thắng.
+
+## Phím điều khiển
+| Việc | Người chơi 1 | Người chơi 2 |
+|---|---|---|
+| Di chuyển / nhảy / ngồi | `A` `D` / `W` / `S` | `←` `→` / `↑` / `↓` |
+| Đấm | `F` | `J` |
+| Đá | `G` | `K` |
+| Chiêu | `H` | `L` |
+| Siêu | `R` | `I` |
+
+`Esc` để tạm dừng. Ngồi + Chiêu cho chiêu độc nhất. Đòn nối bằng cách bấm Đấm/Đá khi đòn trước vừa trúng.
+
+## Chạy trên máy
+```
+python -m http.server 8417 --bind 127.0.0.1
+```
+Rồi mở http://127.0.0.1:8417/
+
+Kiểm tra luật đánh (không có `RƠI`, timing đủ, net `khớp`, tỉ lệ thắng 40–60%):
+```
+node .claude/skills/hlw-combo/scripts/check.js
+```
+
+## Cấu trúc
+| File | Việc |
+|---|---|
+| `index.html`, `style.css` | Trang chính và giao diện |
+| `js/sim.js` | Luật đánh, chỉ số võ sĩ, đòn, combo. Phải tất định vì online chạy rollback |
+| `js/ai.js` | Máy chơi |
+| `js/net.js` | Online: rollback và phòng PeerJS |
+| `js/render.js` | Dáng đánh, HUD, bộ vẽ 2D dự phòng |
+| `js/render3d.js` | Bộ vẽ 3D (Three.js) |
+| `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
+| `js/audio.js` | Âm thanh |
+| `js/main.js` | Menu, phím, vòng lặp |
+| `js/vendor/` | Three.js, PeerJS |
+| `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |
+
+## Lưu ý khi sửa
+- Đổi luật trong `sim.js` → tăng `PRE` trong `js/net.js` (bản cũ và mới không vào chung phòng).
+- Đổi js/css → tăng `?v=` trong `index.html`.
+- `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
+
+## Hiện trạng
+Phòng online `v6`, file `?v=7`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+
+| Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
+|---|---|---|---|---|---|---|---|---|---|
+| 54 | 54 | 50 | 43 | 47 | 46 | 48 | 53 | 53 | 51 |
+
+## Còn phải làm
+- [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
+- [ ] Thử online giữa hai máy thật
+- [ ] Nhật Minh khắc Moon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
+
+## Nhật ký
+- 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.
+- 2026-12-24: Buff Nhật Minh 1040 → 1090 máu, tỉ lệ thắng khoảng 43% → 49%.
+- 2026-12-24: Combo dài (PR #2): 24 combo 6–8 nút, hàng đợi phím, Vịt 960 → 910 máu.
+- 2026-12-24: Combo riêng (PR #1): 24 combo ngắn, nối đòn mượt hơn, Linh Đậu 1050 → 1130 máu. Kèm chiêu độc nhất và hồ sơ võ sĩ 3D.
