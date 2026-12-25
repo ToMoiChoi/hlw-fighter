@@ -76,7 +76,7 @@
           b,
           new T.PlaneGeometry(0.42, 0.26),
           new T.MeshBasicMaterial({ map: t, transparent: true }),
-          [0.24, 0.5, 0],
+          [0.24, L.nk === 'hood' ? 0.43 : 0.5, 0], // áo hoodie: hạ chữ xuống giữa dây mũ và túi
           [0, PI / 2, 0],
           null,
           false

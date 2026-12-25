@@ -76,8 +76,8 @@
         nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb']
       }),
       noel('#1f8f7d'),
-      wearing('Áo Bách Khoa', '#c8202f', '#2f4470', {
-        sl: '#ffffff', fore: '#e9b78f', nk: 'collar', nkc: '#ffffff', chu: ['BÁCH', 'KHOA', '#ffe04a']
+      wearing('Hoodie Bách Khoa', '#c8202f', '#2f4470', {
+        nk: 'hood', nkc: '#9c1522', chu: ['BÁCH', 'KHOA', '#ffe04a']
       })
     ],
 

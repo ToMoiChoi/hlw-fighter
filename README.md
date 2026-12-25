@@ -27,7 +27,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4) và màn ăn mừng riêng khi thắng.
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4, thêm Hoodie Bách Khoa) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -88,6 +88,7 @@ Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
 - 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.
 - 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
 - 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
