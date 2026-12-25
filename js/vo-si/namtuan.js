@@ -1,0 +1,90 @@
+// Nam Tuấn: Đánh xa – khoa học. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
+(function (G) {
+  const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
+  them({
+    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    chiSo: {
+      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1000, walk: 4.1, jump: 16.5, pow: 1.02,
+      reach: 1.03,
+      sp: {
+        name: 'Tia sáng', s: 12, a: 1, r: 19, pose: 'point', lv: 3,
+        spawn: [
+          { at: 13, k: 'beam', x: 90, y: 160, vx: 15, w: 96, h: 24, dmg: 82, stun: 20, bl: 14, push: 8 }
+        ]
+      },
+      un: {
+        name: 'Bình Phản Ứng', s: 14, a: 1, r: 20, cd: 150, pose: 'toss', lv: 3, rng: [260, 600],
+        spawn: [
+          {
+            at: 14, k: 'flask', x: 60, y: 190, vx: 8, vy: 10, g: 0.6, w: 44, h: 50, dmg: 48, stun: 20, bl: 13,
+            push: 6
+          }
+        ]
+      },
+      su: {
+        name: 'THÍ NGHIỆM NỔ', s: 10, a: 46, r: 22, pose: 'cast', lv: 4,
+        spawn: [0, 1, 2, 3].map(i => ({
+          at: 12 + i * 11,
+          k: 'boom',
+          x: 130 + i * 150,
+          y: 100, vx: 0, w: 180, h: 200, dmg: 58, stun: 30, bl: 16, push: 9, n: 2, gap: 6, life: 16,
+          kd: i === 3 ? 1 : 0,
+          big: 1
+        }))
+      }
+    },
+
+    // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    donNoi: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('hook', 6, 3, 12, [10, 100, 115, 80], 38, 19, 4, { nx: { P: 'a3' } }),
+      a3: st('cast', 8, 4, 21, [10, 70, 140, 110], 64, 22, 20, END),
+      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP({ P: 'j1' })),
+      j1: air('hook', 6, { K: 'j2' }),
+      j2: air('knee', 7, { P: 'j3' }),
+      j3: air('cross', 6, { P: 'je' }),
+      je: fin('cast')
+    },
+
+    // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
+    combo: [
+      ['Phản Ứng Đẩy', 'PPP', 'a3'],
+      ['Thăng Hoa', 'PKKS', 'b2'],
+      ['Phản Ứng Dây Chuyền', 'PPX'],
+      ['Bảy Bước Thí Nghiệm', 'PKKPKPP', 'je'],
+      ['Kết Tủa Ánh Sáng', 'PKKPKPS'],
+      ['Nổ Dây Chuyền', 'PKKPKPX']
+    ],
+
+    // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
+    moTa: {
+      how: 'Mạnh ở tầm xa. Dùng vũng hoá chất chặn đường rồi bắn tia sáng từ sau vũng.',
+      gap: { sp: 380, un: 600, su: 350 }, sp: 'Bắn tia sáng bay nhanh nhất trong các loại đạn thường.',
+      un: 'Ném bình theo đường cong. Rơi xuống đất thì thành vũng hoá chất trong 2 giây.',
+      su: 'Bốn vụ nổ nối nhau từ gần ra xa.'
+    },
+
+    // Màu và kiểu trang phục gốc
+    hinh: {
+      col: '#4fe0d0', skin: '#e9b78f', hair: '#2c3a5c', top: '#f3f5fa', sl: '#f3f5fa', fore: '#f3f5fa',
+      leg: '#39425a', shoe: '#1f2230', coat: 1, kinh: ['nua', '#4a6a94']
+    },
+
+    // Trang phục chọn thêm
+    trangPhuc: [
+      wearing('Áo len sinh viên', '#c9ccd2', '#7a2733', {
+        nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb']
+      }),
+      noel('#1f8f7d'),
+      wearing('Áo Bách Khoa', '#c8202f', '#2f4470', {
+        sl: '#ffffff', fore: '#e9b78f', nk: 'collar', nkc: '#ffffff', chu: ['BÁCH', 'KHOA', '#ffe04a']
+      })
+    ],
+
+    // Ăn mừng khi thắng
+    anMung: {
+      say: 'Đúng như tính toán!', k: 'flask', go: 'fount', p: ['point', 'toss', 32], hop: 0,
+      cs: ['#7dff5a', '#4fe0d0', '#ffffff']
+    }
+  });
+})(typeof window === 'undefined' ? globalThis : window);

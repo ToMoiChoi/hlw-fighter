@@ -1,104 +1,257 @@
 // Online: phiên rollback (chỉ gửi phím) + phòng PeerJS (WebRTC, có nối lại).
 (function (G) {
-  const { Sim } = G, DELAY = 2, MAXPRED = 9;
+  const { Sim } = G,
+    DELAY = 2,
+    MAXPRED = 9;
+  // Một trận online. Mỗi máy đoán trước phím của đối thủ để chơi mượt; đoán sai thì quay lui (rollback) và tính lại.
+  // f = khung hình hiện tại, loc / rem = phím của mình / đối thủ, save = các trạng thái đã lưu, back = khung hình cần quay lui
   class Session {
     constructor(state, me, id, send) {
-      this.s = state; this.me = me; this.id = id; this.send = send; this.f = 0;
-      this.loc = Array(DELAY).fill(0); this.rem = Array(DELAY).fill(0); this.used = []; this.save = [];
-      this.ack = DELAY - 1; this.rf = 0; this.rAdv = 0; this.back = -1; this.seen = new Set(); this.events = [];
-      this.stall = 0; this.rollbacks = 0; this.maxBack = 0; this.desync = false; this.hashes = {}; this.rh = {}; this.skip = 0; this.rtt = 0;
+      this.s = state;
+      this.me = me;
+      this.id = id;
+      this.send = send;
+      this.f = 0;
+      this.loc = Array(DELAY).fill(0);
+      this.rem = Array(DELAY).fill(0);
+      this.used = [];
+      this.save = [];
+      this.ack = DELAY - 1;
+      this.rf = 0;
+      this.rAdv = 0;
+      this.back = -1;
+      this.seen = new Set();
+      this.events = [];
+      this.stall = 0;
+      this.rollbacks = 0;
+      this.maxBack = 0;
+      this.desync = false;
+      this.hashes = {};
+      this.rh = {};
+      this.skip = 0;
+      this.rtt = 0;
     }
     recv(m) {
       if (m.m !== this.id) return;
       for (let k = 0; k < m.d.length; k++) {
-        const f = m.s + k; if (f !== this.rem.length) continue;
+        const f = m.s + k;
+        if (f !== this.rem.length) continue;
         this.rem.push(m.d[k]);
         if (f < this.f && this.used[f] !== m.d[k] && (this.back < 0 || f < this.back)) this.back = f;
       }
       if (m.a > this.ack) this.ack = m.a;
-      if (m.f > this.rf) { this.rf = m.f; this.rAdv = m.v; }
+      if (m.f > this.rf) {
+        this.rf = m.f;
+        this.rAdv = m.v;
+      }
       if (m.h) this.rh[m.h[0]] = m.h[1];
     }
     sim() {
-      const f = this.f, r = f < this.rem.length ? this.rem[f] : this.rem[this.rem.length - 1] & 15;
-      this.used[f] = r; this.save[f % 16] = Sim.clone(this.s);
+      const f = this.f,
+        r = f < this.rem.length ? this.rem[f] : this.rem[this.rem.length - 1] & 15;
+      this.used[f] = r;
+      this.save[f % 16] = Sim.clone(this.s);
       Sim.step(this.s, this.me ? r : this.loc[f], this.me ? this.loc[f] : r);
-      for (const e of this.s.ev) { const k = f + e[0] + e[1]; if (!this.seen.has(k)) { this.seen.add(k); this.events.push(e); } }
+      for (const e of this.s.ev) {
+        const k = f + e[0] + e[1];
+        if (!this.seen.has(k)) {
+          this.seen.add(k);
+          this.events.push(e);
+        }
+      }
       this.f++;
     }
-    get waiting() { return this.stall; }
+    get waiting() {
+      return this.stall;
+    }
     tick(input) {
       if (this.back >= 0) {
-        const to = this.f, n = to - this.back; this.rollbacks++; if (n > this.maxBack) this.maxBack = n;
-        this.f = this.back; this.s = Sim.clone(this.save[this.f % 16]); this.back = -1;
+        const to = this.f,
+          n = to - this.back;
+        this.rollbacks++;
+        if (n > this.maxBack) this.maxBack = n;
+        this.f = this.back;
+        this.s = Sim.clone(this.save[this.f % 16]);
+        this.back = -1;
         while (this.f < to) this.sim();
       }
       // trạng thái đã xác nhận từ cả hai phía => so mã kiểm
       const c = Math.floor(Math.min(this.f - 1, this.rem.length - 1) / 60) * 60;
       if (c > 0 && !(c in this.hashes) && this.f - c < 16) this.hashes[c] = Sim.hash(this.save[c % 16]);
-      for (const k in this.rh) if (k in this.hashes) { if (this.rh[k] !== this.hashes[k]) this.desync = true; delete this.rh[k]; }
-      const adv = this.f - (this.rf + this.rtt / 2 / 16.67), lead = (adv - this.rAdv) / 2;
+      for (const k in this.rh)
+        if (k in this.hashes) {
+          if (this.rh[k] !== this.hashes[k]) this.desync = true;
+          delete this.rh[k];
+        }
+      const adv = this.f - (this.rf + this.rtt / 2 / 16.67),
+        lead = (adv - this.rAdv) / 2;
       let ok = true;
-      if (this.f - this.rem.length >= MAXPRED) { ok = false; this.stall++; }
-      else { this.stall = 0; if (lead > 0.8 && ++this.skip >= 8) { this.skip = 0; ok = false; } }
-      if (ok) { this.loc.push(input); this.sim(); }
-      const st = this.ack + 1, hs = Object.keys(this.hashes), hk = hs[hs.length - 1];
-      this.send({ t: 'i', m: this.id, s: st, d: this.loc.slice(st, st + 120), a: this.rem.length - 1, f: this.f, v: +adv.toFixed(1), h: hk ? [+hk, this.hashes[hk]] : undefined });
+      if (this.f - this.rem.length >= MAXPRED) {
+        ok = false;
+        this.stall++;
+      } else {
+        this.stall = 0;
+        if (lead > 0.8 && ++this.skip >= 8) {
+          this.skip = 0;
+          ok = false;
+        }
+      }
+      if (ok) {
+        this.loc.push(input);
+        this.sim();
+      }
+      const st = this.ack + 1,
+        hs = Object.keys(this.hashes),
+        hk = hs[hs.length - 1];
+      this.send({
+        t: 'i',
+        m: this.id,
+        s: st,
+        d: this.loc.slice(st, st + 120),
+        a: this.rem.length - 1,
+        f: this.f,
+        v: +adv.toFixed(1),
+        h: hk ? [+hk, this.hashes[hk]] : undefined
+      });
       return ok;
     }
-    confirmed(ph) { return this.s.ph === ph && this.s.t > 20 && this.rem.length >= this.f - 15; }
+    confirmed(ph) {
+      return this.s.ph === ph && this.s.t > 20 && this.rem.length >= this.f - 15;
+    }
   }
 
-  const PRE = 'hlw-fighter-v6-', AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const PRE = 'hlw-fighter-v6-',
+    AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  // Phòng chờ và đường truyền PeerJS: tạo phòng, vào phòng, đo độ trễ, tự nối lại
   class Room {
     constructor(code, cb) {
-      this.host = !code; this.cb = cb; this.rtt = 0; this.last = 0; this.conn = null; this.ever = false; this.dead = false;
+      this.host = !code;
+      this.cb = cb;
+      this.rtt = 0;
+      this.last = 0;
+      this.conn = null;
+      this.ever = false;
+      this.dead = false;
       const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => AB[v % AB.length]).join('');
-      this.code = code || rnd(6); this.key = rnd(10); this.open();
+      this.code = code || rnd(6);
+      this.key = rnd(10);
+      this.open();
       this.iv = setInterval(() => this.beat(), 500);
     }
     open() {
-      const opt = { debug: 0 }, p = this.peer = this.host ? new G.Peer(PRE + this.code, opt) : new G.Peer(opt);
-      p.on('open', () => { if (this.host) this.cb.ready && this.cb.ready(this.code); else this.join(); });
+      const opt = { debug: 0 },
+        p = (this.peer = this.host ? new G.Peer(PRE + this.code, opt) : new G.Peer(opt));
+      p.on('open', () => {
+        if (this.host) this.cb.ready && this.cb.ready(this.code);
+        else this.join();
+      });
       p.on('connection', c => {
         const k = c.metadata && c.metadata.key;
-        if (this.guest && this.guest !== k) { c.on('open', () => { c.send('{"t":"full"}'); setTimeout(() => c.close(), 500); }); return; }
-        this.guest = k; this.use(c);
+        if (this.guest && this.guest !== k) {
+          c.on('open', () => {
+            c.send('{"t":"full"}');
+            setTimeout(() => c.close(), 500);
+          });
+          return;
+        }
+        this.guest = k;
+        this.use(c);
       });
-      p.on('disconnected', () => { if (!this.dead) setTimeout(() => { if (!this.dead && !p.destroyed && p.disconnected) p.reconnect(); }, 1000); });
+      p.on('disconnected', () => {
+        if (!this.dead)
+          setTimeout(() => {
+            if (!this.dead && !p.destroyed && p.disconnected) p.reconnect();
+          }, 1000);
+      });
       p.on('error', e => {
         if (this.dead) return;
-        if (e.type === 'peer-unavailable') { if (!this.ever) this.fail('Không tìm thấy phòng. Chủ phòng cần mở sẵn trang và giữ phòng.'); }
-        else if (e.type === 'browser-incompatible') this.fail('Trình duyệt này không hỗ trợ chơi online. Hãy mở link bằng Chrome hoặc Safari.');
-        else if (!this.ever && ['network', 'server-error', 'socket-error', 'unavailable-id'].includes(e.type)) this.fail('Không kết nối được máy chủ ghép phòng. Kiểm tra mạng rồi thử lại.');
+        if (e.type === 'peer-unavailable') {
+          if (!this.ever) this.fail('Không tìm thấy phòng. Chủ phòng cần mở sẵn trang và giữ phòng.');
+        } else if (e.type === 'browser-incompatible')
+          this.fail('Trình duyệt này không hỗ trợ chơi online. Hãy mở link bằng Chrome hoặc Safari.');
+        else if (!this.ever && ['network', 'server-error', 'socket-error', 'unavailable-id'].includes(e.type))
+          this.fail('Không kết nối được máy chủ ghép phòng. Kiểm tra mạng rồi thử lại.');
       });
     }
-    join() { if (this.dead || this.peer.disconnected) return; this.tryAt = performance.now(); this.use(this.peer.connect(PRE + this.code, { serialization: 'raw', reliable: false, metadata: { key: this.key } })); }
+    join() {
+      if (this.dead || this.peer.disconnected) return;
+      this.tryAt = performance.now();
+      this.use(
+        this.peer.connect(PRE + this.code, {
+          serialization: 'raw', reliable: false,
+          metadata: { key: this.key }
+        })
+      );
+    }
     use(c) {
-      const old = this.pend; this.pend = c; if (old && old !== c && old !== this.conn) old.close();
-      c.on('open', () => { const o = this.conn; this.conn = c; if (o && o !== c) o.close(); this.last = performance.now(); if (!this.ever) { this.ever = true; this.cb.joined && this.cb.joined(); } });
+      const old = this.pend;
+      this.pend = c;
+      if (old && old !== c && old !== this.conn) old.close();
+      c.on('open', () => {
+        const o = this.conn;
+        this.conn = c;
+        if (o && o !== c) o.close();
+        this.last = performance.now();
+        if (!this.ever) {
+          this.ever = true;
+          this.cb.joined && this.cb.joined();
+        }
+      });
       c.on('data', d => {
-        let m; try { m = JSON.parse(d); } catch (e) { return; }
+        let m;
+        try {
+          m = JSON.parse(d);
+        } catch (e) {
+          return;
+        }
         this.last = performance.now();
         if (m.t === 'ping') this.send({ t: 'pong', n: m.n });
-        else if (m.t === 'pong') { const r = performance.now() - m.n; this.rtt = this.rtt ? this.rtt * 0.7 + r * 0.3 : r; }
-        else if (m.t === 'full') this.fail('Phòng đã đủ 2 người.');
+        else if (m.t === 'pong') {
+          const r = performance.now() - m.n;
+          this.rtt = this.rtt ? this.rtt * 0.7 + r * 0.3 : r;
+        } else if (m.t === 'full') this.fail('Phòng đã đủ 2 người.');
         else if (m.t === 'bye') this.fail('Đối thủ đã rời phòng.');
         else this.cb.msg(m);
       });
     }
     beat() {
-      if (this.dead) return; const now = performance.now();
+      if (this.dead) return;
+      const now = performance.now();
       this.send({ t: 'ping', n: now });
-      if (!this.ever) { if (!this.host && this.tryAt && now - this.tryAt > 20000) this.fail('Không nối trực tiếp được tới chủ phòng. Thử đổi mạng (wifi ↔ 4G) ở một trong hai máy.'); return; }
+      if (!this.ever) {
+        if (!this.host && this.tryAt && now - this.tryAt > 20000)
+          this.fail('Không nối trực tiếp được tới chủ phòng. Thử đổi mạng (wifi ↔ 4G) ở một trong hai máy.');
+        return;
+      }
       const gone = now - this.last;
       if (gone > 30000) this.fail('Mất kết nối với đối thủ.');
       else if (gone > 3000 && !this.host && now - this.tryAt > 5000) this.join();
     }
-    get lost() { return this.ever && performance.now() - this.last > 2000; }
-    send(m) { const c = this.conn; if (c && c.open) try { c.send(JSON.stringify(m)); } catch (e) { /* kênh vừa đóng, beat() sẽ nối lại */ } }
-    fail(t) { if (this.dead) return; this.close(true); this.cb.fail(t); }
-    close(silent) { if (this.dead) return; if (!silent) this.send({ t: 'bye' }); this.dead = true; clearInterval(this.iv); const p = this.peer; setTimeout(() => p.destroy(), 300); }
+    get lost() {
+      return this.ever && performance.now() - this.last > 2000;
+    }
+    send(m) {
+      const c = this.conn;
+      if (c && c.open)
+        try {
+          c.send(JSON.stringify(m));
+        } catch (e) {
+          /* kênh vừa đóng, beat() sẽ nối lại */
+        }
+    }
+    fail(t) {
+      if (this.dead) return;
+      this.close(true);
+      this.cb.fail(t);
+    }
+    close(silent) {
+      if (this.dead) return;
+      if (!silent) this.send({ t: 'bye' });
+      this.dead = true;
+      clearInterval(this.iv);
+      const p = this.peer;
+      setTimeout(() => p.destroy(), 300);
+    }
   }
   G.Net = { Session, Room };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -10,7 +10,9 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 ## Các file
 | File | Việc |
 |---|---|
-| `js/sim.js` | Luật đánh, chỉ số võ sĩ, đòn, combo. Phải tất định vì online chạy rollback |
+| `js/vo-si/<tên>.js` | Mọi dữ liệu của một võ sĩ: chỉ số, chiêu, đòn nối, combo, mô tả, trang phục, ăn mừng |
+| `js/vo-si/_chung.js` | Hàm dùng chung cho các file võ sĩ |
+| `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/render.js` | Dáng đánh, HUD, bộ vẽ 2D dự phòng |
@@ -19,12 +21,14 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 | `js/main.js` | Menu, phím, vòng lặp |
 
 ## Nhớ khi sửa
-- Đổi luật trong `sim.js` → tăng `PRE` trong `js/net.js`.
+- Đổi luật trong `sim.js`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/net.js`.
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
+- Thêm võ sĩ: chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/render.js` và `js/render3d.js`.
+
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=7`.
-- Trang phục (`SKINS`) và ăn mừng (`WIN`) khai báo ở `js/render.js`, chỉ là phần hình nên không cần tăng `PRE`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=10`.
+- Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Moon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
 
 ## Còn phải làm
@@ -34,6 +38,9 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
+- 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
+- 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
 - 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.
 - 2026-12-24: Buff Nhật Minh 1040 → 1090 máu, tỉ lệ thắng khoảng 43% → 49%.
 - 2026-12-24: Combo dài (PR #2): 24 combo 6–8 nút, hàng đợi phím, Vịt 960 → 910 máu.

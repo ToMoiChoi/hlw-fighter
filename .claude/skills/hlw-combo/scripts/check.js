@@ -43,5 +43,8 @@ if (!part) {
     console.log(JSON.stringify([w, g]));
   } else { console.error('Không có phần: ' + part); process.exitCode = 1; }
 }
-function load(...fs_) { for (const f of fs_) (0, eval)(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')); }
+function load(...fs_) { // file võ sĩ nạp trước, đúng thứ tự trong index.html
+  const vs = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/js\/(vo-si\/[\w-]+)\.js/g)].map(m => m[1]);
+  for (const f of [...vs, ...fs_]) (0, eval)(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8'));
+}
 function arena(a, b) { const s = Sim.create(a, b, { training: 1 }); while (s.ph !== 'fight') Sim.step(s, 0, 0); s.p[0].x = 797; s.p[1].x = 902; return s; }
