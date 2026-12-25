@@ -40,6 +40,8 @@ Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 co
 | Chiêu | `H` | `L` |
 | Siêu | `R` | `I` |
 
+Đổi phím ở **Cài đặt phím** trên trang chủ hoặc trong bảng tạm dừng, bộ phím được lưu trên máy.
+
 `Esc` để tạm dừng. Ngồi + Chiêu cho chiêu độc nhất. Đòn nối bằng cách bấm Đấm/Đá khi đòn trước vừa trúng.
 
 ## Chạy trên máy

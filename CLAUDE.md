@@ -19,7 +19,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng, các file vẽ người trùng tên với bản 3D. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
 | `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): người (`nguoi.js` ghép từ `dau.js`, `mat.js` mắt miệng, `toc.js` kiểu tóc, `mu.js` mũ/tai/sừng, `than.js` áo theo thông số, `ao-goc.js` áo gốc riêng, `do-cam.js` đồ cầm), sân, đạn, hiệu ứng; chất liệu và ánh sáng viền của người ở `chatNguoi` trong `nguoi.js`; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
-| `js/giao-dien/` | Phím bấm, menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ, phòng online |
+| `js/giao-dien/` | Phím bấm (`phim.js`: phím gốc `GOC`, bộ phím người chơi tự đổi, tên phím `tenPhim`; `cai-dat.js`: màn đổi phím), menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ, phòng online |
 | `js/main.js` | Vòng lặp 60Hz và khởi động. Vào trận thì gọi `Render.chuanBi` để dựng dần sân, võ sĩ sau màn loading (`taiMan` trong `index.html`) |
 
 ## Nhớ khi sửa
@@ -30,10 +30,11 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm sân: thêm tên vào `SAN` trong `js/giao-dien/chung.js`, hàm vẽ vào `js/ve-3d/san.js` (`DUNG`) và `js/ve-2d/san.js` (`stage`).
 - Thêm võ sĩ: thêm câu thoại vào `GIONG` trong `js/giao-dien/cot-truyen.js`, chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Hình khai báo hết trong `hinh` (chú giải ở `_chung.js`): dùng lại kiểu tóc `toc`, kiểu áo `ao` có sẵn thì không phải sửa file vẽ; muốn kiểu mới thì thêm một mục vào bảng trong `toc.js` hoặc `ao-goc.js` ở cả `ve-2d` và `ve-3d`. Đừng xét `id` võ sĩ trong file vẽ.
 - Hiệu ứng, đạn mới: `lamNong` trong `js/render3d.js` vẽ thử sẵn sau màn loading (lấy từ `MK` và `spawn`); hiệu ứng dựng ở chỗ khác thì thêm vào đó, kẻo lần hiện đầu tiên bị khựng.
+- Chữ có nhắc tới phím thì lấy tên từ `G.GD.tenPhim` (trong `info.js` viết `{P}`, `{K}`…), đừng ghi cứng vì người chơi đổi phím được.
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v9`, file `?v=21`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v9`, file `?v=22`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 47, Vịt 42, Nhật Minh 49, Nam Tuấn 49, Mon 47, Tiến Đào 56, Linh Đậu 52, Pe 55, Urin 52, Dền 49 (%).
@@ -45,6 +46,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
 
 ## Nhật ký
+- 2026-12-25: Thêm màn Cài đặt phím: đổi từng phím cho cả hai người chơi, trùng thì hai ô đổi chỗ, lưu trên máy, có nút về phím gốc. Mở từ trang chủ, Cách chơi hoặc bảng tạm dừng. Tên phím trong Cách chơi và Thông tin võ sĩ đổi theo. Luật đánh không đổi.
 - 2026-12-25: Sửa lỗi khi nhảy: nhảy vào người không còn bị giật ngang, nhảy qua đầu thì tự quay lại nên đòn trên không không đánh ngược, bấm nhảy sớm một chút (10 khung) vẫn được nhớ. Hiệu ứng nạp sẵn trong màn loading nên combo đầu trận hết khựng (khung chậm nhất khoảng 400 → 19 ms). Phòng online lên `v9`.
 - 2026-12-25: Cấu trúc lại phần vẽ nhân vật. Kiểu tóc, kiểu áo, nét mặt và các nét riêng của mỗi võ sĩ khai báo trong `hinh` ở `js/vo-si/<tên>.js`, không còn xét theo tên võ sĩ trong file vẽ. Tách đầu, tóc, mặt, mũ, áo gốc, đồ cầm thành file riêng, bản 2D và 3D trùng tên file. Hình và luật đánh không đổi.
 - 2026-12-25: Thêm màn loading có thanh tiến độ khi mở game và khi vào trận. Không dựng hết một lần nữa: ảnh võ sĩ vẽ lần lượt, sân và võ sĩ dựng khi cần, thư viện online chỉ tải khi chơi online. Luật đánh không đổi.

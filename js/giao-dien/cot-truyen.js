@@ -262,7 +262,7 @@
     if (tt.screen !== 'truyen' || !tiep || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape') {
       if (!e.repeat) bo();
-    } else if (['Space', 'Enter', 'KeyF', 'KeyJ'].includes(e.code)) {
+    } else if (['Space', 'Enter', G.GD.phimCua(0, 'P'), G.GD.phimCua(1, 'P')].includes(e.code)) {
       e.preventDefault(); // không để phím bấm luôn vào nút đang được chọn
       if (!e.repeat) tiep();
     }
