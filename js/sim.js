@@ -104,6 +104,7 @@
   //   gw, gl       khung còn lại để đỡ chuẩn, khung chờ trước lần đỡ chuẩn kế (chống bấm lùi liên tục)
   //   tv, tk       đang bị túm, các phím đã bấm để gỡ quật
   //   pi           phím đang giữ
+  //   nu           khung còn nhớ phím nhảy bấm sớm
   //   b, bt        phím vừa bấm chờ xử lý, thời gian còn nhớ
   //   b2, bm       hàng đợi phím bấm sớm, khoảng thời gian gộp hai phím bấm cùng lúc
   const player = (c, i) => ({
@@ -113,7 +114,7 @@
     dir: i ? -1 : 1,
     hp: CH[c].hp,
     meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0,
-    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0
+    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0, nu: 0
   });
   // Trạng thái cả trận
   //   f, t         tổng số khung hình, số khung hình trong giai đoạn hiện tại
@@ -172,6 +173,7 @@
       a(p.dir);
       a(p.gw);
       a(p.gl);
+      a(p.nu);
       a(p.tv);
       a(p.tk);
       a(p.st.length);
@@ -229,6 +231,7 @@
     return ((q & 15) << 4) | (q & 16 ? IN.D : 0);
   };
   const BUF = 12; // số khung hình nhớ phím bấm sớm
+  const NHO_NHAY = 10; // như trên, cho phím nhảy (bấm lúc sắp đáp đất hoặc sắp xong đòn)
   const CHUAN = 8, // bấm lùi trong ngần này khung trước lúc đòn chạm là đỡ chuẩn
     CHO_CHUAN = 24, // bấm lùi hụt thì phải chờ ngần này khung mới đỡ chuẩn lại được
     KHUNG = 24, // người đánh bị khựng khi gặp đỡ chuẩn
@@ -321,6 +324,7 @@
     if (p.inv > 0) p.inv--;
     if (p.gw > 0) p.gw--;
     if (p.gl > 0) p.gl--;
+    if (p.nu > 0) p.nu--;
     if (p.tv) return goQuat(s, i);
     if (p.bt > 0 && --p.bt === 0) p.b = p.b2 = 0;
     const R = inp & IN.R ? 1 : 0,
@@ -331,7 +335,8 @@
       p.jg = 0;
       if (o.x !== p.x) p.dir = o.x > p.x ? 1 : -1;
       if (!pick(s, i, 0)) {
-        if (inp & IN.U) {
+        if (inp & IN.U || p.nu > 0) {
+          p.nu = 0;
           set(p, 'jump');
           p.vy = c.jump;
           p.vx = dx * (c.walk + 1.6);
@@ -345,7 +350,11 @@
           p.vx = dx * (dx === p.dir ? c.walk : c.walk * 0.8);
         }
       }
-    } else if (p.st === 'jump') pick(s, i, 0);
+    } else if (p.st === 'jump') {
+      // nhảy qua đầu thì quay lại phía đối thủ, để đòn trên không không đánh ngược hướng
+      if (Math.abs(o.x - p.x) > 12) p.dir = o.x > p.x ? 1 : -1;
+      pick(s, i, 0);
+    }
     else if (p.st === 'atk') {
       const m = c.mv[p.mv];
       if (
@@ -734,6 +743,8 @@
     }
     s.pr = s.pr.filter(q => q.life > 0);
   }
+  const DAY = 14, // mỗi khung hình đẩy mỗi người ra nhiều nhất ngần này
+    DAY_NHAY = 7; // như trên, khi có người đang trên không
   // Không cho hai người chồng lên nhau, ra khỏi sân hoặc cách quá xa
   function bodies(s) {
     const [a, b] = s.p,
@@ -750,15 +761,18 @@
       const d = b.x - a.x,
         g = 88 - Math.abs(d);
       if (g > 0) {
-        const k = ((d > 0 || (d === 0 && a.dir > 0) ? 1 : -1) * g) / 2;
-        a.x -= k;
-        b.x += k;
+        // tách ra từ từ: nhảy đè lên người hay lướt vào sát thì trượt ra, không giật đi một quãng trong một khung hình
+        const h = d > 0 || (d === 0 && a.dir > 0) ? 1 : -1,
+          k = Math.min(g / 2, a.y > 0 || b.y > 0 ? DAY_NHAY : DAY);
+        a.x -= h * k;
+        b.x += h * k;
         cl(a);
         cl(b);
-        const e = 88 - Math.abs(b.x - a.x);
-        if (e > 0) {
-          if (a.x <= 45 || a.x >= WORLD - 45) b.x += (k > 0 ? 1 : -1) * e;
-          else a.x -= (k > 0 ? 1 : -1) * e;
+        // một người sát tường thì người kia nhường phần còn lại
+        const e = Math.min(88 - Math.abs(b.x - a.x), k);
+        if (e > 0 && 2 * k > Math.abs(b.x - a.x - d)) {
+          if (a.x <= 45 || a.x >= WORLD - 45) b.x += h * e;
+          else if (b.x <= 45 || b.x >= WORLD - 45) a.x -= h * e;
         }
       }
     }
@@ -799,6 +813,7 @@
         if (!p.gl) p.gw = CHUAN;
         p.gl = CHO_CHUAN;
       }
+      if (n & ~p.pi & IN.U) p.nu = NHO_NHAY;
       if (p.tv) p.tk |= d;
       else if (e) {
         // bấm gần như cùng lúc thì gộp (Quật), bấm nối tiếp thì xếp hàng

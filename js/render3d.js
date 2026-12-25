@@ -3,7 +3,7 @@
   if (!G.Ve3) return; // không có WebGL
   const {
     mauCua, tt, T, R2, CH, LOOK, lookOf, PI, gl, coarse, wx, glow, grp, build, pose, scene, cam, sun,
-    setStage, coSan, drawShots, pops, drawPops, event, slots, drawWin, drawFighter, drawDust
+    setStage, coSan, drawShots, pops, pop, MK, drawPops, event, slots, drawWin, drawFighter, drawDust
   } = G.Ve3;
 
   let zoom = 12,
@@ -68,8 +68,10 @@
   }
   // Dựng dần sân và võ sĩ còn thiếu cho trận s, mỗi lần gọi một món. Trả về số món còn lại, 0 là xong.
   // Lần gọi đầu chưa dựng gì để màn loading kịp hiện ra
+  // nong = nạp sẵn luôn hiệu ứng của trận này (không cần cho trận nền ở trang chủ)
   let moi = 1;
-  function chuanBi(s, san) {
+  const daNong = new Set();
+  function chuanBi(s, san, nong) {
     const viec = [];
     if (!coSan(san)) viec.push(() => setStage(san));
     s.p.forEach((p, i) => {
@@ -77,6 +79,12 @@
         kho = slots[i].cache;
       if (!kho[k]) viec.push(() => (kho[k] = build(p.c, R2.skin[i])));
     });
+    const khoa = [san, ...s.p.map((p, i) => p.c + '_' + R2.skin[i])].join();
+    if (nong && !daNong.has(khoa))
+      viec.push(() => {
+        daNong.add(khoa);
+        lamNong(s, san);
+      });
     if (!viec.length) moi = 1;
     else if (moi) moi = 0;
     else {
@@ -85,24 +93,71 @@
     }
     return viec.length;
   }
+  // Vẽ thử một lần mọi thứ có thể hiện ra trong trận (đạn, tia lửa, vệt chém, mặt đau, lúc tàng hình…).
+  // Card đồ hoạ chỉ nạp một món khi nó được vẽ lần đầu; không làm trước thì combo đầu tiên bị khựng
+  function lamNong(s, san) {
+    setStage(san);
+    const pr = [],
+      them = (o, k) => pr.push({ o, k, x: 850, y: 100, vx: 1, vy: 0, d: 1, age: 9, life: 60 });
+    s.p.forEach((p, i) => {
+      for (const m of [CH[p.c].sp, CH[p.c].un, CH[p.c].su])
+        for (const q of m.spawn || []) {
+          them(i, q.k);
+          if (q.k === 'flask') them(i, 'pool'); // bình vỡ ra thành vũng
+        }
+    });
+    const thu = Object.assign({}, s, { pr, stop: 1, flash: -1 });
+    drawFighter(thu, 0);
+    drawFighter(thu, 1);
+    drawShots(thu);
+    for (const k in MK) if (!pops[k]) pop(k, 0, 1, 0, 1);
+    drawDust();
+    const cu = [];
+    const hien = g => {
+      if (g.userData.bg !== undefined && !g.visible) return; // sân khác
+      cu.push([g, g.visible, g.frustumCulled]);
+      g.visible = true;
+      g.frustumCulled = false;
+      if (g.isInstancedMesh && !g.count) g.count = 1;
+      g.children.forEach(hien);
+    };
+    scene.children.forEach(hien);
+    size();
+    gl.render(scene, cam);
+    // võ sĩ mờ đi khi lướt xuyên người dùng chất liệu trong suốt, phải nạp riêng
+    s.p.forEach((p, i) => {
+      if (Object.values(CH[p.c].mv).some(m => m.ghost)) pose(slots[i].f, slots[i].f.a, 0, 0, 1, { mood: 'ok', alpha: 0.4 });
+    });
+    gl.render(scene, cam);
+    for (const [g, v, f] of cu) {
+      g.visible = v;
+      g.frustumCulled = f;
+    }
+    reset();
+  }
   const V = new T.Vector3();
   function draw(c, s, o) {
     const vo = o.view,
       hold = vo && vo.hold;
-    if (!hold) tt.now++;
+    // máy vẽ không kịp 60 hình/giây thì chạy bù phần chuyển động cho khớp với luật
+    const nhip = hold ? 1 : Math.min(4, o.nhip || 1),
+      bu = e => 1 - Math.pow(1 - e, nhip);
     veCho();
     size();
     adapt();
     setStage(o.stage);
     const [a, b] = s.p,
       fl = s.flash >= 0;
-    if (!hold) {
-      drawFighter(s, 0);
-      drawFighter(s, 1);
-      drawShots(s);
-      drawPops(s);
-      drawWin(s);
-    }
+    if (!hold)
+      for (let n = 0; n < nhip; n++) {
+        tt.now++;
+        drawFighter(s, 0);
+        drawFighter(s, 1);
+        drawShots(s);
+        drawPops(s);
+        drawWin(s);
+        if (n) drawDust(); // lần còn lại ở dưới
+      }
     if (slots[1].f) {
       if (vo && vo.solo) slots[1].f.root.visible = false;
       slots[1].extra.visible = !(vo && vo.solo);
@@ -140,11 +195,11 @@
     }
     const L = Math.max(0, 8.9 - vw / 2);
     tx = Math.max(-L, Math.min(L, tx));
-    const e = fl ? 0.2 : 0.1;
+    const e = bu(fl ? 0.2 : 0.1);
     zoom += (vw - zoom) * e;
-    cx += (tx - cx) * (fl ? 0.2 : 0.16);
+    cx += (tx - cx) * bu(fl ? 0.2 : 0.16);
     cy += (ty - cy) * e;
-    yawCam += ((fl ? -s.p[s.flash].dir * 0.28 : koz ? 0.22 : 0) - yawCam) * 0.1;
+    yawCam += ((fl ? -s.p[s.flash].dir * 0.28 : koz ? 0.22 : 0) - yawCam) * bu(0.1);
     if (vo) return drawView(c, s, vo, hold);
     if (cam.view && cam.view.enabled) {
       cam.clearViewOffset();
