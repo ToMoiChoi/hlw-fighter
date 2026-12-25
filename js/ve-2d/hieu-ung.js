@@ -518,7 +518,8 @@
       tiaSet(c, 0, -250 * k, 0, 95, 26, q.age, 16);
     } else if (q.k === 'lua' || q.k === 'saochoi') {
       cauLua(c, q, q.k === 'lua' ? 30 : 58);
-    } else if (q.k === 'ball') {
+    } else if (q.k === 'vitcon') vitCon(c);
+    else if (q.k === 'ball') {
       for (let i = 5; i > 0; i--) {
         c.globalAlpha = 0.5 - i * 0.08;
         c.fillStyle = i % 2 ? '#ff7b2e' : '#ffd84a';
@@ -538,6 +539,16 @@
       }
     }
     c.restore();
+  }
+  // Vịt con cao su, mặt quay sang phải
+  function vitCon(c) {
+    path(c, () => ell(c, 0, 0, 30, 21), '#ffd21f', 4);
+    path(c, () => ell(c, 33, -26, 11, 5), '#ff8a1c', 3);
+    path(c, () => ell(c, 13, -28, 17, 17), '#ffd21f', 4);
+    c.fillStyle = INK;
+    c.beginPath();
+    c.arc(19, -32, 3.5, 0, TAU);
+    c.fill();
   }
   function burst(x, y, n, cols, sp) {
     for (let i = 0; i < n; i++) {
@@ -567,7 +578,7 @@
       burst(x, FLOOR - 8, 22, ['#8b7a78', '#ff9a3c', '#d8c3b4'], 12);
       tt.shake = 15;
     } else if (t === 'vanish' || t === 'appear')
-      burst(x, FLOOR - 130, 22, ['#8d7bff', '#4a2f94', '#1b1826'], 9);
+      burst(x, FLOOR - 130, 22, rieng ? rieng.mau : ['#8d7bff', '#4a2f94', '#1b1826'], 9);
     else if (t === 'moonkick') burst(x, FLOOR - 40, 14, ['#ff8fb4', '#fff', '#ffd6e6'], 8);
     else if (t === 'splash') {
       burst(x, FLOOR - 15, 22, rieng ? rieng.mau : ['#7dff5a', '#d8ff9a', '#4fe0d0'], 10);
@@ -611,5 +622,5 @@
     } else if (t === 'timeup') say('HẾT GIỜ!', 100);
   }
 
-  Object.assign(G.Ve2, { call, combo, shot, burst, event });
+  Object.assign(G.Ve2, { call, combo, vitCon, shot, burst, event });
 })(window);

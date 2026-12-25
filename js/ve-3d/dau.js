@@ -85,11 +85,13 @@
           );
       }
     } else {
-      add(h, SP, 0xf8f7fb, [F - 0.06, Y - 0.02, 0], null, [0.13, 0.43, 0.3]);
-      const V = glow(0x8a86b8),
+      const [mn, mt] = L.matNa || [0xf8f7fb, 0]; // mặt nạ, màu mắt phát sáng
+      add(h, SP, mn, [F - 0.06, Y - 0.02, 0], null, [0.13, 0.43, 0.3]);
+      const V = glow(mt || 0x8a86b8),
         N = glow(0x1b1020);
       for (const z of [-0.125, 0.125]) {
-        add(h, SP, N, [F + 0.055, Y + 0.02, z], null, [0.03, 0.04, 0.058], false);
+        add(h, SP, N, [F + 0.055, Y + 0.02, z], null, mt ? [0.03, 0.065, 0.085] : [0.03, 0.04, 0.058], false);
+        if (mt) add(h, SP, V, [F + 0.08, Y + 0.02, z], [z * 3, 0, 0], [0.025, 0.028, 0.06], false);
         add(
           h,
           new T.ConeGeometry(0.042, 0.17, 8),
@@ -288,6 +290,33 @@
           [Math.sin(a) * 0.2, 0, -Math.cos(a) * 0.2]
         );
       }
+    }
+    if (L.chum) {
+      // mũ trùm: vỏ hở mặt, chóp nhọn đổ ra sau
+      const c = mat(L.chum, { side: T.DoubleSide });
+      add(h, new T.SphereGeometry(0.53, 26, 14, 0, PI * 2, 0, 1.75), c, [C[0] - 0.03, C[1] + 0.04, 0], [0, 0, 0.62]);
+      add(h, new T.ConeGeometry(0.3, 0.55, 16), L.chum, [C[0] - 0.3, C[1] + 0.38, 0], [0, 0, 0.95]);
+      add(h, SP, L.chum, [C[0] - 0.16, C[1] - 0.3, 0], null, [0.3, 0.2, 0.36]);
+    }
+    if (L.vit) {
+      // mũ con vịt: vỏ lông hở mặt, mỏ chìa trên trán, mắt to, chỏm lông
+      const [long, mo] = L.vit,
+        c = mat(long, { side: T.DoubleSide });
+      add(h, new T.SphereGeometry(0.5, 26, 14, 0, PI * 2, 0, 1.7), c, [C[0] - 0.05, C[1] + 0.03, 0], [0, 0, 0.6]);
+      add(h, SP, long, [C[0] - 0.16, C[1] - 0.28, 0], null, [0.3, 0.2, 0.36]);
+      add(h, SP, mo, [C[0] + 0.45, C[1] + 0.36, 0], [0, 0, 0.12], [0.25, 0.055, 0.2]);
+      add(h, SP, mo, [C[0] + 0.4, C[1] + 0.29, 0], [0, 0, -0.1], [0.19, 0.04, 0.16]);
+      for (const k of [-1, 1]) {
+        add(h, SP, 0xffffff, [C[0] + 0.23, C[1] + 0.51, k * 0.19], null, [0.1, 0.12, 0.1]);
+        add(h, SP, glow(0x1b1020), [C[0] + 0.315, C[1] + 0.52, k * 0.2], null, [0.035, 0.06, 0.05], false);
+        add(h, SP, 0xff9a8a, [C[0] + 0.22, C[1] + 0.3, k * 0.37], null, [0.07, 0.05, 0.04], false);
+      }
+      for (const [x, r] of [
+        [0.02, -0.25],
+        [-0.06, 0.25],
+        [-0.14, 0.75]
+      ])
+        add(h, SP, long, [C[0] + x, C[1] + 0.6, 0], [0, 0, r], [0.045, 0.15, 0.045]);
     }
     // mũ, bịt mắt
     if (L.mask) {

@@ -1,7 +1,7 @@
 // Vẽ 3D: thân áo
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, ramp, mat, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric } = G.Ve3;
+  const { T, PI, ramp, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric } = G.Ve3;
 
   // bánh răng nằm trong mặt phẳng XY, bán kính r
   function banhRang(g, r, c) {
@@ -16,6 +16,39 @@
         [0, 0, a],
         [r * 0.26, r * 0.28, r * 0.24]
       );
+    }
+  }
+
+  // Đôi cánh dơi xoè sau lưng: màng khoét răng cưa và ba xương phát sáng
+  function canhDoi(b, [mang, xuong]) {
+    const s = new T.Shape();
+    s.moveTo(0, 0.1);
+    s.quadraticCurveTo(0.3, 0.75, 1.05, 0.95);
+    s.quadraticCurveTo(1.3, 0.45, 1.3, -0.15);
+    s.quadraticCurveTo(1.08, 0.12, 0.9, -0.35);
+    s.quadraticCurveTo(0.7, 0.0, 0.5, -0.4);
+    s.quadraticCurveTo(0.35, -0.1, 0, -0.25);
+    const g = new T.ExtrudeGeometry(s, { depth: 0.025, bevelEnabled: false, curveSegments: 8 });
+    for (const k of [-1, 1]) {
+      const w = grp(b, -0.24, 0.58, k * 0.1);
+      w.rotation.y = k > 0 ? -PI / 2 - 0.5 : PI / 2 + 0.5;
+      add(w, g, mat(mang, { side: T.DoubleSide }));
+      for (const [x, y] of [
+        [1.05, 0.95],
+        [1.3, -0.15],
+        [0.9, -0.35]
+      ]) {
+        const l = Math.hypot(x, y - 0.1);
+        add(
+          w,
+          cap(0.022, l),
+          glow(xuong),
+          [x / 2, (y + 0.1) / 2, 0.015],
+          [0, 0, Math.atan2(y - 0.1, x) - PI / 2],
+          null,
+          false
+        );
+      }
     }
   }
 
@@ -60,7 +93,18 @@
           mat(L.choang, { side: T.DoubleSide }),
           [-0.05, 0.16, 0]
         );
-        add(b, tor(0.22, 0.065), '#ffffff', [-0.02, 0.82, 0], [PI / 2, 0, 0]);
+        add(b, tor(0.22, 0.065), L.coChoang || '#ffffff', [-0.02, 0.82, 0], [PI / 2, 0, 0]);
+      }
+      if (L.canh) canhDoi(b, L.canh);
+      if (L.vit) {
+        // thân vịt tròn, bụng nhạt, đuôi vểnh
+        add(b, SP, L.vit[0], [-0.02, 0.3, 0], null, [0.36, 0.47, 0.4]);
+        add(b, SP, L.vit[2], [0.09, 0.28, 0], null, [0.29, 0.37, 0.3], false);
+        for (const [y, r] of [
+          [0.1, 0.9],
+          [0.2, 0.5]
+        ])
+          add(b, new T.ConeGeometry(0.13, 0.42, 10), L.vit[0], [-0.42, y + 0.05, 0], [0, 0, r], [1, 1, 1.3]);
       }
       if (L.nk === 'hood') {
         add(b, tor(0.2, 0.075), n, [-0.05, 0.84, 0], [PI / 2, -0.3, 0]);

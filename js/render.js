@@ -2,7 +2,7 @@
 (function (G) {
   const {
     tt, CH, WORLD, W, H, FLOOR, TAU, LOOK, WIN, skin, skins, dress, lookOf, winHop, winAt, call, combo,
-    chieuCua, mauCua, mungCua, loaiDan, poseOf, figure, portrait, stage, shot, burst, event, txt, hud, banner
+    chieuCua, mauCua, mungCua, loaiDan, poseOf, figure, portrait, stage, shot, vitCon, burst, event, txt, hud, banner
   } = G.Ve2;
 
   let camX = 210;
@@ -102,7 +102,15 @@
         c.globalAlpha = 0.85;
         for (let n = 0; n < 9; n++) {
           const u = (tt.tick * 7 + n * 47) % 400;
-          c.fillStyle = n % 2 ? '#120a26' : '#3a2470';
+          if (rieng && rieng.toi === 'vitcon') {
+            c.save();
+            c.translate(p.x + p.dir * u, FLOOR - 40 - (n % 3) * 60 - Math.abs(Math.sin(tt.tick * 0.22 + n)) * 40);
+            c.scale(p.dir * 1.4, 1.4);
+            vitCon(c);
+            c.restore();
+            continue;
+          }
+          c.fillStyle = n % 2 ? (rieng ? '#1b0610' : '#120a26') : rieng ? col : '#3a2470';
           c.beginPath();
           c.arc(p.x + p.dir * u, FLOOR - 110 + Math.sin(n * 2 + tt.tick * 0.2) * 75, 58, 0, TAU);
           c.fill();

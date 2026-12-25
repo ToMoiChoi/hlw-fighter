@@ -203,6 +203,35 @@ input {
     border-radius: 1cqh
 }
 
+.card.ai em {
+    position: absolute;
+    top: .8cqh;
+    left: 0;
+    right: 0;
+    font-style: normal;
+    font-size: max(10px, 2.6cqh);
+    color: #ffd83d;
+    text-shadow: 0 0 4px #1b1020, 0 0 4px #1b1020
+}
+
+.card.ai:disabled canvas {
+    filter: brightness(.3) grayscale(1)
+}
+
+.card.ai:disabled {
+    opacity: 1
+}
+
+.card.trum span {
+    background: rgba(168, 24, 34, .88)
+}
+
+.sao {
+    font-size: 11cqh;
+    line-height: 1;
+    color: #ffd83d
+}
+
 .info {
     min-height: 8cqh
 }
@@ -379,9 +408,6 @@ th {
     }
 }
 
-.menu .wide {
-    grid-column: 1/3
-}
 
 .scr.pfs {
     flex-direction: row;

@@ -74,13 +74,14 @@
         v.yaw += d * 0.15;
         if (Math.abs(d) < 0.01) v.to = null;
       }
-      Render.draw(ctx, tt.st, { stage: 2, view: v });
+      Render.draw(ctx, tt.st, { stage: 'phong', view: v });
       v.hold = true;
     } else if (n)
       Render.draw(ctx, tt.st, {
         stage: tt.stageNo,
         ping: tt.mode === 'net' && tt.room ? tt.room.rtt : 0,
         me: tt.me,
+        ai: tt.mode === 'leo' ? G.GD.tenAi() : '',
         tags: tt.mode === 'net' ? (tt.me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null
       });
   }

@@ -464,14 +464,20 @@
       ])
         path(c, () => ell(c, X + x, Y + y, r, r), k ? '#8a5230' : hair, 4);
     if (id === 'vit') {
-      path(c, () => ell(c, X + 9, Y + 1, 30, 41), '#f8f7fb');
+      path(c, () => ell(c, X + 9, Y + 1, 30, 41), L.matNa ? L.matNa[0] : '#f8f7fb');
       c.fillStyle = INK;
       for (const x of [-4, 22]) {
         c.beginPath();
         c.ellipse(X + x, Y - 3, 6.5, mood === 'hurt' ? 2 : 5, 0, 0, TAU);
         c.fill();
       }
-      c.fillStyle = '#8a86b8';
+      c.fillStyle = L.matNa ? L.matNa[1] : '#8a86b8';
+      if (L.matNa)
+        for (const x of [-4, 22]) {
+          c.beginPath();
+          c.ellipse(X + x, Y - 3, 4.5, 2.5, 0, 0, TAU);
+          c.fill();
+        }
       for (const x of [-4, 22]) {
         c.beginPath();
         c.moveTo(X + x - 4, Y - 13);
@@ -488,6 +494,31 @@
       c.moveTo(X + 1, Y + 27);
       c.quadraticCurveTo(X + 9, Y + 30, X + 17, Y + 27);
       c.stroke();
+    }
+    if (L.chum || L.vit)
+      path(
+        c,
+        () => {
+          // mũ trùm hở mặt
+          c.moveTo(X + 30, Y - 34);
+          if (L.chum) c.quadraticCurveTo(X - 6, Y - 66, X - 62, Y - 62);
+          else c.quadraticCurveTo(X - 6, Y - 74, X - 42, Y - 34);
+          c.quadraticCurveTo(X - 50, Y - 10, X - 44, Y + 46);
+          c.lineTo(X + 2, Y + 48);
+          c.quadraticCurveTo(X - 28, Y + 6, X - 12, Y - 26);
+          c.quadraticCurveTo(X + 6, Y - 38, X + 30, Y - 34);
+        },
+        L.chum || L.vit[0],
+        4
+      );
+    if (L.vit) {
+      path(c, () => ell(c, X - 6, Y - 62, 5, 14, 0.4), L.vit[0], 4);
+      path(c, () => ell(c, X + 38, Y - 34, 24, 8, 0.1), L.vit[1], 4);
+      path(c, () => ell(c, X + 12, Y - 48, 10, 12), '#fff', 3);
+      c.fillStyle = INK;
+      c.beginPath();
+      c.arc(X + 16, Y - 47, 5, 0, TAU);
+      c.fill();
     }
     hat(c, L, X, Y);
   }

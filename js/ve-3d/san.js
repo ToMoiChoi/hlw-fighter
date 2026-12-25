@@ -1,4 +1,4 @@
-// Vẽ 3D: ánh sáng, Căn bếp, Sân thượng, phòng trưng bày
+// Vẽ 3D: ánh sáng, các sân đấu (thứ tự theo SAN trong giao-dien/chung.js), phòng trưng bày
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const { T, PI, ramp, glow, SP, BX, cyl, tor, add, grp, tex, bakeNode } = G.Ve3;
@@ -14,7 +14,7 @@
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 6, bottom: -3, near: 1, far: 30 });
   sun.shadow.bias = -0.002;
   sun.shadow.normalBias = 0.03;
-  const sets = [];
+  const sets = {};
   function floorOf(g, a, b, plank) {
     const t = tex(
       512,
@@ -264,6 +264,290 @@
     g.add(pl);
     g.userData = { bg: 0x2a1748, h: [0xc9b6ff, 0x5a3a60, 1.7], s: [0xffe6c0, 2] };
   }
+  function graveyard(g) {
+    // Nghĩa địa: trăng xanh khổng lồ, bia mộ, cây khô, nhà mồ, sương là là
+    floorOf(g, '#46544f', '#3c4945', 0);
+    const B = m => Object.assign(new T.MeshBasicMaterial(m), { fog: false }),
+      sky = tex(8, 256, c => {
+        const q = c.createLinearGradient(0, 0, 0, 256);
+        q.addColorStop(0, '#04101c');
+        q.addColorStop(0.5, '#0f3f4a');
+        q.addColorStop(1, '#4fa37c');
+        c.fillStyle = q;
+        c.fillRect(0, 0, 8, 256);
+      });
+    add(g, new T.PlaneGeometry(90, 34), B({ map: sky }), [0, 9, -30], null, null, false);
+    add(g, new T.CircleGeometry(5.6, 48), B({ color: 0x2f7f74 }), [-4, 9.5, -29.2], null, null, false);
+    add(g, new T.CircleGeometry(4.7, 48), B({ color: 0xd9ffe2 }), [-4, 9.5, -29], null, null, false);
+    for (const [x, y, r] of [
+      [-5.6, 10.6, 0.9],
+      [-2.6, 8.4, 1.1],
+      [-3.4, 11.8, 0.5]
+    ])
+      add(g, new T.CircleGeometry(r, 24), B({ color: 0xb2e8c4 }), [x, y, -28.9], null, null, false);
+    // đàn dơi trước trăng
+    const doi = new T.Shape();
+    doi.moveTo(0, 0.1);
+    doi.quadraticCurveTo(0.4, 0.6, 1, 0.35);
+    doi.quadraticCurveTo(0.8, 0.1, 0.55, 0.02);
+    doi.quadraticCurveTo(0.3, 0.05, 0, -0.25);
+    doi.quadraticCurveTo(-0.3, 0.05, -0.55, 0.02);
+    doi.quadraticCurveTo(-0.8, 0.1, -1, 0.35);
+    doi.quadraticCurveTo(-0.4, 0.6, 0, 0.1);
+    const dg = new T.ExtrudeGeometry(doi, { depth: 0.01, bevelEnabled: false }),
+      den = B({ color: 0x07131a });
+    for (const [x, y, k, r] of [
+      [-6.5, 8.6, 0.8, 0.2],
+      [-3.5, 10.2, 1.1, -0.15],
+      [-1, 11.4, 0.7, 0.25],
+      [3.5, 10.5, 0.9, -0.2],
+      [6, 8.8, 0.6, 0.1]
+    ])
+      add(g, dg, den, [x, y, -28], [0, 0, r], [k, k, 1], false);
+    // đồi và nhà thờ xa
+    for (const [x, r, c] of [
+      [-13, 9, 0x0f2c33],
+      [2, 11, 0x0c252c],
+      [16, 9, 0x0f2c33]
+    ])
+      add(g, new T.CircleGeometry(r, 40), B({ color: c }), [x, -6.5, -24], null, null, false);
+    const nt = B({ color: 0x081a21 }),
+      cua = B({ color: 0xffc65c });
+    add(g, BX, nt, [8, 5, -23], null, [3, 5, 0.5], false);
+    add(g, new T.ConeGeometry(2.3, 2.2, 4), nt, [8, 8.5, -23], [0, PI / 4, 0], null, false);
+    add(g, BX, nt, [10.2, 6.5, -23], null, [1.4, 8, 0.5], false);
+    add(g, new T.ConeGeometry(1.1, 3, 4), nt, [10.2, 12, -23], [0, PI / 4, 0], null, false);
+    for (const [x, y] of [
+      [7.3, 5.4],
+      [8.7, 5.4],
+      [10.2, 8.4]
+    ])
+      add(g, BX, cua, [x, y, -22.6], null, [0.45, 1, 0.1], false);
+    // hàng rào sắt
+    for (let i = 0; i < 44; i++) {
+      const x = -12.5 + i * 0.58;
+      add(g, cyl(0.03, 0.03, 1.7, 6), 0x18252b, [x, 0.85, -3.6], null, null, false);
+      add(g, new T.ConeGeometry(0.07, 0.2, 4), 0x18252b, [x, 1.78, -3.6], null, null, false);
+    }
+    for (const y of [0.4, 1.4]) add(g, BX, 0x18252b, [0, y, -3.6], null, [26, 0.06, 0.06], false);
+    // bia mộ
+    const bia = (x, z, k, r, kieu) => {
+      const q = grp(g, x, 0, z),
+        c = 0x7f9490;
+      q.rotation.z = r;
+      q.scale.setScalar(k);
+      add(q, BX, 0x5d706d, [0, 0.08, 0], null, [1.05, 0.16, 0.5]);
+      if (kieu) {
+        add(q, BX, c, [0, 0.8, 0], null, [0.2, 1.4, 0.18]);
+        add(q, BX, c, [0, 1.05, 0], null, [0.8, 0.2, 0.18]);
+      } else {
+        add(q, BX, c, [0, 0.55, 0], null, [0.76, 0.85, 0.2]);
+        add(q, cyl(0.38, 0.38, 0.2, 24), c, [0, 0.97, 0], [PI / 2, 0, 0]);
+        add(q, BX, 0x4b5f5b, [0, 0.95, 0.11], null, [0.07, 0.34, 0.03], false);
+        add(q, BX, 0x4b5f5b, [0, 1, 0.11], null, [0.24, 0.07, 0.03], false);
+        for (const y of [0.62, 0.48]) add(q, BX, 0x4b5f5b, [0, y, 0.11], null, [0.46, 0.04, 0.03], false);
+      }
+    };
+    bia(-8.6, -2.3, 1.1, 0.06, 0);
+    bia(-5.4, -2.6, 0.95, -0.1, 1);
+    bia(-3.2, -2.2, 1.15, 0.08, 0);
+    bia(-0.6, -2.7, 0.9, -0.05, 0);
+    bia(1.6, -2.3, 1.05, 0.12, 1);
+    bia(9.3, -2.2, 1.1, -0.09, 0);
+    // nhà mồ
+    const m = grp(g, 5.6, 0, -3);
+    add(m, BX, 0x6b807c, [0, 1.35, 0], null, [2.7, 2.7, 1.2]);
+    add(m, BX, 0x52655f, [0, 0.1, 0.2], null, [3.2, 0.2, 1.6]);
+    add(m, new T.CylinderGeometry(1.75, 1.75, 1.4, 3), 0x455853, [0, 3.2, 0], [PI / 2, 0, PI], [1, 1, 0.6]);
+    add(m, BX, 0x0a1518, [0, 1.05, 0.61], null, [1.1, 1.8, 0.05], false);
+    add(m, SP, glow(0x9dffb0), [-0.2, 1.4, 0.66], null, [0.07, 0.05, 0.03], false);
+    add(m, SP, glow(0x9dffb0), [0.2, 1.4, 0.66], null, [0.07, 0.05, 0.03], false);
+    for (const x of [-1.1, 1.1]) add(m, cyl(0.14, 0.16, 2.5), 0x9aaeaa, [x, 1.35, 0.68]);
+    // cây khô
+    const cay = (x, z, k, d) => {
+      const q = grp(g, x, 0, z);
+      q.scale.set(k * d, k, k);
+      for (const [px, py, r, l, a, b] of [
+        [0, 1.2, 0.05, 2.4, 0.16, 0.26],
+        [0.35, 2.9, -0.5, 1.5, 0.08, 0.15],
+        [-0.45, 2.8, 0.7, 1.4, 0.06, 0.13],
+        [1.05, 3.75, -0.95, 1.1, 0.03, 0.08],
+        [0.6, 4, 0.1, 1.1, 0.03, 0.08],
+        [-1.2, 3.45, 1.15, 1, 0.03, 0.06],
+        [-0.8, 3.8, 0.25, 1.1, 0.03, 0.06]
+      ])
+        add(q, cyl(a, b, l, 8), 0x2a2430, [px, py, 0], [0, 0, r]);
+    };
+    cay(-7, -3, 1.15, 1);
+    cay(2.9, -3.2, 0.9, -1);
+    // sương
+    [
+      [0, 0.35, -2.9, 0.2],
+      [2, 0.25, -1.7, 0.13]
+    ].forEach(([x, y, z, o]) => {
+      const t = tex(256, 64, c => {
+        for (let i = 0; i < 9; i++) {
+          const q = c.createRadialGradient(i * 32, 36, 2, i * 32, 36, 30);
+          q.addColorStop(0, 'rgba(200,255,225,.8)');
+          q.addColorStop(1, 'rgba(200,255,225,0)');
+          c.fillStyle = q;
+          c.fillRect(0, 0, 256, 64);
+        }
+      });
+      add(
+        g,
+        new T.PlaneGeometry(30, 1.6),
+        new T.MeshBasicMaterial({ map: t, transparent: true, opacity: o * 2, depthWrite: false }),
+        [x, y, z],
+        null,
+        null,
+        false
+      );
+    });
+    pumpkin(g, -4.3, -1.8, 0.9);
+    pumpkin(g, 3.6, -1.9, 1.1);
+    pumpkin(g, 7.9, -1.9, 0.75);
+    const pl = new T.PointLight(0xc8ffdc, 13, 11, 1.7);
+    pl.position.set(2, 2.6, -1.3);
+    g.add(pl);
+    g.userData = { bg: 0x0c2a33, h: [0xe2fff2, 0x46565c, 1.55], s: [0xfaffee, 1.9] };
+  }
+  function lava(g) {
+    // Hang rồng lửa: sàn đá nứt dung nham, thác lửa, cột đỏ vòng vàng, bóng rồng trong hang
+    const fl = tex(
+      512,
+      512,
+      c => {
+        c.fillStyle = '#3a2830';
+        c.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 60; i++) {
+          c.fillStyle = i % 2 ? '#443039' : '#32222a';
+          c.beginPath();
+          c.ellipse((i * 197) % 512, (i * 131) % 512, 30 + (i % 4) * 9, 18, i, 0, PI * 2);
+          c.fill();
+        }
+        c.lineCap = c.lineJoin = 'round';
+        for (const [w, col] of [
+          [11, '#7a1a12'],
+          [5, '#ff6a1c'],
+          [2, '#ffe06a']
+        ]) {
+          c.strokeStyle = col;
+          c.lineWidth = w;
+          c.beginPath();
+          for (const p of [
+            [0, 120, 90, 150, 150, 90, 260, 140, 330, 70, 430, 130, 512, 120],
+            [0, 380, 110, 340, 200, 410, 300, 350, 400, 400, 512, 380],
+            [150, 90, 180, 220, 120, 340],
+            [330, 70, 350, 210, 300, 350],
+            [430, 130, 470, 260, 400, 400]
+          ])
+            for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]);
+          c.stroke();
+        }
+      },
+      5,
+      2
+    );
+    const san = new T.Mesh(new T.PlaneGeometry(32, 11), new T.MeshLambertMaterial({ map: fl }));
+    san.rotation.x = -PI / 2;
+    san.position.set(0, 0, 2.2);
+    san.receiveShadow = true;
+    g.add(san);
+    const B = m => Object.assign(new T.MeshBasicMaterial(m), { fog: false }),
+      nen = tex(8, 256, c => {
+        const q = c.createLinearGradient(0, 0, 0, 256);
+        q.addColorStop(0, '#12060c');
+        q.addColorStop(0.45, '#4a1020');
+        q.addColorStop(0.72, '#c8381a');
+        q.addColorStop(1, '#ffb03a');
+        c.fillStyle = q;
+        c.fillRect(0, 0, 8, 256);
+      });
+    add(g, new T.PlaneGeometry(80, 26), B({ map: nen }), [0, 6, -26], null, null, false);
+    // vách đá xa và thạch nhũ
+    for (let i = 0; i < 17; i++) {
+      const x = -20 + i * 2.5,
+        a = 2.5 + ((i * 37) % 5) * 0.8;
+      add(g, new T.ConeGeometry(1.7, a * 2, 6), B({ color: 0x2a0d18 }), [x, a - 2.5, -19], null, null, false);
+      add(g, new T.ConeGeometry(1.2, a * 1.5, 6), B({ color: 0x1c0912 }), [x + 1, 11.5 - a * 0.4, -16], [PI, 0, 0], null, false);
+    }
+    // rồng ẩn trong hang: bóng đầu, sừng và đôi mắt vàng
+    const r = grp(g, 0.4, 5, -15),
+      bong = B({ color: 0x18060e });
+    add(r, SP, bong, [0, 0, 0], null, [2.5, 1.7, 0.5], false);
+    add(r, SP, bong, [0, -1.2, 0.1], null, [1.5, 1.2, 0.5], false);
+    for (const k of [-1, 1]) {
+      add(r, new T.ConeGeometry(0.5, 3, 8), bong, [k * 2.1, 2, 0], [0, 0, -k * 0.6], null, false);
+      add(r, new T.ConeGeometry(0.4, 1.8, 8), bong, [k * 2.7, 0.3, 0], [0, 0, -k * 1.4], null, false);
+      add(r, SP, B({ color: 0xffc02e }), [k * 1, 0.15, 0.6], [0, 0, k * 0.35], [0.62, 0.24, 0.05], false);
+      add(r, SP, B({ color: 0x18060e }), [k * 1, 0.15, 0.7], null, [0.08, 0.23, 0.05], false);
+      add(r, SP, B({ color: 0xff6a1c }), [k * 0.4, -1.5, 0.65], null, [0.16, 0.1, 0.05], false);
+    }
+    // thác dung nham
+    const thac = tex(64, 256, c => {
+      const q = c.createLinearGradient(0, 0, 64, 0);
+      q.addColorStop(0, '#d8330f');
+      q.addColorStop(0.5, '#ffd84a');
+      q.addColorStop(1, '#d8330f');
+      c.fillStyle = q;
+      c.fillRect(0, 0, 64, 256);
+      c.fillStyle = 'rgba(255,250,200,.7)';
+      for (let i = 0; i < 12; i++) c.fillRect((i * 23) % 60, (i * 67) % 230, 4, 34);
+    });
+    for (const [x, w] of [
+      [-10, 1.8],
+      [-5.6, 0.9],
+      [6.6, 1.1],
+      [11, 1.9]
+    ])
+      add(g, new T.PlaneGeometry(w, 13), B({ map: thac }), [x, 4.5, -12], null, null, false);
+    // sông dung nham và bờ đá
+    add(g, BX, glow(0xff7a1e), [0, 0.12, -5.5], null, [40, 0.05, 3.6], false);
+    for (let i = 0; i < 12; i++)
+      add(g, SP, glow(0xffd84a), [-12 + i * 2.2, 0.15, -4.7 - (i % 3) * 0.7], null, [0.7, 0.03, 0.14], false);
+    for (let i = 0; i < 20; i++)
+      add(
+        g,
+        new T.SphereGeometry(0.42 + (i % 4) * 0.12, 6, 4),
+        i % 2 ? 0x4a323c : 0x3b2730,
+        [-11.5 + i * 1.22, 0.2, -3.3 - (i % 3) * 0.15],
+        [i, i * 2, 0]
+      );
+    // cột đỏ vòng vàng, chậu lửa
+    for (const x of [-7.6, -2.9, 2.9, 7.6]) {
+      const q = grp(g, x, 0, -2.7);
+      add(q, BX, 0x55404a, [0, 0.25, 0], null, [1.1, 0.5, 1.1]);
+      add(q, cyl(0.36, 0.4, 7, 20), 0xa81c22, [0, 4, 0]);
+      for (const y of [0.75, 2.6, 4.5]) add(q, tor(0.42, 0.07), 0xffc02e, [0, y, 0], [PI / 2, 0, 0]);
+    }
+    for (const x of [-5.2, 0, 5.2]) {
+      const q = grp(g, x, 0, -2.3);
+      add(q, cyl(0.1, 0.24, 0.8), 0x7a5a20, [0, 0.4, 0]);
+      add(q, cyl(0.46, 0.22, 0.3), 0xffc02e, [0, 0.9, 0]);
+      for (const [k, y, c, dx] of [
+        [0.3, 1.35, 0xff5a1c, 0],
+        [0.2, 1.3, 0xffa02e, 0.14],
+        [0.14, 1.25, 0xffe06a, -0.05]
+      ])
+        add(q, new T.ConeGeometry(k, k * 3, 9), glow(c), [dx, y, k === 0.3 ? 0 : 0.2], null, null, false);
+    }
+    // tàn lửa lơ lửng
+    for (let i = 0; i < 46; i++)
+      add(
+        g,
+        BX,
+        glow(i % 2 ? 0xffa02e : 0xff5a1c),
+        [((i * 7.31) % 24) - 12, 0.8 + ((i * 3.77) % 6), -2.4 - ((i * 1.7) % 6)],
+        [i, i, 0],
+        [0.05, 0.05, 0.05],
+        false
+      );
+    const pl = new T.PointLight(0xff6a1c, 34, 12, 1.6);
+    pl.position.set(0, 2.4, -1.5);
+    g.add(pl);
+    g.userData = { bg: 0x1c0912, h: [0xffd9c0, 0x7a2f28, 1.55], s: [0xffe2c0, 2] };
+  }
   function studio(g) {
     // phòng trưng bày cho màn Thông tin võ sĩ: tròn đều, xoay hướng nào cũng kín
     const sky = tex(8, 256, c => {
@@ -326,16 +610,15 @@
     g.userData = { bg: 0x1a0d2c, h: [0xf2e6ff, 0x6a4a70, 1.6], s: [0xfff0dc, 2.1] };
   }
   let cur = -1;
+  const DUNG = { 0: kitchen, 1: roof, 2: graveyard, 3: lava, phong: studio };
   function setStage(i) {
     if (i === cur) return;
     if (!sets[i]) {
       sets[i] = grp(scene);
-      [kitchen, roof, studio][i](sets[i]);
+      DUNG[i](sets[i]);
       bakeNode(sets[i], 1);
     }
-    sets.forEach((s, n) => {
-      if (s) s.visible = n === i;
-    });
+    for (const n in sets) sets[n].visible = n === String(i);
     cur = i;
     const u = sets[i].userData;
     scene.background = new T.Color(u.bg);

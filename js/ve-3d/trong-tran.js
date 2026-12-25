@@ -3,7 +3,7 @@
   if (!G.Ve3) return; // không có WebGL
   const {
     tt, T, CH, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
-    build, pose, scene, dm, burst, decal, moonT, pop
+    build, pose, scene, dm, burst, decal, moonT, pop, MK
   } = G.Ve3;
 
   const slots = [0, 1].map(() => ({ cache: {}, f: null, rib: null, extra: null }));
@@ -109,7 +109,7 @@
         vx: 0.02
       });
     v.cut = cut && p.mv;
-    if (m && m.ghost && on && !s.stop) burst(X, Y + 1.1, 4, [0x8d7bff, 0x4a2f94, 0x1b1826], 4);
+    if (m && m.ghost && on && !s.stop) burst(X, Y + 1.1, 4, rieng ? rieng.mau : [0x8d7bff, 0x4a2f94, 0x1b1826], 4);
     const rb = !!m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6,
       rk = rb ? Math.min(1, (p.sf - m.s + 4) / 5) : 0;
     if (rb) {
@@ -134,8 +134,30 @@
       b.visible = rb;
     });
     const dk = !!m && m.fx === 'dark' && on;
+    const vitCon = dk && rieng && rieng.toi === 'vitcon';
+    if (vitCon && !v.dan)
+      v.dan = v.dark.map(() => {
+        const g = MK.vitcon();
+        v.extra.add(g);
+        return g;
+      });
+    if (v.dan)
+      v.dan.forEach((g, n) => {
+        // đàn vịt con nhảy lóc cóc về phía trước
+        g.visible = !!vitCon;
+        if (!vitCon) return;
+        const nhay = Math.abs(Math.sin(tt.now * 0.22 + n * 1.7));
+        g.position.set(
+          X + (p.dir * ((tt.now * 7 + n * 47) % 400)) / 100,
+          0.35 + (n % 3) * 0.55 + nhay * 0.45,
+          Math.cos(n * 3) * 0.6
+        );
+        g.rotation.set(0, p.dir > 0 ? -0.35 : PI + 0.35, (nhay - 0.5) * 0.5);
+        g.scale.setScalar(1.05 + (n % 3) * 0.2);
+      });
     v.dark.forEach((b, n) => {
-      b.visible = dk;
+      b.visible = dk && !vitCon;
+      if (dk) b.material.color.set(n % 2 ? (rieng ? 0x1b0610 : 0x120a26) : rieng ? rieng.col : 0x4a2f94);
       if (dk)
         b.position.set(
           X + (p.dir * ((tt.now * 7 + n * 47) % 400)) / 100,

@@ -14,6 +14,11 @@
       r.add(g);
       return r;
     }
+    if (k === 'vitcon') {
+      const g = MK.vitcon();
+      scene.add(g);
+      return g;
+    }
     if (k === 'paw') {
       const g = MK.paw();
       g.children[0].material.color.set(0xff9a3c);
@@ -45,6 +50,7 @@
           g.position.set(X + x, y, z);
           g.scale.setScalar(Math.max(0.01, k * 0.75));
           if (w.k === 'chat') g.rotation.set(0, 0, Math.sin(t * 0.1) * 0.15);
+          else if (w.k === 'vitcon') g.rotation.set(0, -t * 0.045, Math.sin(t * 0.2) * 0.25);
           else if (w.k === 'ghost' || w.k === 'vee')
             g.rotation.set(0, Math.sin(t * 0.06) * 0.4, Math.sin(t * 0.08) * 0.2);
           else if (w.k === 'paw') g.rotation.set(0, 0, Math.sin(t * 0.1) * 0.5);

@@ -25,6 +25,8 @@
   // rang bánh răng lớn sau lưng, sungrong cặp sừng rồng, bat gậy bóng chày (đều là màu; bat: 1 = gậy đen)
   // chieu = bộ chiêu riêng của trang phục, chỉ đổi hình và tên: col màu chính, mau màu tia lửa, manh mảnh vỡ 3D khi đánh mạnh, dan loại đạn thay thế,
   //   ten và moTa của sp/un/su, anMung thay cho phần cùng tên của võ sĩ
+  // choang có thể kèm coChoang (màu cổ). chum mũ trùm nhọn, matNa [mặt nạ, mắt], canh đôi cánh dơi [màng, xương], luoiHai lưỡi hái (màu lưỡi)
+  // vit bộ đồ con vịt [lông, mỏ, bụng]: mũ vịt có mỏ, cánh, đuôi. chieu.toi = đồ vật thay cho khối bóng tối của siêu chiêu
   // tai tai mèo (màu trong); bui hai búi tóc (màu dây buộc); ngan tóc ngắn. Băng đô, tai mèo, búi tóc ẩn khi đội mũ
   const wearing = (n, top, leg, o) =>
     Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);

@@ -89,6 +89,26 @@
       );
       c.restore();
     }
+    if (L.luoiHai && front) {
+      // lưỡi hái: cán dài, lưỡi cong
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      path(c, () => c.roundRect(-54, -5, 166, 10, 5), '#4a2a3a', 4);
+      path(
+        c,
+        () => {
+          c.moveTo(94, 8);
+          c.quadraticCurveTo(98, -56, 50, -94);
+          c.quadraticCurveTo(120, -72, 118, 8);
+          c.closePath();
+        },
+        L.luoiHai,
+        4
+      );
+      c.restore();
+    }
+    if (L.vit) path(c, () => ell(c, ...pt(e[0], e[1], f, 16), 14, 27, -f), L.vit[0], 4);
     if (id === 'namtuan' && front) {
       c.save();
       c.translate(h[0], h[1]);

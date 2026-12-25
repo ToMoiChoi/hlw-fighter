@@ -1,4 +1,4 @@
-// Vẽ 2D: sân Căn bếp và Sân thượng
+// Vẽ 2D: các sân đấu, thứ tự theo SAN trong giao-dien/chung.js
 (function (G) {
   const { WORLD, H, FLOOR, INK, TAU, path, ell } = G.Ve2;
 
@@ -212,6 +212,178 @@
     pumpkin(c, 1390, 612, 1);
     pumpkin(c, 1455, 618, 0.7);
   }
+  function graveyard(c) {
+    let g = c.createLinearGradient(0, 0, 0, FLOOR);
+    g.addColorStop(0, '#04101c');
+    g.addColorStop(0.55, '#0f3f4a');
+    g.addColorStop(1, '#4fa37c');
+    c.fillStyle = g;
+    c.fillRect(0, 0, WORLD, H);
+    c.fillStyle = 'rgba(120,230,190,.35)';
+    c.beginPath();
+    c.arc(700, 230, 175, 0, TAU);
+    c.fill();
+    c.fillStyle = '#d9ffe2';
+    c.beginPath();
+    c.arc(700, 230, 145, 0, TAU);
+    c.fill();
+    c.fillStyle = '#0c252c';
+    for (const [x, r] of [
+      [200, 330],
+      [850, 400],
+      [1500, 340]
+    ]) {
+      c.beginPath();
+      c.arc(x, 800, r, 0, TAU);
+      c.fill();
+    }
+    // nhà thờ
+    c.fillStyle = '#081a21';
+    c.fillRect(1180, 330, 130, 200);
+    c.fillRect(1310, 260, 60, 270);
+    c.beginPath();
+    c.moveTo(1165, 330);
+    c.lineTo(1245, 250);
+    c.lineTo(1325, 330);
+    c.moveTo(1300, 260);
+    c.lineTo(1340, 130);
+    c.lineTo(1380, 260);
+    c.fill();
+    c.fillStyle = '#ffc65c';
+    for (const [x, y] of [
+      [1205, 390],
+      [1260, 390],
+      [1332, 300]
+    ])
+      c.fillRect(x, y, 18, 40);
+    // hàng rào
+    c.fillStyle = '#18252b';
+    for (let x = 0; x < WORLD; x += 38) c.fillRect(x, 470, 6, 130);
+    c.fillRect(0, 490, WORLD, 6);
+    c.fillRect(0, 565, WORLD, 6);
+    // cây khô
+    c.strokeStyle = '#1d1a24';
+    c.lineCap = 'round';
+    for (const [x, d] of [
+      [210, 1],
+      [1080, -1]
+    ])
+      for (const [w, a, b, e, f] of [
+        [30, 0, 600, 0, 400],
+        [18, 0, 410, 60, 300],
+        [16, 0, 410, -60, 310],
+        [9, 60, 300, 130, 260],
+        [9, 60, 300, 50, 220],
+        [9, -60, 310, -130, 280]
+      ]) {
+        c.lineWidth = w;
+        c.beginPath();
+        c.moveTo(x + a * d, b);
+        c.lineTo(x + e * d, f);
+        c.stroke();
+      }
+    // bia mộ
+    for (const [x, k] of [
+      [400, 1],
+      [590, 0.85],
+      [830, 1.05],
+      [1430, 1.1],
+      [1590, 0.9]
+    ]) {
+      path(
+        c,
+        () => {
+          c.moveTo(x - 42 * k, 602);
+          c.lineTo(x - 42 * k, 602 - 80 * k);
+          c.arc(x, 602 - 80 * k, 42 * k, Math.PI, 0);
+          c.lineTo(x + 42 * k, 602);
+          c.closePath();
+        },
+        '#7f9490'
+      );
+      c.fillStyle = '#4b5f5b';
+      c.fillRect(x - 4, 602 - 100 * k, 8, 42 * k);
+      c.fillRect(x - 15, 602 - 88 * k, 30, 8);
+    }
+    floor(c, '#46544f', '#2f3b38');
+    g = c.createLinearGradient(0, 520, 0, 640);
+    g.addColorStop(0, 'rgba(200,255,225,0)');
+    g.addColorStop(0.6, 'rgba(200,255,225,.3)');
+    g.addColorStop(1, 'rgba(200,255,225,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 520, WORLD, 120);
+    pumpkin(c, 310, 612, 0.9);
+    pumpkin(c, 1220, 614, 1.1);
+  }
+  function lava(c) {
+    let g = c.createLinearGradient(0, 0, 0, FLOOR);
+    g.addColorStop(0, '#12060c');
+    g.addColorStop(0.5, '#4a1020');
+    g.addColorStop(0.8, '#c8381a');
+    g.addColorStop(1, '#ffb03a');
+    c.fillStyle = g;
+    c.fillRect(0, 0, WORLD, H);
+    // bóng rồng
+    c.fillStyle = '#18060e';
+    c.beginPath();
+    c.ellipse(850, 270, 190, 125, 0, 0, TAU);
+    c.ellipse(850, 370, 110, 85, 0, 0, TAU);
+    for (const k of [-1, 1]) {
+      c.moveTo(850 + k * 90, 180);
+      c.lineTo(850 + k * 250, 40);
+      c.lineTo(850 + k * 180, 230);
+    }
+    c.fill();
+    for (const k of [-1, 1]) {
+      c.fillStyle = '#ffc02e';
+      c.beginPath();
+      c.ellipse(850 + k * 78, 262, 46, 17, -k * 0.35, 0, TAU);
+      c.fill();
+      c.fillStyle = '#18060e';
+      c.beginPath();
+      c.ellipse(850 + k * 78, 262, 6, 17, 0, 0, TAU);
+      c.fill();
+    }
+    // thạch nhũ, thác dung nham
+    c.fillStyle = '#1c0912';
+    for (let i = 0; i < 18; i++) {
+      c.beginPath();
+      c.moveTo(i * 100 - 60, 0);
+      c.lineTo(i * 100 + 50, 0);
+      c.lineTo(i * 100, 80 + ((i * 53) % 110));
+      c.fill();
+    }
+    for (const [x, w] of [
+      [150, 90],
+      [470, 46],
+      [1230, 50],
+      [1540, 95]
+    ]) {
+      g = c.createLinearGradient(x, 0, x + w, 0);
+      g.addColorStop(0, '#d8330f');
+      g.addColorStop(0.5, '#ffd84a');
+      g.addColorStop(1, '#d8330f');
+      c.fillStyle = g;
+      c.fillRect(x, 0, w, 580);
+    }
+    c.fillStyle = '#ff7a1e';
+    c.fillRect(0, 545, WORLD, 55);
+    for (const x of [330, 680, 1020, 1400]) {
+      path(c, () => c.rect(x - 28, 0, 56, 600), '#a81c22');
+      for (const y of [110, 330, 550]) path(c, () => c.roundRect(x - 35, y, 70, 18, 8), '#ffc02e', 4);
+    }
+    floor(c, '#443039', '#2a1a22');
+    c.strokeStyle = '#ff6a1c';
+    c.lineWidth = 5;
+    c.beginPath();
+    for (let x = 40; x < WORLD; x += 210) {
+      c.moveTo(x, 662);
+      c.lineTo(x + 45, 650);
+      c.lineTo(x + 85, 676);
+      c.lineTo(x + 140, 660);
+    }
+    c.stroke();
+  }
   function floor(c, a, b) {
     const g = c.createLinearGradient(0, 596, 0, H);
     g.addColorStop(0, b);
@@ -259,7 +431,7 @@
       const cv = document.createElement('canvas');
       cv.width = WORLD;
       cv.height = H;
-      (i ? roof : kitchen)(cv.getContext('2d'));
+      ([kitchen, roof, graveyard, lava][i] || roof)(cv.getContext('2d'));
       stages[i] = cv;
     }
     return stages[i];
