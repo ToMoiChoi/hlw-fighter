@@ -6,11 +6,12 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 
 ## Chế độ chơi
 - 🌐 **Chơi online với bạn**: tạo phòng, chép link mời, hai bên bấm sẵn sàng. Mạng dùng PeerJS với rollback netcode.
+- 🏯 **Đi ải**: leo 10 ải khó dần, 3 ải cuối là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
 - 🤖 **Đấu máy**: ba mức Dễ, Vừa, Khó.
 - 👥 **2 người chung máy**
 - 🥊 **Luyện tập**
 - 📖 **Thông tin võ sĩ**: hồ sơ 3D, diễn thử chiêu và combo.
-- 2 sân: Căn bếp và Sân thượng.
+- 4 sân: Căn bếp, Sân thượng, Nghĩa địa và Hang rồng lửa.
 - Chơi được trên điện thoại (xoay ngang, có nút cảm ứng).
 
 ## Võ sĩ
@@ -27,7 +28,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần) và màn ăn mừng riêng khi thắng.
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -64,7 +65,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/audio.js` | Âm thanh |
-| `js/giao-dien/` | Phím bấm, menu, màn hồ sơ võ sĩ, phòng online |
+| `js/giao-dien/` | Phím bấm, menu, đi ải, màn hồ sơ võ sĩ, phòng online |
 | `js/main.js` | Vòng lặp 60Hz và khởi động |
 | `js/vendor/` | Three.js, PeerJS |
 | `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |
@@ -75,7 +76,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v7`, file `?v=13`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v7`, file `?v=14`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -88,6 +89,8 @@ Phòng online `v7`, file `?v=13`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Thêm hai sân Nghĩa địa và Hang rồng lửa. Vịt có thêm trang phục đặc biệt Tử Thần (cánh dơi, lưỡi hái, mắt đỏ) và trang phục huyền thoại Vịt Vàng (đồ con vịt, siêu chiêu gọi đàn vịt con). Chỉ đổi hình và tên chiêu.
+- 2026-12-25: Thêm chế độ Đi ải: 10 ải khó dần, 3 ải cuối là trùm mặc trang phục đặc biệt, chấm 1–3 sao, lưu tiến độ riêng từng võ sĩ trên máy. Luật đánh không đổi.
 - 2026-12-25: Tiến Đào có thêm trang phục đặc biệt Long Thần: sừng rồng, gậy vàng, ngọc rồng và rồng lửa. Chỉ đổi hình và tên chiêu.
 - 2026-12-25: Hoodie Bách Khoa thành trang phục đặc biệt: mũ tốt nghiệp, bánh răng sau lưng, chiêu sét và bánh răng. Chỉ đổi hình và tên chiêu.
 - 2026-12-25: Tiến Đào mạnh hơn: chiêu độc nhất mới Bóng Lửa (hất tung), HOME RUN đánh thêm sao chổi bay hết sân, tăng nhẹ sát thương. Tỉ lệ thắng khoảng 43% → 57%. Phòng online lên `v7`.

@@ -1,6 +1,6 @@
 // Trang chủ, cách chơi, chọn võ sĩ, tạm dừng, kết quả
 (function (G) {
-  const { tt, CH, ui, picks, NC, worn, swap, wearBtn, show, note } = G.GD;
+  const { tt, SAN, CH, ui, picks, NC, worn, swap, wearBtn, show, note } = G.GD;
 
   function demo() {
     tt.mode = 'demo';
@@ -10,7 +10,7 @@
       b = (a + 1 + rnd(NC - 1)) % NC;
     tt.st = Sim.create(a, b);
     Render.dress(rnd(Render.skins(a).length), rnd(Render.skins(b).length));
-    tt.stageNo = Math.random() < 0.5 ? 0 : 1;
+    tt.stageNo = rnd(SAN.length);
     tt.ai = [makeAI(0, 1), makeAI(1, 1)];
     Render.reset();
   }
@@ -31,9 +31,10 @@
     if (tt.mode !== 'demo') demo();
     show(
       'home',
-      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt wide" data-a="help">❔ Cách chơi</button></div>`,
+      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button></div>`,
       {
         net: G.GD.online,
+        leo: () => pick('leo'),
         cpu: () => pick('cpu'),
         two: () => pick('two'),
         train: () => pick('train'),
@@ -45,7 +46,7 @@
   function help(back) {
     show(
       'help',
-      `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`,
+      `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`,
       { b: back }
     );
   }
@@ -58,7 +59,7 @@
     const [sp, un, su] = ['sp', 'un', 'su'].map(m => Info.move(c, m, Render.chieu(c, worn(k, c))).name);
     return `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${sp} · <b>Độc nhất (▼ + Chiêu): ${un}</b> · Siêu chiêu: ${su}</p>`;
   };
-  const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${n ? 'Sân thượng' : 'Căn bếp'}</button>`;
+  const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${SAN[n]}</button>`;
   function pick(m, step = 0) {
     const title = step
         ? m === 'two'
@@ -70,7 +71,7 @@
       cur = picks[step];
     show(
       'pick',
-      `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(step, cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${stageBtn(tt.stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][tt.diff]}</button>` : ''}${wearBtn(step, cur)}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button class="sm alt" data-a="i">📖 Thông tin</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
+      `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(step, cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${m === 'leo' ? '' : stageBtn(tt.stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][tt.diff]}</button>` : ''}${wearBtn(step, cur)}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button class="sm alt" data-a="i">📖 Thông tin</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
       {
         c: b => {
           picks[step] = +b.dataset.i;
@@ -83,7 +84,7 @@
         i: () => G.GD.profile(cur, () => pick(m, step), step),
         b: () => (step ? pick(m) : home()),
         s: () => {
-          tt.stageNo ^= 1;
+          tt.stageNo = (tt.stageNo + 1) % SAN.length;
           pick(m, step);
         },
         d: () => {
@@ -94,7 +95,7 @@
           picks[step] = Math.floor(Math.random() * NC);
           pick(m, step);
         },
-        ok: () => (step ? local(m) : pick(m, 1))
+        ok: () => (m === 'leo' ? G.GD.banDo() : step ? local(m) : pick(m, 1))
       }
     );
     paint(step);
@@ -133,10 +134,15 @@
         .join(
           ''
         )}</div><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="off" data-a="q">Thoát</button></div>`,
-      { go: pause, re: () => local(m), q: () => home() }
+      {
+        go: pause,
+        re: () => (m === 'leo' ? G.GD.vaoAi(tt.man) : local(m)),
+        q: () => (m === 'leo' ? G.GD.veBanDo(tt.man) : home())
+      }
     );
   }
   function result() {
+    if (tt.mode === 'leo') return G.GD.ketQuaAi();
     const w = tt.st.win,
       m = tt.mode,
       t =
@@ -167,5 +173,5 @@
     );
   }
 
-  Object.assign(G.GD, { demo, leave, home, cards, paint, info, stageBtn, pause, result });
+  Object.assign(G.GD, { demo, leave, home, pick, cards, paint, info, stageBtn, pause, result });
 })(window);

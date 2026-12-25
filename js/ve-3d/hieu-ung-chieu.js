@@ -167,6 +167,19 @@
         add(g, SP, glow(0xc9a8ff, 0.99), [z, 1.88, 0.33], [0, 0, z * 3], [0.075, 0.035, 0.03], false);
       return g;
     },
+    vitcon: () => {
+      // vịt con cao su, mặt quay về +X
+      const g = new T.Group();
+      add(g, SP, 0xffd21f, [0, 0, 0], null, [0.36, 0.25, 0.27]);
+      add(g, SP, 0xffd21f, [0.16, 0.34, 0], null, [0.21, 0.21, 0.2]);
+      add(g, SP, 0xff8a1c, [0.4, 0.31, 0], null, [0.13, 0.045, 0.1]);
+      add(g, new T.ConeGeometry(0.1, 0.24, 8), 0xffd21f, [-0.36, 0.13, 0], [0, 0, 0.9]);
+      for (const z of [-1, 1]) {
+        add(g, SP, glow(0x1b1020), [0.31, 0.41, z * 0.1], null, [0.03, 0.04, 0.03], false);
+        add(g, SP, 0xffbe12, [-0.04, 0.03, z * 0.25], [0, 0, 0.2], [0.18, 0.11, 0.05]);
+      }
+      return g;
+    },
     glass: () => flakes(new T.CircleGeometry(0.17, 3), [0xff4a4f, 0xffe2c8, 0xff8f98]),
     bangvo: () => flakes(new T.CircleGeometry(0.15, 3), [0x8fdcff, 0xffffff, 0x4fa8f0]),
     petal: () => {
@@ -255,6 +268,8 @@
     g.traverse(m => {
       if (m.material && g.o.c !== undefined) m.material.color.set(g.o.c);
     });
+    if (k === 'shade')
+      g.children.forEach((m, i) => m.material.color.set(i < 2 ? 0x1a0f38 : g.o.mat || 0xc9a8ff)); // mat: màu mắt
   }
   function drawPops(s) {
     for (const k in pops)
@@ -284,11 +299,11 @@
       burst(X, 0.15, 34, [0x8b7a78, 0xff9a3c, 0xd8c3b4], 12);
       tt.shake = 0.2;
     } else if (t === 'vanish') {
-      pop('shade', X, 0, 0, 34);
-      burst(X, 1.2, 34, [0x8d7bff, 0x4a2f94, 0x1b1826], 6);
+      pop('shade', X, 0, 0, 34, { mat: rieng && rieng.col });
+      burst(X, 1.2, 34, rieng ? rieng.mau : [0x8d7bff, 0x4a2f94, 0x1b1826], 6);
     } else if (t === 'appear') {
-      burst(X, 1.2, 30, [0x8d7bff, 0x4a2f94, 0x1b1826], 8);
-      ring(X, 1.2, 0x8d7bff);
+      burst(X, 1.2, 30, rieng ? rieng.mau : [0x8d7bff, 0x4a2f94, 0x1b1826], 8);
+      ring(X, 1.2, rieng ? rieng.col : 0x8d7bff);
     } else if (t === 'moonkick') {
       pop('cresc', X + d * 0.35, 1.7, 0.5, 26, { d, k: 1.15, c: 0xffa6c8, r: -0.5, w: -1.3 });
       for (let n = 0; n < 3; n++) pop('paw', X + d * (0.25 + n * 0.42), 0.9 + n * 0.75, -0.4, 34 + n * 9);

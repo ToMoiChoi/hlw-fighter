@@ -189,7 +189,7 @@
     const key = ci + '_' + (sk || 0);
     if (!faces[key]) {
       const tall =
-          CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien', 'sungrong'].some(k => lookOf(ci, sk)[k]),
+          CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => lookOf(ci, sk)[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),

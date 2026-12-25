@@ -58,7 +58,39 @@
     },
 
     // Trang phục chọn thêm
-    trangPhuc: [wearing('Áo len đêm', '#26304a', '#6f8fb8', { nk: 'crew', nkc: '#1b2338' }), noel('#4a3a8f')],
+    trangPhuc: [
+      wearing('Áo len đêm', '#26304a', '#6f8fb8', { nk: 'crew', nkc: '#1b2338' }),
+      noel('#4a3a8f'),
+      // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('Tử Thần', '#1c1726', '#15111d', {
+        sl: '#2a2136', fore: '#15111d', nk: 'turtle', nkc: '#0f0c16', shoe: '#5c1020', skin: '#d9d3e2', pr: '#ff2b4e',
+        choang: '#120e1a', coChoang: '#5c1020', chum: '#120e1a', matNa: ['#efeaf6', '#ff2b4e'],
+        canh: ['#241a33', '#ff2b4e'], luoiHai: '#e8e4f2',
+        chieu: {
+          col: '#ff2b4e', mau: ['#ff2b4e', '#7a0f2a', '#1b1020'],
+          ten: { sp: 'Lướt Qua Cõi Chết', un: 'Lưỡi Hái Đoạt Hồn', su: 'CỬA ĐỊA NGỤC' },
+          moTa: {
+            sp: 'Hoá bóng đỏ lướt xuyên qua đối thủ, lúc lướt không bị trúng đòn.',
+            un: 'Tan biến rồi hiện ra sau lưng, vung lưỡi hái. Đối thủ phải đổi hướng đỡ.',
+            su: 'Mở cửa địa ngục, biển lửa đỏ tràn ra trước mặt đánh 5 lần liên tiếp.'
+          },
+          anMung: { say: 'Đến giờ rồi…', k: 'ghost', go: 'orbit', cs: ['#ff2b4e', '#7a0f2a', '#efeaf6'] }
+        }
+      }),
+      wearing('👑 Vịt Vàng', '#ffd21f', '#ffd21f', {
+        nk: 'turtle', nkc: '#ff8a1c', shoe: '#ff8a1c', vit: ['#ffd21f', '#ff8a1c', '#fff3b8'],
+        chieu: {
+          col: '#ffc400', mau: ['#ffe04a', '#ffffff', '#ff8a1c'], toi: 'vitcon',
+          ten: { sp: 'Lướt Sóng Ao Làng', un: 'Úm Ba La Vịt', su: 'ĐẠI NÁO ĐÀN VỊT' },
+          moTa: {
+            sp: 'Trượt như trên mặt ao, xuyên qua đối thủ. Lúc lướt không bị trúng đòn.',
+            un: 'Biến mất trong đám lông vàng rồi hiện ra sau lưng quạt cánh. Đối thủ phải đổi hướng đỡ.',
+            su: 'Cạc cạc cạc! Cả đàn vịt con tràn ra trước mặt, đánh 5 lần liên tiếp.'
+          },
+          anMung: { say: "I'm Vịt! Cạc cạc!", k: 'vitcon', go: 'orbit', cs: ['#ffe04a', '#ff8a1c', '#ffffff'] }
+        }
+      })
+    ],
 
     // Ăn mừng khi thắng
     anMung: {

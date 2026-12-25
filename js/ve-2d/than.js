@@ -21,6 +21,46 @@
       );
       path(c, () => ell(c, -8, -52, 38, 38), '#9c1522', 4);
     }
+    if (L.canh)
+      for (const k of [0.75, 1]) {
+        path(
+          c,
+          () => {
+            c.moveTo(-6, -70);
+            c.quadraticCurveTo(-60 * k, -150 * k, -118 * k, -140 * k);
+            c.quadraticCurveTo(-132 * k, -90, -124 * k, -28);
+            c.quadraticCurveTo(-100 * k, -56, -84 * k, -10);
+            c.quadraticCurveTo(-62 * k, -46, -44 * k, -8);
+            c.quadraticCurveTo(-26 * k, -36, -6, -26);
+            c.closePath();
+          },
+          L.canh[0],
+          4
+        );
+        c.strokeStyle = L.canh[1];
+        c.lineWidth = 3;
+        c.beginPath();
+        for (const [x, y] of [
+          [-118, -140 * k],
+          [-124, -28],
+          [-84, -10]
+        ]) {
+          c.moveTo(-8, -66);
+          c.lineTo(x * k, y);
+        }
+        c.stroke();
+      }
+    if (L.vit)
+      path(
+        c,
+        () => {
+          c.moveTo(-20, -30);
+          c.quadraticCurveTo(-58, -30, -72, -54);
+          c.quadraticCurveTo(-66, -4, -20, 0);
+          c.closePath();
+        },
+        L.vit[0]
+      );
     if (L.choang)
       path(
         c,
@@ -34,6 +74,13 @@
         L.choang
       );
     body(L.top);
+    if (L.vit) {
+      path(c, () => ell(c, 0, -34, 35, 42), L.vit[0]);
+      c.fillStyle = L.vit[2];
+      c.beginPath();
+      c.ellipse(10, -32, 22, 31, 0, 0, TAU);
+      c.fill();
+    }
     c.save();
     c.beginPath();
     c.rect(-31, -90, 62, 94);

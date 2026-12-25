@@ -91,6 +91,7 @@
         96,
         '#fff'
       );
+    if (o.ai && s.ph === 'intro') txt(c, o.ai, W / 2, 225, 44, '#ffd83d');
     for (const [i, p] of s.p.entries())
       if (p.st === 'win') {
         const k = Math.min(1, p.sf / 10);

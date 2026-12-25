@@ -1,6 +1,6 @@
 // Phòng online: tạo phòng, vào phòng, sảnh chờ, bắt đầu trận
 (function (G) {
-  const { tt, CH, $, NC, worn, swap, wearBtn, show, leave, home, cards, paint, info, stageBtn } = G.GD;
+  const { tt, SAN, CH, $, NC, worn, swap, wearBtn, show, leave, home, cards, paint, info, stageBtn } = G.GD;
 
   const lob = { n: 0, c: 4, lock: 0, again: 0, stage: 0 };
 
@@ -95,7 +95,7 @@
           }
         },
         s: () => {
-          lob.stage ^= 1;
+          lob.stage = (lob.stage + 1) % SAN.length;
           drawLobby();
         },
         b: () => home(),
@@ -153,7 +153,7 @@
         tryStart();
       } else tryStart();
     } else if (m.t === 'S' && tt.me && m.n > lob.n && okC(m.a) && okC(m.b))
-      begin({ n: m.n, a: m.a, b: m.b, s: m.s ? 1 : 0, x: okW(m.x, m.a), y: okW(m.y, m.b) });
+      begin({ n: m.n, a: m.a, b: m.b, s: SAN[m.s] ? m.s : 0, x: okW(m.x, m.a), y: okW(m.y, m.b) });
   }
 
   Object.assign(G.GD, { online, connect, lobby });

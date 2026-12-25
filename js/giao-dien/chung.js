@@ -8,13 +8,14 @@
     ctx = $('#cv').getContext('2d');
   // Trạng thái chung của trò chơi, mọi file giao-dien và main.js cùng đọc và sửa
   const tt = {
-    mode: 'demo', // demo | ai | two | train | net
+    mode: 'demo', // demo | cpu | leo (đi ải) | two | train | net
     st: null, // trận đang chạy, xem create() trong sim.js
     screen: '', // tên màn hình đang mở, rỗng là đang đánh
     paused: false,
     over: 0, // đã hiện màn kết quả chưa
     ai: [], // máy chơi của hai bên
-    stageNo: 0, // sân: 0 Căn bếp, 1 Sân thượng
+    stageNo: 0, // số thứ tự sân trong SAN
+    man: 0, // đi ải: ải đang chọn, tính từ 0
     diff: 1, // độ khó: 0 Dễ, 1 Vừa, 2 Khó
     press: [0, 0], // phím vừa bấm giữa hai khung hình
     tDir: 0, // hướng đang giữ trên cần cảm ứng
@@ -27,6 +28,7 @@
     lobIv: 0, // online: đồng hồ gửi trạng thái phòng chờ
     startMsg: null // online: tin bắt đầu trận, gửi lại khi đối thủ chưa nhận
   };
+  const SAN = ['Căn bếp', 'Sân thượng', 'Nghĩa địa', 'Hang rồng lửa']; // hình vẽ ở san.js của ve-2d và ve-3d
   const picks = [4, 1], // võ sĩ đang chọn của hai bên
     wear = [{}, {}]; // trang phục đang chọn của từng người, theo võ sĩ
 
@@ -60,5 +62,5 @@
     if (t && n.textContent !== t) n.textContent = t;
   };
 
-  Object.assign(G.GD, { tt, IN, CH, $, ui, ctx, picks, NC, worn, swap, wearBtn, show, note });
+  Object.assign(G.GD, { tt, SAN, IN, CH, $, ui, ctx, picks, NC, worn, swap, wearBtn, show, note });
 })(window);

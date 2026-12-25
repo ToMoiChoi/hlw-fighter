@@ -1,4 +1,4 @@
-// Máy: chỉ dùng cho chế độ đấu máy (không online) nên được phép Math.random.
+// Máy: chỉ dùng cho chế độ đấu máy và đi ải (không online) nên được phép Math.random.
 (function (G) {
   const { IN, CH } = G.Sim;
   const LV = [
@@ -7,7 +7,11 @@
     { think: 7, block: 0.85, atk: 0.8, combo: 0.9, sup: 1 }
   ];
   G.makeAI = function (me, level) {
-    const L = LV[level];
+    // level lẻ (chế độ Đi ải) thì pha giữa hai mức gần nhất
+    const lo = LV[Math.floor(level)],
+      hi = LV[Math.ceil(level)],
+      L = {};
+    for (const k in lo) L[k] = lo[k] + (hi[k] - lo[k]) * (level % 1);
     let hold = 0,
       until = 0,
       guard = 0,
