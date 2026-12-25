@@ -7,10 +7,11 @@
     { ten: 'Cực bựa', ti: 10, mau: '#d47bff', hoan: 20 },
     { ten: 'HUYỀN THOẠI BỰA', ti: 3, mau: '#ffd83d', hoan: 60 }
   ]; // ti: tỉ lệ %, hoan: kẹo trả lại khi trùng
+  // Bốn loại đồ, mỗi loại đeo được một món. Tất cả ra chung từ một máy quay
   const MAY = {
     // Đồ đội đầu: khối 3D ở ve-3d/do-bua.js theo mã
     doi: {
-      ten: 'Máy Úp Sọt', icon: '🧢', mo: 'Đồ đội đầu. Đội cái gì cũng được, miễn là không phải mũ.',
+      ten: 'Đội đầu', icon: '🧢',
       ds: [
         ['dep', '🩴', 'Dép Tổ Ong Gia Truyền', 0, 'Mẹ ném trúng từ năm lớp 3, giờ vẫn chưa rơi.'],
         ['coc', '🚧', 'Cọc Tiêu Đi Lạc', 0, 'Khu vực đang thi công não.'],
@@ -28,7 +29,7 @@
     },
     // Vật bay quanh người: vẽ bằng chính biểu tượng
     bay: {
-      ten: 'Máy Ám Quẻ', icon: '🛸', mo: 'Thứ gì đó bay vòng quanh bạn suốt trận. Không gỡ được bằng nước lã.',
+      ten: 'Bay quanh', icon: '🛸',
       ds: [
         ['ram', '💨', 'Mùi Bí Ẩn', 0, 'Ai cũng ngửi thấy, không ai nhận.'],
         ['tat', '🧦', 'Tất Ba Ngày', 0, 'Đứng được một mình rồi.'],
@@ -43,7 +44,7 @@
     },
     // Câu hô khi thắng hiệp
     noi: {
-      ten: 'Máy Phát Ngôn', icon: '📢', mo: 'Đổi câu hô khi thắng. Nói trước công chúng, tự chịu trách nhiệm.',
+      ten: 'Câu hô', icon: '📢',
       ds: [
         ['n1', '🗣️', 'Ai cho mày đứng dậy?', 0, 'Hỏi thật đấy.'],
         ['n2', '🍚', 'Về ăn cơm đây, mẹ gọi rồi!', 0, 'Lý do chính đáng nhất lịch sử.'],
@@ -62,7 +63,7 @@
     },
     // Danh hiệu dưới tên võ sĩ
     hieu: {
-      ten: 'Máy Phong Tước', icon: '🏷️', mo: 'Danh hiệu treo dưới thanh máu. Không ghi vào CV được.',
+      ten: 'Danh hiệu', icon: '🏷️',
       ds: [
         ['h1', '🥉', 'Hạng Nhì Từ Dưới Lên', 0, 'Vẫn hơn một người.'],
         ['h2', '🛋️', 'Chiến Thần Nằm', 0, 'Bất bại trên giường.'],
@@ -91,5 +92,6 @@
     if (d && typeof d === 'object') for (const may in MAY) if (tim(may, d[may])) r[may] = d[may];
     return r;
   };
-  G.Bua = { BAC, MAY, tim, loc };
+  const TAT = Object.values(mon);
+  G.Bua = { BAC, MAY, TAT, tim, loc };
 })(window);

@@ -76,7 +76,8 @@
       }
       Render.draw(ctx, tt.st, { stage: 'phong', view: v });
       v.hold = true;
-    } else if (n)
+    } else if (n && Render.qua && G.GD.dangMoQua()) Render.veQua(ctx, n);
+    else if (n)
       Render.draw(ctx, tt.st, {
         stage: tt.stageNo,
         ping: tt.mode === 'net' && tt.room ? tt.room.rtt : 0,

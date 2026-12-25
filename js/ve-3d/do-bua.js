@@ -160,5 +160,5 @@
     });
   }
 
-  Object.assign(G.Ve3, { doiMu, bayQuanh });
+  Object.assign(G.Ve3, { DOI, anhCua, doiMu, bayQuanh });
 })(window);

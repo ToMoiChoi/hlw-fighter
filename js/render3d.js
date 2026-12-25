@@ -236,6 +236,15 @@
     dress: R2.dress,
     chieu: R2.chieu,
     is3d: true,
+    qua: G.Ve3.qua, // màn mở quà gacha
+    // Vẽ màn mở quà thay cho trận đấu, n = số nhịp 1/60 giây đã trôi qua
+    veQua(c, n) {
+      size();
+      while (n-- > 0) G.Ve3.qua.nhip();
+      G.Ve3.qua.mayQuay();
+      gl.render(G.Ve3.qua.sc, G.Ve3.qua.cam);
+      c.clearRect(0, 0, 1280, 720);
+    },
     get info() {
       return {
         calls: gl.info.render.calls,
