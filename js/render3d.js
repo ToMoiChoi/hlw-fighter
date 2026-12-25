@@ -3,7 +3,7 @@
   if (!G.Ve3) return; // không có WebGL
   const {
     mauCua, tt, T, R2, CH, LOOK, lookOf, PI, gl, coarse, wx, glow, grp, build, pose, scene, cam, sun,
-    setStage, drawShots, pops, drawPops, event, slots, drawWin, drawFighter, drawDust
+    setStage, coSan, drawShots, pops, drawPops, event, slots, drawWin, drawFighter, drawDust
   } = G.Ve3;
 
   let zoom = 12,
@@ -66,11 +66,31 @@
       }
     }
   }
+  // Dựng dần sân và võ sĩ còn thiếu cho trận s, mỗi lần gọi một món. Trả về số món còn lại, 0 là xong.
+  // Lần gọi đầu chưa dựng gì để màn loading kịp hiện ra
+  let moi = 1;
+  function chuanBi(s, san) {
+    const viec = [];
+    if (!coSan(san)) viec.push(() => setStage(san));
+    s.p.forEach((p, i) => {
+      const k = p.c + '_' + R2.skin[i],
+        kho = slots[i].cache;
+      if (!kho[k]) viec.push(() => (kho[k] = build(p.c, R2.skin[i])));
+    });
+    if (!viec.length) moi = 1;
+    else if (moi) moi = 0;
+    else {
+      viec[0]();
+      lastT = 0; // khung hình này chậm do dựng hình, không tính là máy yếu
+    }
+    return viec.length;
+  }
   const V = new T.Vector3();
   function draw(c, s, o) {
     const vo = o.view,
       hold = vo && vo.hold;
     if (!hold) tt.now++;
+    veCho();
     size();
     adapt();
     setStage(o.stage);
@@ -185,11 +205,27 @@
   }
   // ---------- chân dung ở màn hình chọn ----------
   const faces = [];
+  // Chưa có ảnh thì tô màu nền rồi xếp hàng, mỗi khung hình vẽ một người để màn chọn không bị đứng
+  let cho = [];
   function portrait(cv, ci, sk) {
     const key = ci + '_' + (sk || 0);
+    cv.can = key;
+    if (faces[key] || !cv.isConnected) return veMat(cv, ci, sk, key);
+    const x = cv.getContext('2d');
+    x.fillStyle = LOOK[CH[ci].id].col;
+    x.fillRect(0, 0, cv.width, cv.height);
+    cho.push([cv, ci, sk, key]);
+  }
+  function veCho() {
+    cho = cho.filter(([cv, , , key]) => cv.isConnected && cv.can === key); // bỏ ảnh của màn đã đóng
+    if (!cho.length) return;
+    veMat(...cho.shift());
+    lastT = 0;
+  }
+  function veMat(cv, ci, sk, key) {
     if (!faces[key]) {
-      const tall =
-          ['nhatminh', 'tiendao'].includes(CH[ci].id) || ['hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => lookOf(ci, sk)[k]),
+      const L = lookOf(ci, sk),
+          tall = L.toc === 'gai' || ['taiTho', 'hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => L[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),
@@ -211,6 +247,7 @@
       c.height = 300;
       c.getContext('2d').drawImage(gl.domElement, 0, 0, 360, 300);
       faces[key] = c;
+      f.root.traverse(m => m.geometry && m.geometry.dispose()); // chụp xong thì trả bộ nhớ
       W = 0;
     }
     cv.getContext('2d').drawImage(faces[key], 0, 0, cv.width, cv.height);
@@ -231,7 +268,7 @@
     });
   }
   G.Render = {
-    draw, event, reset, portrait, LOOK,
+    draw, event, reset, portrait, chuanBi, LOOK,
     skins: R2.skins,
     dress: R2.dress,
     chieu: R2.chieu,
@@ -239,6 +276,7 @@
     qua: G.Ve3.qua, // màn mở quà gacha
     // Vẽ màn mở quà thay cho trận đấu, n = số nhịp 1/60 giây đã trôi qua
     veQua(c, n) {
+      veCho();
       size();
       while (n-- > 0) G.Ve3.qua.nhip();
       G.Ve3.qua.mayQuay();

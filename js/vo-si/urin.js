@@ -68,7 +68,9 @@
     hinh: {
       col: '#7fd06a', skin: '#f3c9ab', hair: '#1d161c', fit: 1, top: '#f7b8cb', sl: '#f7b8cb',
       fore: '#f7b8cb', leg: '#8d8a96', shoe: '#f4f6fb', nk: 'crew', nkc: '#e58fab', pr: '#f08a2c',
-      kinh: ['tron', '#8a5a4a'], bui: '#e2475f'
+      kinh: ['tron', '#8a5a4a'], bui: '#e2475f',
+      toc: 'reDai',
+      mat: { iris: '#7a52c0', to: 1.12, mi: 1, may: 0.75, xech: 0.06, ma: 1 }
     },
 
     // Trang phục chọn thêm

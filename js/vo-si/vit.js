@@ -54,7 +54,8 @@
     // Màu và kiểu trang phục gốc
     hinh: {
       col: '#8d7bff', skin: '#eec19d', hair: '#191420', top: '#2a2536', sl: '#f0eef4', fore: '#eec19d',
-      leg: '#211d2c', shoe: '#3b3450'
+      leg: '#211d2c', shoe: '#3b3450',
+      toc: 'vuotSau', ao: 'choang', tayNgan: 1, deoMatNa: 1
     },
 
     // Trang phục chọn thêm

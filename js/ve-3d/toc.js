@@ -1,8 +1,8 @@
 // Vẽ 3D: tóc. Mỗi lọn là một dải thuôn nhọn uốn theo đường cong, ôm theo đầu
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, mat, SP, tor, add, coarse } = G.Ve3;
-  const C = [0.02, 0.36, 0]; // tâm đầu
+  const { T, PI, mat, SP, tor, add, coarse, TAM } = G.Ve3;
+  const C = TAM;
 
   // Điểm trên đầu: a góc quanh trục đứng (0 = trước mặt, dương = bên phải), e góc ngẩng, r độ phồng (1 = sát da)
   const o = (a, e, r) => [
@@ -58,7 +58,7 @@
     return g;
   }
 
-  function tocOf(h, id, L) {
+  function tocOf(h, L) {
     // userData.bong: phần tóc có vệt bóng chạy ngang (xem chatNguoi trong nguoi.js)
     const bong = m => ((m.userData.bong = 1), m),
       lon = (P, w = 0.075, d = 0.035, c = L.hair, tu, gai) => bong(add(h, hinhLon(P, w, d, tu, gai), c)),
@@ -124,98 +124,107 @@
         lon([o(a, 0.3, 1.1), o(a, -0.2, 1.24), o(a, e, r)], 0.09, 0.05);
       }
     };
-    if (id === 'daxay') {
-      vo(0.55, 1.6);
-      mai(7, 0.27);
-      xoa(-0.02);
-    }
-    if (id === 'vit') {
-      vo(0.35, 1.55);
-      cuc([-0.14, 0.28, 0], [0.22, 0.26, 0.32]);
-      for (let i = 0; i < 9; i++) {
-        // vuốt ngược ra sau gáy
-        const a = PI * 0.62 + (i / 8) * PI * 0.76;
-        lon([o(a, 0.9, 1.1), o(a, 0.3, 1.2), o(a, -0.3, 1.2), o(a, -0.85 + (i % 2) * 0.12, 1.12)], 0.09, 0.04);
-      }
-    }
-    if (['nhatminh', 'linhdau', 'urin', 'den'].includes(id)) {
-      const song = id === 'linhdau' || id === 'den' ? 0.07 : 0;
-      vo(0.55, 1.62);
-      if (L.ngan) xoa(-0.02, song, 0.16);
-      else xoa(-0.42, song, song ? 0.05 : 0);
-      if (song) mai(7, 0.27);
-      else maiRe();
-    }
-    if (id === 'namtuan') {
-      vo(0.5, 1.45);
-      gay(-0.55, 1.12);
-      // mái rẽ ngôi lệch, vuốt cao dần về một bên (đội mũ thì ép xuống)
-      if (!mu)
+    // các kiểu tóc, chọn bằng toc trong `hinh` của võ sĩ
+    const KIEU = {
+      ngang() {
+        vo(0.55, 1.6);
+        mai(7, 0.27);
+        xoa(-0.02);
+      },
+      vuotSau() {
+        vo(0.35, 1.55);
+        cuc([-0.14, 0.28, 0], [0.22, 0.26, 0.32]);
+        for (let i = 0; i < 9; i++) {
+          // vuốt ngược ra sau gáy
+          const a = PI * 0.62 + (i / 8) * PI * 0.76;
+          lon([o(a, 0.9, 1.1), o(a, 0.3, 1.2), o(a, -0.3, 1.2), o(a, -0.85 + (i % 2) * 0.12, 1.12)], 0.09, 0.04);
+        }
+      },
+      re() {
+        vo(0.55, 1.62);
+        xoa(-0.42);
+        maiRe();
+      },
+      song() {
+        vo(0.55, 1.62);
+        if (L.ngan) xoa(-0.02, 0.07, 0.16);
+        else xoa(-0.42, 0.07, 0.05);
+        mai(7, 0.27);
+      },
+      vuotCao() {
+        vo(0.5, 1.45);
+        gay(-0.55, 1.12);
+        // mái rẽ ngôi lệch, vuốt cao dần về một bên (đội mũ thì ép xuống)
+        if (!mu)
+          for (let i = 0; i < 7; i++) {
+            const a = -0.8 + i * 0.24,
+              f = 0.1 + i * 0.045;
+            lon(
+              [o(a, 0.55, 1.08), o(a, 0.75, 1.2 + f), o(a + 0.25, 1.15, 1.25 + f), o(a + PI * 0.8, 1.15, 1.18 + f * 0.6)],
+              0.095,
+              0.055
+            );
+          }
+        hai(k => {
+          for (const x of [1.45, 1.8]) lon([o(k * x, 0.5, 1.1), o(k * x, 0.15, 1.18), o(k * x, -0.2, 1.1)], 0.07, 0.03);
+        });
+      },
+      bong() {
+        vo(0.5, 1.5);
+        gay(-0.55, 1.2);
+        // tóc uốn bồng: lọn ngắn nhiều hướng
+        if (!mu && !L.mien)
+          for (let i = 0; i < 16; i++) {
+            const a = i * 2.4,
+              e = 1.35 - (i / 16) * 0.95;
+            if (Math.cos(a + 0.6) > 0.3 && e < 1) continue; // chừa mặt
+            lon([o(a, e, 1.05), o(a + 0.15, e, 1.4), o(a + 0.55, e - 0.25, 1.42), o(a + 0.8, e - 0.55, 1.18)], 0.1, 0.06);
+          }
+        for (let i = 0; i < 6; i++) {
+          const a = -0.9 + i * 0.36;
+          lon([o(a * 0.6, 1.1, 1.1), o(a * 0.9 - 0.1, 0.8, 1.28), o(a, 0.62, 1.26), o(a + 0.2, 0.42, 1.17)], 0.085, 0.045);
+        }
+        hai(k => lon([o(k * 1.4, 0.6, 1.1), o(k * 1.5, 0.2, 1.24), o(k * 1.45, -0.2, 1.12)], 0.09, 0.04));
+      },
+      gai() {
+        vo(0.55, 1.6);
+        if (!mu)
+          for (let i = 0; i < 18; i++) {
+            // gai nhọn chĩa ra, ngọn nhuộm màu
+            const a = i * 2.4,
+              e = 1.45 - (i / 18) * 1.15,
+              r = 1.58 + (i % 3) * 0.08;
+            if (Math.cos(a) > 0.35 && e < 0.75) continue;
+            const P = [o(a, e, 0.98), o(a, e, 1.3), o(a + 0.12, e + 0.08, r)];
+            lon(P, 0.13, 0.1, L.hair, 0, 1);
+            if (L.ngon && i % 2 === 0) lon(P, 0.15, 0.118, L.ngon, 0.5, 1);
+          }
         for (let i = 0; i < 7; i++) {
-          const a = -0.8 + i * 0.24,
-            f = 0.1 + i * 0.045;
-          lon(
-            [o(a, 0.55, 1.08), o(a, 0.75, 1.2 + f), o(a + 0.25, 1.15, 1.25 + f), o(a + PI * 0.8, 1.15, 1.18 + f * 0.6)],
-            0.095,
-            0.055
+          const a = -0.95 + i * 0.317;
+          lon([o(a * 0.7, 1, 1.08), o(a * 0.9, 0.75, 1.25), o(a * 1.1, i % 2 ? 0.4 : 0.26, 1.19)], 0.08, 0.035);
+        }
+        gay(-0.72, 1.3);
+      },
+      xoan() {
+        // tóc xoăn: nhiều búp nhỏ, xen hai màu
+        for (let i = 0; i < 64; i++) {
+          const y = 1 - (i / 64) * 1.5,
+            r = Math.sqrt(1 - y * y),
+            a = i * 2.4,
+            x = Math.cos(a) * r,
+            z = Math.sin(a) * r;
+          if (x > 0.35 && y < 0.6) continue;
+          const k = 0.084 + (i % 3) * 0.014;
+          cuc(
+            [C[0] + x * 0.37 - 0.04, C[1] + y * 0.38 + 0.02, z * 0.39],
+            [k, k, k],
+            y < 0.35 || i % 4 === 0 ? L.hair : '#8a5230'
           );
         }
-      hai(k => {
-        for (const x of [1.45, 1.8]) lon([o(k * x, 0.5, 1.1), o(k * x, 0.15, 1.18), o(k * x, -0.2, 1.1)], 0.07, 0.03);
-      });
-    }
-    if (id === 'moon') {
-      vo(0.5, 1.5);
-      gay(-0.55, 1.2);
-      // tóc uốn bồng: lọn ngắn nhiều hướng
-      if (!mu && !L.mien)
-        for (let i = 0; i < 16; i++) {
-          const a = i * 2.4,
-            e = 1.35 - (i / 16) * 0.95;
-          if (Math.cos(a + 0.6) > 0.3 && e < 1) continue; // chừa mặt
-          lon([o(a, e, 1.05), o(a + 0.15, e, 1.4), o(a + 0.55, e - 0.25, 1.42), o(a + 0.8, e - 0.55, 1.18)], 0.1, 0.06);
-        }
-      for (let i = 0; i < 6; i++) {
-        const a = -0.9 + i * 0.36;
-        lon([o(a * 0.6, 1.1, 1.1), o(a * 0.9 - 0.1, 0.8, 1.28), o(a, 0.62, 1.26), o(a + 0.2, 0.42, 1.17)], 0.085, 0.045);
       }
-      hai(k => lon([o(k * 1.4, 0.6, 1.1), o(k * 1.5, 0.2, 1.24), o(k * 1.45, -0.2, 1.12)], 0.09, 0.04));
-    }
-    if (id === 'tiendao') {
-      vo(0.55, 1.6);
-      if (!mu)
-        for (let i = 0; i < 18; i++) {
-          // gai nhọn chĩa ra, ngọn nhuộm màu
-          const a = i * 2.4,
-            e = 1.45 - (i / 18) * 1.15,
-            r = 1.58 + (i % 3) * 0.08;
-          if (Math.cos(a) > 0.35 && e < 0.75) continue;
-          const P = [o(a, e, 0.98), o(a, e, 1.3), o(a + 0.12, e + 0.08, r)];
-          lon(P, 0.13, 0.1, L.hair, 0, 1);
-          if (L.ngon && i % 2 === 0) lon(P, 0.15, 0.118, L.ngon, 0.5, 1);
-        }
-      for (let i = 0; i < 7; i++) {
-        const a = -0.95 + i * 0.317;
-        lon([o(a * 0.7, 1, 1.08), o(a * 0.9, 0.75, 1.25), o(a * 1.1, i % 2 ? 0.4 : 0.26, 1.19)], 0.08, 0.035);
-      }
-      gay(-0.72, 1.3);
-    }
-    if (id === 'pe')
-      // tóc xoăn: nhiều búp nhỏ, xen hai màu
-      for (let i = 0; i < 64; i++) {
-        const y = 1 - (i / 64) * 1.5,
-          r = Math.sqrt(1 - y * y),
-          a = i * 2.4,
-          x = Math.cos(a) * r,
-          z = Math.sin(a) * r;
-        if (x > 0.35 && y < 0.6) continue;
-        const k = 0.084 + (i % 3) * 0.014;
-        cuc(
-          [C[0] + x * 0.37 - 0.04, C[1] + y * 0.38 + 0.02, z * 0.39],
-          [k, k, k],
-          y < 0.35 || i % 4 === 0 ? L.hair : '#8a5230'
-        );
-      }
+    };
+    KIEU.reDai = KIEU.re;
+    if (KIEU[L.toc]) KIEU[L.toc]();
     if (L.bui && !L.hat)
       hai(k => {
         cuc([-0.06, 0.76, k * 0.25], [0.155, 0.15, 0.155]);

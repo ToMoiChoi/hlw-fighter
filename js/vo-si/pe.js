@@ -58,7 +58,9 @@
     // Màu và kiểu trang phục gốc
     hinh: {
       col: '#ffd05c', skin: '#f3c6a6', hair: '#f0b95e', top: '#1f2440', sl: '#f7f1ea', fore: '#f7f1ea',
-      leg: '#20202e', shoe: '#8c1f2b', skirt: '#b8242f'
+      leg: '#20202e', shoe: '#8c1f2b', skirt: '#b8242f',
+      toc: 'xoan', ao: 'no', coTay: '#fff',
+      mat: { iris: '#3f7fdc', to: 1.04, mi: 0.6, may: 0.9, xech: 0.14, ma: 1 }
     },
 
     // Trang phục chọn thêm

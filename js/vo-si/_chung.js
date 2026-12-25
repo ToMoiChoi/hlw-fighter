@@ -27,6 +27,11 @@
   //   ten và moTa của sp/un/su, anMung thay cho phần cùng tên của võ sĩ
   // choang có thể kèm coChoang (màu cổ). chum mũ trùm nhọn, matNa [mặt nạ, mắt], canh đôi cánh dơi [màng, xương], luoiHai lưỡi hái (màu lưỡi)
   // vit bộ đồ con vịt [lông, mỏ, bụng]: mũ vịt có mỏ, cánh, đuôi. chieu.toi = đồ vật thay cho khối bóng tối của siêu chiêu
+  // Kiểu dáng của từng người, cũng khai báo trong `hinh` (tên kiểu là khoá của bảng trong file vẽ, 2D và 3D dùng chung tên):
+  //   toc kiểu tóc (ve-2d/toc.js, ve-3d/toc.js); ao kiểu áo gốc (ve-2d/ao-goc.js, ve-3d/ao-goc.js), không cần nếu trang phục gốc đã có fit
+  //   mat nét mặt: iris màu mắt; to độ lớn mắt; mi lông mi dài; may độ dày lông mày; xech mày xếch; ma má hồng; meu miệng mếu
+  //   deoMatNa đeo mặt nạ thay cho mặt; taiTho tai thỏ; vaiRong vai rộng, tayNgan tay áo xắn, coTay màu cổ tay áo (ba thứ này chỉ khi mặc áo gốc)
+  //   mayDo cầm máy đo phát sáng; tayV giơ hai ngón
   // tai tai mèo (màu trong); bui hai búi tóc (màu dây buộc); ngan tóc ngắn. Băng đô, tai mèo, búi tóc ẩn khi đội mũ
   const wearing = (n, top, leg, o) =>
     Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);

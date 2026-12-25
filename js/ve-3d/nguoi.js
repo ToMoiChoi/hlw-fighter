@@ -2,7 +2,7 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, CH, lookOf, PI, glow, SP, cyl, cap, tor, add, grp, slab, fabric, pillowOf, bakeNode, headOf, bodyOf
+    tt, T, CH, lookOf, PI, SP, cap, tor, add, grp, fabric, bakeNode, headOf, bodyOf, doCam
   } = G.Ve3;
 
   // Chất liệu của người: thêm ánh sáng viền phía trên, và vệt bóng chạy ngang mái tóc (đỉnh có bong = 1)
@@ -32,12 +32,13 @@
     };
   }
 
+  const CAO_TOC = { gai: 0.95, bong: 0.85, vuotCao: 0.85 }; // đỉnh đầu của các kiểu tóc cao
   function build(ci, sk) {
     const id = CH[ci].id,
       L = lookOf(ci, sk),
       root = new T.Group(),
       tilt = grp(root),
-      wide = id === 'daxay' && !L.fit ? 0.28 : 0,
+      wide = L.vaiRong && !L.fit ? 0.28 : 0,
       legM = L.pl ? fabric(L.pl === 1 ? L.pt : L.pl, 2, 2) : L.leg,
       slM = L.ps ? fabric(L.pt, 2, 2) : L.sl,
       foM = L.ps ? slM : L.fore,
@@ -59,19 +60,19 @@
       torso = grp(tilt),
       chest = grp(torso),
       head = grp(torso, 0.02, 0.9, 0);
-    bodyOf(chest, id, L);
+    bodyOf(chest, L);
     const face = headOf(head, id, L);
     const arm = z => {
       const a = grp(torso, 0.02, 0.77, z + Math.sign(z) * wide),
-        rolled = !L.fit && ['nhatminh', 'moon', 'tiendao', 'vit'].includes(id);
+        rolled = !L.fit && L.tayNgan && !L.vaiRong;
       add(a, SP, slM, [0, 0, 0], null, [0.125, 0.125, 0.12]);
       add(a, cap(0.1, 0.3), slM, [0, -0.21, 0]);
       if (rolled) add(a, tor(0.095, 0.028), L.sl, [0, -0.36, 0], [PI / 2, 0, 0]);
       const e = grp(a, 0, -0.42, 0);
       add(e, cap(0.08, 0.28), foM, [0, -0.19, 0]);
       if (L.santa) add(e, tor(0.085, 0.04), '#fff', [0, -0.32, 0], [PI / 2, 0, 0]);
-      if (!L.fit && (id === 'pe' || id === 'linhdau'))
-        add(e, tor(0.085, 0.035), id === 'pe' ? '#fff' : '#e2cbb0', [0, -0.32, 0], [PI / 2, 0, 0]);
+      if (!L.fit && L.coTay)
+        add(e, tor(0.085, 0.035), L.coTay, [0, -0.32, 0], [PI / 2, 0, 0]);
       const h = grp(e, 0, -0.42, 0);
       add(h, SP, L.skin, [0, 0, 0], null, [0.1, 0.105, 0.088]);
       for (let i = 0; i < 4; i++) // bốn ngón nắm lại
@@ -84,45 +85,7 @@
     };
     const aF = arm(0.3),
       aB = arm(-0.3);
-    if (L.pillow) pillowOf(aF.h, 0.68, [0.24, 0.02, 0.04], [0, 0, PI / 2]);
-    if (L.bat) {
-      add(aF.h, cyl(0.045, 0.085, 1.15), L.bat === 1 ? 0x2b2830 : L.bat, [0.13, -0.5, 0], [0, 0, PI + 0.25]);
-      add(aF.h, SP, L.bat === 1 ? 0x2b2830 : L.bat, [0.27, -1.05, 0], null, [0.085, 0.05, 0.085]);
-    }
-    if (L.truong) {
-      // quyền trượng: thân dài, đầu gắn tinh thể băng
-      const g = grp(aF.h, 0.02, 0, 0.03);
-      g.rotation.z = 0.2;
-      add(g, cyl(0.026, 0.026, 1.35), 0xe8f2fb, [0, -0.3, 0]);
-      for (const [x, y, k] of [
-        [0.13, 0.26, PI / 2],
-        [0.13, 0.36, 0]
-      ])
-        add(g, new T.SphereGeometry(1, 4, 2), L.truong, [0, -1.05, 0], [0, 0, k], [x * 0.6, y * 0.7, 0.07]);
-    }
-    if (L.luoiHai) {
-      // lưỡi hái: cán dài, lưỡi cong
-      const g = grp(aF.h, 0.02, 0, 0.03),
-        s = new T.Shape();
-      g.rotation.z = 0.2;
-      add(g, cyl(0.03, 0.03, 1.75), 0x4a2a3a, [0, -0.3, 0]);
-      add(g, SP, 0xff2b4e, [0, -1.14, 0], null, [0.075, 0.075, 0.075]);
-      s.moveTo(-0.08, 0.1);
-      s.quadraticCurveTo(0.55, 0.12, 0.95, 0.62);
-      s.quadraticCurveTo(0.65, -0.1, -0.08, -0.12);
-      const l = new T.ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: false, curveSegments: 10 });
-      add(g, l, L.luoiHai, [0, -1.08, -0.018]);
-    }
-    if (L.vit)
-      for (const m of [aF, aB]) {
-        // cánh vịt: lông xoè dọc cẳng tay
-        add(m.e, SP, L.vit[0], [-0.07, -0.14, 0], [0, 0, -0.15], [0.16, 0.3, 0.09]);
-        for (const y of [-0.16, -0.3]) add(m.e, SP, L.vit[0], [-0.18, y, 0], [0, 0, -0.7], [0.07, 0.17, 0.06]);
-      }
-    if (id === 'namtuan') {
-      add(aF.h, slab(0.13, 0.2, 0.06, 0.03), 0x4d2f26, [0.05, -0.12, 0], [0, 0, 0]);
-      add(aF.h, SP, glow(L.chieu ? 0xffe04a : 0x8ffff2), [0.05, -0.25, 0], null, [0.04, 0.04, 0.04], false);
-    }
+    doCam(aF, aB, L);
     bakeNode(root, 0);
     const own = [];
     root.traverse(m => {
@@ -135,7 +98,7 @@
       if (m.userData.ol) ols.push(m);
     });
     return {
-      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : id === 'tiendao' ? 0.95 : L.bui || id === 'moon' || id === 'namtuan' ? 0.85 : 0.78, // chỗ đặt đồ bựa đội đầu
+      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : L.bui ? 0.85 : CAO_TOC[L.toc] || 0.78, // chỗ đặt đồ bựa đội đầu
       root, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
     };
   }

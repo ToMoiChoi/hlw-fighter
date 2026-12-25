@@ -64,7 +64,9 @@
     // Màu và kiểu trang phục gốc
     hinh: {
       col: '#e2a33c', skin: '#efc09a', hair: '#141218', top: '#6d5a3c', sl: '#6d5a3c', fore: '#efc09a',
-      leg: '#2d2a30', shoe: '#8a4b2a', bat: 1, kinh: ['tron', '#141018'], bang: '#f4f6fb', ngon: '#d9822b'
+      leg: '#2d2a30', shoe: '#8a4b2a', bat: 1, kinh: ['tron', '#141018'], bang: '#f4f6fb', ngon: '#d9822b',
+      toc: 'gai', ao: 'khoac', tayNgan: 1,
+      mat: { iris: '#d98a18', to: 0.97, may: 1.3, xech: 0.28 }
     },
 
     // Trang phục chọn thêm

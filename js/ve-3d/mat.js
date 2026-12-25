@@ -1,23 +1,12 @@
 // Vẽ 3D: khuôn mặt. Mắt, mày, miệng vẽ bằng nét lên một tấm ảnh rồi dán ôm theo mặt, nên phóng to vẫn sắc
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, gl, coarse, tex } = G.Ve3;
+  const { T, PI, gl, coarse, tex, TAM } = G.Ve3;
 
   const INK = '#1b1020',
     RONG = 0.6, // tấm mặt rộng 0.6 đơn vị, ảnh gồm 2x2 ô biểu cảm
     O = coarse ? 256 : 512; // số điểm ảnh mỗi ô
-  // Nét mặt từng võ sĩ: iris màu mắt; to độ lớn mắt; mi lông mi dài; may độ dày lông mày; xech mày xếch; ma má hồng; meu miệng mếu
-  const NET = {
-    daxay: { iris: '#7a4a28', to: 0.92, may: 1.2, xech: 0.2, meu: 1 },
-    nhatminh: { iris: '#b04a7c', to: 1.1, mi: 1, may: 0.75, xech: 0.1, ma: 1 },
-    namtuan: { iris: '#1f9a92', to: 0.95, may: 1.15, xech: 0.24 },
-    moon: { iris: '#b8482c', to: 1, may: 1.2, xech: 0.16 },
-    tiendao: { iris: '#d98a18', to: 0.97, may: 1.3, xech: 0.28 },
-    linhdau: { iris: '#6f9a34', to: 1.1, mi: 1, may: 0.8, xech: 0.14, ma: 1 },
-    pe: { iris: '#3f7fdc', to: 1.04, mi: 0.6, may: 0.9, xech: 0.14, ma: 1 },
-    urin: { iris: '#7a52c0', to: 1.12, mi: 1, may: 0.75, xech: 0.06, ma: 1 },
-    den: { iris: '#4f7cc4', to: 1.08, mi: 1, may: 0.75, xech: 0.08, ma: 1 }
-  };
+  // Nét mặt khi võ sĩ không khai báo `mat` trong `hinh` (nghĩa từng trường xem js/vo-si/_chung.js)
   const CHUNG = { iris: '#7a4a28', to: 1, may: 1, xech: 0.15 };
 
   // Một con mắt mở, tâm (0,0), đuôi mắt về phía +x. Đơn vị: 1 = 1/100 chiều cao đầu người
@@ -242,9 +231,9 @@
   }
   const tam = {},
     vai = {};
-  function chatMat(id) {
+  function chatMat(id, net) {
     if (vai[id]) return vai[id];
-    const n = Object.assign({}, CHUNG, NET[id]),
+    const n = Object.assign({}, CHUNG, net),
       map = tex(O * 2, O * 2, c => {
         const s = O / (RONG * 100);
         TEN.forEach((t, i) => {
@@ -261,11 +250,11 @@
     map.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
     return (vai[id] = new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
   }
-  // Dán biểu cảm ten ('ok' | 'hurt' | 'yell' | 'calm') vào nhóm g, tâm đầu ở C
-  function danMat(g, id, ten, C) {
+  // Dán biểu cảm ten ('ok' | 'hurt' | 'yell' | 'calm') vào nhóm g. id để dùng lại ảnh, net là nét mặt
+  function danMat(g, id, net, ten) {
     const i = TEN.indexOf(ten),
-      m = new T.Mesh(tam[i] || (tam[i] = tamMat(i)), chatMat(id));
-    m.position.set(...C);
+      m = new T.Mesh(tam[i] || (tam[i] = tamMat(i)), chatMat(id, net));
+    m.position.set(...TAM);
     g.add(m);
   }
 
