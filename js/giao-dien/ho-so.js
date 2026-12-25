@@ -31,10 +31,12 @@
     tt.pf.view.to = k === 'win' ? VIEW0 : 0;
     stageSet();
   }
+  // Người chơi 1 đeo cả đồ bựa để ngắm thử
+  const mac = () => Render.dress(worn(tt.pf.who, tt.pf.c), 0, tt.pf.who ? null : G.GD.deoToi());
   function stageSet() {
     tt.mode = 'demo';
     tt.st = tt.act.s;
-    Render.dress(worn(tt.pf.who, tt.pf.c), 0);
+    mac();
     tt.pf.view.solo = tt.act.solo;
     Render.reset();
   }
@@ -72,7 +74,7 @@
         re: () => perform(tt.pf.k),
         w: () => {
           swap(tt.pf.who, c);
-          Render.dress(worn(tt.pf.who, c), 0);
+          mac();
           drawProfile();
         },
         loop: () => {

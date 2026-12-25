@@ -66,7 +66,7 @@
   }
   const tell = () => {
     if (tt.room) {
-      tt.room.send({ t: 'L', n: lob.n, c: lob.c, k: lob.lock, s: lob.stage, w: worn(0, lob.c) });
+      tt.room.send({ t: 'L', n: lob.n, c: lob.c, k: lob.lock, s: lob.stage, w: worn(0, lob.c), d: G.GD.deoToi() });
       if (!tt.me && tt.sess && tt.sess.rem.length < 5) tt.room.send(tt.startMsg);
     }
   };
@@ -118,7 +118,9 @@
       b: tt.peer.c,
       s: lob.stage,
       x: worn(0, lob.c),
-      y: okW(tt.peer.w, tt.peer.c)
+      y: okW(tt.peer.w, tt.peer.c),
+      p: G.GD.deoToi(), // đồ bựa của hai bên
+      q: Bua.loc(tt.peer.d)
     };
     tt.room.send(tt.startMsg);
     begin(tt.startMsg);
@@ -135,7 +137,7 @@
     tt.sess = new Net.Session(Sim.create(m.a, m.b), tt.me, m.n, x => r.send(x));
     tt.sess.rtt = r.rtt;
     tt.st = tt.sess.s;
-    Render.dress(m.x, m.y);
+    Render.dress(m.x, m.y, m.p, m.q);
     Render.reset();
     show('');
   }
@@ -153,7 +155,7 @@
         tryStart();
       } else tryStart();
     } else if (m.t === 'S' && tt.me && m.n > lob.n && okC(m.a) && okC(m.b))
-      begin({ n: m.n, a: m.a, b: m.b, s: SAN[m.s] ? m.s : 0, x: okW(m.x, m.a), y: okW(m.y, m.b) });
+      begin({ n: m.n, a: m.a, b: m.b, s: SAN[m.s] ? m.s : 0, x: okW(m.x, m.a), y: okW(m.y, m.b), p: Bua.loc(m.p), q: Bua.loc(m.q) });
   }
 
   Object.assign(G.GD, { online, connect, lobby });

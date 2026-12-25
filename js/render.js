@@ -2,7 +2,7 @@
 (function (G) {
   const {
     tt, CH, WORLD, W, H, FLOOR, TAU, LOOK, WIN, skin, skins, dress, lookOf, winHop, winAt, call, combo,
-    chieuCua, mauCua, mungCua, loaiDan, poseOf, figure, portrait, stage, shot, vitCon, burst, event, txt, hud, banner
+    chieuCua, mauCua, mungCua, doBua, loaiDan, poseOf, figure, portrait, stage, shot, vitCon, burst, event, txt, hud, banner
   } = G.Ve2;
 
   let camX = 210;
@@ -180,6 +180,7 @@
       figure(c, p.c, v.a, p.x + jx, p.y + (p.st === 'win' ? winHop(p) * 100 : 0), p.dir, {
         mood,
         sk: skin[i],
+        doi: (doBua(i, 'doi') || {}).icon,
         alpha: m && m.ghost && on ? 0.5 : p.inv && tt.tick % 6 < 3 ? 0.6 : 0,
         sx:
           m && m.pose === 'spin' && on
@@ -196,6 +197,16 @@
                 : 1)
             : 0
       });
+      const bay = doBua(i, 'bay');
+      if (bay) {
+        c.font = '34px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+        c.textAlign = 'center';
+        c.fillStyle = '#fff';
+        for (let n = 0; n < 3; n++) {
+          const a = tt.tick * 0.045 + (n * TAU) / 3;
+          c.fillText(bay.icon, p.x + Math.cos(a) * 95, FLOOR - p.y - 165 - Math.sin(tt.tick * 0.08 + n * 2) * 40);
+        }
+      }
       if (m && m.pose === 'swing' && on) {
         c.strokeStyle = rieng ? col : 'rgba(255,240,190,.8)';
         c.lineWidth = rieng ? 38 : 26;
@@ -298,7 +309,7 @@
   };
   G.Render = {
     draw, event, reset, portrait, LOOK, lookOf, skin, skins, dress, WIN, winAt, winHop, poseOf, overlay,
-    chieuCua, mauCua, mungCua, loaiDan, hoaTuyet,
+    chieuCua, mauCua, mungCua, doBua, loaiDan, hoaTuyet,
     chieu: (ci, sk) => lookOf(ci, sk).chieu,
     clearFx: () => {
       tt.parts = [];

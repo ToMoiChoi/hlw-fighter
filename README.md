@@ -8,6 +8,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 - 🌐 **Chơi online với bạn**: tạo phòng, chép link mời, hai bên bấm sẵn sàng. Mạng dùng PeerJS với rollback netcode.
 - 🏯 **Đi ải**: leo 10 ải khó dần, 3 ải cuối là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
 - 🤖 **Đấu máy**: ba mức Dễ, Vừa, Khó.
+- 🎰 **Gacha bựa**: đánh trận kiếm kẹo, quay dép tổ ong, nồi cơm điện, bồn cầu đội đầu… Không dùng tiền thật, không tăng sức mạnh.
 - 👥 **2 người chung máy**
 - 🥊 **Luyện tập**
 - 📖 **Thông tin võ sĩ**: hồ sơ 3D, diễn thử chiêu và combo.
@@ -60,6 +61,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/vo-si/_chung.js` | Hàm dùng chung cho các file võ sĩ |
 | `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
+| `js/do-bua.js` | Danh sách đồ gacha và tỉ lệ từng bậc |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
 | `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
@@ -76,7 +78,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v7`, file `?v=14`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v7`, file `?v=15`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -89,6 +91,7 @@ Phòng online `v7`, file `?v=14`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Thêm Gacha bựa: 4 máy quay, 46 món (đồ đội đầu, vật bay quanh, câu hô, danh hiệu). Quay bằng kẹo kiếm từ đánh trận, không có tiền thật. Chỉ để làm trò, luật đánh không đổi.
 - 2026-12-25: Thêm hai sân Nghĩa địa và Hang rồng lửa. Vịt có thêm trang phục đặc biệt Tử Thần (cánh dơi, lưỡi hái, mắt đỏ) và trang phục huyền thoại Vịt Vàng (đồ con vịt, siêu chiêu gọi đàn vịt con). Chỉ đổi hình và tên chiêu.
 - 2026-12-25: Thêm chế độ Đi ải: 10 ải khó dần, 3 ải cuối là trùm mặc trang phục đặc biệt, chấm 1–3 sao, lưu tiến độ riêng từng võ sĩ trên máy. Luật đánh không đổi.
 - 2026-12-25: Tiến Đào có thêm trang phục đặc biệt Long Thần: sừng rồng, gậy vàng, ngọc rồng và rồng lửa. Chỉ đổi hình và tên chiêu.

@@ -100,6 +100,7 @@
       if (m.userData.ol) ols.push(m);
     });
     return {
+      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : L.bui || id === 'tiendao' ? 0.86 : 0.76, // chỗ đặt đồ bựa đội đầu
       root, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
     };
   }
