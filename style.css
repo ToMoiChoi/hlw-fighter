@@ -991,3 +991,133 @@ th {
     font-size: max(12px, 2.4cqh);
     letter-spacing: .12em
 }
+
+/* cốt truyện Đi ải: khung thoại nằm dưới, phía sau là sân đấu thật */
+.scr.truyen {
+    position: relative;
+    justify-content: flex-end;
+    padding: 0 3cqw 9cqh;
+    background: linear-gradient(rgba(18, 6, 32, .35), transparent 30%, transparent 50%, rgba(18, 6, 32, .75))
+}
+
+.truyen .tua {
+    position: absolute;
+    top: 3cqh;
+    left: 3cqw;
+    padding: .6cqh 1.6cqw;
+    border-radius: 1cqh;
+    background: rgba(27, 16, 32, .8);
+    color: #ffd83d;
+    font-weight: 800
+}
+
+.truyen .bo {
+    position: absolute;
+    top: 3cqh;
+    right: 3cqw
+}
+
+.khung {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    width: 100%;
+    min-height: 27cqh;
+    padding: 2cqh 2cqw;
+    border: max(2px, .5cqh) solid #1b1020;
+    border-radius: 2cqh;
+    background: rgba(36, 20, 51, .94);
+    cursor: pointer
+}
+
+.khung canvas {
+    flex: none;
+    width: 17cqw;
+    border: max(2px, .45cqh) solid #1b1020;
+    border-radius: 1.4cqh
+}
+
+.khung.ke canvas,
+.khung.ta .no,
+.khung.no .ta,
+.khung em:empty {
+    display: none
+}
+
+.khung.ta {
+    border-color: #ff5a4f
+}
+
+.khung.no {
+    border-color: #46b4ff
+}
+
+.khung em {
+    order: -1;
+    flex: none;
+    width: 14cqw;
+    font-size: 14cqh;
+    line-height: 1;
+    font-style: normal
+}
+
+.noi {
+    flex: 1;
+    text-align: left
+}
+
+.khung.no .noi {
+    text-align: right
+}
+
+.noi b {
+    display: block;
+    font-size: max(13px, 3.6cqh);
+    color: #ffd83d
+}
+
+.noi p {
+    max-width: none;
+    font-size: max(13px, 3.9cqh)
+}
+
+.khung.ke .noi p {
+    font-style: italic
+}
+
+.noi .an {
+    opacity: 0
+}
+
+.khung i {
+    position: absolute;
+    right: 1.4cqw;
+    bottom: .6cqh;
+    font-style: normal;
+    color: #ffd83d;
+    visibility: hidden
+}
+
+.khung.het i {
+    visibility: visible
+}
+
+.sotay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2cqh 1.4cqw;
+    width: 82cqw
+}
+
+.sotay button {
+    text-align: left;
+    padding: 1cqh 1.4cqw
+}
+
+.sotay small {
+    display: block;
+    margin-top: .6cqh;
+    font-weight: 600;
+    font-size: max(10px, 2.2cqh)
+}

@@ -14,6 +14,7 @@
   }
   // Thanh máu, đồng hồ, thanh siêu, số đòn combo
   function hud(c, s, o) {
+    if (o && o.an) return; // đang kể chuyện
     for (let i = 0; i < 2; i++) {
       const p = s.p[i],
         C = CH[p.c],

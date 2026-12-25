@@ -78,7 +78,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v8`, file `?v=17`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v8`, file `?v=18`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,6 +91,7 @@ Phòng online `v8`, file `?v=17`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không
 
 ## Nhật ký
+- 2026-12-25: Đi ải có cốt truyện "Ai trộm Hũ Kẹo?": 10 chương, thoại trước và sau mỗi trận, mỗi ải một manh mối, sổ tay xem lại. Câu mở đầu và câu kết riêng cho từng võ sĩ. Luật đánh không đổi.
 - 2026-12-25: Đỡ đòn hiệu quả hơn. Đỡ chuẩn (bấm lùi trong 8 khung trước lúc đòn chạm): không mất máu, người đánh gần bị khựng. Quật ra chậm hơn (4 → 7 khung) và gỡ được bằng đấm + đá. Đỡ thường hồi sớm hơn, thêm nộ, ít bị đẩy lùi; chiêu bào 12% → 5%. Cân bằng lại Tiến Đào, Pe, Nam Tuấn, Đá Xay, Nhật Minh. Phòng online lên `v8`.
 - 2026-12-25: Máy gacha có ô nhập mã quà. Mã `VITVANG` cho 9.999.999 kẹo, mỗi máy dùng một lần. Danh sách mã ở `MA_QUA` trong `js/giao-dien/gacha.js`.
 - 2026-12-25: Gộp gacha thành một máy và một kho chung 46 món. Màn mở quà 3D: võ sĩ tự tay đập quà, 6 kịch bản (hộp la làng, vịt đẻ trứng, bồn cầu tràn, dép phang, chó tha quà, thầy bói hoá ếch), có cú lừa hộp rỗng, vịt thần rơi xuống khi ra huyền thoại, lật từng thẻ và đeo thử ngay.

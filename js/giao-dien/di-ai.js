@@ -53,11 +53,12 @@
           `<button class="card ai ${i === n ? 'a' : ''} ${x.trum ? 'trum' : ''}" data-a="c" data-i="${i}" ${i > moi ? 'disabled' : ''}><canvas width="240" height="200"></canvas><em>${i > moi ? '🔒' : sao[i] ? veSao(sao[i]) : 'MỚI'}</em><span>${x.trum ? '👑 ' : ''}Ải ${i + 1}</span></button>`
       ).join(
         ''
-      )}</div><p class="info"><b>Ải ${n + 1}: ${a.ten}</b> · ${a.trum ? 'Trùm' : 'Đối thủ'}: ${CH[a.c].name} (${CH[a.c].tag})${a.no ? `<br>Trùm vào trận với ${a.no}% thanh nộ` : ''}<br>Tổng ${sao.reduce((t, x) => t + x, 0)}/${AI.length * 3} ★ · Thắng 1★ · không thua hiệp nào 2★ · hiệp cuối còn từ nửa máu 3★</p><div class="row"><button class="sm off" data-a="b">◀ Trang chính</button><button class="sm alt" data-a="p">Đổi võ sĩ</button><button data-a="ok">VÀO ẢI ${n + 1} ▶</button></div>`,
+      )}</div><p class="info"><b>Ải ${n + 1}: ${a.ten}</b> · ${a.trum ? 'Trùm' : 'Đối thủ'}: ${CH[a.c].name} (${CH[a.c].tag})${a.no ? `<br>Trùm vào trận với ${a.no}% thanh nộ` : ''}<br>Tổng ${sao.reduce((t, x) => t + x, 0)}/${AI.length * 3} ★ · Thắng 1★ · không thua hiệp nào 2★ · hiệp cuối còn từ nửa máu 3★</p><div class="row"><button class="sm off" data-a="b">◀ Trang chính</button><button class="sm alt" data-a="p">Đổi võ sĩ</button><button class="sm alt" data-a="t">📖 Cốt truyện</button><button data-a="ok">VÀO ẢI ${n + 1} ▶</button></div>`,
       {
         c: b => banDo(+b.dataset.i),
         b: () => home(),
         p: () => pick('leo'),
+        t: () => G.GD.soTay(() => banDo(n)),
         ok: () => vaoAi(n)
       }
     );
@@ -73,11 +74,14 @@
     tt.st.p[1].meter = a.no || 0;
     Render.dress(worn(0, c), macCua(a), G.GD.deoToi());
     tt.ai = [null, makeAI(1, a.do)];
-    tt.paused = false;
+    tt.paused = true; // hai võ sĩ đứng chờ trong lúc kể chuyện
     tt.over = 0;
-    tt.press = [0, 0];
     Render.reset();
-    show('');
+    G.GD.keChuyen(n, 't', () => {
+      tt.paused = false;
+      tt.press = [0, 0];
+      show('');
+    });
   }
   // Rời trận về bản đồ
   function veBanDo(n) {
@@ -95,13 +99,18 @@
     // kẹo: lần đầu qua ải hoặc được nhiều sao hơn thì thưởng thêm
     const keo = !thang ? 5 : 10 + sao * 5 + (sao > (daQua(p.c)[n] || 0) ? (AI[n].trum ? 60 : 30) : 0);
     if (thang) ghi(p.c, n, sao);
-    show(
-      'result',
-      `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p>${G.GD.thuongKeo(keo)}<div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
-      { n: () => vaoAi(n + 1), re: () => vaoAi(n), m: () => veBanDo(thang ? undefined : n) }
-    );
+    const html = `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p>${G.GD.thuongKeo(keo)}<div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
+      hien = () =>
+        show('result', html, {
+          n: () => vaoAi(n + 1),
+          re: () => vaoAi(n),
+          m: () => veBanDo(thang ? undefined : n)
+        });
+    // sao và kẹo đã lưu ở trên, tắt trang giữa lúc kể chuyện không mất gì
+    if (thang) G.GD.keChuyen(n, 's', hien);
+    else hien();
   }
   const tenAi = () => `ẢI ${tt.man + 1}: ${AI[tt.man].ten.toUpperCase()}`;
 
-  Object.assign(G.GD, { AI, banDo, vaoAi, veBanDo, ketQuaAi, tenAi });
+  Object.assign(G.GD, { AI, daQua, macCua, banDo, vaoAi, veBanDo, ketQuaAi, tenAi });
 })(window);
