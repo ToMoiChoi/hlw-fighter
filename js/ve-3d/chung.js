@@ -33,8 +33,17 @@
   gl.shadowMap.autoUpdate = true;
 
   // ---------- vật liệu & khối ----------
-  const ramp = new T.DataTexture(new Uint8Array([120, 190, 255]), 3, 1, T.RedFormat);
-  ramp.minFilter = ramp.magFilter = T.NearestFilter;
+  // ba nấc sáng tối, mép giữa hai nấc mượt chứ không răng cưa
+  const ramp = new T.DataTexture(
+    new Uint8Array(128).map((_, i) => {
+      const buoc = m => Math.min(1, Math.max(0, (i - m) / 3));
+      return 120 + 70 * buoc(42) + 65 * buoc(84);
+    }),
+    128,
+    1,
+    T.RedFormat
+  );
+  ramp.minFilter = ramp.magFilter = T.LinearFilter;
   ramp.needsUpdate = true;
   const line = new T.MeshBasicMaterial({ color: INK, side: T.BackSide });
   line.onBeforeCompile = s => {
@@ -43,20 +52,32 @@
       'vec3 transformed = position + normalize(normal) * 0.02;'
     );
   };
+  // viền của khối đã gộp: ngả theo màu của khối thay vì đen tuyền
+  const lineMau = line.clone();
+  lineMau.color.set(0xffffff);
+  lineMau.vertexColors = true;
+  lineMau.onBeforeCompile = line.onBeforeCompile;
+  const muc = new T.Color(INK),
+    mauVien = m => (m.map ? muc.clone() : m.color.clone().multiplyScalar(0.1).lerp(muc, 0.5));
   const mats = {},
     mat = (c, o) => {
       const k = c + JSON.stringify(o || '');
       return mats[k] || (mats[k] = new T.MeshToonMaterial(Object.assign({ color: c, gradientMap: ramp }, o)));
     };
   const glow = (c, op = 1) => new T.MeshBasicMaterial({ color: c, transparent: op < 1, opacity: op });
+  // khối cầu: càng to càng nhiều mặt; điện thoại dùng bản nhẹ
   const SP = new T.SphereGeometry(1, 20, 14),
-    SS = new T.SphereGeometry(1, 10, 8),
+    CAU = (
+      coarse
+        ? [[0.12, 10, 8], [9, 20, 14]]
+        : [[0.05, 10, 8], [0.12, 16, 12], [0.2, 24, 16], [9, 40, 28]]
+    ).map(([r, a, b]) => [r, new T.SphereGeometry(1, a, b)]),
     BX = new T.BoxGeometry(1, 1, 1),
-    cyl = (a, b, h, n = 20, open = false) => new T.CylinderGeometry(a, b, h, n, 1, open),
-    cap = (r, l) => new T.CapsuleGeometry(r, l, 4, r < 0.05 ? 8 : 12),
-    tor = (r, t, arc = PI * 2) => new T.TorusGeometry(r, t, 8, 24, arc);
+    cyl = (a, b, h, n = coarse ? 20 : 32, open = false) => new T.CylinderGeometry(a, b, h, n, 1, open),
+    cap = (r, l) => new T.CapsuleGeometry(r, l, coarse ? 4 : 8, r < 0.05 ? 8 : coarse ? 12 : 22),
+    tor = (r, t, arc = PI * 2) => new T.TorusGeometry(r, t, coarse ? 8 : 12, coarse ? 24 : 40, arc);
   function add(p, geo, m, pos = [0, 0, 0], rot, sc, ol = true) {
-    if (geo === SP && sc && Math.max(...sc) < 0.12) geo = SS;
+    if (geo === SP && sc) geo = CAU.find(q => Math.max(...sc) < q[0] || q[0] === 9)[1];
     const g = sc ? geo.clone().scale(...sc) : geo,
       me = new T.Mesh(g, typeof m === 'object' ? m : mat(m));
     me.position.set(...pos);
@@ -195,6 +216,7 @@
         nor = [],
         uv = [],
         cl = [],
+        bg = [],
         idx = [],
         v = new T.Vector3(),
         first = L[0],
@@ -207,7 +229,8 @@
           N = g.attributes.normal,
           U = g.attributes.uv,
           b = pos.length / 3,
-          c = m.material.color;
+          c = ol ? mauVien(m.parent.material) : m.material.color,
+          bong = m.userData.bong || 0;
         for (let i = 0; i < P.count; i++) {
           v.fromBufferAttribute(P, i).applyMatrix4(M);
           pos.push(v.x, v.y, v.z);
@@ -215,6 +238,7 @@
           nor.push(v.x, v.y, v.z);
           uv.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0);
           cl.push(c.r, c.g, c.b);
+          bg.push(bong);
         }
         if (g.index) for (let i = 0; i < g.index.count; i++) idx.push(b + g.index.getX(i));
         else for (let i = 0; i < P.count; i++) idx.push(b + i);
@@ -225,8 +249,9 @@
       at('normal', nor, 3);
       at('uv', uv, 2);
       at('color', cl, 3);
+      if (!ol && bg.some(v => v)) at('bong', bg, 1);
       G2.setIndex(new T.BufferAttribute(new Uint32Array(idx), 1));
-      let mt = line;
+      let mt = lineMau;
       if (!ol) {
         mt = first.material.clone();
         mt.vertexColors = true;

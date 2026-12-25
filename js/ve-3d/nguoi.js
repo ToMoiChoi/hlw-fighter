@@ -5,6 +5,33 @@
     tt, T, CH, lookOf, PI, glow, SP, cyl, cap, tor, add, grp, slab, fabric, pillowOf, bakeNode, headOf, bodyOf
   } = G.Ve3;
 
+  // Chất liệu của người: thêm ánh sáng viền phía trên, và vệt bóng chạy ngang mái tóc (đỉnh có bong = 1)
+  function chatNguoi(m) {
+    m.onBeforeCompile = s => {
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute float bong;varying float vBong;varying vec3 vCho;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBong = bong;vCho = position;');
+      s.fragmentShader = s.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vBong;varying vec3 vCho;')
+        .replace(
+          '#include <opaque_fragment>',
+          `
+          vec3 huong = normalize(vViewPosition);
+          float ria = 1.0 - max(dot(normal, huong), 0.0);
+          float vienSang = smoothstep(0.6, 0.68, ria) * smoothstep(0.0, 0.35, normal.y);
+          outgoingLight += (diffuseColor.rgb * 0.5 + 0.08) * vienSang * 0.7;
+          if (vBong > 0.5) {
+            vec3 q = normalize(vCho - vec3(0.02, 0.36, 0.0));
+            float goc = atan(q.z, q.x);
+            float rang = abs(fract(goc * 4.5) - 0.5) * 0.16;
+            float vet = smoothstep(0.62 + rang, 0.65 + rang, q.y) * (1.0 - smoothstep(0.8 - rang * 0.4, 0.83 - rang * 0.4, q.y));
+            outgoingLight += (diffuseColor.rgb * 0.9 + 0.09) * vet * smoothstep(0.35, 0.7, dot(normal, huong));
+          }
+          #include <opaque_fragment>`
+        );
+    };
+  }
+
   function build(ci, sk) {
     const id = CH[ci].id,
       L = lookOf(ci, sk),
@@ -13,7 +40,9 @@
       wide = id === 'daxay' && !L.fit ? 0.28 : 0,
       legM = L.pl ? fabric(L.pl === 1 ? L.pt : L.pl, 2, 2) : L.leg,
       slM = L.ps ? fabric(L.pt, 2, 2) : L.sl,
-      foM = L.ps ? slM : L.fore;
+      foM = L.ps ? slM : L.fore,
+      sang = new T.Color(L.shoe).getHSL({}).l > 0.5,
+      deGiay = sang ? 0x6a5a6c : 0xf4eee6; // giày sáng thì đế sẫm và ngược lại
     const leg = z => {
       const a = grp(tilt, 0, 0, z);
       add(a, cap(0.135, 0.4), legM, [0, -0.27, 0]);
@@ -22,6 +51,7 @@
       if (L.santa) add(k, tor(0.115, 0.045), '#fff', [0, -0.42, 0], [PI / 2, 0, 0]);
       const f = grp(k, 0, -0.54, 0);
       add(f, cap(0.095, 0.17), L.shoe, [0.07, -0.01, 0], [0, 0, PI / 2]);
+      add(f, cap(0.1, 0.18), deGiay, [0.072, -0.075, 0], [0, 0, PI / 2], [0.36, 1, 1.02]); // đế giày
       return { a, k, f };
     };
     const lF = leg(0.13),
@@ -43,7 +73,10 @@
       if (!L.fit && (id === 'pe' || id === 'linhdau'))
         add(e, tor(0.085, 0.035), id === 'pe' ? '#fff' : '#e2cbb0', [0, -0.32, 0], [PI / 2, 0, 0]);
       const h = grp(e, 0, -0.42, 0);
-      add(h, SP, L.skin, [0, 0, 0], null, [0.105, 0.115, 0.09]);
+      add(h, SP, L.skin, [0, 0, 0], null, [0.1, 0.105, 0.088]);
+      for (let i = 0; i < 4; i++) // bốn ngón nắm lại
+        add(h, SP, L.skin, [0.055, -0.062, (i - 1.5) * 0.043], [0, 0, 0.5], [0.05, 0.058, 0.026]);
+      add(h, SP, L.skin, [0.085, 0.012, -Math.sign(z) * 0.045], [Math.sign(z) * 0.5, 0, 0.2], [0.032, 0.058, 0.03]); // ngón cái
       const v = grp(h);
       for (const k of [-1, 1]) add(v, cap(0.028, 0.17), L.skin, [0, -0.17, k * 0.055], [k * -0.35, 0, 0]);
       v.visible = false;
@@ -93,14 +126,16 @@
     bakeNode(root, 0);
     const own = [];
     root.traverse(m => {
-      if (m.isMesh && !m.userData.ol) own.push(m.material);
+      if (!m.isMesh || m.userData.ol) return;
+      own.push(m.material);
+      if (m.material.isMeshToonMaterial) chatNguoi(m.material);
     });
     const ols = [];
     root.traverse(m => {
       if (m.userData.ol) ols.push(m);
     });
     return {
-      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : L.bui || id === 'tiendao' ? 0.86 : 0.76, // chỗ đặt đồ bựa đội đầu
+      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : id === 'tiendao' ? 0.95 : L.bui || id === 'moon' || id === 'namtuan' ? 0.85 : 0.78, // chỗ đặt đồ bựa đội đầu
       root, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
     };
   }

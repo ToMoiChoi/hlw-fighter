@@ -30,7 +30,7 @@
   // ---------- khung hình ----------
   let W = 0,
     H = 0,
-    ratio = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2),
+    ratio = Math.min(2, Math.max(devicePixelRatio || 1, 1.5)), // máy yếu thì adapt() tự hạ
     slow = 0,
     lastT = 0;
   function size() {
@@ -189,7 +189,7 @@
     const key = ci + '_' + (sk || 0);
     if (!faces[key]) {
       const tall =
-          CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => lookOf(ci, sk)[k]),
+          ['nhatminh', 'tiendao'].includes(CH[ci].id) || ['hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => lookOf(ci, sk)[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),
@@ -204,12 +204,12 @@
       k.position.set(0, y + 0.05, tall ? 4 : 3.4);
       k.lookAt(0, y - 0.02, 0);
       gl.setPixelRatio(1);
-      gl.setSize(360, 300, false);
+      gl.setSize(720, 600, false); // vẽ gấp đôi rồi thu nhỏ cho nét
       gl.render(sc, k);
       const c = document.createElement('canvas');
       c.width = 360;
       c.height = 300;
-      c.getContext('2d').drawImage(gl.domElement, 0, 0);
+      c.getContext('2d').drawImage(gl.domElement, 0, 0, 360, 300);
       faces[key] = c;
       W = 0;
     }
