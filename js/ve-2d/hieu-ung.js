@@ -33,6 +33,188 @@
         lw
       );
   }
+  // bánh răng tám răng, lỗ giữa
+  function banhRang(c, r, col) {
+    path(
+      c,
+      () => {
+        for (let i = 0; i < 32; i++) {
+          const a = (i * TAU) / 32,
+            R = r * (i % 4 < 2 ? 1 : 0.76);
+          c.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+        }
+        c.closePath();
+      },
+      col,
+      4
+    );
+    path(c, () => ell(c, 0, 0, r * 0.34, r * 0.34), '#9c1522', 3);
+  }
+  // tia sét gấp khúc nối hai điểm, đổi dáng theo tuổi viên đạn
+  function tiaSet(c, x0, y0, x1, y1, lech, age, day) {
+    c.lineCap = c.lineJoin = 'round';
+    for (const [w, col] of [
+      [day + 8, '#c8202f'],
+      [day, '#ffd23c'],
+      [day * 0.4, '#ffffff']
+    ]) {
+      c.strokeStyle = col;
+      c.lineWidth = w;
+      c.beginPath();
+      c.moveTo(x0, y0);
+      for (let i = 1; i < 7; i++) {
+        const k = Math.sin(i * 4.1 + Math.floor(age / 3) * 2.3) * lech,
+          n = Math.hypot(x1 - x0, y1 - y0) || 1;
+        c.lineTo(
+          x0 + ((x1 - x0) * i) / 7 - ((y1 - y0) / n) * k,
+          y0 + ((y1 - y0) * i) / 7 + ((x1 - x0) / n) * k
+        );
+      }
+      c.lineTo(x1, y1);
+      c.stroke();
+    }
+  }
+  // rồng lửa: thân uốn lượn kéo dài phía sau, đầu ở gốc toạ độ, quay mặt sang phải
+  function rongLua(c, age) {
+    const than = i => [-i * 19, Math.sin(i * 0.62 - age * 0.35) * 6 * Math.min(4, i * 0.6)];
+    for (const [them, col] of [
+      [7, INK],
+      [2, '#d3202e'],
+      [-9, '#ff8a24']
+    ])
+      for (let i = 15; i > 0; i--) {
+        const [x, y] = than(i);
+        c.fillStyle = col;
+        c.beginPath();
+        c.arc(x, y, Math.max(1, 34 - i * 1.9 + them), 0, TAU);
+        c.fill();
+      }
+    for (let i = 13; i > 1; i -= 2) {
+      const [x, y] = than(i),
+        r = 34 - i * 1.9;
+      path(
+        c,
+        () => {
+          c.moveTo(x - 9, y - r + 3);
+          c.lineTo(x - 17, y - r - 17);
+          c.lineTo(x + 9, y - r + 2);
+          c.closePath();
+        },
+        '#ffd23c',
+        3
+      );
+    }
+    // bờm, sừng, hàm, mắt, râu
+    path(
+      c,
+      () => {
+        for (let i = 0; i < 18; i++) {
+          const a = (i * TAU) / 18,
+            R = i % 2 ? 38 : 57 + Math.sin(age * 0.6 + i) * 4;
+          c.lineTo(-10 + Math.cos(a) * R, Math.sin(a) * R);
+        }
+        c.closePath();
+      },
+      '#ff8a24'
+    );
+    for (const k of [0, 14])
+      path(
+        c,
+        () => {
+          c.moveTo(-6 + k, -26);
+          c.quadraticCurveTo(-18 + k, -58, -52 + k, -66);
+          c.quadraticCurveTo(-26 + k, -46, 8 + k, -28);
+          c.closePath();
+        },
+        '#ffe9a8',
+        4
+      );
+    path(
+      c,
+      () => {
+        c.moveTo(-22, -28);
+        c.quadraticCurveTo(14, -42, 32, -20);
+        c.lineTo(66, -16);
+        c.quadraticCurveTo(76, -4, 62, 4);
+        c.lineTo(24, 8);
+        c.lineTo(54, 24);
+        c.quadraticCurveTo(38, 38, 4, 32);
+        c.quadraticCurveTo(-34, 28, -22, -28);
+        c.closePath();
+      },
+      '#d3202e'
+    );
+    c.fillStyle = '#fff';
+    for (const [x, y, k] of [
+      [34, 7, 1],
+      [50, 5, 1],
+      [40, 18, -1]
+    ]) {
+      c.beginPath();
+      c.moveTo(x - 5, y);
+      c.lineTo(x + 5, y);
+      c.lineTo(x, y + 10 * k);
+      c.fill();
+    }
+    path(c, () => ell(c, 14, -14, 10, 7, 0.3), '#ffe04a', 3);
+    c.fillStyle = INK;
+    c.beginPath();
+    c.arc(17, -13, 3.5, 0, TAU);
+    c.fill();
+    c.strokeStyle = '#ffd23c';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(62, -8);
+    c.quadraticCurveTo(72, -44, 34 + Math.sin(age * 0.5) * 8, -56);
+    c.stroke();
+  }
+  function cauLua(c, q, r) {
+    // quả bóng chày bốc cháy, đuôi lửa kéo ngược hướng bay
+    const v = Math.hypot(q.vx, q.vy) || 1,
+      goc = Math.atan2(q.vy, -q.vx);
+    c.save();
+    c.shadowColor = '#ff5a1e';
+    c.shadowBlur = 26;
+    c.rotate(goc);
+    for (const [k, col] of [
+      [1.35, '#ff4a1e'],
+      [1.05, '#ff9a2e'],
+      [0.8, '#ffe04a']
+    ])
+      path(
+        c,
+        () => {
+          const dai = r * k * (v > 1 ? 2.6 : 1.3);
+          c.moveTo(0, -r * k);
+          for (let i = 1; i < 6; i++)
+            c.lineTo(
+              (dai * i) / 6,
+              r * k * (i % 2 ? -0.45 : -0.75) * (1 - i / 7) + Math.sin(q.age * 0.9 + i) * 4
+            );
+          c.lineTo(dai, Math.sin(q.age * 0.7) * r * 0.3);
+          for (let i = 5; i > 0; i--)
+            c.lineTo(
+              (dai * i) / 6,
+              r * k * (i % 2 ? 0.45 : 0.75) * (1 - i / 7) + Math.cos(q.age * 0.9 + i) * 4
+            );
+          c.lineTo(0, r * k);
+          c.arc(0, 0, r * k, Math.PI / 2, -Math.PI / 2);
+          c.closePath();
+        },
+        col,
+        k > 1.2 ? 5 : 0.01
+      );
+    c.restore();
+    c.rotate(q.age * 0.4 * q.d);
+    path(c, () => ell(c, 0, 0, r * 0.72, r * 0.72), '#fff6df', 4);
+    c.strokeStyle = '#d3202e';
+    c.lineWidth = r * 0.1;
+    for (const k of [-1, 1]) {
+      c.beginPath();
+      c.arc(k * r * 0.8, 0, r * 0.52, k > 0 ? 2.2 : -0.9, k > 0 ? 4.1 : 0.9);
+      c.stroke();
+    }
+  }
   function shot(c, q, loai = q.k) {
     if (loai !== q.k) q = Object.assign({}, q, { k: loai });
     c.save();
@@ -289,6 +471,53 @@
         c.arc((i - 3) * 26, 22 - u * 70, 9 * (1 - u), 0, TAU);
         c.fill();
       }
+    } else if (q.k === 'ngocrong') {
+      cauLua(c, q, 30);
+      path(c, () => ell(c, 0, 0, 24, 24), '#ff9a1c', 4);
+      c.fillStyle = '#d3202e';
+      c.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const R = i % 2 ? 5.5 : 14;
+        c.lineTo(Math.cos((i * TAU) / 10) * R, Math.sin((i * TAU) / 10) * R);
+      }
+      c.fill();
+      c.fillStyle = 'rgba(255,255,255,.75)';
+      c.beginPath();
+      c.arc(-9, -11, 5, 0, TAU);
+      c.fill();
+    } else if (q.k === 'rong') {
+      c.shadowColor = '#ff5a1e';
+      c.shadowBlur = 18;
+      c.scale(d, 1);
+      rongLua(c, q.age);
+    } else if (q.k === 'setdien') {
+      c.shadowColor = '#ffd23c';
+      c.shadowBlur = 24;
+      tiaSet(c, -58, 0, 58, 0, 17, q.age, 11);
+    } else if (q.k === 'banhrang') {
+      c.rotate(q.age * 0.16 * d);
+      banhRang(c, 32, '#ffc02e');
+    } else if (q.k === 'machdien') {
+      c.globalAlpha = Math.min(1, q.life / 20);
+      const r = 100 * Math.min(1, q.age / 8);
+      path(c, () => ell(c, 0, 26, r, 15), '#9c1522', 4);
+      c.shadowColor = '#ffd23c';
+      c.shadowBlur = 16;
+      tiaSet(c, -r * 0.85, 24, r * 0.85, 24, 9, q.age, 4);
+      for (const k of [-0.55, 0, 0.55])
+        tiaSet(c, k * r, 24, k * r + 8, -30 - 14 * Math.sin(q.age * 0.3 + k * 9), 9, q.age + k * 20, 4);
+    } else if (q.k === 'nodien') {
+      const k = Math.min(1, q.age / 6);
+      c.shadowColor = '#ffd23c';
+      c.shadowBlur = 26;
+      c.save();
+      c.rotate(q.age * 0.12);
+      c.scale(k, k);
+      banhRang(c, 84, '#ffc02e');
+      c.restore();
+      tiaSet(c, 0, -250 * k, 0, 95, 26, q.age, 16);
+    } else if (q.k === 'lua' || q.k === 'saochoi') {
+      cauLua(c, q, q.k === 'lua' ? 30 : 58);
     } else if (q.k === 'ball') {
       for (let i = 5; i > 0; i--) {
         c.globalAlpha = 0.5 - i * 0.08;
@@ -341,7 +570,7 @@
       burst(x, FLOOR - 130, 22, ['#8d7bff', '#4a2f94', '#1b1826'], 9);
     else if (t === 'moonkick') burst(x, FLOOR - 40, 14, ['#ff8fb4', '#fff', '#ffd6e6'], 8);
     else if (t === 'splash') {
-      burst(x, FLOOR - 15, 22, ['#7dff5a', '#d8ff9a', '#4fe0d0'], 10);
+      burst(x, FLOOR - 15, 22, rieng ? rieng.mau : ['#7dff5a', '#d8ff9a', '#4fe0d0'], 10);
       tt.shake = 6;
     } else if (t === 'bounce') burst(x, FLOOR - 10, 10, ['#ffd84a', '#ff7b2e'], 7);
     else if (t === 'claw')

@@ -1,7 +1,23 @@
 // Vẽ 3D: thân áo
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, ramp, mat, SP, BX, cyl, cap, tor, add, tex, slab, fabric } = G.Ve3;
+  const { T, PI, ramp, mat, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric } = G.Ve3;
+
+  // bánh răng nằm trong mặt phẳng XY, bán kính r
+  function banhRang(g, r, c) {
+    add(g, tor(r * 0.66, r * 0.15), c, [0, 0, 0], null, [1, 1, 0.8]);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * PI) / 4;
+      add(
+        g,
+        BX,
+        c,
+        [Math.cos(a) * r * 0.88, Math.sin(a) * r * 0.88, 0],
+        [0, 0, a],
+        [r * 0.26, r * 0.28, r * 0.24]
+      );
+    }
+  }
 
   function bodyOf(b, id, L) {
     const prof = pts =>
@@ -33,6 +49,10 @@
     if (L.fit) {
       trunk(L.pt ? fabric(L.pt, 4, 2) : L.top);
       const n = L.nkc || L.top;
+      if (L.rang) {
+        const g = grp(b, -0.2, 0.52, 0);
+        banhRang(g, 0.58, L.rang);
+      }
       if (L.choang) {
         add(
           b,
@@ -223,5 +243,5 @@
     }
   }
 
-  Object.assign(G.Ve3, { bodyOf });
+  Object.assign(G.Ve3, { bodyOf, banhRang });
 })(window);

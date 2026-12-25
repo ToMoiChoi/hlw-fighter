@@ -242,6 +242,36 @@
         add(h, SP, L.hair, [-0.06, 0.76, k * 0.25], null, [0.155, 0.15, 0.155]);
         add(h, tor(0.105, 0.035), L.bui, [-0.05, 0.655, k * 0.215], [PI / 2 + k * 0.35, 0, 0], null, false);
       }
+    if (L.hat === 'cunhan') {
+      // mũ tốt nghiệp: đế, tấm vuông, tua vàng
+      const g = grp(h, C[0] - 0.02, C[1] + 0.3, 0);
+      g.rotation.z = 0.08;
+      add(g, cyl(0.33, 0.37, 0.24), 0x1d2030, [0, 0, 0]);
+      add(g, BX, 0x2b3048, [0, 0.15, 0], [0, PI / 4, 0], [0.8, 0.055, 0.8]);
+      add(g, SP, 0xffd23c, [0, 0.19, 0], null, [0.045, 0.035, 0.045]);
+      add(g, cap(0.014, 0.4), 0xffd23c, [0.12, 0.19, 0.2], [PI / 2, 0, -0.55], null, false);
+      add(g, cap(0.014, 0.2), 0xffd23c, [0.24, 0.06, 0.41], null, null, false);
+      add(g, cyl(0.02, 0.05, 0.14), 0xffd23c, [0.24, -0.1, 0.41]);
+    }
+    if (L.sungrong)
+      for (const k of [-1, 1]) {
+        // sừng rồng hai đốt, cong ra sau, có nhánh
+        add(h, cyl(0.045, 0.075, 0.34), L.sungrong, [C[0] - 0.02, C[1] + 0.44, k * 0.2], [k * 0.45, 0, 0.35]);
+        add(
+          h,
+          new T.ConeGeometry(0.047, 0.34, 10),
+          L.sungrong,
+          [C[0] - 0.17, C[1] + 0.71, k * 0.31],
+          [k * 0.3, 0, 0.75]
+        );
+        add(
+          h,
+          new T.ConeGeometry(0.035, 0.18, 8),
+          L.sungrong,
+          [C[0] + 0.0, C[1] + 0.65, k * 0.31],
+          [k * 0.5, 0, -0.35]
+        );
+      }
     if (L.mien) {
       // vương miện băng: vòng đế và bảy mũi, mũi trước trán cao nhất
       const g = grp(h, C[0], C[1] + 0.27, 0);

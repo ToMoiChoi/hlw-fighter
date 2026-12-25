@@ -67,7 +67,7 @@
         sl: '#ffffff', nk: 'turtle', nkc: '#8fc7f0', shoe: '#c4dcf2', hair: '#dfe9f7',
         kinh: ['vuong', '#5a9fd6'], pr: '#4fb0ee', mien: '#8fe0ff', choang: '#2f62ab', truong: '#8fe0ff',
         chieu: {
-          col: '#8fdcff', mau: ['#ffffff', '#8fdcff', '#4fa8f0'],
+          col: '#8fdcff', manh: 'bangvo', mau: ['#ffffff', '#8fdcff', '#4fa8f0'],
           dan: { vee: 'saobang', bigvee: 'vuongmien' },
           ten: { sp: 'Sao Băng Giá', un: 'Khiên Hoa Tuyết', su: 'VƯƠNG MIỆN ĐÊM ĐÔNG' },
           moTa: {

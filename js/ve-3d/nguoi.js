@@ -53,8 +53,8 @@
       aB = arm(-0.3);
     if (L.pillow) pillowOf(aF.h, 0.68, [0.24, 0.02, 0.04], [0, 0, PI / 2]);
     if (L.bat) {
-      add(aF.h, cyl(0.045, 0.085, 1.15), 0x2b2830, [0.13, -0.5, 0], [0, 0, PI + 0.25]);
-      add(aF.h, SP, 0x2b2830, [0.27, -1.05, 0], null, [0.085, 0.05, 0.085]);
+      add(aF.h, cyl(0.045, 0.085, 1.15), L.bat === 1 ? 0x2b2830 : L.bat, [0.13, -0.5, 0], [0, 0, PI + 0.25]);
+      add(aF.h, SP, L.bat === 1 ? 0x2b2830 : L.bat, [0.27, -1.05, 0], null, [0.085, 0.05, 0.085]);
     }
     if (L.truong) {
       // quyền trượng: thân dài, đầu gắn tinh thể băng
@@ -69,7 +69,7 @@
     }
     if (id === 'namtuan') {
       add(aF.h, slab(0.13, 0.2, 0.06, 0.03), 0x4d2f26, [0.05, -0.12, 0], [0, 0, 0]);
-      add(aF.h, SP, glow(0x8ffff2), [0.05, -0.25, 0], null, [0.04, 0.04, 0.04], false);
+      add(aF.h, SP, glow(L.chieu ? 0xffe04a : 0x8ffff2), [0.05, -0.25, 0], null, [0.04, 0.04, 0.04], false);
     }
     bakeNode(root, 0);
     const own = [];

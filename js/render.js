@@ -189,8 +189,8 @@
             : 0
       });
       if (m && m.pose === 'swing' && on) {
-        c.strokeStyle = 'rgba(255,240,190,.8)';
-        c.lineWidth = 26;
+        c.strokeStyle = rieng ? col : 'rgba(255,240,190,.8)';
+        c.lineWidth = rieng ? 38 : 26;
         c.beginPath();
         const a0 = p.dir > 0 ? -1.5 : Math.PI + 1.5;
         c.arc(p.x, FLOOR - 140, 150, a0, a0 + p.dir * 1.9, p.dir < 0);

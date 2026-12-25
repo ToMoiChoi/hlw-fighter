@@ -4,24 +4,30 @@
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'tiendao', name: 'Tiến Đào', tag: 'Tầm xa – đánh bật đạn', hp: 1000, walk: 4, jump: 16.5, pow: 1,
+      id: 'tiendao', name: 'Tiến Đào', tag: 'Tầm xa – đánh bật đạn', hp: 1000, walk: 4, jump: 16.5, pow: 1.05,
       reach: 1.05,
       sp: {
-        name: 'Vung gậy', s: 15, a: 6, r: 23, pose: 'swing', lv: 3, vx: 3, box: [0, 50, 195, 160], dmg: 90,
+        name: 'Vung gậy', s: 15, a: 6, r: 23, pose: 'swing', lv: 3, vx: 3, box: [0, 50, 195, 160], dmg: 98,
         stun: 23, bl: 15, push: 13, kd: 1, reflect: 1
       },
       un: {
-        name: 'Bóng Xoáy', s: 15, a: 4, r: 22, cd: 90, pose: 'swing', lv: 3, rng: [240, 900],
+        name: 'Bóng Lửa', s: 15, a: 4, r: 22, cd: 110, pose: 'swing', lv: 3, rng: [240, 900],
         spawn: [
           {
-            at: 16, k: 'ball', x: 90, y: 140, vx: 11, vy: 2, g: 0.7, bn: 2, w: 46, h: 46, dmg: 68, stun: 21,
-            bl: 14, push: 8
+            at: 16, k: 'lua', x: 90, y: 140, vx: 13, vy: 2, g: 0.7, bn: 2, w: 60, h: 60, dmg: 80, stun: 22,
+            bl: 15, push: 8, lift: 1
           }
         ]
       },
       su: {
         name: 'HOME RUN', s: 14, a: 9, r: 28, pose: 'swing', lv: 4, vx: 15, box: [0, 20, 230, 230], dmg: 290,
-        stun: 30, bl: 20, push: 22, kd: 1, reflect: 1
+        stun: 30, bl: 20, push: 22, kd: 1, reflect: 1,
+        spawn: [
+          {
+            at: 18, k: 'saochoi', x: 120, y: 120, vx: 22, w: 110, h: 110, dmg: 160, stun: 28, bl: 20,
+            push: 20, kd: 1, big: 1
+          }
+        ]
       }
     },
 
@@ -40,7 +46,7 @@
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
       ['Ba Lần Vung', 'PPP', 'a3'],
-      ['Bóng Bổng', 'PKPS', 'b2'],
+      ['Bóng Lửa Lên Trời', 'PKPD', 'b2'],
       ['Ăn Điểm Trực Tiếp', 'PPX'],
       ['Tâng Bóng Bảy Nhịp', 'PKPPPPK', 'je'],
       ['Bóng Không Chạm Đất', 'PKPPPPS'],
@@ -51,8 +57,8 @@
     moTa: {
       how: 'Gậy dài nên đánh trúng từ xa. Gặp người hay bắn đạn thì vung gậy đánh bật lại.',
       gap: { sp: 150, un: 380, su: 250 }, sp: 'Vung gậy tầm rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
-      un: 'Đánh quả bóng nảy đất hai lần, phủ gần hết sân.',
-      su: 'Lao tới tung một cú vung cực mạnh, cũng đánh bật được đạn.'
+      un: 'Đánh quả bóng bốc cháy nảy đất hai lần. Trúng thì hất tung đối thủ, đứng gần có thể đánh tiếp.',
+      su: 'Lao tới vung một cú cực mạnh, rồi đánh quả bóng thành sao chổi bay hết sân. Đứng xa vẫn trúng.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -62,7 +68,29 @@
     },
 
     // Trang phục chọn thêm
-    trangPhuc: [wearing('Hoodie xanh', '#27365e', '#7d9cc4', { nk: 'hood', nkc: '#1e2b4d' }), deer('#8a5a34')],
+    trangPhuc: [
+      wearing('Hoodie xanh', '#27365e', '#7d9cc4', { nk: 'hood', nkc: '#1e2b4d' }),
+      deer('#8a5a34'),
+      // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('Long Thần', '#1f1c28', '#2a2030', {
+        sl: '#8e1420', fore: '#ffc02e', nk: 'turtle', nkc: '#ffc02e', shoe: '#ffc02e', pr: '#ffc02e',
+        choang: '#b8161f', bat: '#f0a81c', sungrong: '#ffc02e', bang: '#d3202e', ngon: '#ff4a1e',
+        kinh: ['tron', '#ffc02e'],
+        chieu: {
+          col: '#ff6a24', mau: ['#ffe04a', '#ff6a24', '#e01f1f'], dan: { lua: 'ngocrong', saochoi: 'rong' },
+          ten: { sp: 'Đuôi Rồng Quét', un: 'Ngọc Rồng Lửa', su: 'RỒNG LỬA XUẤT KÍCH' },
+          moTa: {
+            sp: 'Vung gậy vàng thành vệt lửa rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
+            un: 'Đánh viên ngọc rồng bốc cháy nảy đất hai lần. Trúng thì hất tung đối thủ.',
+            su: 'Lao tới vung gậy cực mạnh, rồi gọi rồng lửa bay hết sân. Đứng xa vẫn trúng.'
+          },
+          anMung: {
+            say: 'Rồng thiêng đã thức giấc!', k: 'ngocrong', go: 'orbit', p: ['swingw', 'swing', 20],
+            cs: ['#ffe04a', '#ff6a24', '#e01f1f']
+          }
+        }
+      })
+    ],
 
     // Ăn mừng khi thắng
     anMung: {

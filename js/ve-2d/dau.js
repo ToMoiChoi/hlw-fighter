@@ -39,6 +39,41 @@
       path(c, () => c.roundRect(X - 44, Y - 38, 86, 16, 8), '#fff', 4);
       path(c, () => ell(c, X - 54, Y - 48, 11, 11), '#fff', 4);
     }
+    if (L.hat === 'cunhan') {
+      // mũ tốt nghiệp: đế, tấm vuông, tua vàng
+      path(
+        c,
+        () => {
+          c.moveTo(X - 36, Y - 26);
+          c.lineTo(X - 33, Y - 56);
+          c.lineTo(X + 33, Y - 56);
+          c.lineTo(X + 36, Y - 26);
+          c.quadraticCurveTo(X, Y - 36, X - 36, Y - 26);
+        },
+        '#1d2030',
+        4
+      );
+      path(
+        c,
+        () => {
+          c.moveTo(X - 60, Y - 58);
+          c.lineTo(X, Y - 76);
+          c.lineTo(X + 60, Y - 58);
+          c.lineTo(X, Y - 42);
+          c.closePath();
+        },
+        '#2b3048',
+        4
+      );
+      c.strokeStyle = '#ffd23c';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(X, Y - 59);
+      c.lineTo(X - 44, Y - 55);
+      c.lineTo(X - 46, Y - 30);
+      c.stroke();
+      path(c, () => c.roundRect(X - 51, Y - 32, 10, 16, 3), '#ffd23c', 3);
+    }
     if (L.hat === 'sung') {
       for (const k of [-1, 1])
         for (const [w, col] of [
@@ -357,6 +392,20 @@
         c.restore();
       }
     }
+    if (L.sungrong)
+      for (const k of [-1, 1])
+        path(
+          c,
+          () => {
+            c.moveTo(X + k * 12, Y - 42);
+            c.quadraticCurveTo(X + k * 18, Y - 72, X + k * 46, Y - 88);
+            c.quadraticCurveTo(X + k * 40, Y - 74, X + k * 42, Y - 66);
+            c.quadraticCurveTo(X + k * 30, Y - 60, X + k * 28, Y - 36);
+            c.closePath();
+          },
+          L.sungrong,
+          4
+        );
     if (L.mien)
       path(
         c,

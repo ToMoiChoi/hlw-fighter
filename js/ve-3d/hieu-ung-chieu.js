@@ -294,8 +294,8 @@
       for (let n = 0; n < 3; n++) pop('paw', X + d * (0.25 + n * 0.42), 0.9 + n * 0.75, -0.4, 34 + n * 9);
       burst(X, 0.3, 16, [0xff8fb4, 0xffffff], 7);
     } else if (t === 'splash') {
-      ring(X, 0.05, 0x7dff5a, 1);
-      burst(X, 0.15, 34, [0x7dff5a, 0xd8ff9a, 0x4fe0d0, 0xdffcf4], 10);
+      ring(X, 0.05, rieng ? rieng.col : 0x7dff5a, 1);
+      burst(X, 0.15, 34, rieng ? rieng.mau : [0x7dff5a, 0xd8ff9a, 0x4fe0d0, 0xdffcf4], 10);
       tt.shake = 0.06;
     } else if (t === 'bounce') {
       ring(X, 0.05, 0xffd84a, 1);
@@ -341,7 +341,7 @@
         danh = chieuCua(s, 1 - i); // i là người trúng đòn
       star(X, Y, b ? 1.7 : 1, danh ? danh.col : 0xffd84a, b ? 12 : 8);
       burst(X, Y, b ? 22 : 10, danh ? danh.mau : [0xffffff, 0xffe04a, 0xff7b2e], b ? 11 : 7);
-      if (danh && b) pop('bangvo', X, Y, 0.3, 45);
+      if (danh && danh.manh && b) pop(danh.manh, X, Y, 0.3, 45);
       if (b) ring(X, Y, 0xffffff);
       tt.shake = Math.max(tt.shake, b ? 0.13 : 0.05);
     } else if (t === 'block') {

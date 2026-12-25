@@ -188,7 +188,8 @@
   function portrait(cv, ci, sk) {
     const key = ci + '_' + (sk || 0);
     if (!faces[key]) {
-      const tall = CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien'].some(k => lookOf(ci, sk)[k]),
+      const tall =
+          CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien', 'sungrong'].some(k => lookOf(ci, sk)[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),
