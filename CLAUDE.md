@@ -23,7 +23,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=7`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=8`.
 - Trang phục (`SKINS`) và ăn mừng (`WIN`) khai báo ở `js/render.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Moon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
 
@@ -34,6 +34,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
 - 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.
 - 2026-12-24: Buff Nhật Minh 1040 → 1090 máu, tỉ lệ thắng khoảng 43% → 49%.
 - 2026-12-24: Combo dài (PR #2): 24 combo 6–8 nút, hàng đợi phím, Vịt 960 → 910 máu.
