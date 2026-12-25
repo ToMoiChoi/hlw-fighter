@@ -42,6 +42,10 @@ if (!part) {
     bao('bấm lùi liên tục không được đỡ chuẩn', moi(i => !ev(i, f => f === 40 ? IN.P : 0, f => f % 4 < 2 ? IN.R : 0).includes('parry1')));
     const quat = (i, go) => ev(i, f => f === 5 ? IN.P | IN.K : 0, (f, s) => s.p[1].tv && s.stop === go ? IN.P | IN.K : 0);
     bao('quật trúng khi không gỡ, gỡ được khi bấm kịp', moi(i => { const a = quat(i, -1), b = quat(i, 3); return a.includes('grab1') && a.includes('throw1') && b.includes('tech1') && !b.includes('throw1'); }));
+    // nhảy: không giật ngang, quay đúng hướng khi qua đầu, nhớ phím nhảy bấm sớm
+    bao('nhảy vào người không bị giật ngang', moi(i => { for (let d = 60; d <= 400; d += 20) { const s = arena(i, (i + 1) % CH.length); s.p[0].x = 1000 - d; s.p[1].x = 1000; for (let f = 0; f < 60; f++) { const x = s.p.map(p => p.x); Sim.step(s, f < 3 ? IN.U | IN.R : 0, 0); if (s.p.some((p, k) => Math.abs(p.x - x[k]) > 24)) return false; } } return true; }));
+    bao('nhảy qua đầu rồi đá là đá về phía đối thủ', moi(i => { const s = arena(i, (i + 1) % CH.length), p = s.p[0], o = s.p[1]; Object.assign(p, { st: 'jump', x: o.x + 50, y: 150, vy: 3, vx: 3, dir: 1 }); let t = 0; for (let f = 0; f < 40; f++) { Sim.step(s, f === 2 ? IN.K : 0, 0); if (s.ev.some(e => e[0] === 'heavy' && e[1] === 1)) t = 1; } return t; }));
+    bao('chạm nhanh phím nhảy trước khi đấm xong (đấm trúng, kể cả 6 khung đứng hình) vẫn nhảy', moi(i => { const m = CH[i].mv.punch, T = m.s + m.a + m.r + 6; for (let q = T - 6; q < T + 3; q++) if (!ev(i, f => f < 2 ? IN.P : f >= q && f < q + 2 ? IN.U : 0, () => 0).includes('jump0')) return false; return true; }));
   } else if (part === 'net') { // hai phiên rollback, độ trễ 3-7 khung hình
     for (let r = 0; r < CH.length; r++) { const q = [[], []]; let t = 0; const S = [0, 1].map(m => new Net.Session(Sim.create(r, (r + 3) % CH.length), m, 1, x => q[1 - m].push([t + 3 + Math.floor(Math.random() * 5), JSON.stringify(x)]))), ai = [makeAI(0, 2), makeAI(1, 2)];
       for (; t < 5000; t++) for (let m = 0; m < 2; m++) { q[m] = q[m].filter(e => e[0] > t || (S[m].recv(JSON.parse(e[1])), false)); S[m].tick(ai[m](S[m].s)); }

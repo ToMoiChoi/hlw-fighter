@@ -61,11 +61,13 @@
   // Mỗi lần màn hình vẽ lại: chạy đủ số nhịp tick đã trôi qua, rồi vẽ
   function frame(t) {
     requestAnimationFrame(frame); // đặt trước để một lỗi vẽ không làm dừng trận
-    acc = Math.min(acc + t - last, 100);
+    // màn hình 60Hz báo giờ lệch vài phần mười mili giây: coi như đúng một nhịp, kẻo lúc chạy hai nhịp lúc không
+    const troi = t - last;
+    acc = Math.min(acc + (Math.abs(troi - 1000 / 60) < 1 ? 1000 / 60 : troi), 100);
     last = t;
     // vào trận mới: dựng xong sân và võ sĩ rồi mới cho chạy (trận nền ở trang chủ thì dựng lặng lẽ)
     if (Render.chuanBi && !tt.pf && !G.GD.dangMoQua()) {
-      const con = Render.chuanBi(tt.st, tt.stageNo);
+      const con = Render.chuanBi(tt.st, tt.stageNo, tt.mode !== 'demo');
       if (con) {
         if (dau) taiMan(100 - con * 3, 'Đang dựng sân đấu…');
         else if (tt.mode !== 'demo') taiMan(100 - con * 30, 'Đang vào trận…');
@@ -91,6 +93,7 @@
     else if (n)
       Render.draw(ctx, tt.st, {
         stage: tt.stageNo,
+        nhip: n,
         ping: tt.mode === 'net' && tt.room ? tt.room.rtt : 0,
         me: tt.me,
         an: tt.screen === 'truyen',
