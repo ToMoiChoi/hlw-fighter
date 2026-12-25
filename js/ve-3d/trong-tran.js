@@ -153,6 +153,8 @@
     });
     v.arc.visible = !!(m && m.pose === 'swing' && on);
     if (v.arc.visible) {
+      v.arc.material.color.set(rieng ? rieng.col : 0xfff0be);
+      v.arc.scale.setScalar(rieng ? 1.15 : 1);
       v.arc.position.set(X, Y + 1.4, 0.3);
       v.arc.rotation.y = p.dir > 0 ? 0 : PI;
     }

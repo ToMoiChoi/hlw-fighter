@@ -4,6 +4,23 @@
 
   function fitted(c, L, body, dir) {
     // thân áo theo thông số trong SKINS
+    if (L.rang) {
+      // bánh răng lớn sau lưng
+      path(
+        c,
+        () => {
+          for (let i = 0; i < 48; i++) {
+            const a = (i * TAU) / 48 + tt.tick * 0.02,
+              r = i % 4 < 2 ? 62 : 51;
+            c.lineTo(-8 + Math.cos(a) * r, -52 + Math.sin(a) * r);
+          }
+          c.closePath();
+        },
+        L.rang,
+        4
+      );
+      path(c, () => ell(c, -8, -52, 38, 38), '#9c1522', 4);
+    }
     if (L.choang)
       path(
         c,

@@ -18,11 +18,12 @@
   const fin = pose => st(pose, 8, 4, 22, [0, 0, 155, 260], 56, 24, 12, END);
 
   // Trang phục chọn thêm: chỉ đổi hình, không đụng luật đánh. fit = thân áo vẽ theo thông số thay cho bộ gốc
-  // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung
+  // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung | cunhan (mũ tốt nghiệp)
   // chu = [dòng 1, dòng 2, màu] in trên ngực. Trong `hinh`: col màu đại diện, sl/fore tay áo trên/dưới
   // Nét nhận diện khai báo trong `hinh`, trang phục nào cũng giữ: kinh [vuong | tron | nua, màu]; bang băng đô; ngon màu ngọn tóc;
   // mien vương miện băng, choang áo choàng, truong quyền trượng (đều là màu)
-  // chieu = bộ chiêu riêng của trang phục, chỉ đổi hình và tên: col màu chính, mau màu tia lửa, dan loại đạn thay thế,
+  // rang bánh răng lớn sau lưng, sungrong cặp sừng rồng, bat gậy bóng chày (đều là màu; bat: 1 = gậy đen)
+  // chieu = bộ chiêu riêng của trang phục, chỉ đổi hình và tên: col màu chính, mau màu tia lửa, manh mảnh vỡ 3D khi đánh mạnh, dan loại đạn thay thế,
   //   ten và moTa của sp/un/su, anMung thay cho phần cùng tên của võ sĩ
   // tai tai mèo (màu trong); bui hai búi tóc (màu dây buộc); ngan tóc ngắn. Băng đô, tai mèo, búi tóc ẩn khi đội mũ
   const wearing = (n, top, leg, o) =>

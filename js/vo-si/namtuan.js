@@ -77,7 +77,20 @@
       }),
       noel('#1f8f7d'),
       wearing('Hoodie Bách Khoa', '#c8202f', '#2f4470', {
-        nk: 'hood', nkc: '#9c1522', chu: ['BÁCH', 'KHOA', '#ffe04a']
+        nk: 'hood', nkc: '#9c1522', chu: ['BÁCH', 'KHOA', '#ffe04a'], fore: '#ffd23c', shoe: '#ffd23c',
+        hat: 'cunhan', rang: '#ffc02e', kinh: ['nua', '#ffd23c'],
+        // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+        chieu: {
+          col: '#ffd23c', mau: ['#ffe04a', '#ff3b4e', '#ffffff'],
+          dan: { beam: 'setdien', flask: 'banhrang', pool: 'machdien', boom: 'nodien' },
+          ten: { sp: 'Tia Sét Bách Khoa', un: 'Bánh Răng Cơ Khí', su: 'BẢO VỆ ĐỒ ÁN' },
+          moTa: {
+            sp: 'Phóng tia sét vàng bay rất nhanh.',
+            un: 'Ném bánh răng theo đường cong. Rơi xuống đất thì thành bảng mạch rò điện trong 2 giây.',
+            su: 'Bốn cột sét bánh răng nổ nối nhau từ gần ra xa.'
+          },
+          anMung: { say: 'Đồ án 10 điểm!', k: 'banhrang', go: 'orbit', cs: ['#ffd23c', '#c8202f', '#ffffff'] }
+        }
       })
     ],
 

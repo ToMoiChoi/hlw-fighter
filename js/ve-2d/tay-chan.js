@@ -64,8 +64,8 @@
       c.save();
       c.translate(h[0], h[1]);
       c.rotate(-f + Math.PI / 2 - 0.1);
-      path(c, () => c.roundRect(-14, -9, 122, 18, 9), '#2b2830');
-      c.fillStyle = '#6a6472';
+      path(c, () => c.roundRect(-14, -9, 122, 18, 9), L.bat === 1 ? '#2b2830' : L.bat);
+      c.fillStyle = L.bat === 1 ? '#6a6472' : '#fff0b8';
       c.fillRect(20, -5, 76, 4);
       c.restore();
     }
@@ -94,7 +94,7 @@
       c.translate(h[0], h[1]);
       c.rotate(-f + Math.PI / 2);
       path(c, () => c.roundRect(2, -9, 26, 18, 4), '#4d2f26', 4);
-      c.fillStyle = '#8ffff2';
+      c.fillStyle = L.chieu ? '#ffe04a' : '#8ffff2';
       c.beginPath();
       c.arc(29, 0, 5, 0, TAU);
       c.fill();

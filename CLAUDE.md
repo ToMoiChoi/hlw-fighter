@@ -29,18 +29,21 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm võ sĩ: chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/ve-2d/dau.js` và `js/ve-3d/dau.js`.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=12`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v7`, file `?v=13`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
-- Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
-- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Mon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
+- Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
+- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 53, Vịt 52, Nhật Minh 45, Nam Tuấn 43, Mon 48, Tiến Đào 56, Linh Đậu 46, Pe 55, Urin 49, Dền 52 (%).
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 25%), theo dõi thêm
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Tiến Đào có thêm trang phục đặc biệt Long Thần: sừng rồng, gậy vàng, ngọc rồng và rồng lửa. Chỉ đổi hình và tên chiêu.
+- 2026-12-25: Hoodie Bách Khoa thành trang phục đặc biệt: mũ tốt nghiệp, bánh răng sau lưng, chiêu sét và bánh răng. Chỉ đổi hình và tên chiêu.
+- 2026-12-25: Tiến Đào mạnh hơn: chiêu độc nhất mới Bóng Lửa (hất tung), HOME RUN đánh thêm sao chổi bay hết sân, tăng nhẹ sát thương. Tỉ lệ thắng khoảng 43% → 57%. Phòng online lên `v7`.
 - 2026-12-25: Mon có thêm trang phục Băng Thần: chữ V đổi thành sao băng, khiên hoa tuyết và vương miện băng. Chỉ đổi hình và tên chiêu, luật đánh không đổi.
 - 2026-12-25: Đổi tên võ sĩ Moon thành Mon. Mã trong code (`id`, tên file) vẫn là `moon`.
 - 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
