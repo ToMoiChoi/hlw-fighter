@@ -35,6 +35,13 @@
     c.translate(3, -92);
     c.rotate(-t * 0.6);
     head(c, id, L, o.mood);
+    if (o.doi) {
+      // đồ bựa đội đầu: bản 2D vẽ bằng biểu tượng
+      c.font = '58px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+      c.textAlign = 'center';
+      c.fillStyle = '#fff';
+      c.fillText(o.doi, 5, -84);
+    }
     c.restore();
     const hf = arm(c, F[0], F[1], a[1], a[2], L, id, 1);
     if (o.ribbon) {

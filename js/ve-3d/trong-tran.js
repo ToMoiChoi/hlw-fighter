@@ -3,7 +3,7 @@
   if (!G.Ve3) return; // không có WebGL
   const {
     tt, T, CH, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
-    build, pose, scene, dm, burst, decal, moonT, pop, MK
+    build, pose, scene, dm, burst, decal, moonT, pop, MK, doBua, doiMu, bayQuanh
   } = G.Ve3;
 
   const slots = [0, 1].map(() => ({ cache: {}, f: null, rib: null, extra: null }));
@@ -85,6 +85,9 @@
       vee: CH[p.c].id === 'moon' && !chieuCua(s, i) && (up || p.st === 'win')
     });
     f.root.visible = !(p.inv && tt.now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
+    doiMu(f, (doBua(i, 'doi') || {}).id);
+    if (f.muG && f.muG.quay) f.muG.quay.rotation.y = tt.now * 0.35;
+    bayQuanh(v, (doBua(i, 'bay') || {}).icon, X, Y);
     const rieng = chieuCua(s, i),
       khien = rieng ? v.tuyet : v.moon;
     v.moon.visible = v.tuyet.visible = false;

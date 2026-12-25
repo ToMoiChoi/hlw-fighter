@@ -71,7 +71,7 @@
     tt.stageNo = a.san;
     tt.st = Sim.create(c, a.c);
     tt.st.p[1].meter = a.no || 0;
-    Render.dress(worn(0, c), macCua(a));
+    Render.dress(worn(0, c), macCua(a), G.GD.deoToi());
     tt.ai = [null, makeAI(1, a.do)];
     tt.paused = false;
     tt.over = 0;
@@ -92,10 +92,12 @@
       thang = s.win === 0,
       cuoi = n === AI.length - 1,
       sao = !thang ? 0 : s.wins[1] ? 1 : p.hp * 2 >= CH[p.c].hp ? 3 : 2;
+    // kẹo: lần đầu qua ải hoặc được nhiều sao hơn thì thưởng thêm
+    const keo = !thang ? 5 : 10 + sao * 5 + (sao > (daQua(p.c)[n] || 0) ? (AI[n].trum ? 60 : 30) : 0);
     if (thang) ghi(p.c, n, sao);
     show(
       'result',
-      `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p><div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
+      `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p>${G.GD.thuongKeo(keo)}<div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
       { n: () => vaoAi(n + 1), re: () => vaoAi(n), m: () => veBanDo(thang ? undefined : n) }
     );
   }

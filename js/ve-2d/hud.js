@@ -1,6 +1,6 @@
 // Thanh máu, đồng hồ, thanh nộ, số đòn combo; bản 3D cũng vẽ bằng file này
 (function (G) {
-  const { tt, CH, W, INK, call, combo, path, ell, mauCua, mungCua, tenChieu } = G.Ve2;
+  const { tt, CH, W, INK, call, combo, path, ell, mauCua, mungCua, doBua, tenChieu } = G.Ve2;
 
   function txt(c, t, x, y, sz, col, al = 'center', lw) {
     c.font = `900 ${sz}px "Segoe UI Black","Arial Black",Arial,sans-serif`;
@@ -55,6 +55,8 @@
         i ? '#8fd0ff' : '#ff9a8f',
         al
       );
+      const hieu = doBua(i, 'hieu');
+      if (hieu && call[i].t <= 0) txt(c, hieu.icon + ' ' + hieu.ten, x, 124, 18, G.Bua.BAC[hieu.bac].mau, al);
       txt(c, full ? 'SIÊU CHIÊU!' : 'NỘ', x, 664, 18, full ? '#ff9be0' : '#cfe8ff', al);
       if (call[i].t > 0) {
         const u = call[i].t--;

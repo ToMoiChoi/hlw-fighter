@@ -9,7 +9,13 @@
       a = rnd(NC),
       b = (a + 1 + rnd(NC - 1)) % NC;
     tt.st = Sim.create(a, b);
-    Render.dress(rnd(Render.skins(a).length), rnd(Render.skins(b).length));
+    // trận nền ở trang chủ: mặc và đội đồ ngẫu nhiên cho vui
+    const bua = () => {
+      const d = {};
+      for (const k in Bua.MAY) if (rnd(2)) d[k] = Bua.MAY[k].ds[rnd(Bua.MAY[k].ds.length)].id;
+      return d;
+    };
+    Render.dress(rnd(Render.skins(a).length), rnd(Render.skins(b).length), bua(), bua());
     tt.stageNo = rnd(SAN.length);
     tt.ai = [makeAI(0, 1), makeAI(1, 1)];
     Render.reset();
@@ -31,7 +37,7 @@
     if (tt.mode !== 'demo') demo();
     show(
       'home',
-      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button></div>`,
+      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
       {
         net: G.GD.online,
         leo: () => pick('leo'),
@@ -39,14 +45,15 @@
         two: () => pick('two'),
         train: () => pick('train'),
         who: () => G.GD.profile(picks[0], () => home()),
-        help: () => help(() => home())
+        help: () => help(() => home()),
+        gacha: () => G.GD.gacha()
       }
     );
   }
   function help(back) {
     show(
       'help',
-      `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`,
+      `<h2>Cách chơi</h2><table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr><tr><td>Đi / nhảy / ngồi</td><td>A D / W / S</td><td>← → / ↑ / ↓</td></tr><tr><td>Đấm · Đá</td><td>F · G</td><td>J · K</td></tr><tr><td>Chiêu đặc biệt</td><td>H</td><td>L</td></tr><tr><td>Chiêu độc nhất (ngồi + chiêu)</td><td>S + H</td><td>↓ + L</td></tr><tr><td>Siêu chiêu (đầy thanh NỘ)</td><td>R</td><td>I</td></tr><tr><td>Quật</td><td>F + G khi áp sát</td><td>J + K khi áp sát</td></tr></table><p><b>Đỡ:</b> giữ hướng lùi. Đòn quét chân phải ngồi đỡ, đòn trên không phải đứng đỡ, quật thì không đỡ được.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò chứ không mạnh hơn.<br><b>Combo:</b> mỗi võ sĩ có chuỗi riêng, xem ở Thông tin võ sĩ hoặc khi tạm dừng. Khi đòn trúng, bấm nút kế tiếp để nối. Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><button data-a="b">Quay lại</button>`,
       { b: back }
     );
   }
@@ -103,7 +110,7 @@
   function local(m) {
     tt.mode = m;
     tt.st = Sim.create(picks[0], picks[1], { training: m === 'train' });
-    Render.dress(worn(0, picks[0]), worn(1, picks[1]));
+    Render.dress(worn(0, picks[0]), worn(1, picks[1]), G.GD.deoToi());
     tt.ai = [null, m === 'cpu' ? makeAI(1, tt.diff) : null];
     tt.paused = false;
     tt.over = 0;
@@ -156,12 +163,12 @@
     if (m === 'net')
       return show(
         'result',
-        `<h1>${t}</h1><div class="row"><button data-a="re">Tái đấu</button><button class="off" data-a="q">Rời phòng</button></div>`,
+        `<h1>${t}</h1>${G.GD.thuongKeo(w === tt.me ? 35 : 15)}<div class="row"><button data-a="re">Tái đấu</button><button class="off" data-a="q">Rời phòng</button></div>`,
         { re: () => G.GD.lobby(), q: () => home() }
       );
     show(
       'result',
-      `<h1>${t}</h1><div class="row"><button data-a="re">Tái đấu</button><button class="alt" data-a="p">Đổi võ sĩ</button><button class="off" data-a="q">Trang chính</button></div>`,
+      `<h1>${t}</h1>${m === 'cpu' ? G.GD.thuongKeo(w === 0 ? 15 + tt.diff * 10 : 5) : ''}<div class="row"><button data-a="re">Tái đấu</button><button class="alt" data-a="p">Đổi võ sĩ</button><button class="off" data-a="q">Trang chính</button></div>`,
       {
         re: () => local(m),
         p: () => {
