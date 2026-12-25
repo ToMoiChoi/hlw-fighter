@@ -20,7 +20,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Vịt | Bí ẩn, lướt xuyên người |
 | Nhật Minh | Tốc độ, nhảy cao |
 | Nam Tuấn | Đánh xa, khoa học |
-| Moon | Cân bằng, dễ chơi |
+| Mon | Cân bằng, dễ chơi |
 | Tiến Đào | Tầm xa, đánh bật đạn |
 | Linh Đậu | Áp sát, combo dồn dập |
 | Pe | Kiểm soát khoảng cách |
@@ -77,17 +77,18 @@ node .claude/skills/hlw-combo/scripts/check.js
 ## Hiện trạng
 Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
-| Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
+| Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
 | 54 | 54 | 50 | 43 | 47 | 46 | 48 | 53 | 53 | 51 |
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh khắc Moon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Đổi tên võ sĩ Moon thành Mon. Mã trong code (`id`, tên file) vẫn là `moon`.
 - 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
 - 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.
 - 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.

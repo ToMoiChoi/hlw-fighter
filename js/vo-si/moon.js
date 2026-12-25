@@ -1,10 +1,10 @@
-// Moon: Cân bằng – dễ chơi. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
+// Mon: Cân bằng – dễ chơi. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'moon', name: 'Moon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
+      id: 'moon', name: 'Mon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
       sp: {
         name: 'Sóng chữ V', s: 13, a: 1, r: 23, pose: 'vsign', lv: 3,
         spawn: [{ at: 12, k: 'vee', x: 80, y: 150, vx: 10, w: 62, h: 70, dmg: 70, stun: 21, bl: 15, push: 9 }]

@@ -31,15 +31,16 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 ## Hiện trạng
 - 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=11`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
-- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Moon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
+- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Mon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh khắc Moon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Đổi tên võ sĩ Moon thành Mon. Mã trong code (`id`, tên file) vẫn là `moon`.
 - 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
 - 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.
 - 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
