@@ -7,96 +7,10 @@
     FLOOR = 640,
     INK = '#1b1020',
     TAU = Math.PI * 2;
-  const LOOK = {
-    daxay: {
-      col: '#2f8fe8', skin: '#f0c09a', hair: '#2a1a1c', top: '#2f8fe8', sl: '#f4f6fb', fore: '#f0c09a',
-      leg: '#34405e', shoe: '#f4f6fb'
-    },
-    vit: {
-      col: '#8d7bff', skin: '#eec19d', hair: '#191420', top: '#2a2536', sl: '#f0eef4', fore: '#eec19d',
-      leg: '#211d2c', shoe: '#3b3450'
-    },
-    nhatminh: {
-      col: '#ff8fb4', skin: '#f6cdb0', hair: '#43271f', top: '#a9c8ec', sl: '#a9c8ec', fore: '#f6cdb0',
-      leg: '#23222f', shoe: '#5a3528', skirt: '#23222f'
-    },
-    namtuan: {
-      col: '#4fe0d0', skin: '#e9b78f', hair: '#17141c', top: '#f3f5fa', sl: '#f3f5fa', fore: '#f3f5fa',
-      leg: '#39425a', shoe: '#1f2230', coat: 1
-    },
-    moon: {
-      col: '#ff4a4f', skin: '#ecba92', hair: '#1a1418', top: '#d3222e', sl: '#d3222e', fore: '#ecba92',
-      leg: '#2b3350', shoe: '#f4f6fb'
-    },
-    tiendao: {
-      col: '#e2a33c', skin: '#efc09a', hair: '#141218', top: '#6d5a3c', sl: '#6d5a3c', fore: '#efc09a',
-      leg: '#2d2a30', shoe: '#8a4b2a', bat: 1
-    },
-    linhdau: {
-      col: '#c98a4e', skin: '#f5ccb0', hair: '#33201f', top: '#7c5836', sl: '#573a28', fore: '#573a28',
-      leg: '#3b2f33', shoe: '#cdb193', skirt: '#4a3a3c'
-    },
-    pe: {
-      col: '#ffd05c', skin: '#f3c6a6', hair: '#f0b95e', top: '#1f2440', sl: '#f7f1ea', fore: '#f7f1ea',
-      leg: '#20202e', shoe: '#8c1f2b', skirt: '#b8242f'
-    },
-    urin: {
-      col: '#ff9ec4', skin: '#f3c9ab', hair: '#1d161c', fit: 1, top: '#f7b8cb', sl: '#f7b8cb',
-      fore: '#f7b8cb', leg: '#8d8a96', shoe: '#f4f6fb', nk: 'crew', nkc: '#e58fab', pr: '#f08a2c'
-    },
-    den: {
-      col: '#8fa8d8', skin: '#f5ccb2', hair: '#5a2a26', fit: 1, top: '#c99aa8', sl: '#c99aa8',
-      fore: '#c99aa8', leg: '#c99aa8', shoe: '#55525e', nk: 'collar', nkc: '#8094b8', btn: 1,
-      pt: ['plaid', '#d3a3b0', '#7f93b8', '#f1e4e6'], ps: 1, pl: 1, pillow: 1, mask: '#5b6fa8'
-    }
-  };
-  // Trang phục chọn thêm: chỉ đổi hình, không đụng luật đánh. fit = thân áo vẽ theo thông số thay cho bộ gốc
-  // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung
-  const wearing = (n, top, leg, o) =>
-    Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);
-  const noel = (top, o) =>
-      wearing('Noel', top, top, Object.assign({ santa: 1, hat: 'santa', shoe: '#2a2028' }, o)),
-    deer = (top, o) => noel(top, Object.assign({ hat: 'sung' }, o));
-  const SKINS = {
-    daxay: [wearing('Hoodie đua xe', '#b9bcc4', '#25232b', { nk: 'hood', nkc: '#a4a7b0' }), noel('#2467c4')],
-    vit: [wearing('Áo len đêm', '#26304a', '#6f8fb8', { nk: 'crew', nkc: '#1b2338' }), noel('#4a3a8f')],
-    nhatminh: [
-      wearing('Cổ lọ quần kẻ', '#221f26', '#6b2737', {
-        nk: 'turtle', nkc: '#f3eee6', pl: ['plaid', '#6b2737', '#2a1a26', '#d9b8a0']
-      }),
-      noel('#ee86ac')
-    ],
-    namtuan: [
-      wearing('Áo len sinh viên', '#c9ccd2', '#7a2733', {
-        nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb']
-      }),
-      noel('#1f8f7d')
-    ],
-    moon: [
-      wearing('Quần kẻ ở nhà', '#1f2a44', '#8f2432', {
-        nk: 'crew', nkc: '#162036', pl: ['plaid', '#8f2432', '#1b2748', '#f0e6e0']
-      }),
-      noel('#d3222e')
-    ],
-    tiendao: [wearing('Hoodie xanh', '#27365e', '#7d9cc4', { nk: 'hood', nkc: '#1e2b4d' }), deer('#8a5a34')],
-    linhdau: [
-      wearing('Áo khoác sọc', '#f1ece2', '#efeae4', {
-        nk: 'crew', nkc: '#5b6470', btn: 1, pt: ['stripe', '#f1ece2', '#5b6470', '#c9cdd2'], ps: 1
-      }),
-      deer('#b07a48')
-    ],
-    pe: [wearing('Áo len xanh lá', '#24503c', '#4a4a56', { nk: 'crew', nkc: '#1a3c2d' }), noel('#c9971f')],
-    urin: [
-      wearing('Hoodie oải hương', '#8f7fd0', '#4a4658', { nk: 'hood', nkc: '#7a6abb' }),
-      noel('#d63a64')
-    ],
-    den: [
-      wearing('Đồ ngủ sao đêm', '#33407a', '#33407a', {
-        nk: 'collar', nkc: '#f0c65a', btn: 1, pt: null, ps: 0, pl: 0, pr: '#ffd84a'
-      }),
-      noel('#2f8a4c', { pt: null, ps: 0, pl: 0, btn: 0 })
-    ]
-  };
+  // Hình của từng võ sĩ, khai báo ở js/vo-si/: LOOK trang phục gốc, SKINS trang phục chọn thêm, WIN ăn mừng
+  const LOOK = G.VoSi.lay('hinh'),
+    SKINS = G.VoSi.lay('trangPhuc'),
+    WIN = G.VoSi.lay('anMung');
   const skin = [0, 0],
     looks = {},
     skins = ci => ['Gốc', ...SKINS[CH[ci].id].map(k => k.n)],
@@ -166,50 +80,6 @@
     high: { t: -0.6, F: [-0.5, 0.5], B: [0.9, 2.1], f: [2.1, 2.05], b: [-0.12, -0.22] },
     axew: { t: -0.4, F: [0.2, 1.6], B: [0.8, 2.2], f: [2.75, 2.7], b: [-0.1, -0.2] },
     axe: { t: 0.2, F: [-0.5, 0.5], B: [0.6, 1.9], f: [1.2, 1.1], b: [-0.2, -0.45] }
-  };
-  // Ăn mừng khi thắng. say: câu nói; k: đồ vật bay quanh; go: rain rơi | orbit bay vòng | fount phun lên; p: [dáng 1, dáng 2, số khung hình mỗi dáng]
-  // hop: độ nhảy, spin: tốc độ xoay, up: giơ hai tay sang bên; cs: màu pháo giấy
-  const WIN = {
-    daxay: {
-      say: 'Đã xem, không trả lời!', k: 'chat', go: 'orbit', p: ['cheer', 'slam', 26], hop: 0.12,
-      cs: ['#2f8fe8', '#ffffff', '#8fd0ff']
-    },
-    vit: {
-      say: '… … …', k: 'ghost', go: 'orbit', p: ['guard', 'idle', 40], hop: 0.35, slow: 1,
-      cs: ['#8d7bff', '#4a2f94', '#f0eef4']
-    },
-    nhatminh: {
-      say: 'Thỏ về đích trước nhé!', k: 'carrot', go: 'rain', p: ['cheer', 'jump', 13], hop: 0.7, up: 1,
-      cs: ['#ff8fb4', '#ff8a24', '#ffffff']
-    },
-    namtuan: {
-      say: 'Đúng như tính toán!', k: 'flask', go: 'fount', p: ['point', 'toss', 32], hop: 0,
-      cs: ['#7dff5a', '#4fe0d0', '#ffffff']
-    },
-    moon: {
-      say: 'Hoà bình nhé!', k: 'vee', go: 'fount', p: ['vsign', 'cheer', 30], hop: 0.15, up: 1,
-      cs: ['#ff4a4f', '#ffe2c8', '#ffd84a']
-    },
-    tiendao: {
-      say: 'Bóng ra khỏi sân rồi!', k: 'ball', go: 'fount', p: ['swingw', 'swing', 20], hop: 0,
-      cs: ['#ffd84a', '#ff7b2e', '#ffffff']
-    },
-    linhdau: {
-      say: 'Meo! Dễ như vờn chuột.', k: 'paw', go: 'orbit', p: ['claw', 'claw2', 14], hop: 0.3,
-      cs: ['#c98a4e', '#ff9a3c', '#fff0c8']
-    },
-    pe: {
-      say: 'Cảm ơn khán giả!', k: 'bow', go: 'rain', p: ['cheer', 'vsign', 36], hop: 0, spin: 0.13, up: 1,
-      cs: ['#b8242f', '#ffd05c', '#ffffff']
-    },
-    urin: {
-      say: 'Ai cũng có quà!', k: 'gift', go: 'rain', p: ['cheer', 'toss', 24], hop: 0.3,
-      cs: ['#e2475f', '#ffd84a', '#3f9c5a']
-    },
-    den: {
-      say: 'Xong rồi, ngủ tiếp đây… Zzz', k: 'pillow', go: 'rain', p: ['cheer', 'lose', 55], hop: 0, slow: 1,
-      cs: ['#9db4e6', '#f6f3ff', '#d3a3b0']
-    }
   };
   const winHop = p => {
     const w = WIN[CH[p.c].id];

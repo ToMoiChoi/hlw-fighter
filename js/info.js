@@ -1,70 +1,7 @@
 // Hồ sơ võ sĩ: lời mô tả và cự ly diễn thử từng chiêu. Chỉ số lấy thẳng từ sim.js nên luôn khớp luật.
 (function (G) {
   const CH = G.Sim.CH;
-  const TEXT = {
-    daxay: {
-      how: 'Đi chậm nhưng đòn nặng. Thả bong bóng chat để ép đối thủ, rồi nhảy dập khi họ đứng đỡ.',
-      gap: { sp: 380, un: 230, su: 380 }, sp: 'Thả một bong bóng chat bay chậm về phía trước.',
-      un: 'Nhảy lên dập xuống, tạo sóng đất chạy tới. Sóng đất phải ngồi mới đỡ được.',
-      su: 'Bắn liên tiếp 6 thông báo ở nhiều độ cao, phát cuối đánh ngã.'
-    },
-    vit: {
-      how: 'Ít máu nhưng khó bắt. Lướt xuyên người và hiện ra sau lưng để đối thủ không kịp đỡ.',
-      gap: { sp: 200, un: 400, su: 300 },
-      sp: 'Hoá bóng ma lướt xuyên qua đối thủ, lúc lướt không bị trúng đòn.',
-      un: 'Tan biến rồi hiện ra sau lưng đối thủ và chém. Đối thủ phải đổi hướng đỡ.',
-      su: 'Bóng tối tràn ra trước mặt, đánh 5 lần liên tiếp.'
-    },
-    nhatminh: {
-      how: 'Nhanh nhất và nhảy cao nhất. Áp sát ra đòn rồi rút, thấy ai nhảy vào thì đá móc lên.',
-      gap: { sp: 150, un: 90, su: 350 }, sp: 'Lao tới đá liền 4 cú, cú cuối đánh ngã.',
-      un: 'Đá móc bay lên rất nhanh, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
-      su: 'Gọi 7 củ cà rốt rơi xuống đúng chỗ đối thủ.'
-    },
-    namtuan: {
-      how: 'Mạnh ở tầm xa. Dùng vũng hoá chất chặn đường rồi bắn tia sáng từ sau vũng.',
-      gap: { sp: 380, un: 600, su: 350 }, sp: 'Bắn tia sáng bay nhanh nhất trong các loại đạn thường.',
-      un: 'Ném bình theo đường cong. Rơi xuống đất thì thành vũng hoá chất trong 2 giây.',
-      su: 'Bốn vụ nổ nối nhau từ gần ra xa.'
-    },
-    moon: {
-      how: 'Không quá mạnh hay yếu ở điểm nào, hợp người mới. Đoán đúng lúc đối thủ đánh để phản đòn.',
-      gap: { sp: 380, un: 120, su: 380 }, sp: 'Bắn sóng hình chữ V về phía trước.',
-      un: 'Thủ thế: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-      su: 'Bắn hai chữ V khổng lồ, mỗi chữ trúng tối đa 3 lần.'
-    },
-    tiendao: {
-      how: 'Gậy dài nên đánh trúng từ xa. Gặp người hay bắn đạn thì vung gậy đánh bật lại.',
-      gap: { sp: 150, un: 380, su: 250 }, sp: 'Vung gậy tầm rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
-      un: 'Đánh quả bóng nảy đất hai lần, phủ gần hết sân.',
-      su: 'Lao tới tung một cú vung cực mạnh, cũng đánh bật được đạn.'
-    },
-    linhdau: {
-      how: 'Tay ngắn nhưng nhanh. Luôn bám sát, cào hất tung rồi đánh tiếp khi đối thủ còn trên không.',
-      gap: { sp: 180, un: 120, su: 180 }, sp: 'Chồm tới vồ, đánh ngã đối thủ.',
-      un: 'Cào 3 nhát, nhát cuối hất tung để đánh tiếp trên không.',
-      su: 'Xoay như lốc và lao tới, đánh 7 lần.'
-    },
-    pe: {
-      how: 'Giữ đối thủ ở tầm ruy băng. Muốn áp sát thì kéo họ lại rồi đánh Đấm → Đá → Chiêu.',
-      gap: { sp: 260, un: 380, su: 350 }, sp: 'Quất dải lụa thật xa về phía trước.',
-      un: 'Phóng ruy băng trói và kéo đối thủ lại sát mình để đánh tiếp.',
-      su: 'Thả lốc xoáy ruy băng chạy tới, đánh 6 lần.'
-    },
-    urin: {
-      how: 'Đặt hộp quà lò xo giữ đất, rồi ném quà ép đối thủ bước vào bẫy. Bẫy bật lên thì chạy tới đánh tiếp trên không.',
-      gap: { sp: 380, un: 120, su: 380 }, sp: 'Ném hộp quà bay cong, chạm đất thì nảy lên một lần.',
-      un: 'Đặt hộp quà lò xo trước mặt trong khoảng 3 giây. Ai chạm vào sẽ bị hất tung.',
-      su: 'Hộp quà khổng lồ rơi xuống đầu đối thủ, đánh 5 lần.'
-    },
-    den: {
-      how: 'Ném gối giữ khoảng cách. Đối thủ cứ đứng đỡ thì bước tới trùm chăn, vì chăn không đỡ được.',
-      gap: { sp: 330, un: 130, su: 380 },
-      sp: 'Ném gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
-      un: 'Bước tới trùm chăn quật ngã. Không đỡ được, nhưng ra chậm và nhảy lên là né được.',
-      su: 'Ném liền 7 chiếc gối ở nhiều độ cao, chiếc cuối đánh ngã.'
-    }
-  };
+  const TEXT = G.VoSi.lay('moTa'); // khai báo ở js/vo-si/
   const STAT = [
     ['Máu', c => c.hp],
     ['Sức đánh', c => c.pow],

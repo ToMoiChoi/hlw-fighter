@@ -1,0 +1,32 @@
+// Đồ dùng chung cho các file võ sĩ. Nạp trước mọi file trong thư mục này và trước sim.js.
+// Thêm võ sĩ mới: chép một file có sẵn, đổi nội dung, rồi thêm thẻ <script> vào cuối nhóm vo-si trong index.html.
+// File này và phần chiSo, donNoi, combo thuộc luật đánh: phải tất định, đổi thì tăng PRE trong js/net.js.
+(function (G) {
+  const ds = [],
+    them = v => ds.push(v),
+    lay = phan => Object.fromEntries(ds.map(v => [v.chiSo.id, v[phan]])); // gom một phần của mọi võ sĩ: { urin: ..., den: ... }
+
+  // ---- chuỗi đòn riêng: nx = nút bấm tiếp -> đòn kế; end = đòn kết, không huỷ được nữa ----
+  // st(dáng, khởi động, hiệu lực, hồi, hộp đánh, sát thương, choáng, đẩy, thêm)
+  const st = (pose, s, a, r, box, dmg, stun, push, o) =>
+    Object.assign({ pose, s, a, r, box, dmg, stun, bl: stun - 6, push, lv: 1, str: 1 }, o);
+  const END = { lv: 2, kd: 1, end: 1 },
+    UP = nx => ({ lv: 2, lift: 1, nx });
+  // air: đòn giữ người đang bị hất tung (jug = độ nảy); fin: đòn kết trên không
+  const air = (pose, s, nx) =>
+    st(pose, s, 4, 16, [0, 50, 145, 190], 30, 26, 3, { lv: 2, jug: 5, nx, gap: 99 });
+  const fin = pose => st(pose, 8, 4, 22, [0, 0, 155, 260], 56, 24, 12, END);
+
+  // Trang phục chọn thêm: chỉ đổi hình, không đụng luật đánh. fit = thân áo vẽ theo thông số thay cho bộ gốc
+  // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung
+  const wearing = (n, top, leg, o) =>
+    Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);
+  const noel = (top, o) =>
+      wearing('Noel', top, top, Object.assign({ santa: 1, hat: 'santa', shoe: '#2a2028' }, o)),
+    deer = (top, o) => noel(top, Object.assign({ hat: 'sung' }, o));
+
+  // Phần anMung của mỗi võ sĩ. say: câu nói; k: đồ vật bay quanh; go: rain rơi | orbit bay vòng | fount phun lên; p: [dáng 1, dáng 2, số khung hình mỗi dáng]
+  // hop: độ nhảy, spin: tốc độ xoay, up: giơ hai tay sang bên; cs: màu pháo giấy
+
+  G.VoSi = { ds, them, lay, st, air, fin, END, UP, wearing, noel, deer };
+})(typeof window === 'undefined' ? globalThis : window);

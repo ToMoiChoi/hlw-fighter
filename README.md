@@ -55,7 +55,9 @@ node .claude/skills/hlw-combo/scripts/check.js
 | File | Việc |
 |---|---|
 | `index.html`, `style.css` | Trang chính và giao diện |
-| `js/sim.js` | Luật đánh, chỉ số võ sĩ, đòn, combo. Phải tất định vì online chạy rollback |
+| `js/vo-si/<tên>.js` | Mọi dữ liệu của một võ sĩ: chỉ số, chiêu, đòn nối, combo, mô tả, trang phục, ăn mừng |
+| `js/vo-si/_chung.js` | Hàm dùng chung cho các file võ sĩ |
+| `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/render.js` | Dáng đánh, HUD, bộ vẽ 2D dự phòng |
@@ -67,12 +69,12 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |
 
 ## Lưu ý khi sửa
-- Đổi luật trong `sim.js` → tăng `PRE` trong `js/net.js` (bản cũ và mới không vào chung phòng).
+- Đổi luật trong `sim.js`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/net.js` (bản cũ và mới không vào chung phòng).
 - Đổi js/css → tăng `?v=` trong `index.html`.
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v6`, file `?v=8`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v6`, file `?v=9`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -85,6 +87,7 @@ Phòng online `v6`, file `?v=8`. Tỉ lệ thắng máy đấu máy lần đo g�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
 - 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
 - 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.
 - 2026-12-24: Buff Nhật Minh 1040 → 1090 máu, tỉ lệ thắng khoảng 43% → 49%.
