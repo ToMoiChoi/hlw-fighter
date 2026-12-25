@@ -17,7 +17,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 | `js/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; cảnh mở quà 3D ở `js/ve-3d/mo-qua.js` (`CANH`, cùng thứ tự với `KICH`); máy quay, lời thoại mở quà (`KICH`), kẹo, kho đồ ở `js/giao-dien/gacha.js` |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
-| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
+| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, mặt (`mat.js`: màu mắt, mày, miệng từng võ sĩ ở `NET`), tóc (`toc.js`: từng lọn), thân, sân, đạn, hiệu ứng; chất liệu và ánh sáng viền của người ở `chatNguoi` trong `nguoi.js`; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/giao-dien/` | Phím bấm, menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ, phòng online |
 | `js/main.js` | Vòng lặp 60Hz và khởi động |
@@ -28,10 +28,10 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
 - Thêm sân: thêm tên vào `SAN` trong `js/giao-dien/chung.js`, hàm vẽ vào `js/ve-3d/san.js` (`DUNG`) và `js/ve-2d/san.js` (`stage`).
-- Thêm võ sĩ: thêm câu thoại vào `GIONG` trong `js/giao-dien/cot-truyen.js`, chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/ve-2d/dau.js` và `js/ve-3d/dau.js`.
+- Thêm võ sĩ: thêm câu thoại vào `GIONG` trong `js/giao-dien/cot-truyen.js`, chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/ve-2d/dau.js` (bản 2D) và `js/ve-3d/toc.js`, `mat.js`, `dau.js` (bản 3D).
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v8`, file `?v=18`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v8`, file `?v=19`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 52, Vịt 47, Nhật Minh 49, Nam Tuấn 49, Mon 47, Tiến Đào 54, Linh Đậu 49, Pe 53, Urin 52, Dền 47 (%).
@@ -43,6 +43,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
 
 ## Nhật ký
+- 2026-12-25: Nhân vật 3D sắc nét hơn cho cả 10 võ sĩ: mắt, miệng vẽ nét kiểu anime, mỗi người một màu mắt; tóc từng lọn có vệt bóng; đầu liền khối, nắm tay có ngón, giày có đế; viền ngả theo màu, thêm ánh sáng viền; hình vẽ ở độ phân giải cao hơn, máy yếu tự hạ. Luật đánh không đổi.
 - 2026-12-25: Đi ải có cốt truyện "Ai trộm Hũ Kẹo?": 10 chương, thoại trước và sau mỗi trận, mỗi ải một manh mối, sổ tay xem lại. Câu mở đầu và câu kết riêng cho từng võ sĩ. Luật đánh không đổi.
 - 2026-12-25: Đỡ đòn hiệu quả hơn. Đỡ chuẩn (bấm lùi trong 8 khung trước lúc đòn chạm): không mất máu, người đánh gần bị khựng. Quật ra chậm hơn (4 → 7 khung) và gỡ được bằng đấm + đá. Đỡ thường hồi sớm hơn, thêm nộ, ít bị đẩy lùi; chiêu bào 12% → 5%. Cân bằng lại Tiến Đào, Pe, Nam Tuấn, Đá Xay, Nhật Minh. Phòng online lên `v8`.
 - 2026-12-25: Máy gacha có ô nhập mã quà. Mã `VITVANG` cho 9.999.999 kẹo, mỗi máy dùng một lần. Danh sách mã ở `MA_QUA` trong `js/giao-dien/gacha.js`.

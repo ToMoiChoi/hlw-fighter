@@ -64,7 +64,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/do-bua.js` | Danh sách đồ gacha và tỉ lệ từng bậc |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
-| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
+| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): mặt, tóc, đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/audio.js` | Âm thanh |
 | `js/giao-dien/` | Phím bấm, menu, đi ải, màn hồ sơ võ sĩ, phòng online |
@@ -91,6 +91,7 @@ Phòng online `v8`, file `?v=18`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không
 
 ## Nhật ký
+- 2026-12-25: Nhân vật 3D sắc nét hơn cho cả 10 võ sĩ: mắt, miệng kiểu anime, tóc từng lọn, viền và ánh sáng viền, độ phân giải cao hơn. Luật đánh không đổi.
 - 2026-12-25: Đi ải có cốt truyện "Ai trộm Hũ Kẹo?": 10 chương, thoại trước và sau mỗi trận, mỗi ải một manh mối, sổ tay xem lại. Câu mở đầu và câu kết riêng cho từng võ sĩ. Luật đánh không đổi.
 - 2026-12-25: Đỡ đòn hiệu quả hơn. Đỡ chuẩn (bấm lùi trong 8 khung trước lúc đòn chạm): không mất máu, người đánh gần bị khựng. Quật ra chậm hơn (4 → 7 khung) và gỡ được bằng đấm + đá. Đỡ thường hồi sớm hơn, thêm nộ, ít bị đẩy lùi; chiêu bào 12% → 5%. Cân bằng lại Tiến Đào, Pe, Nam Tuấn, Đá Xay, Nhật Minh. Phòng online lên `v8`.
 - 2026-12-25: Máy gacha có ô nhập mã quà. Mã `VITVANG` cho 9.999.999 kẹo, mỗi máy dùng một lần. Danh sách mã ở `MA_QUA` trong `js/giao-dien/gacha.js`.

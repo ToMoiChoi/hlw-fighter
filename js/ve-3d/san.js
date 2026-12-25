@@ -1,7 +1,7 @@
 // Vẽ 3D: ánh sáng, các sân đấu (thứ tự theo SAN trong giao-dien/chung.js), phòng trưng bày
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, ramp, glow, SP, BX, cyl, tor, add, grp, tex, bakeNode } = G.Ve3;
+  const { T, PI, coarse, ramp, glow, SP, BX, cyl, tor, add, grp, tex, bakeNode } = G.Ve3;
 
   // ---------- sân đấu ----------
   const scene = new T.Scene(),
@@ -10,7 +10,7 @@
     sun = new T.DirectionalLight(0xffffff, 2.2);
   scene.add(hemi, sun, sun.target);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 6, bottom: -3, near: 1, far: 30 });
   sun.shadow.bias = -0.002;
   sun.shadow.normalBias = 0.03;
