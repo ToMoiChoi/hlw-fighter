@@ -82,6 +82,7 @@
         stage: tt.stageNo,
         ping: tt.mode === 'net' && tt.room ? tt.room.rtt : 0,
         me: tt.me,
+        an: tt.screen === 'truyen',
         ai: tt.mode === 'leo' ? G.GD.tenAi() : '',
         tags: tt.mode === 'net' ? (tt.me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null
       });

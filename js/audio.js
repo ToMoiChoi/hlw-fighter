@@ -66,6 +66,7 @@
   }
   const S = {
     whoosh: () => hiss(0.12, 0.25, 1400),
+    noi: () => tone(520, 470, 0.03, 0.05), // gõ chữ lời thoại
     jump: () => tone(220, 480, 0.12, 0.12),
     land: () => hiss(0.06, 0.2, 300),
     light: () => {
