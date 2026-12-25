@@ -37,7 +37,7 @@
     if (tt.mode !== 'demo') demo();
     show(
       'home',
-      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt wide" data-a="doi">⚙️ Cài đặt phím</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
+      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt wide" data-a="doi">⚙️ ${G.GD.tenCaiDat}</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
       {
         net: G.GD.online,
         leo: () => pick('leo'),
@@ -46,13 +46,22 @@
         train: () => pick('train'),
         who: () => G.GD.profile(picks[0], () => home()),
         help: () => help(() => home()),
-        doi: () => G.GD.caiDat(() => home()),
+        doi: () => G.GD.caiDatNut(() => home()),
         gacha: () => G.GD.gacha()
       }
     );
   }
   // Bảng phím ở màn Cách chơi, theo bộ phím đang dùng
   function bangPhim() {
+    if (G.GD.coarse)
+      return `<table>${[
+        ['Đi / nhảy / ngồi', 'Giữ hoặc rê ngón tay trên cần ◀ ▶ / ▲ / ▼'],
+        ['Chiêu độc nhất', 'Giữ ▼ rồi bấm CHIÊU'],
+        ['Siêu chiêu', 'Đầy thanh NỘ thì bấm SIÊU'],
+        ['Quật', 'Áp sát, bấm ĐẤM và ĐÁ cùng lúc']
+      ]
+        .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`)
+        .join('')}</table>`;
     const hang = (t, f) => `<tr><td>${t}</td><td>${f(a => G.GD.tenPhim(0, a))}</td><td>${f(a => G.GD.tenPhim(1, a))}</td></tr>`;
     return (
       '<table><tr><th></th><th>Người chơi 1</th><th>Người chơi 2</th></tr>' +
@@ -68,8 +77,8 @@
   function help(back) {
     show(
       'help',
-      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò chứ không mạnh hơn.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem chuỗi ở Thông tin võ sĩ hoặc khi tạm dừng.<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.</p><div class="row"><button class="alt" data-a="doi">⚙️ Đổi phím</button><button data-a="b">Quay lại</button></div>`,
-      { b: back, doi: () => G.GD.caiDat(() => help(back)) }
+      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò chứ không mạnh hơn.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem chuỗi ở Thông tin võ sĩ hoặc khi tạm dừng.${G.GD.coarse ? '' : '<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.'}</p><div class="row"><button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button data-a="b">Quay lại</button></div>`,
+      { b: back, doi: () => G.GD.caiDatNut(() => help(back)) }
     );
   }
   const cards = (a, b) =>
@@ -155,11 +164,11 @@
         )
         .join(
           ''
-        )}</div><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="alt" data-a="doi">⚙️ Đổi phím</button><button class="off" data-a="q">Thoát</button></div>`,
+        )}</div><div class="row"><button data-a="go">Tiếp tục</button>${m === 'net' ? '' : '<button class="alt" data-a="re">Đấu lại</button>'}<button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button class="off" data-a="q">Thoát</button></div>`,
       {
         go: pause,
         doi: () =>
-          G.GD.caiDat(() => {
+          G.GD.caiDatNut(() => {
             tt.screen = ''; // để pause() mở lại bảng tạm dừng chứ không chơi tiếp
             pause();
           }),

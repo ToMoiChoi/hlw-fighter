@@ -29,7 +29,7 @@ body {
     width: min(100vw, 177.78dvh);
     aspect-ratio: 16/9;
     container-type: size;
-    overflow: hidden
+    --h: 1cqh /* đơn vị cỡ chữ và khoảng cách; máy cầm dọc đổi ở cuối file */
 }
 
 #cv,
@@ -57,28 +57,33 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2.4cqh;
-    padding: 3cqh 4cqw;
+    gap: calc(2.4*var(--h));
+    padding: calc(3*var(--h)) 4cqw;
     background: rgba(18, 6, 32, .72);
-    text-align: center
+    text-align: center;
+    /* dài quá thì cuộn được, không cắt mất đầu */
+    justify-content: safe center;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y
 }
 
 h1 {
-    font: 900 15cqh/1 "Segoe UI Black", "Arial Black", Arial;
+    font: 900 calc(15*var(--h))/1 "Segoe UI Black", "Arial Black", Arial;
     color: #ffd83d;
-    -webkit-text-stroke: .5cqh #1b1020;
+    -webkit-text-stroke: calc(.5*var(--h)) #1b1020;
     paint-order: stroke fill;
-    text-shadow: 0 1cqh 0 #d3222e;
+    text-shadow: 0 calc(1*var(--h)) 0 #d3222e;
     transform: rotate(-3deg)
 }
 
 h2 {
-    font: 900 6cqh/1.1 "Segoe UI Black", "Arial Black", Arial;
+    font: 900 calc(6*var(--h))/1.1 "Segoe UI Black", "Arial Black", Arial;
     color: #ffd83d
 }
 
 p {
-    font-size: max(12px, 2.7cqh);
+    font-size: max(12px, calc(2.7*var(--h)));
     line-height: 1.45;
     max-width: 70cqw
 }
@@ -93,14 +98,14 @@ p {
 
 button,
 input {
-    font: 800 max(12px, 3.1cqh)/1 "Segoe UI", Arial;
-    border-radius: 1.4cqh;
-    border: max(2px, .45cqh) solid #1b1020;
-    padding: 2cqh 2.4cqw;
+    font: 800 max(12px, calc(3.1*var(--h)))/1 "Segoe UI", Arial;
+    border-radius: calc(1.4*var(--h));
+    border: max(2px, calc(.45*var(--h))) solid #1b1020;
+    padding: calc(2*var(--h)) 2.4cqw;
     color: #1b1020;
     background: #ffd83d;
     cursor: pointer;
-    box-shadow: 0 .8cqh 0 #1b1020
+    box-shadow: 0 calc(.8*var(--h)) 0 #1b1020
 }
 
 button:hover,
@@ -110,8 +115,8 @@ button:focus-visible {
 }
 
 button:active {
-    transform: translateY(.5cqh);
-    box-shadow: 0 .3cqh 0 #1b1020
+    transform: translateY(calc(.5*var(--h)));
+    box-shadow: 0 calc(.3*var(--h)) 0 #1b1020
 }
 
 button.alt {
@@ -119,8 +124,8 @@ button.alt {
 }
 
 button.sm {
-    padding: 1.3cqh 1.4cqw;
-    font-size: max(11px, 2.5cqh)
+    padding: calc(1.3*var(--h)) 1.4cqw;
+    font-size: max(11px, calc(2.5*var(--h)))
 }
 
 button.off {
@@ -146,13 +151,13 @@ input {
 .menu {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2cqh 1.6cqw;
+    gap: calc(2*var(--h)) 1.6cqw;
     width: 56cqw
 }
 
 .menu .big {
     grid-column: 1/3;
-    font-size: 4.4cqh;
+    font-size: calc(4.4*var(--h));
     background: #ff5a4f;
     color: #fff
 }
@@ -160,7 +165,7 @@ input {
 .grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1.4cqh 1.2cqw;
+    gap: calc(1.4*var(--h)) 1.2cqw;
     width: 74cqw
 }
 
@@ -182,34 +187,34 @@ input {
     left: 0;
     right: 0;
     bottom: 0;
-    padding: .7cqh;
+    padding: calc(.7*var(--h));
     background: rgba(27, 16, 32, .82);
-    font-size: max(10px, 2.5cqh)
+    font-size: max(10px, calc(2.5*var(--h)))
 }
 
 .card.a {
-    outline: .8cqh solid #ff5a4f
+    outline: calc(.8*var(--h)) solid #ff5a4f
 }
 
 .card.b {
-    box-shadow: inset 0 0 0 .8cqh #46b4ff, 0 .8cqh 0 #1b1020
+    box-shadow: inset 0 0 0 calc(.8*var(--h)) #46b4ff, 0 calc(.8*var(--h)) 0 #1b1020
 }
 
 .card.b::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: .8cqh solid #46b4ff;
-    border-radius: 1cqh
+    border: calc(.8*var(--h)) solid #46b4ff;
+    border-radius: calc(1*var(--h))
 }
 
 .card.ai em {
     position: absolute;
-    top: .8cqh;
+    top: calc(.8*var(--h));
     left: 0;
     right: 0;
     font-style: normal;
-    font-size: max(10px, 2.6cqh);
+    font-size: max(10px, calc(2.6*var(--h)));
     color: #ffd83d;
     text-shadow: 0 0 4px #1b1020, 0 0 4px #1b1020
 }
@@ -227,17 +232,17 @@ input {
 }
 
 .sao {
-    font-size: 11cqh;
+    font-size: calc(11*var(--h));
     line-height: 1;
     color: #ffd83d
 }
 
 .info {
-    min-height: 8cqh
+    min-height: calc(8*var(--h))
 }
 
 .code {
-    font: 900 9cqh/1 Consolas, monospace;
+    font: 900 calc(9*var(--h))/1 Consolas, monospace;
     letter-spacing: .15em;
     color: #8dff9a;
     user-select: text;
@@ -245,7 +250,7 @@ input {
 }
 
 .link {
-    font-size: max(11px, 2.4cqh);
+    font-size: max(11px, calc(2.4*var(--h)));
     color: #cbb8e6;
     word-break: break-all;
     user-select: text;
@@ -254,12 +259,12 @@ input {
 
 table {
     border-collapse: collapse;
-    font-size: max(11px, 2.6cqh)
+    font-size: max(11px, calc(2.6*var(--h)))
 }
 
 td,
 th {
-    padding: .8cqh 1.6cqw;
+    padding: calc(.8*var(--h)) 1.6cqw;
     border-bottom: 1px solid #6d5c80;
     text-align: left
 }
@@ -279,8 +284,8 @@ th {
 }
 
 #bar button {
-    padding: .8cqh .8cqw;
-    font-size: max(11px, 2.2cqh);
+    padding: calc(.8*var(--h)) .8cqw;
+    font-size: max(11px, calc(2.2*var(--h)));
     background: rgba(255, 255, 255, .75);
     box-shadow: none
 }
@@ -291,11 +296,11 @@ th {
     top: 45%;
     transform: translate(-50%, -50%);
     background: #1b1020;
-    border: .4cqh solid #ffd83d;
-    border-radius: 1.5cqh;
-    padding: 2.4cqh 2.4cqw;
+    border: calc(.4*var(--h)) solid #ffd83d;
+    border-radius: calc(1.5*var(--h));
+    padding: calc(2.4*var(--h)) 2.4cqw;
     font-weight: 800;
-    font-size: max(13px, 3cqh);
+    font-size: max(13px, calc(3*var(--h)));
     z-index: 4
 }
 
@@ -306,8 +311,8 @@ th {
     place-items: center;
     font-style: normal;
     font-weight: 900;
-    background: rgba(255, 255, 255, .2);
-    border: 2px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .25);
+    border: 2px solid rgba(255, 255, 255, .7);
     border-radius: 50%;
     text-shadow: 0 1px 3px #000
 }
@@ -316,96 +321,96 @@ th {
     background: rgba(255, 216, 61, .75)
 }
 
+/* chỗ, cỡ và độ rõ của nút do giao-dien/cam-ung.js đặt */
 #pad,
-#btns {
+#touch b {
     position: fixed;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: 168px;
-    height: 168px;
     z-index: 6;
     touch-action: none
 }
 
-#pad {
-    left: max(12px, env(safe-area-inset-left))
-}
-
-#btns {
-    right: max(12px, env(safe-area-inset-right))
-}
-
 #pad i {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    pointer-events: none;
-    font-size: 20px
+    width: 33.4%;
+    height: 33.4%;
+    border-radius: 24%;
+    pointer-events: none
 }
 
 #pad i[data-d=U] {
-    left: 56px;
+    left: 33.3%;
     top: 0
 }
 
 #pad i[data-d=L] {
     left: 0;
-    top: 56px
+    top: 33.3%
 }
 
 #pad i[data-d=R] {
     right: 0;
-    top: 56px
+    top: 33.3%
 }
 
 #pad i[data-d=D] {
-    left: 56px;
+    left: 33.3%;
     bottom: 0
-}
-
-#btns b {
-    width: 76px;
-    height: 76px;
-    font-size: 13px
 }
 
 #btns b[data-k=X] {
-    left: 0;
-    top: 0;
-    background: rgba(255, 95, 200, .4)
+    background: rgba(255, 95, 200, .45)
 }
 
 #btns b[data-k=S] {
-    right: 0;
-    top: 0;
-    background: rgba(70, 180, 255, .4)
+    background: rgba(70, 180, 255, .45)
 }
 
-#btns b[data-k=P] {
-    left: 0;
-    bottom: 0
+#touch.sua #pad,
+#touch.sua b {
+    outline: 2px dashed #ffd83d;
+    outline-offset: 3px
 }
 
-#btns b[data-k=K] {
-    right: 0;
-    bottom: 0
+#touch.sua #pad {
+    border-radius: 12%
 }
 
-#rot {
-    display: none
+/* phần màn hình không bị tai thỏ hay thanh vuốt che, để cam-ung.js đo */
+#antoan {
+    position: fixed;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    visibility: hidden;
+    pointer-events: none
 }
 
-@media (pointer:coarse) and (orientation:portrait) {
-    #rot {
-        display: block;
-        position: fixed;
-        left: 0;
-        right: 0;
-        top: 6vh;
-        text-align: center;
-        font-weight: 800;
-        font-size: 17px;
-        line-height: 1.7
-    }
+.keo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px
+}
+
+.keo label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px
+}
+
+.keo input {
+    width: 130px;
+    height: 32px;
+    padding: 0;
+    accent-color: #ffd83d;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    touch-action: none
+}
+
+.keo b {
+    width: 44px;
+    text-align: left
 }
 
 
@@ -423,7 +428,7 @@ th {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 3cqh 1cqw 4cqh;
+    padding: calc(3*var(--h)) 1cqw calc(4*var(--h));
     cursor: grab;
     touch-action: none
 }
@@ -434,7 +439,7 @@ th {
 
 .pfv span {
     margin-bottom: auto;
-    font-size: max(11px, 2.3cqh);
+    font-size: max(11px, calc(2.3*var(--h)));
     color: #cbb8e6
 }
 
@@ -444,8 +449,8 @@ th {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1.7cqh;
-    padding: 2cqh 3cqw 2cqh 2cqw;
+    gap: calc(1.7*var(--h));
+    padding: calc(2*var(--h)) 3cqw calc(2*var(--h)) 2cqw;
     text-align: left
 }
 
@@ -460,14 +465,14 @@ th {
 .sts {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .9cqh 2cqw
+    gap: calc(.9*var(--h)) 2cqw
 }
 
 .st {
     display: flex;
     align-items: center;
     gap: 1cqw;
-    font-size: max(11px, 2.4cqh)
+    font-size: max(11px, calc(2.4*var(--h)))
 }
 
 .st span {
@@ -477,9 +482,9 @@ th {
 
 .st u {
     flex: 1;
-    height: 1.9cqh;
+    height: calc(1.9*var(--h));
     background: #3a1626;
-    border-radius: 1cqh;
+    border-radius: calc(1*var(--h));
     overflow: hidden;
     text-decoration: none
 }
@@ -498,7 +503,7 @@ th {
 .mvs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.4cqh .8cqw
+    gap: calc(1.4*var(--h)) .8cqw
 }
 
 .mvs.n2 {
@@ -516,11 +521,11 @@ th {
 }
 
 .desc {
-    min-height: 13.5cqh;
+    min-height: calc(13.5*var(--h));
     background: rgba(27, 16, 32, .75);
     border-left: .5cqw solid #ff5fc8;
-    border-radius: 1cqh;
-    padding: 1.2cqh 1.3cqw
+    border-radius: calc(1*var(--h));
+    padding: calc(1.2*var(--h)) 1.3cqw
 }
 
 .desc b {
@@ -539,8 +544,8 @@ th {
 
 .cbs td,
 .cbs th {
-    padding: .7cqh .9cqw;
-    font-size: max(10px, 2.3cqh)
+    padding: calc(.7*var(--h)) .9cqw;
+    font-size: max(10px, calc(2.3*var(--h)))
 }
 #thieu {
     position: fixed;
@@ -569,58 +574,58 @@ th {
 
 .maygap {
     width: 44cqw;
-    padding: 1.4cqh 1.4cqw;
+    padding: calc(1.4*var(--h)) 1.4cqw;
     background: #ff5a4f;
-    border: .7cqh solid #1b1020;
-    border-radius: 3cqh 3cqh 1.4cqh 1.4cqh;
-    box-shadow: 0 1cqh 0 #1b1020;
-    font-size: max(11px, 2.6cqh)
+    border: calc(.7*var(--h)) solid #1b1020;
+    border-radius: calc(3*var(--h)) calc(3*var(--h)) calc(1.4*var(--h)) calc(1.4*var(--h));
+    box-shadow: 0 calc(1*var(--h)) 0 #1b1020;
+    font-size: max(11px, calc(2.6*var(--h)))
 }
 
 .kinh {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    margin-bottom: 1.2cqh;
-    padding: 1cqh;
+    margin-bottom: calc(1.2*var(--h));
+    padding: calc(1*var(--h));
     background: #2a1745;
-    border: .5cqh solid #1b1020;
-    border-radius: 2cqh
+    border: calc(.5*var(--h)) solid #1b1020;
+    border-radius: calc(2*var(--h))
 }
 
 .kinh i {
     font-style: normal;
-    font-size: 6.4cqh;
+    font-size: calc(6.4*var(--h));
     line-height: 1.25;
     animation: nhun .5s ease-in-out calc(var(--i) * -.13s) infinite alternate
 }
 
 @keyframes nhun {
     from {
-        translate: 0 .8cqh;
+        translate: 0 calc(.8*var(--h));
         rotate: -14deg
     }
 
     to {
-        translate: 0 -.8cqh;
+        translate: 0 calc(-.8*var(--h));
         rotate: 14deg
     }
 }
 
 .qua em {
     font-style: normal;
-    font-size: 9cqh;
+    font-size: calc(9*var(--h));
     line-height: 1
 }
 
 .qua small {
-    font-size: max(10px, 2.1cqh);
+    font-size: max(10px, calc(2.1*var(--h)));
     font-weight: 700
 }
 
 /* mở quà bản 3D: hình do ve-3d/mo-qua.js vẽ phía sau, ở đây chỉ còn lời thoại và vùng bấm */
 .scr.ba {
     justify-content: flex-end;
-    padding-bottom: 8cqh;
+    padding-bottom: calc(8*var(--h));
     background: linear-gradient(transparent 60%, rgba(18, 6, 32, .8))
 }
 
@@ -635,16 +640,16 @@ th {
 }
 
 .ba .thoai {
-    font-size: 7cqh;
-    -webkit-text-stroke: 1.4cqh #1b1020;
+    font-size: calc(7*var(--h));
+    -webkit-text-stroke: calc(1.4*var(--h)) #1b1020;
     paint-order: stroke fill
 }
 
 .ba .thoai:has(+ .quas.mot) {
     width: 44cqw;
     margin-left: 38cqw;
-    font-size: 5cqh;
-    -webkit-text-stroke-width: 1cqh
+    font-size: calc(5*var(--h));
+    -webkit-text-stroke-width: calc(1*var(--h))
 }
 
 .ba .quas.mot {
@@ -676,7 +681,7 @@ th {
 .hop em {
     display: block;
     font-style: normal;
-    font-size: 26cqh;
+    font-size: calc(26*var(--h));
     line-height: 1.25;
     transition: scale .2s
 }
@@ -715,7 +720,7 @@ th {
     }
 
     to {
-        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 12cqh)) rotate(var(--r));
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + calc(12*var(--h)))) rotate(var(--r));
         opacity: 0
     }
 }
@@ -766,7 +771,7 @@ th {
 
 @keyframes roi {
     from {
-        transform: translateY(-90cqh) rotate(-60deg)
+        transform: translateY(calc(-90*var(--h))) rotate(-60deg)
     }
 }
 
@@ -808,7 +813,7 @@ th {
 
 @keyframes bay {
     from {
-        transform: translate(-60cqw, -30cqh) rotate(-1080deg) scale(.4)
+        transform: translate(-60cqw, calc(-30*var(--h))) rotate(-1080deg) scale(.4)
     }
 }
 
@@ -828,7 +833,7 @@ th {
 
 @keyframes nhay {
     to {
-        transform: translateY(-9cqh) scaleY(1.15)
+        transform: translateY(calc(-9*var(--h))) scaleY(1.15)
     }
 }
 
@@ -860,11 +865,11 @@ th {
 
 @keyframes rung {
     from {
-        transform: translate(-.9cqw, .6cqh) rotate(-.6deg)
+        transform: translate(-.9cqw, calc(.6*var(--h))) rotate(-.6deg)
     }
 
     to {
-        transform: translate(.9cqw, -.6cqh) rotate(.6deg)
+        transform: translate(.9cqw, calc(-.6*var(--h))) rotate(.6deg)
     }
 }
 
@@ -886,7 +891,7 @@ th {
 .quas {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1.6cqh 1.2cqw;
+    gap: calc(1.6*var(--h)) 1.2cqw;
     width: 84cqw
 }
 
@@ -897,16 +902,16 @@ th {
 
 .quas.nho {
     grid-template-columns: repeat(10, 1fr);
-    gap: 1cqh .7cqw
+    gap: calc(1*var(--h)) .7cqw
 }
 
 .quas.nho .qua {
-    gap: .4cqh;
-    padding: .8cqh .2cqw
+    gap: calc(.4*var(--h));
+    padding: calc(.8*var(--h)) .2cqw
 }
 
 .quas.nho small {
-    font-size: max(8px, 1.7cqh)
+    font-size: max(8px, calc(1.7*var(--h)))
 }
 
 .qua {
@@ -914,18 +919,18 @@ th {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: .8cqh;
-    padding: 1.4cqh .6cqw;
+    gap: calc(.8*var(--h));
+    padding: calc(1.4*var(--h)) .6cqw;
     background: #241433;
     color: #fff;
-    border: .5cqh solid var(--m);
-    border-radius: 1.4cqh;
-    font-size: max(10px, 2.2cqh);
+    border: calc(.5*var(--h)) solid var(--m);
+    border-radius: calc(1.4*var(--h));
+    font-size: max(10px, calc(2.2*var(--h)));
     line-height: 1.2
 }
 
 .qua.up {
-    background: repeating-linear-gradient(45deg, #5c2a86 0 1.6cqh, #6d36a0 1.6cqh 3.2cqh);
+    background: repeating-linear-gradient(45deg, #5c2a86 0 calc(1.6*var(--h)), #6d36a0 calc(1.6*var(--h)) calc(3.2*var(--h)));
     border-color: #ffd83d
 }
 
@@ -954,20 +959,20 @@ th {
 }
 
 .qua.b3 {
-    box-shadow: 0 0 3cqh var(--m)
+    box-shadow: 0 0 calc(3*var(--h)) var(--m)
 }
 
 .quas.nho em {
-    font-size: 5.4cqh
+    font-size: calc(5.4*var(--h))
 }
 
 .quas.mot em {
-    font-size: 18cqh
+    font-size: calc(18*var(--h))
 }
 
 .quas.mot .qua {
-    font-size: max(14px, 3.6cqh);
-    padding: 3cqh 2cqw
+    font-size: max(14px, calc(3.6*var(--h)));
+    padding: calc(3*var(--h)) 2cqw
 }
 
 .qua.on {
@@ -996,8 +1001,8 @@ th {
 
 /* ô nhập mã quà ở máy gacha */
 .maqua input {
-    padding: 1.2cqh 1.4cqw;
-    font-size: max(12px, 2.4cqh);
+    padding: calc(1.2*var(--h)) 1.4cqw;
+    font-size: max(12px, calc(2.4*var(--h)));
     letter-spacing: .12em
 }
 
@@ -1005,16 +1010,16 @@ th {
 .scr.truyen {
     position: relative;
     justify-content: flex-end;
-    padding: 0 3cqw 9cqh;
+    padding: 0 3cqw calc(9*var(--h));
     background: linear-gradient(rgba(18, 6, 32, .35), transparent 30%, transparent 50%, rgba(18, 6, 32, .75))
 }
 
 .truyen .tua {
     position: absolute;
-    top: 3cqh;
+    top: calc(3*var(--h));
     left: 3cqw;
-    padding: .6cqh 1.6cqw;
-    border-radius: 1cqh;
+    padding: calc(.6*var(--h)) 1.6cqw;
+    border-radius: calc(1*var(--h));
     background: rgba(27, 16, 32, .8);
     color: #ffd83d;
     font-weight: 800
@@ -1022,7 +1027,7 @@ th {
 
 .truyen .bo {
     position: absolute;
-    top: 3cqh;
+    top: calc(3*var(--h));
     right: 3cqw
 }
 
@@ -1032,10 +1037,10 @@ th {
     align-items: center;
     gap: 2cqw;
     width: 100%;
-    min-height: 27cqh;
-    padding: 2cqh 2cqw;
-    border: max(2px, .5cqh) solid #1b1020;
-    border-radius: 2cqh;
+    min-height: calc(27*var(--h));
+    padding: calc(2*var(--h)) 2cqw;
+    border: max(2px, calc(.5*var(--h))) solid #1b1020;
+    border-radius: calc(2*var(--h));
     background: rgba(36, 20, 51, .94);
     cursor: pointer
 }
@@ -1043,8 +1048,8 @@ th {
 .khung canvas {
     flex: none;
     width: 17cqw;
-    border: max(2px, .45cqh) solid #1b1020;
-    border-radius: 1.4cqh
+    border: max(2px, calc(.45*var(--h))) solid #1b1020;
+    border-radius: calc(1.4*var(--h))
 }
 
 .khung.ke canvas,
@@ -1066,7 +1071,7 @@ th {
     order: -1;
     flex: none;
     width: 14cqw;
-    font-size: 14cqh;
+    font-size: calc(14*var(--h));
     line-height: 1;
     font-style: normal
 }
@@ -1082,13 +1087,13 @@ th {
 
 .noi b {
     display: block;
-    font-size: max(13px, 3.6cqh);
+    font-size: max(13px, calc(3.6*var(--h)));
     color: #ffd83d
 }
 
 .noi p {
     max-width: none;
-    font-size: max(13px, 3.9cqh)
+    font-size: max(13px, calc(3.9*var(--h)))
 }
 
 .khung.ke .noi p {
@@ -1102,7 +1107,7 @@ th {
 .khung i {
     position: absolute;
     right: 1.4cqw;
-    bottom: .6cqh;
+    bottom: calc(.6*var(--h));
     font-style: normal;
     color: #ffd83d;
     visibility: hidden
@@ -1115,20 +1120,20 @@ th {
 .sotay {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.2cqh 1.4cqw;
+    gap: calc(1.2*var(--h)) 1.4cqw;
     width: 82cqw
 }
 
 .sotay button {
     text-align: left;
-    padding: 1cqh 1.4cqw
+    padding: calc(1*var(--h)) 1.4cqw
 }
 
 .sotay small {
     display: block;
-    margin-top: .6cqh;
+    margin-top: calc(.6*var(--h));
     font-weight: 600;
-    font-size: max(10px, 2.2cqh)
+    font-size: max(10px, calc(2.2*var(--h)))
 }
 
 /* màn loading */
@@ -1156,7 +1161,7 @@ th {
 }
 
 #tai b {
-    font: 900 clamp(30px, 8vh, 64px)/1 "Segoe UI Black", "Arial Black", Arial;
+    font: 900 clamp(26px, min(8vh, 11vw), 64px)/1 "Segoe UI Black", "Arial Black", Arial;
     color: #ffd83d;
     text-shadow: 0 4px 0 #d3222e
 }
@@ -1193,16 +1198,304 @@ th {
 
 .phim td,
 .phim th {
-    padding: .45cqh 1.6cqw
+    padding: calc(.45*var(--h)) 1.6cqw
 }
 
 .phim button {
     width: 16cqw;
     min-width: 90px;
-    padding: 1.2cqh 0
+    padding: calc(1.2*var(--h)) 0
 }
 
 button.doi {
     background: #ff5a4f;
     color: #fff
+}
+
+/* ================= ĐIỆN THOẠI ================= */
+/* đang đánh trên màn hình dài hơn 16:9: sân đấu tràn ra hai bên, thanh máu và chữ vẫn ở giữa */
+@media (min-aspect-ratio: 16/9) and (pointer:coarse) {
+
+    body:is([data-man=""], [data-man=pause], [data-man=result], [data-man=chinhnut]) #gl {
+        left: 50%;
+        width: min(100vw, 230vh);
+        width: min(100vw, 230dvh);
+        transform: translateX(-50%)
+    }
+
+    body:is([data-man=pause], [data-man=result], [data-man=chinhnut]) .scr {
+        overflow: visible;
+        box-shadow: 0 0 0 100vmax rgba(18, 6, 32, .72)
+    }
+}
+
+@media (pointer:coarse) {
+
+    .scr button {
+        min-height: 34px
+    }
+
+    .phim button {
+        min-height: 0
+    }
+
+    /* dưới 16px thì iPhone tự phóng to trang khi chạm vào ô chữ */
+    input {
+        font-size: 16px !important
+    }
+
+    #bar button {
+        min-width: 40px;
+        min-height: 36px
+    }
+
+    /* mở menu thì đưa nút loa lên góc, khỏi đè nút của menu */
+    body:not([data-man=""]) #bar {
+        inset: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 8px) auto auto;
+        position: fixed;
+        transform: none
+    }
+
+    body:is([data-man=truyen], [data-man=chinhnut]) #bar {
+        display: none
+    }
+
+    /* chừa chỗ kéo nút */
+    body[data-man=chinhnut] .scr {
+        justify-content: flex-start;
+        padding-top: 14px;
+        gap: 8px
+    }
+}
+
+/* cầm dọc: sân đấu ở trên, nút bấm ở dưới, menu dùng cả màn hình */
+@media (orientation:portrait) {
+    #game {
+        --tren: env(safe-area-inset-top, 0px);
+        --san: max(56.25vw, min(87vw, 100vh - 300px));
+        --san: max(56.25vw, min(87vw, 100dvh - 300px));
+        --h: min(1.3cqw, .75cqh);
+        inset: 0;
+        width: auto;
+        aspect-ratio: auto;
+        transform: none
+    }
+
+    #gl,
+    #cv {
+        inset: var(--tren) 0 auto;
+        height: var(--san)
+    }
+
+    #cv {
+        height: auto
+    }
+
+    #net {
+        top: calc(var(--tren) + var(--san) / 2);
+        width: max-content;
+        max-width: 88vw
+    }
+
+    body[data-man=""] #bar {
+        top: calc(var(--tren) + var(--san) + 10px);
+        bottom: auto;
+        gap: 12px
+    }
+
+    .scr {
+        padding: calc(var(--tren) + 54px) 4cqw calc(env(safe-area-inset-bottom) + 20px);
+        background: rgba(18, 6, 32, .8);
+        gap: calc(3.2*var(--h))
+    }
+
+    .scr button {
+        min-height: 40px
+    }
+
+    h1 {
+        font-size: min(12.5cqw, calc(15*var(--h)))
+    }
+
+    p {
+        max-width: 92cqw
+    }
+
+    .row {
+        gap: 12px 2.4cqw
+    }
+
+    .menu {
+        width: 90cqw;
+        gap: 14px 3cqw
+    }
+
+    .menu button {
+        min-height: 50px;
+        padding-inline: 1cqw
+    }
+
+    .menu .big {
+        font-size: calc(4*var(--h));
+        min-height: 60px
+    }
+
+    .grid {
+        width: 94cqw;
+        gap: 10px 1.6cqw
+    }
+
+    /* tên nằm dưới ảnh, khỏi che mặt */
+    .card span {
+        position: static;
+        display: grid;
+        place-items: center;
+        min-height: 2.5em;
+        padding: 2px
+    }
+
+    .kinh i {
+        font-size: calc(5*var(--h))
+    }
+
+    .maygap,
+    .sotay {
+        width: 92cqw
+    }
+
+    .sotay {
+        grid-template-columns: 1fr
+    }
+
+    .quas {
+        grid-template-columns: repeat(3, 1fr);
+        width: 92cqw
+    }
+
+    .quas.nho {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px 1.4cqw
+    }
+
+    input {
+        width: 44cqw
+    }
+
+    .keo input {
+        width: 40cqw
+    }
+
+    .phim button {
+        width: 29cqw
+    }
+
+    .cbs {
+        flex-wrap: wrap
+    }
+
+    /* mở quà: sân khấu ở trên, thẻ ở dưới */
+    .scr.ba {
+        padding-top: calc(var(--tren) + var(--san) + 12px);
+        justify-content: flex-start;
+        background: none
+    }
+
+    .ba .hop {
+        inset: var(--tren) 0 auto;
+        height: var(--san)
+    }
+
+    .ba .thoai,
+    .ba .thoai:has(+ .quas.mot) {
+        width: auto;
+        margin-left: 0;
+        font-size: calc(5.4*var(--h))
+    }
+
+    .ba .quas.mot {
+        width: 70cqw;
+        margin-left: 0
+    }
+
+    /* kể chuyện: khung thoại ngay dưới sân đấu */
+    .scr.truyen {
+        justify-content: flex-start;
+        padding-top: calc(var(--tren) + var(--san) + 14px);
+        background: none
+    }
+
+    .truyen .tua,
+    .truyen .bo {
+        top: calc(var(--tren) + 10px)
+    }
+
+    .khung {
+        gap: 4cqw;
+        padding: 14px 4cqw
+    }
+
+    .khung canvas {
+        width: 25cqw
+    }
+
+    .khung em {
+        width: 20cqw
+    }
+
+    /* hồ sơ võ sĩ: xem hình ở trên, thông tin cuộn ở dưới */
+    .scr.pfs {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: var(--tren) 0 0;
+        overflow: hidden;
+        background: none
+    }
+
+    .pfv {
+        flex: none;
+        width: 100%;
+        height: var(--san);
+        padding: 12px 12px 10px
+    }
+
+    .pfv span {
+        align-self: flex-start;
+        max-width: 60cqw;
+        text-align: left
+    }
+
+    .pfr {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 14px 4cqw calc(env(safe-area-inset-bottom) + 20px);
+        overflow: hidden auto;
+        touch-action: pan-y
+    }
+
+    .pfr>* {
+        flex: none
+    }
+
+    .mvs,
+    .mvs.n2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 2.4cqw
+    }
+
+    .tabs {
+        gap: 2cqw
+    }
+
+    .st {
+        gap: 2cqw
+    }
+
+    /* chỉnh nút: bảng chỉnh nằm trên sân đấu, nút ở dưới */
+    body[data-man=chinhnut] .scr {
+        padding-top: calc(var(--tren) + 14px);
+        background: linear-gradient(rgba(18, 6, 32, .8) var(--san), transparent var(--san))
+    }
 }
