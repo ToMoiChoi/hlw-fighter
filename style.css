@@ -558,66 +558,319 @@ th {
     background: #d47bff
 }
 
-.mays {
+.maygap {
+    width: 44cqw;
+    padding: 1.4cqh 1.4cqw;
+    background: #ff5a4f;
+    border: .7cqh solid #1b1020;
+    border-radius: 3cqh 3cqh 1.4cqh 1.4cqh;
+    box-shadow: 0 1cqh 0 #1b1020;
+    font-size: max(11px, 2.6cqh)
+}
+
+.kinh {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.4cqw;
-    width: 78cqw
+    grid-template-columns: repeat(8, 1fr);
+    margin-bottom: 1.2cqh;
+    padding: 1cqh;
+    background: #2a1745;
+    border: .5cqh solid #1b1020;
+    border-radius: 2cqh
 }
 
-.may {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2cqh;
-    background: #8fd0ff
+.kinh i {
+    font-style: normal;
+    font-size: 6.4cqh;
+    line-height: 1.25;
+    animation: nhun .5s ease-in-out calc(var(--i) * -.13s) infinite alternate
 }
 
-.may.on {
-    background: #ffd83d;
-    outline: .8cqh solid #ff5a4f
+@keyframes nhun {
+    from {
+        translate: 0 .8cqh;
+        rotate: -14deg
+    }
+
+    to {
+        translate: 0 -.8cqh;
+        rotate: 14deg
+    }
 }
 
-.may em,
 .qua em {
     font-style: normal;
     font-size: 9cqh;
     line-height: 1
 }
 
-.may small,
 .qua small {
     font-size: max(10px, 2.1cqh);
     font-weight: 700
 }
 
-.lac {
+/* mở quà bản 3D: hình do ve-3d/mo-qua.js vẽ phía sau, ở đây chỉ còn lời thoại và vùng bấm */
+.scr.ba {
+    justify-content: flex-end;
+    padding-bottom: 8cqh;
+    background: linear-gradient(transparent 60%, rgba(18, 6, 32, .8))
+}
+
+.ba .hop {
+    position: absolute;
+    inset: 0 0 34%;
+    width: 100%
+}
+
+.ba .hop em {
+    display: none
+}
+
+.ba .thoai {
+    font-size: 7cqh;
+    -webkit-text-stroke: 1.4cqh #1b1020;
+    paint-order: stroke fill
+}
+
+.ba .thoai:has(+ .quas.mot) {
+    width: 44cqw;
+    margin-left: 38cqw;
+    font-size: 5cqh;
+    -webkit-text-stroke-width: 1cqh
+}
+
+.ba .quas.mot {
+    width: 36cqw;
+    margin-left: 38cqw
+}
+
+.scr.ba.rung,
+.ba.chop::before {
+    animation: none;
+    opacity: 1
+}
+
+.scr.ba.chop::before {
+    display: none
+}
+
+/* mở quà bản 2D: .hop là thứ để đập, .hat chứa đồ văng ra */
+.hop,
+.hop:hover,
+.hop:focus-visible {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    z-index: 1
+}
+
+.hop em {
+    display: block;
+    font-style: normal;
     font-size: 26cqh;
-    line-height: 1.1;
-    animation: lac .16s linear infinite alternate, phong 1.7s ease-in forwards
+    line-height: 1.25;
+    transition: scale .2s
 }
 
-.lac.b2 {
-    filter: drop-shadow(0 0 4cqh #d47bff)
+.thoai {
+    position: relative;
+    z-index: 2
 }
 
-.lac.b3 {
-    filter: drop-shadow(0 0 5cqh #ffd83d)
+.nhac {
+    min-height: 1.45em
+}
+
+.hat {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    z-index: 3;
+    pointer-events: none
+}
+
+.hat i {
+    position: absolute;
+    font-style: normal;
+    line-height: 1;
+    animation: vang 1.2s cubic-bezier(.1, .7, .4, 1) forwards
+}
+
+@keyframes vang {
+    from {
+        transform: translate(-50%, -50%) scale(.3)
+    }
+
+    70% {
+        opacity: 1
+    }
+
+    to {
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 12cqh)) rotate(var(--r));
+        opacity: 0
+    }
+}
+
+.k-roi {
+    animation: roi .6s cubic-bezier(.3, 1.8, .5, 1)
+}
+
+.k-lac {
+    animation: lac .09s linear 6 alternate
+}
+
+.k-run {
+    animation: lac .05s linear infinite alternate
+}
+
+.k-phong {
+    animation: phong .5s cubic-bezier(.3, 2.4, .5, 1)
+}
+
+.k-xoay {
+    animation: xoay .35s linear infinite
+}
+
+.k-di {
+    animation: di 1.1s ease-out
+}
+
+.k-bay {
+    animation: bay .45s ease-in
+}
+
+.k-tron {
+    animation: tron 1.5s ease-in-out
+}
+
+.k-nhay {
+    animation: nhay .4s ease-out infinite alternate
+}
+
+.k-xiu {
+    animation: xiu 1.2s ease-out forwards
+}
+
+.k-no {
+    animation: no 1s ease-out forwards
+}
+
+@keyframes roi {
+    from {
+        transform: translateY(-90cqh) rotate(-60deg)
+    }
 }
 
 @keyframes lac {
     from {
-        rotate: -14deg
+        transform: rotate(-13deg)
     }
 
     to {
-        rotate: 14deg
+        transform: rotate(13deg)
     }
 }
 
 @keyframes phong {
+    from {
+        transform: scale(.2) rotate(-40deg)
+    }
+}
+
+@keyframes xoay {
     to {
-        scale: 1.5
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes di {
+    from {
+        transform: translateX(60cqw)
+    }
+
+    35% {
+        transform: translateX(38cqw) rotate(-14deg)
+    }
+
+    70% {
+        transform: translateX(14cqw) rotate(14deg)
+    }
+}
+
+@keyframes bay {
+    from {
+        transform: translate(-60cqw, -30cqh) rotate(-1080deg) scale(.4)
+    }
+}
+
+@keyframes tron {
+    25% {
+        transform: translateX(34cqw)
+    }
+
+    50% {
+        transform: translateX(34cqw) scaleX(-1)
+    }
+
+    75% {
+        transform: translateX(-34cqw) scaleX(-1)
+    }
+}
+
+@keyframes nhay {
+    to {
+        transform: translateY(-9cqh) scaleY(1.15)
+    }
+}
+
+@keyframes xiu {
+    to {
+        transform: scale(.55) rotate(14deg);
+        filter: grayscale(1)
+    }
+}
+
+@keyframes no {
+    from {
+        transform: scale(.3)
+    }
+
+    25% {
+        transform: scale(2.4)
+    }
+
+    to {
+        transform: scale(3);
+        opacity: 0
+    }
+}
+
+.scr.rung {
+    animation: rung .08s linear 7 alternate
+}
+
+@keyframes rung {
+    from {
+        transform: translate(-.9cqw, .6cqh) rotate(-.6deg)
+    }
+
+    to {
+        transform: translate(.9cqw, -.6cqh) rotate(.6deg)
+    }
+}
+
+.scr.chop::before {
+    content: "";
+    position: absolute;
+    inset: -5%;
+    background: radial-gradient(circle, #fff, var(--m) 60%);
+    pointer-events: none;
+    animation: chop .7s ease-out forwards
+}
+
+@keyframes chop {
+    to {
+        opacity: 0
     }
 }
 
@@ -634,7 +887,17 @@ th {
 }
 
 .quas.nho {
-    gap: 1.2cqh 1cqw
+    grid-template-columns: repeat(10, 1fr);
+    gap: 1cqh .7cqw
+}
+
+.quas.nho .qua {
+    gap: .4cqh;
+    padding: .8cqh .2cqw
+}
+
+.quas.nho small {
+    font-size: max(8px, 1.7cqh)
 }
 
 .qua {
@@ -652,14 +915,28 @@ th {
     line-height: 1.2
 }
 
-div.qua {
-    animation: hien .35s backwards
+.qua.up {
+    background: repeating-linear-gradient(45deg, #5c2a86 0 1.6cqh, #6d36a0 1.6cqh 3.2cqh);
+    border-color: #ffd83d
 }
 
-@keyframes hien {
+.qua.up em {
+    animation: lac .16s linear infinite alternate
+}
+
+.qua.lat {
+    cursor: default;
+    animation: lat .45s cubic-bezier(.3, 1.7, .5, 1)
+}
+
+.qua.lat:hover,
+.qua.lat:focus-visible {
+    background: #241433
+}
+
+@keyframes lat {
     from {
-        scale: 0;
-        rotate: -25deg
+        transform: rotateY(180deg) scale(.6)
     }
 }
 
@@ -672,7 +949,7 @@ div.qua {
 }
 
 .quas.nho em {
-    font-size: 5.6cqh
+    font-size: 5.4cqh
 }
 
 .quas.mot em {
@@ -688,14 +965,22 @@ div.qua {
     background: #5c2a86
 }
 
-.qua:is(button):hover:enabled {
+.quas.nho .qua:hover:enabled {
     background: #7a3cae
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .lac,
-    div.qua {
+    .kinh i,
+    .hop em,
+    .scr.rung,
+    .qua em,
+    .qua.lat {
         animation: none
+    }
+
+    .hat,
+    .scr.chop::before {
+        display: none
     }
 }

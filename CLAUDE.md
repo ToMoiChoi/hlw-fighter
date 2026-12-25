@@ -14,7 +14,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 | `js/vo-si/_chung.js` | Hàm dùng chung cho các file võ sĩ |
 | `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
-| `js/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; máy quay, kẹo, kho đồ ở `js/giao-dien/gacha.js` |
+| `js/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; cảnh mở quà 3D ở `js/ve-3d/mo-qua.js` (`CANH`, cùng thứ tự với `KICH`); máy quay, lời thoại mở quà (`KICH`), kẹo, kho đồ ở `js/giao-dien/gacha.js` |
 | `js/net.js` | Online: rollback và phòng PeerJS |
 | `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
 | `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
@@ -31,7 +31,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm võ sĩ: chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/ve-2d/dau.js` và `js/ve-3d/dau.js`.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v7`, file `?v=15`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v7`, file `?v=16`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 53, Vịt 52, Nhật Minh 45, Nam Tuấn 43, Mon 48, Tiến Đào 56, Linh Đậu 46, Pe 55, Urin 49, Dền 52 (%).
@@ -43,6 +43,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Gộp gacha thành một máy và một kho chung 46 món. Màn mở quà 3D: võ sĩ tự tay đập quà, 6 kịch bản (hộp la làng, vịt đẻ trứng, bồn cầu tràn, dép phang, chó tha quà, thầy bói hoá ếch), có cú lừa hộp rỗng, vịt thần rơi xuống khi ra huyền thoại, lật từng thẻ và đeo thử ngay.
 - 2026-12-25: Thêm Gacha bựa: 4 máy quay, 46 món (đồ đội đầu, vật bay quanh, câu hô, danh hiệu). Quay bằng kẹo kiếm từ đánh trận, không có tiền thật. Chỉ để làm trò, luật đánh không đổi.
 - 2026-12-25: Thêm hai sân Nghĩa địa và Hang rồng lửa. Vịt có thêm trang phục đặc biệt Tử Thần (cánh dơi, lưỡi hái, mắt đỏ) và trang phục huyền thoại Vịt Vàng (đồ con vịt, siêu chiêu gọi đàn vịt con). Chỉ đổi hình và tên chiêu.
 - 2026-12-25: Thêm chế độ Đi ải: 10 ải khó dần, 3 ải cuối là trùm mặc trang phục đặc biệt, chấm 1–3 sao, lưu tiến độ riêng từng võ sĩ trên máy. Luật đánh không đổi.
