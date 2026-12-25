@@ -69,8 +69,25 @@
       sp: { name: 'Quất nơ lụa', s: 11, a: 8, r: 17, pose: 'whip', lv: 3, box: [0, 90, 330, 70], dmg: 92, stun: 22, bl: 14, push: 9, fx: 'ribbon' },
       un: { name: 'Nơ Trói', s: 15, a: 6, r: 22, cd: 150, pose: 'whip', lv: 3, box: [0, 90, 420, 60], dmg: 40, stun: 34, bl: 13, push: 5, pull: 1, fx: 'ribbon', len: 4.2, rng: [170, 430] },
       su: { name: 'LỐC XOÁY RUY BĂNG', s: 12, a: 6, r: 26, pose: 'cheer', lv: 4, spawn: [{ at: 12, k: 'tornado', x: 110, y: 130, vx: 7, w: 140, h: 260, dmg: 60, stun: 28, bl: 14, push: 5, n: 6, gap: 8, life: 130, kd: 1, big: 1 }] }
+    },
+    {
+      id: 'urin', name: 'Urin', tag: 'Ném quà – gài bẫy', hp: 1000, walk: 4.2, jump: 17, pow: 1, reach: 1.02,
+      sp: { name: 'Quà Nảy', s: 13, a: 1, r: 21, pose: 'toss', lv: 3, spawn: [{ at: 13, k: 'gift', x: 80, y: 150, vx: 10, vy: 3, g: 0.5, bn: 1, w: 62, h: 62, dmg: 74, stun: 21, bl: 15, push: 8 }] },
+      un: {
+        name: 'Hộp Quà Lò Xo', s: 12, a: 1, r: 17, cd: 170, pose: 'slam', lv: 3, rng: [170, 520],
+        spawn: [{ at: 12, k: 'trap', x: 120, y: 30, vx: 0, w: 74, h: 60, dmg: 52, stun: 30, bl: 14, push: 3, lift: 1, wait: 14, life: 200 }]
+      },
+      su: { name: 'QUÀ KHỔNG LỒ', s: 8, a: 42, r: 20, pose: 'cheer', lv: 4, spawn: [{ at: 8, k: 'bigbox', aim: 1, x: 0, y: 430, vx: 0, vy: -24, land: 1, w: 250, h: 230, dmg: 64, stun: 30, bl: 16, push: 2, n: 5, gap: 6, life: 75, kd: 1, big: 1 }] }
+    },
+    {
+      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 1040, walk: 4.5, jump: 17.2, pow: 1, reach: 1.03,
+      sp: { name: 'Gối Bay Vòng', s: 12, a: 1, r: 20, pose: 'toss', lv: 3, rng: 470, spawn: [{ at: 12, k: 'pillow', x: 80, y: 130, vx: 15, ret: 0.3, w: 78, h: 60, dmg: 76, stun: 21, bl: 14, push: 8 }] },
+      un: { name: 'Trùm Chăn', s: 17, a: 4, r: 27, cd: 140, pose: 'throw', lv: 3, vx: 9, thr: 1, wrap: 1, box: [0, 40, 125, 170], dmg: 108, stun: 20, bl: 0, push: 9, kd: 1, rng: [60, 150] },
+      su: { name: 'ĐẠI CHIẾN GỐI', s: 9, a: 60, r: 20, pose: 'toss', lv: 4, spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({ at: 10 + i * 8, k: 'pil', x: 60, y: [130, 170, 90, 150, 110, 185, 125][i], vx: 14, w: 84, h: 66, dmg: 54, stun: 27, bl: 15, push: 3, kd: i === 6 ? 1 : 0, big: 1 })) }
     }
   ];
+  // ret: đạn quay về như boomerang; land: rơi tới sàn thì nằm lại; wait: khung hình chờ trước khi có tác dụng; wrap: hiệu ứng trùm chăn
+  const still = q => q.k === 'pool' || q.k === 'trap'; // vật nằm trên sàn: không va đạn, không bị đánh bật, không khoá Chiêu
   // un = chiêu độc nhất (Ngồi + Chiêu). leap: bật nhảy; van: khung tàng hình; tele: dịch chuyển; ctr: phản đòn; lift: hất tung; pull: kéo lại gần; rng: tầm máy dùng chiêu
   const RIPOSTE = { s: 5, a: 6, r: 18, pose: 'punch', lv: 3, van: [0, 8], vx: 20, box: [0, 10, 200, 230], dmg: 95, stun: 24, bl: 14, push: 14, kd: 1, fx: 'riposte' };
   const POOL = { k: 'pool', y: 26, vx: 0, vy: 0, g: 0, w: 200, h: 48, life: 120, n: 3, gap: 34, wait: 0, dmg: 24, stun: 15, bl: 10, push: 2, age: 0 };
@@ -166,6 +183,26 @@
       j2: air('whip', 7, { K: 'j3' }),
       j3: air('high', 7, { K: 'je' }),
       je: fin('axe')
+    },
+    urin: {
+      punch: { P: 'a2' }, kick: { P: 'b2' },
+      a2: st('hook', 6, 3, 12, [10, 100, 118, 80], 37, 19, 4, { nx: { K: 'a3' } }),
+      a3: st('knee', 8, 4, 21, [10, 70, 125, 120], 62, 22, 13, END),
+      b2: st('upper', 7, 4, 20, [5, 80, 118, 150], 41, 21, 3, UP({ K: 'j1' })),
+      j1: air('knee', 6, { P: 'j2' }),
+      j2: air('hook', 6, { P: 'j3' }),
+      j3: air('cross', 6, { K: 'je' }),
+      je: fin('slam')
+    },
+    den: {
+      punch: { P: 'a2' }, kick: { K: 'b2' },
+      a2: st('elbow', 6, 3, 13, [10, 95, 120, 85], 37, 19, 4, { nx: { P: 'a3' } }),
+      a3: st('swing', 9, 4, 22, [0, 60, 155, 130], 62, 23, 14, END),
+      b2: st('high', 7, 4, 20, [10, 75, 125, 135], 42, 21, 3, UP({ K: 'j1' })),
+      j1: air('high', 6, { P: 'j2' }),
+      j2: air('elbow', 6, { K: 'j3' }),
+      j3: air('knee', 6, { P: 'je' }),
+      je: fin('swing')
     }
   };
   // combo mẫu cho hồ sơ võ sĩ, menu tạm dừng: P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
@@ -185,7 +222,11 @@
     linhdau: [['Mưa Vuốt', 'PPPPK', 'a5'], ['Mèo Vờn Chuột', 'PKKS', 'b2'], ['Vuốt Cuồng Phong', 'PPPX'],
     ['Tám Vuốt Liên Hoàn', 'PKKPPPPK', 'je'], ['Mèo Vồ Trên Không', 'PKKPPPPS'], ['Cuồng Miêu', 'PKKPPPPX']],
     pe: [['Múa Lụa', 'PPPS', 'a3'], ['Gót Giày Vàng', 'PKK', 'b2'], ['Vũ Điệu Lốc', 'PKX'],
-    ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'], ['Lụa Bay', 'PPPKPKS'], ['Vòng Xoáy Dạ Hội', 'PPPKPKX']]
+    ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'], ['Lụa Bay', 'PPPKPKS'], ['Vòng Xoáy Dạ Hội', 'PPPKPKX']],
+    urin: [['Gói Quà Vội', 'PPK', 'a3'], ['Thắt Nơ', 'PKPS', 'b2'], ['Bóc Quà Sớm', 'PPX'],
+    ['Bảy Lớp Giấy Gói', 'PKPKPPK', 'je'], ['Quà Chuyển Phát', 'PKPKPPS'], ['Đêm Mở Quà', 'PKPKPPX']],
+    den: [['Đập Báo Thức', 'PPP', 'a3'], ['Tung Chăn', 'PKKS', 'b2'], ['Ngủ Nướng', 'PPX'],
+    ['Bảy Giấc Mơ', 'PKKKPKP', 'je'], ['Mơ Thấy Gối', 'PKKKPKS'], ['Mất Ngủ', 'PKKKPKX']]
   };
   for (const c of CH) {
     c.mv = { special: c.sp, super: c.su, unique: c.un, riposte: RIPOSTE };
@@ -242,7 +283,7 @@
     if (!b || (m && m.end)) return false;
     if (!air && (b & IN.X) && p.meter >= 100 && lv < 4) { start(s, i, 'super'); return true; }
     if (!air && (cr || (b & IN.D)) && (b & IN.S) && lv < 3) { if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) { start(s, i, 'unique'); p.uc = CH[p.c].un.cd; return true; } }
-    else if (!air && (b & IN.S) && lv < 3 && p.cd === 0 && !(CH[p.c].sp.spawn && s.pr.some(q => q.o === i && q.k !== 'pool'))) { start(s, i, 'special'); p.cd = 50; return true; }
+    else if (!air && (b & IN.S) && lv < 3 && p.cd === 0 && !(CH[p.c].sp.spawn && s.pr.some(q => q.o === i && !still(q)))) { start(s, i, 'special'); p.cd = 50; return true; }
     if (m && m.nx && !air) { const n = (b & IN.K) ? !cr && m.nx.K : (b & IN.P) && m.nx.P; if (n) { start(s, i, n, 1); return true; } }
     if (!air && lv === 0 && (b & IN.P) && (b & IN.K)) { start(s, i, 'throw'); return true; }
     if ((b & IN.K) && lv < 2) { start(s, i, air ? 'jkick' : cr ? 'ckick' : 'kick', lv); return true; }
@@ -280,7 +321,7 @@
         if (m.pose === 'claw2' && p.sf === m.s) s.ev.push(['claw', i, p.x, p.dir, 1]);
         if (m.pose === 'claw' && on && (p.sf - m.s) % m.gap === 0) s.ev.push(['claw', i, p.x, p.dir, (p.sf - m.s) / m.gap]);
         if (m.spawn) for (const q of m.spawn) if (q.at === p.sf) {
-          s.pr.push({ o: i, x: q.aim ? o.x + q.x : p.x + p.dir * q.x, y: q.y, vx: q.vx * p.dir, vy: q.vy || 0, w: q.w, h: q.h, k: q.k, dmg: q.dmg, stun: q.stun, bl: q.bl, push: q.push, kd: q.kd || 0, n: q.n || 1, gap: q.gap || 1, wait: 0, life: q.life || 170, big: q.big || 0, d: p.dir, age: 0, low: q.low || 0, g: q.g || 0, bn: q.bn || 0 });
+          s.pr.push({ o: i, x: q.aim ? o.x + q.x : p.x + p.dir * q.x, y: q.y, vx: q.vx * p.dir, vy: q.vy || 0, w: q.w, h: q.h, k: q.k, dmg: q.dmg, stun: q.stun, bl: q.bl, push: q.push, kd: q.kd || 0, n: q.n || 1, gap: q.gap || 1, wait: q.wait || 0, life: q.life || 170, big: q.big || 0, d: p.dir, age: 0, low: q.low || 0, g: q.g || 0, bn: q.bn || 0, ret: q.ret || 0, lift: q.lift || 0, land: q.land || 0 });
           s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
         }
         if (p.sf >= m.s + m.a + m.r) set(p, p.y > 0 ? 'jump' : 'idle');
@@ -323,6 +364,7 @@
       else if (kd) { set(d, 'knock'); d.vy = h.push > 18 ? 15 : 10; d.y = Math.max(d.y, 0.01); d.vx = dir * (4 + h.push * 0.4); }
       else { set(d, 'hit'); d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2)); d.vx = dir * h.push; if (jug) d.vy = h.jug || 4; }
       if (h.pull) { const g = Math.abs(d.x - a.x) - 105; d.vx = -dir * Math.max(0, g) / (kd ? 24 : 6.1); s.ev.push(['bind', di, d.x, hy]); }
+      if (h.wrap) s.ev.push(['blanket', di, d.x, hy]);
       s.stop = Math.max(s.stop, h.end ? 11 : h.dmg > 65 ? 9 : 6);
       s.ev.push([h.thr ? 'throw' : h.dmg > 65 || kd ? 'heavy' : 'light', di, hx, hy, dmg, d.combo]);
     }
@@ -334,17 +376,19 @@
       const p = s.p[i], o = s.p[1 - i]; if (p.st !== 'atk') continue;
       const m = CH[p.c].mv[p.mv]; if (!m.box || p.sf < m.s || p.sf >= m.s + m.a) continue;
       const box = atkBox(p, m);
-      if (m.reflect) for (const q of s.pr) if (q.o !== i && q.k !== 'pool' && hits(box, qBox(q))) { q.o = i; q.vx = q.vx ? -q.vx * 1.25 : 0; q.d = -q.d; q.vy = 0; q.life = 100; s.ev.push(['reflect', i, q.x, q.y]); }
+      if (m.reflect) for (const q of s.pr) if (q.o !== i && !still(q) && hits(box, qBox(q))) { q.o = i; q.vx = q.vx ? -q.vx * 1.25 : 0; q.d = -q.d; q.vy = 0; q.life = 100; s.ev.push(['reflect', i, q.x, q.y]); }
       const n = m.n || 1, w = n === 1 ? 0 : Math.min(n - 1, Math.floor((p.sf - m.s) / m.gap)); if (p.nh > w) continue;
       const hb = hurt(o); if (!hb || !hits(box, hb)) continue;
       if (m.thr && (o.y > 0 || o.st === 'hit' || o.st === 'block')) continue;
       p.nh = w + 1; p.hit = p.hit || p.sf;
       const y = Math.min(Math.max(p.y + m.box[1] + m.box[3] / 2, hb[1] + 25), hb[1] + hb[3] - 25);
-      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull, end: m.end, jug: m.jug }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
+      todo.push([i, { dmg: m.dmg, stun: m.stun, bl: m.bl, push: m.push, kd: m.kd, low: m.low, high: m.high, thr: m.thr, chip: m.lv > 2, sup: m.lv > 3, lift: m.lift, pull: m.pull, end: m.end, jug: m.jug, wrap: m.wrap }, o.x - p.dir * 20, y, w === n - 1, p.dir]);
     }
     for (const t of todo) strike(s, t[0], t[1], t[2], t[3], t[4], t[5]);
     for (const q of s.pr) {
+      if (q.ret) { q.vx -= q.ret * q.d; if (q.vx * q.d < 0 && (s.p[q.o].x - q.x) * q.d > -40) q.life = 0; } // gối bay về tay chủ
       q.vy -= q.g; q.x += q.vx; q.y += q.vy; q.life--;
+      if (q.land && q.y < q.h / 2) { q.y = q.h / 2; q.vy = 0; q.land = 0; s.ev.push(['boxland', q.o, q.x, 10]); }
       if (q.g && q.y < 24) {
         if (q.k === 'flask') { Object.assign(q, POOL); s.ev.push(['splash', q.o, q.x, 10]); }
         else if (q.bn > 0) { q.bn--; q.y = 24; q.vy = 12; s.ev.push(['bounce', q.o, q.x, 10]); }
@@ -352,15 +396,15 @@
       q.age++; if (q.wait > 0) q.wait--;
       if (q.y < 20 || q.x < -120 || q.x > WORLD + 120) q.life = 0;
     }
-    for (const q of s.pr) for (const r of s.pr) if (q.o === 0 && r.o === 1 && q.life > 0 && r.life > 0 && q.k !== 'boom' && r.k !== 'boom' && q.k !== 'pool' && r.k !== 'pool' && hits(qBox(q), qBox(r))) {
+    for (const q of s.pr) for (const r of s.pr) if (q.o === 0 && r.o === 1 && q.life > 0 && r.life > 0 && q.k !== 'boom' && r.k !== 'boom' && !still(q) && !still(r) && hits(qBox(q), qBox(r))) {
       if (q.big <= r.big) q.life = 0; if (r.big <= q.big) r.life = 0; s.ev.push(['clash', 0, (q.x + r.x) / 2, (q.y + r.y) / 2]);
     }
     for (const q of s.pr) {
       if (q.life <= 0 || q.wait > 0) continue;
       const o = s.p[1 - q.o], hb = hurt(o); if (!hb || !hits(qBox(q), hb)) continue;
       q.n--; q.wait = q.gap;
-      strike(s, q.o, { dmg: q.dmg, stun: q.stun, bl: q.bl, push: q.push, kd: q.kd, low: q.low, chip: 1, sup: q.big, proj: 1 }, o.x - q.d * 15, Math.min(Math.max(q.y, hb[1] + 25), hb[1] + hb[3] - 25), q.n <= 0, q.vx ? (q.vx > 0 ? 1 : -1) : q.d);
-      if (q.n <= 0) q.life = 0;
+      strike(s, q.o, { dmg: q.dmg, stun: q.stun, bl: q.bl, push: q.push, kd: q.kd, low: q.low, chip: 1, sup: q.big, proj: 1, lift: q.lift }, o.x - q.d * 15, Math.min(Math.max(q.y, hb[1] + 25), hb[1] + hb[3] - 25), q.n <= 0, q.vx ? (q.vx > 0 ? 1 : -1) : q.d);
+      if (q.n <= 0) { q.life = 0; if (q.k === 'trap' || q.k === 'gift' || q.k === 'bigbox') s.ev.push(['giftpop', q.o, q.x, q.y]); }
     }
     s.pr = s.pr.filter(q => q.life > 0);
   }
@@ -404,7 +448,7 @@
       if (s.tr) { for (const p of s.p) if (p.hp <= 0) p.hp = 1; }
       else if (s.p[0].hp <= 0 || s.p[1].hp <= 0 || s.time <= 0) endRound(s);
     } else if (s.ph === 'ko') {
-      if (s.t === 100) for (let i = 0; i < 2; i++) if (s.p[i].hp > 0 && s.win === i && s.p[i].y === 0) { set(s.p[i], 'win'); s.p[i].vx = 0; }
+      if (s.t === 100) for (let i = 0; i < 2; i++) if (s.p[i].hp > 0 && s.win === i && s.p[i].y === 0) { set(s.p[i], 'win'); s.p[i].vx = 0; s.ev.push(['win', i]); }
       if (s.t >= 210) {
         const [x, y] = s.wins;
         if (x >= 2 || y >= 2) { s.ph = 'over'; s.t = 0; s.win = x === y ? -1 : x > y ? 0 : 1; s.ev.push(['over', s.win]); }

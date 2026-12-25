@@ -18,7 +18,7 @@
       if (p.st === 'atk' && p.hit && r() < L.combo * 0.3) { const nx = c.mv[p.mv].nx || {}, light = p.mv === 'punch' || p.mv === 'cpunch', way = []; if (nx.P) way.push(IN.P, IN.P); if (nx.K) way.push(IN.K, IN.K); if (light) way.push(IN.K); if (!way.length || r() < 0.15) way.push(IN.S); const x = p.meter >= 100 && r() < L.sup * 0.5 ? IN.X : way[Math.floor(r() * way.length)]; return (tap = !tap) ? x : 0; }
       if (s.f < until) { const h = hold; hold &= 15; return h; }
       until = s.f + L.think + Math.floor(r() * L.think);
-      const go = r() < L.atk, spr = c.sp.spawn ? 900 : c.sp.vx ? c.sp.vx * c.sp.a + c.sp.box[2] - 20 : c.sp.box[2];
+      const go = r() < L.atk, spr = c.sp.rng ? c.sp.rng : c.sp.spawn ? 900 : c.sp.vx ? c.sp.vx * c.sp.a + c.sp.box[2] - 20 : c.sp.box[2];
       const sur = c.su.spawn ? 600 : (c.su.vx || 0) * c.su.a + c.su.box[2] - 30;
       if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
       else if (go && p.uc === 0 && !c.un.ctr && d >= c.un.rng[0] && d <= c.un.rng[1] && r() < 0.3) hold = IN.D | IN.S;
