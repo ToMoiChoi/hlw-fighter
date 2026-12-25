@@ -61,7 +61,25 @@
       wearing('Quần kẻ ở nhà', '#1f2a44', '#8f2432', {
         nk: 'crew', nkc: '#162036', pl: ['plaid', '#8f2432', '#1b2748', '#f0e6e0']
       }),
-      noel('#d3222e')
+      noel('#d3222e'),
+      // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('Băng Thần', '#dcefff', '#2a4674', {
+        sl: '#ffffff', nk: 'turtle', nkc: '#8fc7f0', shoe: '#c4dcf2', hair: '#dfe9f7',
+        kinh: ['vuong', '#5a9fd6'], pr: '#4fb0ee', mien: '#8fe0ff', choang: '#2f62ab', truong: '#8fe0ff',
+        chieu: {
+          col: '#8fdcff', mau: ['#ffffff', '#8fdcff', '#4fa8f0'],
+          dan: { vee: 'saobang', bigvee: 'vuongmien' },
+          ten: { sp: 'Sao Băng Giá', un: 'Khiên Hoa Tuyết', su: 'VƯƠNG MIỆN ĐÊM ĐÔNG' },
+          moTa: {
+            sp: 'Phóng một ngôi sao băng xoay tròn về phía trước.',
+            un: 'Dựng khiên hoa tuyết: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
+            su: 'Gọi hai vương miện băng khổng lồ, mỗi cái trúng tối đa 3 lần.'
+          },
+          anMung: {
+            say: 'Mùa đông đã đến!', k: 'saobang', go: 'orbit', cs: ['#8fdcff', '#ffffff', '#4fa8f0']
+          }
+        }
+      })
     ],
 
     // Ăn mừng khi thắng

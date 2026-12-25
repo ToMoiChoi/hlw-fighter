@@ -69,6 +69,26 @@
       c.fillRect(20, -5, 76, 4);
       c.restore();
     }
+    if (L.truong && front) {
+      // quyền trượng: thân dài, đầu gắn sao băng
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      path(c, () => c.roundRect(-44, -5, 128, 10, 5), '#e8f2fb', 4);
+      path(
+        c,
+        () => {
+          for (let i = 0; i < 8; i++) {
+            const r = i % 2 ? 8 : 25;
+            c.lineTo(94 + Math.cos((i * TAU) / 8) * r, Math.sin((i * TAU) / 8) * r);
+          }
+          c.closePath();
+        },
+        L.truong,
+        4
+      );
+      c.restore();
+    }
     if (id === 'namtuan' && front) {
       c.save();
       c.translate(h[0], h[1]);
@@ -80,7 +100,7 @@
       c.fill();
       c.restore();
     }
-    if (id === 'moon' && f > 2.2)
+    if (id === 'moon' && f > 2.2 && !L.chieu)
       for (const k of [-0.3, 0.3]) {
         c.strokeStyle = INK;
         c.lineWidth = 13;

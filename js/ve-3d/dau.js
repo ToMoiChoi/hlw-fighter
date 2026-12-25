@@ -242,6 +242,23 @@
         add(h, SP, L.hair, [-0.06, 0.76, k * 0.25], null, [0.155, 0.15, 0.155]);
         add(h, tor(0.105, 0.035), L.bui, [-0.05, 0.655, k * 0.215], [PI / 2 + k * 0.35, 0, 0], null, false);
       }
+    if (L.mien) {
+      // vương miện băng: vòng đế và bảy mũi, mũi trước trán cao nhất
+      const g = grp(h, C[0], C[1] + 0.27, 0);
+      g.rotation.z = 0.1;
+      add(g, tor(0.34, 0.035), '#ffffff', [0, 0, 0], [PI / 2, 0, 0]);
+      for (let i = 0; i < 7; i++) {
+        const a = (i * PI * 2) / 7,
+          cao = i === 0 ? 0.42 : i === 1 || i === 6 ? 0.33 : 0.24;
+        add(
+          g,
+          new T.ConeGeometry(0.085, cao, 4),
+          L.mien,
+          [Math.cos(a) * 0.35, cao / 2, Math.sin(a) * 0.35],
+          [Math.sin(a) * 0.2, 0, -Math.cos(a) * 0.2]
+        );
+      }
+    }
     // mũ, bịt mắt
     if (L.mask) {
       add(h, SP, L.mask, [C[0] + 0.3, C[1] + 0.2, 0], [0, 0, 0.5], [0.1, 0.085, 0.3]);

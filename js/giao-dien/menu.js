@@ -53,8 +53,11 @@
     `<div class="grid">${CH.map((c, i) => `<button class="card ${a === i ? 'a' : ''} ${b === i ? 'b' : ''}" data-a="c" data-i="${i}"><canvas width="240" height="${200}"></canvas><span>${c.name}</span></button>`).join('')}</div>`;
   const paint = (k = 0) =>
     ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, i, worn(k, i)));
-  const info = c =>
-    `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${CH[c].sp.name} · <b>Độc nhất (▼ + Chiêu): ${CH[c].un.name}</b> · Siêu chiêu: ${CH[c].su.name}</p>`;
+  // k = người chơi nào; trang phục đang mặc có thể đổi tên chiêu
+  const info = (k, c) => {
+    const [sp, un, su] = ['sp', 'un', 'su'].map(m => Info.move(c, m, Render.chieu(c, worn(k, c))).name);
+    return `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${sp} · <b>Độc nhất (▼ + Chiêu): ${un}</b> · Siêu chiêu: ${su}</p>`;
+  };
   const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${n ? 'Sân thượng' : 'Căn bếp'}</button>`;
   function pick(m, step = 0) {
     const title = step
@@ -67,7 +70,7 @@
       cur = picks[step];
     show(
       'pick',
-      `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${stageBtn(tt.stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][tt.diff]}</button>` : ''}${wearBtn(step, cur)}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button class="sm alt" data-a="i">📖 Thông tin</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
+      `<h2>${title}</h2>${cards(step ? picks[0] : cur, step ? cur : -1)}${info(step, cur)}<div class="row"><button class="sm off" data-a="b">◀ Lại</button>${stageBtn(tt.stageNo)}${m === 'cpu' ? `<button class="sm alt" data-a="d">Độ khó: ${['Dễ', 'Vừa', 'Khó'][tt.diff]}</button>` : ''}${wearBtn(step, cur)}<button class="sm alt" data-a="r">🎲 Ngẫu nhiên</button><button class="sm alt" data-a="i">📖 Thông tin</button><button data-a="ok">${step ? 'VÀO TRẬN' : 'CHỌN'} ▶</button></div>`,
       {
         c: b => {
           picks[step] = +b.dataset.i;

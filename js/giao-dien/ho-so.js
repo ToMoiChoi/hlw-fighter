@@ -48,7 +48,8 @@
     const c = tt.pf.c,
       C = CH[c],
       T = Info.TEXT[C.id],
-      m = tt.pf.k ? Info.move(c, tt.pf.k) : null,
+      rieng = Render.chieu(c, worn(tt.pf.who, c)),
+      m = tt.pf.k ? Info.move(c, tt.pf.k, rieng) : null,
       tog = (a, on, t) =>
         `<button class="sm ${on ? '' : 'off'}" data-a="${a}" aria-pressed="${on}">${t}</button>`;
     const go = d => () => {
@@ -64,7 +65,7 @@
       <div class="pfr"><h2>${C.name}</h2><p>${C.tag}</p><div class="sts">${Info.stats(c)
         .map(([n, v]) => `<div class="st"><span>${n}</span><u><s style="width:${v}%"></s></u></div>`)
         .join('')}</div>
-      <div class="tabs">${TABS.map((t, i) => tog('t' + i, tt.pf.tab === i, t[0])).join('')}</div><div class="mvs n${tt.pf.tab}">${TABS[tt.pf.tab][1].map(k => `<button class="sm ${tt.pf.k === k ? 'on' : 'alt'}" data-a="m" data-k="${k}">${Info.move(c, k).name}</button>`).join('')}</div>
+      <div class="tabs">${TABS.map((t, i) => tog('t' + i, tt.pf.tab === i, t[0])).join('')}</div><div class="mvs n${tt.pf.tab}">${TABS[tt.pf.tab][1].map(k => `<button class="sm ${tt.pf.k === k ? 'on' : 'alt'}" data-a="m" data-k="${k}">${Info.move(c, k, rieng).name}</button>`).join('')}</div>
       <p class="desc">${m ? `<b>${m.name}</b> <i>${m.tag ? m.tag + ' · ' : ''}${m.key}</i><br>${m.text}` : `<b>Cách đánh</b><br>${T.how}`}</p>
       <div class="row"><button class="sm alt" data-a="l">◀ Trước</button>${wearBtn(tt.pf.who, c)}<button class="sm off" data-a="b">Quay lại</button><button class="sm alt" data-a="n">Sau ▶</button></div></div>`,
       {

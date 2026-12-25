@@ -4,6 +4,18 @@
 
   function fitted(c, L, body, dir) {
     // thân áo theo thông số trong SKINS
+    if (L.choang)
+      path(
+        c,
+        () => {
+          c.moveTo(8, -88);
+          c.quadraticCurveTo(-34, -92, -42, -50);
+          c.quadraticCurveTo(-52, 10, -72, 62);
+          c.lineTo(-8, 56);
+          c.closePath();
+        },
+        L.choang
+      );
     body(L.top);
     c.save();
     c.beginPath();

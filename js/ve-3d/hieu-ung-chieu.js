@@ -1,7 +1,9 @@
 // Vẽ 3D: hiệu ứng chiêu độc nhất và phản ứng với sự kiện trận đấu
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { tt, T, R2, PI, wx, mat, glow, SP, cap, tor, add, tex, scene, burst, star, ring } = G.Ve3;
+  const {
+    tt, T, R2, PI, wx, mat, glow, SP, cap, tor, add, tex, scene, burst, star, ring, chieuCua, hoaTuyet
+  } = G.Ve3;
 
   // ---------- hiệu ứng của chiêu độc nhất: mỗi loại có sẵn vài bản, dùng xoay vòng ----------
   const pops = {},
@@ -100,6 +102,16 @@
       c.fill();
     }
   });
+  const tuyetT = tex(256, 256, c => {
+    c.fillStyle = 'rgba(110,200,255,.38)';
+    c.strokeStyle = '#fff';
+    c.lineWidth = 5;
+    c.beginPath();
+    c.arc(128, 128, 118, 0, PI * 2);
+    c.fill();
+    c.stroke();
+    hoaTuyet(c, 128, 128, 108);
+  });
   const flakes = (geo, cs) => {
     const g = new T.Group();
     for (let i = 0; i < 18; i++) {
@@ -156,6 +168,7 @@
       return g;
     },
     glass: () => flakes(new T.CircleGeometry(0.17, 3), [0xff4a4f, 0xffe2c8, 0xff8f98]),
+    bangvo: () => flakes(new T.CircleGeometry(0.15, 3), [0x8fdcff, 0xffffff, 0x4fa8f0]),
     petal: () => {
       const q = new T.CircleGeometry(0.1, 10);
       q.scale(1, 0.6, 1);
@@ -205,6 +218,7 @@
       g.position.y = u * 0.35;
     },
     glass: (g, u) => fly(g, u, 0.0022),
+    bangvo: (g, u) => fly(g, u, 0.0022),
     petal: (g, u) => fly(g, u, 0.0008),
     paper: (g, u) => fly(g, u, 0.0012),
     blanket: (g, u, s) => {
@@ -260,7 +274,7 @@
         if (s.flash < 0) g.l--;
       }
   }
-  function uniqueFx(t, i, x, y, e) {
+  function uniqueFx(t, i, x, y, e, rieng) {
     // sự kiện: [loại, người, x, hướng hoặc độ cao]
     const X = wx(x),
       d = y;
@@ -306,12 +320,12 @@
       pop('wrap', X, 0, 0, 30, { i });
       pop('petal', X, y / 100, 0.3, 60);
     } else if (t === 'shield') {
-      ring(X, y / 100, 0xff4a4f);
-      burst(X, y / 100, 14, [0xff4a4f, 0xffe2c8], 7);
+      ring(X, y / 100, rieng ? rieng.col : 0xff4a4f);
+      burst(X, y / 100, 14, rieng ? rieng.mau : [0xff4a4f, 0xffe2c8], 7);
     } else if (t === 'counter') {
-      pop('glass', X, 1.4, 0.3, 55);
-      ring(X, 1.4, 0xffe2c8);
-      star(X, 1.4, 2.4, 0xff5a5f, 14);
+      pop(rieng ? 'bangvo' : 'glass', X, 1.4, 0.3, 55);
+      ring(X, 1.4, rieng ? 0xffffff : 0xffe2c8);
+      star(X, 1.4, 2.4, rieng ? rieng.col : 0xff5a5f, 14);
       tt.shake = 0.16;
     }
   }
@@ -321,11 +335,13 @@
     const [t, i, x, y] = e,
       X = wx(x),
       Y = y / 100;
-    uniqueFx(t, i, x, y, e);
+    uniqueFx(t, i, x, y, e, i >= 0 ? chieuCua(s, i) : null);
     if (t === 'light' || t === 'heavy' || t === 'throw') {
-      const b = t !== 'light';
-      star(X, Y, b ? 1.7 : 1, 0xffd84a, b ? 12 : 8);
-      burst(X, Y, b ? 22 : 10, [0xffffff, 0xffe04a, 0xff7b2e], b ? 11 : 7);
+      const b = t !== 'light',
+        danh = chieuCua(s, 1 - i); // i là người trúng đòn
+      star(X, Y, b ? 1.7 : 1, danh ? danh.col : 0xffd84a, b ? 12 : 8);
+      burst(X, Y, b ? 22 : 10, danh ? danh.mau : [0xffffff, 0xffe04a, 0xff7b2e], b ? 11 : 7);
+      if (danh && b) pop('bangvo', X, Y, 0.3, 45);
       if (b) ring(X, Y, 0xffffff);
       tt.shake = Math.max(tt.shake, b ? 0.13 : 0.05);
     } else if (t === 'block') {
@@ -347,5 +363,5 @@
     } else if (t === 'ko') tt.shake = 0.24;
   }
 
-  Object.assign(G.Ve3, { pops, decal, moonT, MK, pop, drawPops, event });
+  Object.assign(G.Ve3, { pops, decal, moonT, tuyetT, MK, pop, drawPops, event });
 })(window);
