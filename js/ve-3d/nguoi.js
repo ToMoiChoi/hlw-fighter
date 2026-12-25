@@ -56,6 +56,17 @@
       add(aF.h, cyl(0.045, 0.085, 1.15), 0x2b2830, [0.13, -0.5, 0], [0, 0, PI + 0.25]);
       add(aF.h, SP, 0x2b2830, [0.27, -1.05, 0], null, [0.085, 0.05, 0.085]);
     }
+    if (L.truong) {
+      // quyền trượng: thân dài, đầu gắn tinh thể băng
+      const g = grp(aF.h, 0.02, 0, 0.03);
+      g.rotation.z = 0.2;
+      add(g, cyl(0.026, 0.026, 1.35), 0xe8f2fb, [0, -0.3, 0]);
+      for (const [x, y, k] of [
+        [0.13, 0.26, PI / 2],
+        [0.13, 0.36, 0]
+      ])
+        add(g, new T.SphereGeometry(1, 4, 2), L.truong, [0, -1.05, 0], [0, 0, k], [x * 0.6, y * 0.7, 0.07]);
+    }
     if (id === 'namtuan') {
       add(aF.h, slab(0.13, 0.2, 0.06, 0.03), 0x4d2f26, [0.05, -0.12, 0], [0, 0, 0]);
       add(aF.h, SP, glow(0x8ffff2), [0.05, -0.25, 0], null, [0.04, 0.04, 0.04], false);

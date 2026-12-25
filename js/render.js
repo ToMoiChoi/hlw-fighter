@@ -2,12 +2,35 @@
 (function (G) {
   const {
     tt, CH, WORLD, W, H, FLOOR, TAU, LOOK, WIN, skin, skins, dress, lookOf, winHop, winAt, call, combo,
-    poseOf, figure, portrait, stage, shot, burst, event, txt, hud, banner
+    chieuCua, mauCua, mungCua, loaiDan, poseOf, figure, portrait, stage, shot, burst, event, txt, hud, banner
   } = G.Ve2;
 
   let camX = 210;
 
   const view = [0, 1].map(() => ({ a: null, trail: [] }));
+  // Hoa tuyết sáu cánh trên khiên; bản 3D cũng lấy hình này
+  function hoaTuyet(c, x, y, r) {
+    c.save();
+    c.globalAlpha = 1;
+    c.translate(x, y);
+    c.strokeStyle = '#fff';
+    c.lineCap = 'round';
+    c.lineWidth = r * 0.07;
+    c.beginPath();
+    for (let i = 0; i < 6; i++) {
+      c.moveTo(0, 0);
+      c.lineTo(0, -r * 0.9);
+      for (const k of [0.4, 0.65])
+        for (const d of [-1, 1]) {
+          c.moveTo(0, -r * k);
+          c.lineTo(d * r * 0.2, -r * (k + 0.17));
+        }
+      c.stroke();
+      c.beginPath();
+      c.rotate(TAU / 6);
+    }
+    c.restore();
+  }
   function draw(c, s, o) {
     tt.tick++;
     const [p0, p1] = s.p,
@@ -41,7 +64,7 @@
     for (const i of ord)
       if (s.p[i].st === 'win') {
         const p = s.p[i],
-          w = WIN[CH[p.c].id];
+          w = mungCua(s, i);
         for (let j = 0; j < 9; j++) {
           const [x, y, , k] = winAt(w.go, j, 9, p.sf);
           if (k <= 0) continue;
@@ -72,7 +95,8 @@
       for (let n = 0; n < 10; n++) v.a[n] += (q[n] - v.a[n]) * kk;
       const m = p.st === 'atk' ? CH[p.c].mv[p.mv] : null,
         on = m && p.sf >= m.s && p.sf < m.s + m.a,
-        L = LOOK[CH[p.c].id];
+        rieng = chieuCua(s, i),
+        col = mauCua(s, i);
       if (m && m.fx === 'dark' && on) {
         c.save();
         c.globalAlpha = 0.85;
@@ -98,7 +122,7 @@
         c.globalAlpha = 0.75;
         for (let n = 0; n < 16; n++) {
           c.rotate(TAU / 16);
-          c.fillStyle = n % 2 ? L.col : '#fff';
+          c.fillStyle = n % 2 ? col : '#fff';
           c.beginPath();
           c.moveTo(0, 0);
           c.lineTo(-22, -300);
@@ -126,16 +150,17 @@
       if (m && m.van && p.sf >= m.van[0] && p.sf < m.van[1] && m.tele) continue;
       if (m && m.ctr && on) {
         c.save();
-        c.shadowColor = '#ff3355';
+        c.shadowColor = rieng ? col : '#ff3355';
         c.shadowBlur = 30;
-        c.globalAlpha = 0.75;
-        c.fillStyle = '#ff4a4f';
+        c.globalAlpha = rieng ? 0.45 : 0.75;
+        c.fillStyle = rieng ? col : '#ff4a4f';
         c.beginPath();
         c.arc(p.x, FLOOR - 145, 125 * Math.min(1, (p.sf - m.s + 2) / 6), 0, TAU);
         c.fill();
-        c.strokeStyle = '#ffe2c8';
+        c.strokeStyle = rieng ? '#fff' : '#ffe2c8';
         c.lineWidth = 6;
         c.stroke();
+        if (rieng) hoaTuyet(c, p.x, FLOOR - 145, 112 * Math.min(1, (p.sf - m.s + 2) / 6));
         c.restore();
       }
       const mood = ['hit', 'knock', 'down'].includes(p.st)
@@ -184,7 +209,7 @@
         c.scale(p.dir, 1);
         if (up) c.rotate(-0.5);
         c.globalAlpha = 0.9;
-        c.fillStyle = up ? '#ffb3cf' : m.str ? L.col : m.pose === 'slash' ? '#a08bff' : '#ff5a5f';
+        c.fillStyle = up ? '#ffb3cf' : m.str || rieng ? col : m.pose === 'slash' ? '#a08bff' : '#ff5a5f';
         c.beginPath();
         c.arc(0, 0, R, -1.4, 1.4);
         c.arc(-45, 0, R * 1.02, 1.25, -1.25, true);
@@ -193,7 +218,7 @@
       }
       if (o.tags && o.me === i && s.ph === 'intro') txt(c, '▼ BẠN', p.x, FLOOR - 320, 26, '#8dff9a');
     }
-    for (const q of s.pr) shot(c, q);
+    for (const q of s.pr) shot(c, q, loaiDan(s, q));
     tt.parts = tt.parts.filter(q => (q.l -= 1) > 0);
     for (const q of tt.parts) {
       c.fillStyle = q.c;
@@ -265,6 +290,8 @@
   };
   G.Render = {
     draw, event, reset, portrait, LOOK, lookOf, skin, skins, dress, WIN, winAt, winHop, poseOf, overlay,
+    chieuCua, mauCua, mungCua, loaiDan, hoaTuyet,
+    chieu: (ci, sk) => lookOf(ci, sk).chieu,
     clearFx: () => {
       tt.parts = [];
       tt.shake = 0;

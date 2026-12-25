@@ -357,6 +357,29 @@
         c.restore();
       }
     }
+    if (L.mien)
+      path(
+        c,
+        () => {
+          c.moveTo(X - 37, Y - 26);
+          for (const [x, y] of [
+            [-44, -54],
+            [-24, -42],
+            [-17, -70],
+            [-6, -45],
+            [4, -82],
+            [13, -45],
+            [24, -70],
+            [28, -42],
+            [44, -54],
+            [38, -26]
+          ])
+            c.lineTo(X + x, Y + y);
+          c.quadraticCurveTo(X, Y - 38, X - 37, Y - 26);
+        },
+        L.mien,
+        4
+      );
     if (L.bang && !L.hat)
       path(
         c,

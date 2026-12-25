@@ -73,14 +73,19 @@
           ? 'Ba đòn chân rồi nối thẳng vào chiêu, không cho đối thủ thở.'
           : 'Đòn cuối đánh ngã. Bị đỡ thì dễ bị đánh trả, nên thấy trúng hãy đánh hết chuỗi.';
   };
-  const move = (i, k) =>
+  // rieng = bộ chiêu riêng của trang phục đang mặc, nếu có
+  const move = (i, k, rieng) =>
     /^c\d$/.test(k)
       ? Object.assign({ tag: 'Combo', text: comboText(i)(+k[1]), gap: 105 }, combos(i)[+k[1]])
       : Object.assign(
           {},
           MOVES[k],
           CH[i][k] && MOVES[k].tag
-            ? { name: CH[i][k].name, text: TEXT[CH[i].id][k], gap: TEXT[CH[i].id].gap[k] }
+            ? {
+                name: rieng ? rieng.ten[k] : CH[i][k].name,
+                text: (rieng ? rieng.moTa : TEXT[CH[i].id])[k],
+                gap: TEXT[CH[i].id].gap[k]
+              }
             : null
         );
   function arena(i, gap) {

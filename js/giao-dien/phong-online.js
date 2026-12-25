@@ -80,7 +80,7 @@
     const ok = tt.peer && tt.peer.n === lob.n;
     show(
       'lobby',
-      `<h2>Chọn võ sĩ · Phòng ${tt.room.code}</h2>${cards(lob.c, ok ? tt.peer.c : -1)}${info(lob.c)}<p>${ok ? `Đối thủ: <b style="color:#8fd0ff">${CH[tt.peer.c].name}</b> ${tt.peer.k ? '✔ sẵn sàng' : 'đang chọn…'}` : 'Đang chờ đối thủ…'}</p><div class="row"><button class="sm off" data-a="b">Rời phòng</button>${lob.lock ? '' : wearBtn(0, lob.c)}${tt.me ? '' : stageBtn(lob.stage)}<button data-a="ok">${lob.lock ? 'Bỏ sẵn sàng' : 'SẴN SÀNG ✔'}</button></div>`,
+      `<h2>Chọn võ sĩ · Phòng ${tt.room.code}</h2>${cards(lob.c, ok ? tt.peer.c : -1)}${info(0, lob.c)}<p>${ok ? `Đối thủ: <b style="color:#8fd0ff">${CH[tt.peer.c].name}</b> ${tt.peer.k ? '✔ sẵn sàng' : 'đang chọn…'}` : 'Đang chờ đối thủ…'}</p><div class="row"><button class="sm off" data-a="b">Rời phòng</button>${lob.lock ? '' : wearBtn(0, lob.c)}${tt.me ? '' : stageBtn(lob.stage)}<button data-a="ok">${lob.lock ? 'Bỏ sẵn sàng' : 'SẴN SÀNG ✔'}</button></div>`,
       {
         w: () => {
           swap(0, lob.c);

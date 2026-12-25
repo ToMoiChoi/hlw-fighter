@@ -2,8 +2,8 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, R2, CH, LOOK, lookOf, PI, gl, coarse, wx, glow, grp, build, pose, scene, cam, sun, setStage,
-    drawShots, pops, drawPops, event, slots, drawWin, drawFighter, drawDust
+    mauCua, tt, T, R2, CH, LOOK, lookOf, PI, gl, coarse, wx, glow, grp, build, pose, scene, cam, sun,
+    setStage, drawShots, pops, drawPops, event, slots, drawWin, drawFighter, drawDust
   } = G.Ve3;
 
   let zoom = 12,
@@ -96,7 +96,7 @@
       rays.position.y = 1.4;
       rays.rotation.z += 0.04;
       rays.children.forEach((h, i) =>
-        h.children[0].material.color.set(i % 2 ? LOOK[CH[p.c].id].col : 0xffffff)
+        h.children[0].material.color.set(i % 2 ? mauCua(s, s.flash) : 0xffffff)
       );
     }
     // máy quay: bám giữa hai võ sĩ, lại gần khi áp sát, cận cảnh khi tung siêu chiêu / K.O.
@@ -188,7 +188,7 @@
   function portrait(cv, ci, sk) {
     const key = ci + '_' + (sk || 0);
     if (!faces[key]) {
-      const tall = CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui'].some(k => lookOf(ci, sk)[k]),
+      const tall = CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui', 'mien'].some(k => lookOf(ci, sk)[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),
@@ -233,6 +233,7 @@
     draw, event, reset, portrait, LOOK,
     skins: R2.skins,
     dress: R2.dress,
+    chieu: R2.chieu,
     is3d: true,
     get info() {
       return {

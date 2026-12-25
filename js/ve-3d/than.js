@@ -33,6 +33,15 @@
     if (L.fit) {
       trunk(L.pt ? fabric(L.pt, 4, 2) : L.top);
       const n = L.nkc || L.top;
+      if (L.choang) {
+        add(
+          b,
+          new T.CylinderGeometry(0.3, 0.6, 1.3, 24, 1, true, PI * 0.95, PI * 1.1),
+          mat(L.choang, { side: T.DoubleSide }),
+          [-0.05, 0.16, 0]
+        );
+        add(b, tor(0.22, 0.065), '#ffffff', [-0.02, 0.82, 0], [PI / 2, 0, 0]);
+      }
       if (L.nk === 'hood') {
         add(b, tor(0.2, 0.075), n, [-0.05, 0.84, 0], [PI / 2, -0.3, 0]);
         add(b, SP, n, [-0.2, 0.74, 0], null, [0.13, 0.17, 0.23]);

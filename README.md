@@ -27,7 +27,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4, thêm Hoodie Bách Khoa) và màn ăn mừng riêng khi thắng.
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -75,7 +75,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v6`, file `?v=12`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -88,6 +88,7 @@ Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Mon có thêm trang phục Băng Thần: chữ V đổi thành sao băng, khiên hoa tuyết và vương miện băng. Chỉ đổi hình và tên chiêu, luật đánh không đổi.
 - 2026-12-25: Đổi tên võ sĩ Moon thành Mon. Mã trong code (`id`, tên file) vẫn là `moon`.
 - 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
 - 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.

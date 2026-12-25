@@ -1,7 +1,7 @@
 // Vẽ 3D: đồ vật bay quanh người thắng
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { CH, WIN, winAt, wx, SP, add, grp, scene, mkShot, burst, star, ring, MK } = G.Ve3;
+  const { mungCua, winAt, wx, SP, add, grp, scene, mkShot, burst, star, ring, MK } = G.Ve3;
 
   // ---------- ăn mừng chiến thắng: đồ vật riêng của từng võ sĩ bay quanh người thắng ----------
   const cheers = {};
@@ -33,9 +33,9 @@
       cheers[k].forEach(g => {
         g.visible = false;
       });
-    for (const p of s.p)
+    for (const [i, p] of s.p.entries())
       if (p.st === 'win') {
-        const w = WIN[CH[p.c].id],
+        const w = mungCua(s, i),
           X = wx(p.x),
           L = cheers[w.k] || (cheers[w.k] = Array.from({ length: 9 }, () => mkProp(w.k)));
         L.forEach((g, j) => {

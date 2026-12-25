@@ -37,6 +37,16 @@
       (looks[k] = Object.assign({}, LOOK[id], sk ? { pr: 0, mask: 0 } : null, sk ? SKINS[id][sk - 1] : null))
     );
   }
+  // Bộ chiêu riêng của trang phục đang mặc (xem chieu trong vo-si/_chung.js); không có thì trả về undefined
+  const chieuCua = (s, i) => lookOf(s.p[i].c, skin[i]).chieu;
+  const mauCua = (s, i) => (chieuCua(s, i) || LOOK[CH[s.p[i].c].id]).col;
+  const mungCua = (s, i) => (chieuCua(s, i) || {}).anMung || WIN[CH[s.p[i].c].id];
+  const tenChieu = (s, i, k) => ((chieuCua(s, i) || {}).ten || {})[k] || CH[s.p[i].c][k].name;
+  // Loại đạn cần vẽ. Đạn bị đánh bật thì đổi chủ, nên xét cả người ban đầu
+  function loaiDan(s, q) {
+    const tim = i => ((chieuCua(s, i) || {}).dan || {})[q.k];
+    return tim(q.o) || (s.p[0].c !== s.p[1].c && tim(1 - q.o)) || q.k;
+  }
   const pt = (x, y, a, l) => [x + Math.sin(a) * l, y + Math.cos(a) * l];
   function path(c, f, fill, lw = 5) {
     c.beginPath();
@@ -56,6 +66,7 @@
   };
 
   Object.assign(G.Ve2, {
-    tt, CH, WORLD, W, H, FLOOR, INK, TAU, LOOK, WIN, skin, skins, dress, lookOf, pt, path, ell
+    tt, CH, WORLD, W, H, FLOOR, INK, TAU, LOOK, WIN, skin, skins, dress, lookOf, chieuCua, mauCua, mungCua,
+    tenChieu, loaiDan, pt, path, ell
   });
 })(window);

@@ -1,6 +1,6 @@
 // Thanh máu, đồng hồ, thanh nộ, số đòn combo; bản 3D cũng vẽ bằng file này
 (function (G) {
-  const { tt, CH, W, INK, LOOK, WIN, call, combo, path, ell } = G.Ve2;
+  const { tt, CH, W, INK, call, combo, path, ell, mauCua, mungCua, tenChieu } = G.Ve2;
 
   function txt(c, t, x, y, sz, col, al = 'center', lw) {
     c.font = `900 ${sz}px "Segoe UI Black","Arial Black",Arial,sans-serif`;
@@ -60,7 +60,7 @@
         const u = call[i].t--;
         c.globalAlpha = Math.min(1, u / 15);
         const z = Math.max(0, u - 68) * 9;
-        txt(c, call[i].n, x + (i ? z : -z), 142, 34, LOOK[C.id].col, al);
+        txt(c, call[i].n, x + (i ? z : -z), 142, 34, mauCua(s, i), al);
         c.globalAlpha = 1;
       }
       if (combo[i].t > 0) {
@@ -91,12 +91,11 @@
         96,
         '#fff'
       );
-    for (const p of s.p)
+    for (const [i, p] of s.p.entries())
       if (p.st === 'win') {
-        const id = CH[p.c].id,
-          k = Math.min(1, p.sf / 10);
+        const k = Math.min(1, p.sf / 10);
         c.globalAlpha = k;
-        txt(c, WIN[id].say, W / 2, 610 + (1 - k) * 30, 44, LOOK[id].col);
+        txt(c, mungCua(s, i).say, W / 2, 610 + (1 - k) * 30, 44, mauCua(s, i));
         c.globalAlpha = 1;
       }
     if (o.ping)
@@ -116,13 +115,12 @@
   }
   function banner(c, s) {
     if (s.flash >= 0) {
-      const L = LOOK[CH[s.p[s.flash].c].id];
-      c.fillStyle = L.col;
+      c.fillStyle = mauCua(s, s.flash);
       c.fillRect(0, 142, W, 86);
       c.fillStyle = INK;
       c.fillRect(0, 142, W, 6);
       c.fillRect(0, 222, W, 6);
-      txt(c, CH[s.p[s.flash].c].su.name, W / 2, 204, 54, '#fff');
+      txt(c, tenChieu(s, s.flash, 'su'), W / 2, 204, 54, '#fff');
     }
   }
 

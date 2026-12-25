@@ -2,7 +2,7 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, PI, wx, ramp, glow, SP, BX, cyl, cap, tor, add, grp, slab, giftBox, pillowOf, scene, burst
+    tt, T, PI, wx, ramp, glow, SP, BX, cyl, cap, tor, add, grp, slab, giftBox, pillowOf, scene, burst, loaiDan
   } = G.Ve3;
 
   // ---------- đạn (dùng lại theo loại vì rollback tạo lại đối tượng) ----------
@@ -59,6 +59,32 @@
           false
         );
       }
+    } else if (k === 'saobang') {
+      // sao tám cánh bằng tinh thể, lõi sáng
+      const kim = new T.SphereGeometry(1, 4, 2);
+      for (let i = 0; i < 4; i++) {
+        const dai = i % 2 ? 0.3 : 0.5;
+        add(g, kim, 0x6cc6ff, [0, 0, 0], [0, 0, (i * PI) / 4], [0.1, dai, 0.1]);
+        add(g, kim, glow(0xe8f8ff), [0, 0, 0.05], [0, 0, (i * PI) / 4], [0.05, dai * 0.7, 0.09], false);
+      }
+      add(g, SP, glow(0x8fdcff, 0.3), [0, 0, 0], null, [0.42, 0.42, 0.2], false);
+    } else if (k === 'vuongmien') {
+      add(g, tor(0.62, 0.09), 0xffffff, [0, -0.55, 0], [PI / 2, 0, 0]);
+      for (let i = 0; i < 9; i++) {
+        const a = (i * PI * 2) / 9,
+          cao = i % 3 ? 0.8 : 1.35,
+          x = Math.cos(a) * 0.64,
+          z = Math.sin(a) * 0.64;
+        add(
+          g,
+          new T.ConeGeometry(0.19, cao, 4),
+          0x6cc6ff,
+          [x, -0.5 + cao / 2, z],
+          [Math.sin(a) * 0.18, 0, -Math.cos(a) * 0.18]
+        );
+      }
+      add(g, new T.SphereGeometry(1, 4, 2), glow(0xe8f8ff), [0, 0.05, 0], null, [0.24, 0.5, 0.24], false);
+      add(g, SP, glow(0x8fdcff, 0.22), [0, 0, 0], null, [0.85, 0.95, 0.85], false);
     } else if (k === 'gift') giftBox(g, 0.52, 0.5, 0xe2475f, 0xfff3d6);
     else if (k === 'trap') giftBox(g, 0.6, 0.46, 0x3f9c5a, 0xffd84a);
     else if (k === 'bigbox') giftBox(g, 2.2, 1.95, 0xd3222e, 0xffd84a);
@@ -122,42 +148,49 @@
   function drawShots(s) {
     const n = {};
     for (const q of s.pr) {
-      const L = shots[q.k] || (shots[q.k] = []),
-        i = (n[q.k] = (n[q.k] || 0) + 1),
-        g = L[i - 1] || (L[i - 1] = mkShot(q.k));
+      const k = loaiDan(s, q),
+        L = shots[k] || (shots[k] = []),
+        i = (n[k] = (n[k] || 0) + 1),
+        g = L[i - 1] || (L[i - 1] = mkShot(k));
       g.visible = true;
       g.position.set(wx(q.x), q.y / 100, 0.05);
       if (g.b) {
         g.rotation.y = q.d * 0.35;
         g.rotation.z = Math.sin(q.age * 0.3) * 0.08;
-      } else if (q.k === 'boom')
-        g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * 0.08));
-      else if (q.k === 'carrot') g.rotation.y = q.age * 0.3;
-      else if (q.k === 'vee' || q.k === 'bigvee') g.rotation.y = q.d * 0.3;
-      else if (q.k === 'gift') {
+      } else if (k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * 0.08));
+      else if (k === 'carrot') g.rotation.y = q.age * 0.3;
+      else if (k === 'vee' || k === 'bigvee') g.rotation.y = q.d * 0.3;
+      else if (k === 'saobang') {
+        g.rotation.z = -q.d * q.age * 0.12;
+        if (!s.stop) burst(g.position.x - q.d * 0.3, g.position.y, 2, [0xffffff, 0x8fdcff], 2.5);
+      } else if (k === 'vuongmien') {
+        g.rotation.set(0.12, q.age * 0.12, 0);
+        g.scale.setScalar(Math.min(1, 0.3 + q.age / 8));
+        if (!s.stop) burst(g.position.x - q.d * 0.4, g.position.y, 3, [0xffffff, 0x8fdcff, 0x4fa8f0], 5);
+      } else if (k === 'gift') {
         g.rotation.set(0, q.age * 0.08, -q.d * q.age * 0.1);
-      } else if (q.k === 'trap') {
+      } else if (k === 'trap') {
         const w = q.age % 40 < 12 ? Math.sin(q.age * 1.6) * 0.1 : 0;
         g.position.y = 0.26;
         g.rotation.set(0, 0.5, w);
         g.scale.setScalar(Math.min(1, q.age / 8, q.life / 8));
-      } else if (q.k === 'bigbox') {
+      } else if (k === 'bigbox') {
         g.rotation.y = 0.35;
         g.scale.setScalar(Math.min(1, q.life / 8));
-      } else if (q.k === 'pillow' || q.k === 'pil') {
+      } else if (k === 'pillow' || k === 'pil') {
         g.rotation.z = -q.d * q.age * 0.28;
         g.rotation.y = 0.25;
         if (!s.stop && q.age % 3 === 0) burst(g.position.x, g.position.y, 1, [0xffffff, 0xdfe6ff], 2);
-      } else if (q.k === 'quake') {
+      } else if (k === 'quake') {
         g.rotation.y = q.d > 0 ? 0 : PI;
         g.children.forEach((m, j) => {
           if (j < 6) m.scale.y = 0.35 + Math.abs(Math.sin(q.age * 0.35 + j * 1.3)) * 0.9;
         });
         if (!s.stop) burst(g.position.x, 0.1, 2, [0xd8c3b4, 0xff9a3c], 6);
-      } else if (q.k === 'flask') {
+      } else if (k === 'flask') {
         g.rotation.z = -q.d * q.age * 0.3;
         if (!s.stop) burst(g.position.x, g.position.y, 1, [0x7dff5a, 0xd8ff9a], 2);
-      } else if (q.k === 'pool') {
+      } else if (k === 'pool') {
         const r = Math.min(1, q.age / 8) * Math.min(1, q.life / 15);
         g.disc.scale.set(r, r * 0.75, 1);
         g.disc2.scale.set(r * (1 + Math.sin(tt.now * 0.15) * 0.04), r * 0.72, 1);
@@ -166,11 +199,11 @@
           b.position.set(Math.cos(j * 2.4) * 0.8 * r, -0.2 + u * 0.8, 0.1 + Math.sin(j * 2.4) * 0.5 * r);
           b.scale.setScalar(r * (1 - u));
         });
-      } else if (q.k === 'ball') {
+      } else if (k === 'ball') {
         g.rotation.z = -q.d * q.age * 0.4;
         g.halo.scale.setScalar(1 + Math.sin(tt.now * 0.8) * 0.15);
         if (!s.stop) burst(g.position.x, g.position.y, 3, [0xffd84a, 0xff7b2e, 0xff4a2e], 2.5);
-      } else if (q.k === 'tornado')
+      } else if (k === 'tornado')
         g.children.forEach((m, j) => {
           m.rotation.z = tt.now * 0.4 + j;
           m.position.x = Math.sin(tt.now * 0.25 + j * 0.7) * 0.12;

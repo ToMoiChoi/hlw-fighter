@@ -2,8 +2,8 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, CH, LOOK, skin, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp, build, pose, scene, dm,
-    burst, decal, moonT, pop
+    tt, T, CH, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
+    build, pose, scene, dm, burst, decal, moonT, pop
   } = G.Ve3;
 
   const slots = [0, 1].map(() => ({ cache: {}, f: null, rib: null, extra: null }));
@@ -27,7 +27,8 @@
       )
     );
     v.moon = decal(moonT, 0xffffff, 3.6, 3.6);
-    v.extra.add(v.moon);
+    v.tuyet = decal(tuyetT, 0xffffff, 3, 3);
+    v.extra.add(v.moon, v.tuyet);
     v.arc = add(
       v.extra,
       new T.RingGeometry(1.25, 1.65, 32, 1, -0.9, 1.9),
@@ -81,15 +82,18 @@
       mood,
       alpha: m && m.ghost && on ? 0.4 : 0,
       spin: m && m.pose === 'spin' && on ? p.sf * 0.6 : won && won.spin ? p.sf * won.spin : 0,
-      vee: CH[p.c].id === 'moon' && (up || p.st === 'win')
+      vee: CH[p.c].id === 'moon' && !chieuCua(s, i) && (up || p.st === 'win')
     });
     f.root.visible = !(p.inv && tt.now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
-    v.moon.visible = !!(m && m.ctr && on);
-    if (v.moon.visible) {
+    const rieng = chieuCua(s, i),
+      khien = rieng ? v.tuyet : v.moon;
+    v.moon.visible = v.tuyet.visible = false;
+    if (m && m.ctr && on) {
+      khien.visible = true;
       const k = Math.min(1, (p.sf - m.s + 2) / 6);
-      v.moon.scale.setScalar(k * (1 + Math.sin(tt.now * 0.3) * 0.03));
-      v.moon.position.set(X, 1.45, -0.75);
-      v.moon.rotation.z = tt.now * 0.01;
+      khien.scale.setScalar(k * (1 + Math.sin(tt.now * 0.3) * 0.03));
+      khien.position.set(X, 1.45, rieng ? 0.7 : -0.75);
+      khien.rotation.z = tt.now * 0.01;
     }
     if (m && on && !s.stop && m.pose === 'moonkick')
       burst(X + p.dir * 0.5, Y + 1.7, 3, [0xff8fb4, 0xffffff, 0xffd6e6], 3);
@@ -99,7 +103,7 @@
       pop('cresc', X + p.dir * 0.45, m.str ? 1.4 : 1.35, 0.5, m.str && !m.end ? 12 : 18, {
         d: p.dir,
         k: m.str ? (m.end ? 0.95 : 0.7) : 1,
-        c: m.str ? LOOK[CH[p.c].id].col : m.fx ? 0xff5a5f : 0xa08bff,
+        c: m.str || rieng ? mauCua(s, i) : m.fx ? 0xff5a5f : 0xa08bff,
         r: up2 ? -0.5 : 0.5,
         w: up2 ? -1.1 : 1,
         vx: 0.02
