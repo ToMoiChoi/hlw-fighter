@@ -16,30 +16,31 @@
         hi = Math.max(...a);
       return [n, Math.round(25 + (75 * (f(CH[i]) - lo)) / (hi - lo))];
     });
+  // {P}, {K}… là tên phím người chơi đang dùng, thay vào lúc hiện (phim.js gán lại Info.tenPhim)
   const MOVES = {
-    sp: { tag: 'Chiêu', key: 'CHIÊU (H)' }, un: { tag: 'Độc nhất', key: 'Ngồi + CHIÊU (S + H)' },
-    su: { tag: 'Siêu chiêu', key: 'SIÊU (R) khi đầy NỘ' },
-    punch: { name: 'Đấm', key: 'ĐẤM (F)', text: 'Đòn nhanh nhất, dùng để mở đầu combo.', gap: 105 },
+    sp: { tag: 'Chiêu', key: 'CHIÊU ({S})' }, un: { tag: 'Độc nhất', key: 'Ngồi + CHIÊU ({D} + {S})' },
+    su: { tag: 'Siêu chiêu', key: 'SIÊU ({X}) khi đầy NỘ' },
+    punch: { name: 'Đấm', key: 'ĐẤM ({P})', text: 'Đòn nhanh nhất, dùng để mở đầu combo.', gap: 105 },
     kick: {
-      name: 'Đá', key: 'ĐÁ (G)', text: 'Xa và đau hơn đấm nhưng ra chậm hơn. Nối được ngay sau Đấm.', gap: 125
+      name: 'Đá', key: 'ĐÁ ({K})', text: 'Xa và đau hơn đấm nhưng ra chậm hơn. Nối được ngay sau Đấm.', gap: 125
     },
     cpunch: {
-      name: 'Đấm ngồi', key: 'Ngồi + ĐẤM (S + F)', text: 'Đấm nhanh khi đang ngồi, an toàn trước đòn cao.',
+      name: 'Đấm ngồi', key: 'Ngồi + ĐẤM ({D} + {P})', text: 'Đấm nhanh khi đang ngồi, an toàn trước đòn cao.',
       gap: 105
     },
     ckick: {
-      name: 'Quét chân', key: 'Ngồi + ĐÁ (S + G)', text: 'Quét ngã đối thủ. Phải ngồi mới đỡ được.', gap: 125
+      name: 'Quét chân', key: 'Ngồi + ĐÁ ({D} + {K})', text: 'Quét ngã đối thủ. Phải ngồi mới đỡ được.', gap: 125
     },
     jpunch: {
-      name: 'Đấm nhảy', key: 'Nhảy rồi ĐẤM (W, F)', text: 'Đánh từ trên xuống. Phải đứng mới đỡ được.',
+      name: 'Đấm nhảy', key: 'Nhảy rồi ĐẤM ({U}, {P})', text: 'Đánh từ trên xuống. Phải đứng mới đỡ được.',
       gap: 105
     },
     jkick: {
-      name: 'Đá nhảy', key: 'Nhảy rồi ĐÁ (W, G)',
+      name: 'Đá nhảy', key: 'Nhảy rồi ĐÁ ({U}, {K})',
       text: 'Đòn trên không mạnh nhất, hợp để nhảy vào áp sát. Phải đứng mới đỡ được.', gap: 105
     },
     throw: {
-      name: 'Quật', key: 'ĐẤM + ĐÁ (F + G) khi áp sát',
+      name: 'Quật', key: 'ĐẤM + ĐÁ ({P} + {K}) khi áp sát',
       text: 'Quật ngã người đang thủ. Không đỡ được, nhưng phải đứng sát và đối thủ bấm ĐẤM + ĐÁ kịp thì gỡ được.', gap: 90
     },
     win: { name: 'Dáng thắng', key: 'Thắng một hiệp', text: 'Dáng ăn mừng khi hạ gục đối thủ.', gap: 200 }
@@ -80,6 +81,7 @@
       : Object.assign(
           {},
           MOVES[k],
+          { key: MOVES[k].key.replace(/\{(\w)\}/g, (_, a) => G.Info.tenPhim(a)) },
           CH[i][k] && MOVES[k].tag
             ? {
                 name: rieng ? rieng.ten[k] : CH[i][k].name,
@@ -180,5 +182,5 @@
       }
     };
   }
-  G.Info = { TEXT, stats, move, combos, idle, preview };
+  G.Info = { tenPhim: a => a, TEXT, stats, move, combos, idle, preview };
 })(typeof window === 'undefined' ? globalThis : window);

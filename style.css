@@ -558,6 +558,15 @@ th {
     background: #d47bff
 }
 
+.menu .wide.alt {
+    background: #8fd0ff
+}
+
+.menu .wide:hover,
+.menu .wide:focus-visible {
+    background: #fff
+}
+
 .maygap {
     width: 44cqw;
     padding: 1.4cqh 1.4cqw;
@@ -1180,4 +1189,20 @@ th {
     #tai i {
         animation: none
     }
+}
+
+.phim td,
+.phim th {
+    padding: .45cqh 1.6cqw
+}
+
+.phim button {
+    width: 16cqw;
+    min-width: 90px;
+    padding: 1.2cqh 0
+}
+
+button.doi {
+    background: #ff5a4f;
+    color: #fff
 }
