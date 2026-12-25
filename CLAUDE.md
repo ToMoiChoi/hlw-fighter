@@ -36,7 +36,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v9`, file `?v=23`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v9`, file `?v=24`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 47, Vịt 42, Nhật Minh 49, Nam Tuấn 49, Mon 47, Tiến Đào 56, Linh Đậu 52, Pe 55, Urin 52, Dền 49 (%).
@@ -49,6 +49,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
 
 ## Nhật ký
+- 2026-12-25: Thêm nút QUẬT cho điện thoại (bằng đấm + đá cùng lúc, dùng cả để gỡ quật), dời và chỉnh được như các nút khác. Luật đánh không đổi.
 - 2026-12-25: Tối ưu cho điện thoại. Cầm dọc chơi được luôn: sân đấu ở trên, võ sĩ to hơn, nút ở dưới, menu dùng cả màn hình. Cầm ngang sân đấu tràn hai bên. Thêm màn Chỉnh nút bấm: kéo thả từng nút, đổi cỡ, độ rõ, đổi tay, nhớ riêng cho dọc và ngang. Luật đánh không đổi.
 - 2026-12-25: Thêm màn Cài đặt phím: đổi từng phím cho cả hai người chơi, trùng thì hai ô đổi chỗ, lưu trên máy, có nút về phím gốc. Mở từ trang chủ, Cách chơi hoặc bảng tạm dừng. Tên phím trong Cách chơi và Thông tin võ sĩ đổi theo. Luật đánh không đổi.
 - 2026-12-25: Sửa lỗi khi nhảy: nhảy vào người không còn bị giật ngang, nhảy qua đầu thì tự quay lại nên đòn trên không không đánh ngược, bấm nhảy sớm một chút (10 khung) vẫn được nhớ. Hiệu ứng nạp sẵn trong màn loading nên combo đầu trận hết khựng (khung chậm nhất khoảng 400 → 19 ms). Phòng online lên `v9`.

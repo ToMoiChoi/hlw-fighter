@@ -1,12 +1,13 @@
-// Nút cảm ứng trên điện thoại: cần đi bên trái, bốn nút đánh, và màn chỉnh chỗ, cỡ, độ mờ.
+// Nút cảm ứng trên điện thoại: cần đi bên trái, năm nút đánh, và màn chỉnh chỗ, cỡ, độ mờ.
 // Cầm ngang và cầm dọc nhớ hai bộ riêng, lưu trên máy
 (function (G) {
   const { tt, IN, $, ui, coarse, show } = G.GD;
 
   const khung = $('#touch'),
     pad = $('#pad'),
-    NUT = { pad }; // tên -> phần tử; pad là cần đi, P K S X là nút đánh
+    NUT = { pad }; // tên -> phần tử; pad là cần đi, P K S X Q là nút đánh
   for (const b of $('#btns').children) NUT[b.dataset.k] = b;
+  const phimNut = n => (n === 'Q' ? IN.P | IN.K : IN[n]); // QUẬT = đấm + đá cùng lúc, cũng dùng để gỡ quật
   const CO = { pad: 168, nut: 76 }, // cỡ gốc (px) khi co = 1
     KHOA = 'hlw-nut',
     giua = $('#antoan');
@@ -15,10 +16,10 @@
   const so = (v, a, b, goc) => (Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : goc),
     moi = () => ({ co: 1, mo: 0.8, vt: {} });
   function doc() {
-    const r = { ngang: moi(), doc: moi() };
+    const r = { ngang: moi(), doc: moi(), q: 1 }; // q: bản đã có nút QUẬT
     try {
       const d = JSON.parse(localStorage.getItem(KHOA)) || {};
-      for (const h in r) {
+      for (const h of ['ngang', 'doc']) {
         const o = d[h] || {};
         r[h].co = so(o.co, 0.7, 1.5, 1);
         r[h].mo = so(o.mo, 0.2, 1, 0.8);
@@ -26,6 +27,10 @@
           const v = (o.vt || {})[n];
           if (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite)) r[h].vt[n] = v;
         }
+        // bộ nút lưu từ trước khi có QUẬT: đặt nó cạnh nút CHIÊU đã dời
+        const S = r[h].vt.S,
+          cach = h === 'doc' ? 0.11 : 0.24;
+        if (!d.q && S) r[h].vt.Q = [S[0], S[1] > cach * 1.6 ? S[1] - cach : S[1] + cach];
       }
     } catch {}
     return r;
@@ -45,10 +50,11 @@
       xa = CO.pad * k - n, // từ mép cụm nút tới tâm nút phía bên kia
       R = innerWidth - le.r - 12,
       // cầm dọc: đặt giữa khoảng trống dưới sân đấu cho vừa tầm ngón cái
-      day = huong() === 'doc' ? Math.max(12, (innerHeight - $('#cv').getBoundingClientRect().bottom - CO.pad * k) * 0.42) : 12,
+      day = huong() === 'doc' ? Math.max(12, (innerHeight - $('#gl').getBoundingClientRect().bottom - (CO.pad + CO.nut + 16) * k) * 0.42) : 12,
       B = innerHeight - Math.max(le.b, day);
     return {
-      pad: [le.l + 12 + p, B - p], X: [R - xa, B - xa], S: [R - n, B - xa], P: [R - xa, B - n], K: [R - n, B - n]
+      pad: [le.l + 12 + p, B - p], X: [R - xa, B - xa], S: [R - n, B - xa], P: [R - xa, B - n], K: [R - n, B - n],
+      Q: [R - n, B - CO.pad * k - 16 * k - n]
     };
   }
   let tam = {}; // tâm nút đang vẽ, tính bằng px
@@ -113,8 +119,8 @@
         pad.pid = e.pointerId;
         di(e);
       } else {
-        giu.set(e.pointerId, IN[n]);
-        tt.press[0] |= IN[n];
+        giu.set(e.pointerId, phimNut(n));
+        tt.press[0] |= phimNut(n);
         el.classList.add('on');
       }
       el.setPointerCapture(e.pointerId);
@@ -141,7 +147,7 @@
         for (const i of pad.children) i.classList.remove('on');
       } else {
         giu.delete(e.pointerId);
-        if (![...giu.values()].includes(IN[n])) el.classList.remove('on');
+        if (![...giu.values()].includes(phimNut(n))) el.classList.remove('on');
       }
     };
   }

@@ -58,7 +58,7 @@
         ['Đi / nhảy / ngồi', 'Giữ hoặc rê ngón tay trên cần ◀ ▶ / ▲ / ▼'],
         ['Chiêu độc nhất', 'Giữ ▼ rồi bấm CHIÊU'],
         ['Siêu chiêu', 'Đầy thanh NỘ thì bấm SIÊU'],
-        ['Quật', 'Áp sát, bấm ĐẤM và ĐÁ cùng lúc']
+        ['Quật', 'Áp sát rồi bấm QUẬT. Bị túm thì bấm QUẬT ngay để gỡ']
       ]
         .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`)
         .join('')}</table>`;

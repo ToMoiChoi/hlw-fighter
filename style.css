@@ -364,6 +364,10 @@ th {
     background: rgba(70, 180, 255, .45)
 }
 
+#btns b[data-k=Q] {
+    background: rgba(255, 150, 50, .45)
+}
+
 #touch.sua #pad,
 #touch.sua b {
     outline: 2px dashed #ffd83d;
