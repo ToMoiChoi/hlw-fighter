@@ -27,7 +27,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn và màn ăn mừng riêng khi thắng.
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -74,7 +74,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v6`, file `?v=9`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v6`, file `?v=10`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -87,6 +87,7 @@ Phòng online `v6`, file `?v=9`. Tỉ lệ thắng máy đấu máy lần đo g�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
 - 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
 - 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
 - 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.

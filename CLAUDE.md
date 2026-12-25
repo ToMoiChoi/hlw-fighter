@@ -27,7 +27,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm võ sĩ: chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Tóc, kính, mặt vẽ riêng theo `id` trong `js/render.js` và `js/render3d.js`.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=9`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v6`, file `?v=10`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 54, Vịt 54, Nhật Minh 50, Nam Tuấn 43, Moon 47, Tiến Đào 46, Linh Đậu 48, Pe 53, Urin 53, Dền 51 (%).
 
@@ -38,6 +38,7 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
 - 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
 - 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
 - 2026-12-25: Thêm Urin (ném quà, gài bẫy) và Dền (ném gối, trùm chăn). Mỗi võ sĩ có 3 trang phục (gốc, ở nhà, Noel) và màn ăn mừng riêng khi thắng.

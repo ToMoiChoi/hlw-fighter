@@ -66,8 +66,8 @@
 
     // Màu và kiểu trang phục gốc
     hinh: {
-      col: '#4fe0d0', skin: '#e9b78f', hair: '#17141c', top: '#f3f5fa', sl: '#f3f5fa', fore: '#f3f5fa',
-      leg: '#39425a', shoe: '#1f2230', coat: 1
+      col: '#4fe0d0', skin: '#e9b78f', hair: '#2c3a5c', top: '#f3f5fa', sl: '#f3f5fa', fore: '#f3f5fa',
+      leg: '#39425a', shoe: '#1f2230', coat: 1, kinh: ['nua', '#4a6a94']
     },
 
     // Trang phục chọn thêm
@@ -75,7 +75,10 @@
       wearing('Áo len sinh viên', '#c9ccd2', '#7a2733', {
         nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb']
       }),
-      noel('#1f8f7d')
+      noel('#1f8f7d'),
+      wearing('Áo Bách Khoa', '#c8202f', '#2f4470', {
+        sl: '#ffffff', fore: '#e9b78f', nk: 'collar', nkc: '#ffffff', chu: ['BÁCH', 'KHOA', '#ffe04a']
+      })
     ],
 
     // Ăn mừng khi thắng

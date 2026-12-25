@@ -547,7 +547,7 @@
   }
   function tryStart() {
     if (me || !lob.lock || screen !== 'lobby' || !peer || peer.n !== lob.n || !peer.k) return;
-    startMsg = { t: 'S', n: lob.n + 1, a: lob.c, b: peer.c, s: lob.stage, x: worn(0, lob.c), y: okW(peer.w) };
+    startMsg = { t: 'S', n: lob.n + 1, a: lob.c, b: peer.c, s: lob.stage, x: worn(0, lob.c), y: okW(peer.w, peer.c) };
     room.send(startMsg);
     begin(startMsg);
   }
@@ -568,7 +568,7 @@
     show('');
   }
   const okC = c => Number.isInteger(c) && c >= 0 && c < NC,
-    okW = w => ([1, 2].includes(w) ? w : 0);
+    okW = (w, c) => (Number.isInteger(w) && w > 0 && w < Render.skins(c).length ? w : 0); // trang phục đối thủ gửi sang
   // Tin nhắn online: i = phím bấm, L = trạng thái phòng chờ, S = bắt đầu trận
   function msg(m) {
     if (m.t === 'i') {
@@ -581,7 +581,7 @@
         tryStart();
       } else tryStart();
     } else if (m.t === 'S' && me && m.n > lob.n && okC(m.a) && okC(m.b))
-      begin({ n: m.n, a: m.a, b: m.b, s: m.s ? 1 : 0, x: okW(m.x), y: okW(m.y) });
+      begin({ n: m.n, a: m.a, b: m.b, s: m.s ? 1 : 0, x: okW(m.x, m.a), y: okW(m.y, m.b) });
   }
 
   // ---- vòng lặp ----

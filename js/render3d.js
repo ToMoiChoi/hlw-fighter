@@ -298,37 +298,26 @@
       if (['nhatminh', 'linhdau', 'pe', 'urin', 'den'].includes(id))
         for (const z of [-0.2, 0.2])
           add(h, SP, glow(0xff8f98, 0.55), [F - 0.085, Y - 0.1, z], null, [0.02, 0.035, 0.05], false);
-      if (id === 'tiendao' || id === 'urin')
-        for (const z of [-0.14, 0.14])
-          add(
-            h,
-            tor(id === 'urin' ? 0.115 : 0.105, 0.014),
-            glow(id === 'urin' ? 0x8a5a4a : 0x141018),
-            [F + 0.03, Y, z],
-            [0, PI / 2, 0],
-            null,
-            false
-          );
-      if (['daxay', 'namtuan', 'moon'].includes(id))
-        for (const z of [-0.14, 0.14])
-          for (const [y, w, t, q] of [
-            [0.075, 0.22, 0.024, 0],
-            [-0.075, 0.22, 0.016, 0],
-            [0, 0.016, 0.16, 0.105],
-            [0, 0.016, 0.16, -0.105]
-          ])
-            add(h, BX, glow(0x141018), [F + 0.03, Y + y, z + q], null, [0.02, t, w], false);
-      if (['daxay', 'namtuan', 'moon', 'tiendao', 'urin'].includes(id)) {
-        add(h, BX, glow(0x141018), [F + 0.035, Y + 0.02, 0], null, [0.02, 0.02, 0.07], false);
+      if (L.kinh) {
+        const [kieu, mau] = L.kinh,
+          m = glow(mau),
+          nua = kieu === 'nua'; // gọng nửa: chỉ có viền trên
+        for (const z of [-0.14, 0.14]) {
+          if (kieu === 'tron') {
+            add(h, tor(0.115, 0.014), m, [F + 0.03, Y, z], [0, PI / 2, 0], null, false);
+            continue;
+          }
+          add(h, BX, m, [F + 0.03, Y + 0.075, z], null, [0.02, nua ? 0.03 : 0.024, 0.22], false);
+          if (!nua) add(h, BX, m, [F + 0.03, Y - 0.075, z], null, [0.02, 0.016, 0.22], false);
+          for (const q of [-0.105, 0.105])
+            add(
+              h, BX, m, [F + 0.03, Y + (nua ? 0.05 : 0), z + q], null, [0.02, nua ? 0.06 : 0.16, 0.016], false
+            );
+        }
+        add(h, BX, m, [F + 0.035, Y + (nua ? 0.07 : 0.02), 0], null, [0.02, 0.02, 0.07], false);
         for (const z of [-0.3, 0.3])
           add(
-            h,
-            BX,
-            glow(0x141018),
-            [F - 0.15, Y + 0.03, z * 1.03],
-            [0, z > 0 ? 0.32 : -0.32, 0],
-            [0.34, 0.02, 0.015],
-            false
+            h, BX, m, [F - 0.15, Y + 0.03, z * 1.03], [0, z > 0 ? 0.32 : -0.32, 0], [0.34, 0.02, 0.015], false
           );
       }
     } else {
@@ -374,9 +363,10 @@
     }
     if (['nhatminh', 'linhdau', 'urin', 'den'].includes(id)) {
       shell(0.55, 1.62);
-      const wv = id === 'linhdau' || id === 'den';
+      const wv = id === 'linhdau' || id === 'den',
+        dai = L.ngan ? 2 : 4; // số tầng tóc từ trên xuống
       for (const z of [-0.3, 0.3])
-        for (let i = 0; i < 4; i++)
+        for (let i = 0; i < dai; i++)
           add(
             h,
             SP,
@@ -389,7 +379,12 @@
             null,
             [0.12, 0.17, 0.09]
           );
-      for (let i = 0; i < 4; i++)
+      if (L.ngan)
+        for (const z of [-1, 1]) {
+          add(h, SP, L.hair, [0.02, 0, z * 0.37], [z * 0.5, 0, 0], [0.14, 0.12, 0.1]); // đuôi tóc vểnh ra ngoài
+          add(h, SP, L.hair, [-0.2, 0.0, z * 0.22], null, [0.16, 0.13, 0.17]);
+        }
+      for (let i = 0; i < dai; i++)
         add(h, SP, L.hair, [-0.2 - (wv && i % 2 ? 0.05 : 0), 0.24 - i * 0.17, 0], null, [0.16, 0.18, 0.28]);
       if (wv) for (const z of [-0.18, -0.06, 0.06, 0.18]) lock(0.3, 0.18, z, [z, 0, 0.35], [1, 0.85, 1.15]);
       else for (const k of [-1, 1]) lock(0.24, 0.24, k * 0.15, [k * 1, 0, 0.6], [1, 1.1, 1]);
@@ -404,7 +399,13 @@
       });
     if (id === 'namtuan') {
       shell(0.5, 1.45);
-      add(h, SP, L.hair, [0.12, 0.67, 0.02], [0, 0, -0.2], [0.25, 0.11, 0.28]);
+      // mái rẽ ngôi lệch, vuốt cao dần về một bên (đội mũ thì ép xuống)
+      for (let i = 0; i < 5 && !L.hat; i++)
+        add(
+          h, SP, L.hair, [0.17 - i * 0.012, 0.6 + i * 0.03, -0.2 + i * 0.105], [0.35, 0, 0.45],
+          [0.17, 0.09 + i * 0.012, 0.1]
+        );
+      if (!L.hat) add(h, SP, L.hair, [-0.06, 0.68, 0.06], null, [0.26, 0.1, 0.26]);
     }
     if (id === 'moon') {
       shell(0.5, 1.5);
@@ -426,6 +427,11 @@
           [Math.cos(a) * r, C[1] + 0.36 - r * 0.5, Math.sin(a) * r],
           [Math.sin(a) * r * 3, 0, -Math.cos(a) * r * 3]
         );
+        if (L.ngon && i % 2 === 0) {
+          const e = grp(h, Math.cos(a) * r, C[1] + 0.36 - r * 0.5, Math.sin(a) * r);
+          e.rotation.set(Math.sin(a) * r * 3, 0, -Math.cos(a) * r * 3);
+          add(e, new T.ConeGeometry(0.062, 0.15, 7), L.ngon, [0, 0.085, 0], null, null, false);
+        }
       }
       for (const z of [-0.2, -0.07, 0.07, 0.2]) lock(0.31, 0.16, z, [z * 2, 0, 0.4], [1, 0.7, 1.1]);
       for (const z of [-0.2, 0, 0.2]) lock(-0.28, -0.16, z, [0, 0, -0.1], [1.3, 1.3, 1.3]);
@@ -446,6 +452,24 @@
           0.1 + (i % 3) * 0.014,
           lo || i % 4 === 0 ? L.hair : '#8a5230'
         );
+      }
+    // băng đô, tai mèo, búi tóc: ẩn khi đội mũ
+    if (L.bang && !L.hat)
+      add(
+        h, new T.CylinderGeometry(0.385, 0.41, 0.085, 28, 1, true), mat(L.bang, { side: T.DoubleSide }),
+        [C[0], C[1] + 0.17, 0], [0, 0, 0.12]
+      );
+    if (L.tai && !L.hat)
+      for (const k of [-1, 1]) {
+        const e = grp(h, -0.02, 0.7, k * 0.22);
+        e.rotation.x = k * 0.3;
+        add(e, new T.ConeGeometry(0.13, 0.27, 4), L.hair, [0, 0.08, 0], null, [0.55, 1, 1]);
+        add(e, new T.ConeGeometry(0.08, 0.17, 4), L.tai, [0.045, 0.06, 0], null, [0.5, 1, 1], false);
+      }
+    if (L.bui && !L.hat)
+      for (const k of [-1, 1]) {
+        add(h, SP, L.hair, [-0.06, 0.76, k * 0.25], null, [0.155, 0.15, 0.155]);
+        add(h, tor(0.105, 0.035), L.bui, [-0.05, 0.655, k * 0.215], [PI / 2 + k * 0.35, 0, 0], null, false);
       }
     // mũ, bịt mắt
     if (L.mask) {
@@ -537,6 +561,19 @@
           false
         );
       }
+      if (L.chu) {
+        const t = tex(256, 160, c => {
+          c.fillStyle = L.chu[2];
+          c.font = '900 66px "Arial Black",Arial';
+          c.textAlign = 'center';
+          c.fillText(L.chu[0], 128, 70, 240);
+          c.fillText(L.chu[1], 128, 142, 240);
+        });
+        add(
+          b, new T.PlaneGeometry(0.42, 0.26), new T.MeshBasicMaterial({ map: t, transparent: true }),
+          [0.24, 0.5, 0], [0, PI / 2, 0], null, false
+        );
+      }
       if (L.btn)
         for (const y of [0.62, 0.42, 0.22, 0.04])
           add(b, SP, '#fff', [0.2 + (y > 0.5 ? 0.01 : -0.01), y, 0], null, [0.02, 0.024, 0.024], false);
@@ -596,6 +633,17 @@
     } else if (id === 'moon') {
       trunk(L.top, 1.08);
       add(b, tor(0.13, 0.03), '#8f1420', [0, 0.88, 0], [PI / 2, 0, 0], null, false);
+      const t = tex(128, 128, c => {
+        c.fillStyle = '#fff0c8'; // trăng khuyết trên ngực
+        c.beginPath();
+        c.arc(60, 64, 50, 0.9, PI * 2 - 0.9);
+        c.arc(88, 64, 39, PI * 2 - 1.55, 1.55, true);
+        c.fill();
+      });
+      add(
+        b, new T.PlaneGeometry(0.28, 0.28), new T.MeshBasicMaterial({ map: t, transparent: true }),
+        [0.25, 0.5, 0], [0, PI / 2, 0], null, false
+      );
     } else if (id === 'tiendao') {
       trunk('#1c1a20');
       add(
@@ -2136,7 +2184,7 @@
   function portrait(cv, ci, sk) {
     const key = ci + '_' + (sk || 0);
     if (!faces[key]) {
-      const tall = CH[ci].id === 'nhatminh' || lookOf(ci, sk).hat,
+      const tall = CH[ci].id === 'nhatminh' || ['hat', 'tai', 'bui'].some(k => lookOf(ci, sk)[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),

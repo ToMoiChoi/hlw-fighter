@@ -359,7 +359,7 @@
     for (const k of [-1, 1])
       path(c, () => ell(c, k * w * 0.15, -y - h * 0.16, w * 0.16, h * 0.1, k * -0.5), b, 4);
   }
-  function fitted(c, L, body) {
+  function fitted(c, L, body, dir) {
     // thân áo theo thông số trong SKINS
     body(L.top);
     c.save();
@@ -387,6 +387,17 @@
         c.lineTo(6 + Math.cos(a) * r, -46 + Math.sin(a) * r);
       }
       c.fill();
+    }
+    if (L.chu) {
+      c.save();
+      c.translate(3, 0);
+      c.scale(dir, 1); // không để chữ bị ngược khi quay mặt sang trái
+      c.fillStyle = L.chu[2];
+      c.font = '900 17px "Arial Black",Arial';
+      c.textAlign = 'center';
+      c.fillText(L.chu[0], 0, -46, 50);
+      c.fillText(L.chu[1], 0, -28, 50);
+      c.restore();
     }
     if (L.santa) {
       c.fillStyle = '#fff';
@@ -553,7 +564,7 @@
       }
       c.stroke();
     };
-    if (L.fit) fitted(c, L, body);
+    if (L.fit) fitted(c, L, body, dir);
     else if (id === 'daxay') {
       path(c, () => c.roundRect(-64, -98, 104, 142, 34), '#1e78d2');
       path(c, () => c.roundRect(-44, -102, 104, 146, 36), '#f7f9ff');
@@ -648,6 +659,11 @@
       c.beginPath();
       c.arc(5, -95, 15, 0.2, 2.9);
       c.stroke();
+      c.fillStyle = '#fff0c8'; // trăng khuyết trên ngực
+      c.beginPath();
+      c.arc(4, -48, 16, 0.9, TAU - 0.9);
+      c.arc(13, -48, 12.5, TAU - 1.55, 1.55, true);
+      c.fill();
     } else if (id === 'tiendao') {
       body('#1c1a20');
       path(
@@ -728,12 +744,20 @@
     const X = 5,
       Y = -40,
       hair = L.hair,
-      glass = (r, sq) => {
-        c.strokeStyle = '#141018';
+      glass = (kieu, mau) => {
+        const r = 12;
+        c.strokeStyle = mau;
         c.lineWidth = 4;
         c.beginPath();
         for (const x of [-7, 23]) {
-          if (sq) c.roundRect(X + x - 12, Y - 8, 24, 19, 5);
+          if (kieu === 'vuong') c.roundRect(X + x - 12, Y - 8, 24, 19, 5);
+          else if (kieu === 'nua') {
+            // gọng nửa: chỉ có viền trên
+            c.moveTo(X + x - 12, Y + 3);
+            c.lineTo(X + x - 12, Y - 7);
+            c.lineTo(X + x + 12, Y - 7);
+            c.lineTo(X + x + 12, Y + 3);
+          }
           else {
             c.moveTo(X + x + r, Y + 1);
             c.arc(X + x, Y + 1, r, 0, TAU);
@@ -746,6 +770,28 @@
         c.stroke();
       };
     // tóc sau
+    if (L.bui && !L.hat)
+      for (const x of [-24, 24]) {
+        path(c, () => ell(c, X + x, Y - 53, 15, 15), hair);
+        path(c, () => ell(c, X + x * 0.88, Y - 41, 11, 5, x > 0 ? 0.4 : -0.4), L.bui, 3);
+      }
+    if (L.tai && !L.hat)
+      for (const k of [-1, 1])
+        for (const [z, col] of [
+          [1, hair],
+          [0.55, L.tai]
+        ])
+          path(
+            c,
+            () => {
+              c.moveTo(X + k * 22 - 13 * z, Y - 38);
+              c.lineTo(X + k * 28, Y - 38 - 32 * z);
+              c.lineTo(X + k * 22 + 13 * z, Y - 34);
+              c.closePath();
+            },
+            col,
+            z === 1 ? 5 : 1
+          );
     if (id === 'nhatminh') {
       for (const [x, r] of [
         [-14, -0.25],
@@ -785,7 +831,18 @@
         },
         hair
       );
-    if (id === 'linhdau' || id === 'den')
+    if (L.ngan)
+      path(
+        c,
+        () => {
+          c.moveTo(-34, Y - 8);
+          c.quadraticCurveTo(-46, 4, -50, Y + 44); // đuôi tóc vểnh ra ngoài
+          c.quadraticCurveTo(-24, Y + 52, 6, Y + 20);
+          c.closePath();
+        },
+        hair
+      );
+    else if (id === 'linhdau' || id === 'den')
       path(
         c,
         () => {
@@ -885,8 +942,7 @@
         c.fill();
       }
     }
-    if (id === 'daxay' || id === 'namtuan' || id === 'moon') glass(0, 1);
-    if (id === 'tiendao' || id === 'urin') glass(12);
+    if (L.kinh) glass(...L.kinh);
     // tóc trước
     const fr = f => path(c, f, hair);
     if (id === 'daxay')
@@ -922,9 +978,10 @@
       fr(() => {
         c.moveTo(X - 36, Y - 4);
         c.quadraticCurveTo(X - 44, Y - 46, X - 4, Y - 50);
-        c.quadraticCurveTo(X + 40, Y - 54, X + 36, Y - 12);
-        c.lineTo(X + 26, Y - 24);
-        c.quadraticCurveTo(X, Y - 16, X - 24, Y - 24);
+        c.quadraticCurveTo(X + 8, Y - (L.hat ? 50 : 72), X + (L.hat ? 34 : 44), Y - (L.hat ? 44 : 56)); // mái vuốt cao về một bên
+        c.quadraticCurveTo(X + 44, Y - 34, X + 36, Y - 14);
+        c.lineTo(X + 26, Y - 26);
+        c.quadraticCurveTo(X - 6, Y - 24, X - 24, Y - 14);
         c.closePath();
       });
     if (id === 'moon')
@@ -962,6 +1019,39 @@
         c.lineTo(X - 14, Y - 10);
         c.closePath();
       });
+    if (L.ngon) {
+      c.fillStyle = L.ngon; // ngọn tóc nhuộm
+      for (const [x, y, r] of [
+        [-44, -25, -1.2],
+        [-35, -41, -0.7],
+        [-17, -52, -0.3],
+        [22, -53, 0.3],
+        [39, -36, 0.9]
+      ]) {
+        c.save();
+        c.translate(X + x, Y + y);
+        c.rotate(r);
+        c.beginPath();
+        c.moveTo(0, -5);
+        c.lineTo(9, 11);
+        c.lineTo(-9, 11);
+        c.fill();
+        c.restore();
+      }
+    }
+    if (L.bang && !L.hat)
+      path(
+        c,
+        () => {
+          c.moveTo(X - 40, Y - 14);
+          c.quadraticCurveTo(X, Y - 30, X + 38, Y - 18);
+          c.lineTo(X + 39, Y - 30);
+          c.quadraticCurveTo(X, Y - 43, X - 43, Y - 27);
+          c.closePath();
+        },
+        L.bang,
+        4
+      );
     if (id === 'linhdau' || id === 'den')
       fr(() => {
         c.moveTo(X - 38, Y + 26);

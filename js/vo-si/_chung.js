@@ -19,6 +19,9 @@
 
   // Trang phục chọn thêm: chỉ đổi hình, không đụng luật đánh. fit = thân áo vẽ theo thông số thay cho bộ gốc
   // nk cổ áo (crew, turtle, hood, collar); pt hoạ tiết [kiểu, nền, sọc, chỉ], ps/pl = hoạ tiết cả tay/chân (pl có thể là hoạ tiết riêng); hat: santa | sung
+  // chu = [dòng 1, dòng 2, màu] in trên ngực. Trong `hinh`: col màu đại diện, sl/fore tay áo trên/dưới
+  // Nét nhận diện khai báo trong `hinh`, trang phục nào cũng giữ: kinh [vuong | tron | nua, màu]; bang băng đô; ngon màu ngọn tóc;
+  // tai tai mèo (màu trong); bui hai búi tóc (màu dây buộc); ngan tóc ngắn. Băng đô, tai mèo, búi tóc ẩn khi đội mũ
   const wearing = (n, top, leg, o) =>
     Object.assign({ n, fit: 1, top, sl: top, fore: top, leg, shoe: '#f4f6fb', nk: 'crew' }, o);
   const noel = (top, o) =>

@@ -65,9 +65,9 @@
 
     // Màu và kiểu trang phục gốc
     hinh: {
-      col: '#8fa8d8', skin: '#f5ccb2', hair: '#5a2a26', fit: 1, top: '#c99aa8', sl: '#c99aa8',
+      col: '#8fa8d8', skin: '#f5ccb2', hair: '#a04e34', fit: 1, top: '#c99aa8', sl: '#c99aa8',
       fore: '#c99aa8', leg: '#c99aa8', shoe: '#55525e', nk: 'collar', nkc: '#8094b8', btn: 1,
-      pt: ['plaid', '#d3a3b0', '#7f93b8', '#f1e4e6'], ps: 1, pl: 1, pillow: 1, mask: '#5b6fa8'
+      pt: ['plaid', '#d3a3b0', '#7f93b8', '#f1e4e6'], ps: 1, pl: 1, pillow: 1, mask: '#5b6fa8', ngan: 1
     },
 
     // Trang phục chọn thêm
