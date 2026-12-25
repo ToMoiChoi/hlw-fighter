@@ -60,11 +60,12 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
 | `js/net.js` | Online: rollback và phòng PeerJS |
-| `js/render.js` | Dáng đánh, HUD, bộ vẽ 2D dự phòng |
-| `js/render3d.js` | Bộ vẽ 3D (Three.js) |
+| `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
+| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/audio.js` | Âm thanh |
-| `js/main.js` | Menu, phím, vòng lặp |
+| `js/giao-dien/` | Phím bấm, menu, màn hồ sơ võ sĩ, phòng online |
+| `js/main.js` | Vòng lặp 60Hz và khởi động |
 | `js/vendor/` | Three.js, PeerJS |
 | `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |
 
@@ -74,7 +75,7 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v6`, file `?v=10`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
@@ -87,6 +88,7 @@ Phòng online `v6`, file `?v=10`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.
 - 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
 - 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
 - 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.

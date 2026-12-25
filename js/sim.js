@@ -9,7 +9,7 @@
   //   dmg, push     sát thương, lực đẩy lùi
   //   stun / bl     thời gian choáng khi trúng / khi đỡ
   //   lv            cấp đòn: chỉ được huỷ sang đòn cấp cao hơn (1 đấm, 2 đá, 3 chiêu, 4 siêu)
-  //   pose          tên dáng, khai báo ở P trong render.js
+  //   pose          tên dáng, khai báo ở P trong ve-2d/dang.js
   //   cr, air       đòn khi ngồi, đòn khi nhảy
   //   low, high     phải ngồi đỡ, phải đứng đỡ
   //   kd, thr       đánh ngã, đòn quật (không đỡ được)
