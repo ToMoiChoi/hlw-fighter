@@ -516,3 +516,13 @@ th {
     padding: .7cqh .9cqw;
     font-size: max(10px, 2.3cqh)
 }
+#thieu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    border: 0;
+    background: #0f0818;
+    color: #ffd84a;
+    font: 700 22px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}

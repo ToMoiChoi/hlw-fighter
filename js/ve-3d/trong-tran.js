@@ -1,0 +1,158 @@
+// Vẽ 3D: một võ sĩ trong trận, kèm ruy băng, vệt gậy và các thứ đi theo người
+(function (G) {
+  if (!G.Ve3) return; // không có WebGL
+  const {
+    tt, T, CH, LOOK, skin, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp, build, pose, scene, dm,
+    burst, decal, moonT, pop
+  } = G.Ve3;
+
+  const slots = [0, 1].map(() => ({ cache: {}, f: null, rib: null, extra: null }));
+  function extras(k) {
+    // ruy băng, bóng tối, gió, vệt gậy
+    const v = slots[k];
+    v.extra = grp(scene);
+    v.rib = Array.from({ length: 26 }, () => add(v.extra, SP, 0xffffff, [0, 0, 0], null, [0.085, 0.1, 0.05]));
+    v.dark = Array.from({ length: 12 }, (_, i) =>
+      add(v.extra, SP, glow(i % 2 ? 0x120a26 : 0x4a2f94, 0.8), [0, 0, 0], null, [0.5, 0.5, 0.5], false)
+    );
+    v.wind = Array.from({ length: 6 }, (_, i) =>
+      add(
+        v.extra,
+        tor(1 + (i % 3) * 0.14, 0.035, 4),
+        glow(i % 2 ? 0xffffff : 0xdcb283),
+        [0, 0, 0],
+        [PI / 2, 0, 0],
+        null,
+        false
+      )
+    );
+    v.moon = decal(moonT, 0xffffff, 3.6, 3.6);
+    v.extra.add(v.moon);
+    v.arc = add(
+      v.extra,
+      new T.RingGeometry(1.25, 1.65, 32, 1, -0.9, 1.9),
+      new T.MeshBasicMaterial({ color: 0xfff0be, transparent: true, opacity: 0.75, side: T.DoubleSide }),
+      [0, 0, 0],
+      null,
+      null,
+      false
+    );
+  }
+  const RAISED = new Set(['vsign', 'cheer', 'spin']);
+  function drawFighter(s, i) {
+    const p = s.p[i],
+      v = slots[i];
+    if (!v.extra) extras(i);
+    const key = p.c + '_' + skin[i],
+      f = v.cache[key] || (v.cache[key] = build(p.c, skin[i]));
+    if (v.f !== f) {
+      if (v.f) scene.remove(v.f.root);
+      v.f = f;
+      f.a = f.yaw = null;
+      scene.add(f.root);
+    }
+    const m = p.st === 'atk' ? CH[p.c].mv[p.mv] : null,
+      on = m && p.sf >= m.s && p.sf < m.s + m.a,
+      won = p.st === 'win' && WIN[CH[p.c].id],
+      up = (won && won.up) || (m && RAISED.has(m.pose) && p.sf < m.s + m.a + 5 && p.sf >= m.s - 2);
+    let [q, k] = poseOf(p);
+    if (up) {
+      q = q.slice();
+      q[1] = q[3] = 2.35;
+      q[2] = q[4] = 2.9;
+    }
+    if (!f.a) f.a = q.slice();
+    const kk = s.stop && s.flash < 0 ? 0 : k;
+    for (let n = 0; n < 10; n++) f.a[n] += (q[n] - f.a[n]) * kk;
+    const turn =
+        p.st === 'win' ? 1.35 : up ? 0.85 : m ? 0.16 : p.st === 'hit' || p.st === 'knock' ? 0.3 : 0.45,
+      ty = p.dir > 0 ? -turn : -PI + turn;
+    if (f.yaw === null) f.yaw = ty;
+    f.yaw += (ty - f.yaw) * 0.22;
+    f.raise += ((up ? 0.75 : 0) - f.raise) * 0.3;
+    const X = wx(p.x) + (s.stop && s.flash < 0 && p.st === 'hit' ? (tt.now % 2 ? 0.05 : -0.05) : 0),
+      Y = p.y / 100 + (won ? winHop(p) : 0),
+      mood = ['hit', 'knock', 'down'].includes(p.st)
+        ? 'hurt'
+        : p.st === 'atk' || p.st === 'win'
+          ? 'yell'
+          : 'ok';
+    pose(f, f.a, X, Y, p.dir, {
+      mood,
+      alpha: m && m.ghost && on ? 0.4 : 0,
+      spin: m && m.pose === 'spin' && on ? p.sf * 0.6 : won && won.spin ? p.sf * won.spin : 0,
+      vee: CH[p.c].id === 'moon' && (up || p.st === 'win')
+    });
+    f.root.visible = !(p.inv && tt.now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
+    v.moon.visible = !!(m && m.ctr && on);
+    if (v.moon.visible) {
+      const k = Math.min(1, (p.sf - m.s + 2) / 6);
+      v.moon.scale.setScalar(k * (1 + Math.sin(tt.now * 0.3) * 0.03));
+      v.moon.position.set(X, 1.45, -0.75);
+      v.moon.rotation.z = tt.now * 0.01;
+    }
+    if (m && on && !s.stop && m.pose === 'moonkick')
+      burst(X + p.dir * 0.5, Y + 1.7, 3, [0xff8fb4, 0xffffff, 0xffd6e6], 3);
+    const cut = !!(m && on && (m.pose === 'slash' || m.fx === 'riposte' || (m.str && !m.fx))),
+      up2 = m && (m.lift || m.pose === 'high');
+    if (cut && v.cut !== p.mv)
+      pop('cresc', X + p.dir * 0.45, m.str ? 1.4 : 1.35, 0.5, m.str && !m.end ? 12 : 18, {
+        d: p.dir,
+        k: m.str ? (m.end ? 0.95 : 0.7) : 1,
+        c: m.str ? LOOK[CH[p.c].id].col : m.fx ? 0xff5a5f : 0xa08bff,
+        r: up2 ? -0.5 : 0.5,
+        w: up2 ? -1.1 : 1,
+        vx: 0.02
+      });
+    v.cut = cut && p.mv;
+    if (m && m.ghost && on && !s.stop) burst(X, Y + 1.1, 4, [0x8d7bff, 0x4a2f94, 0x1b1826], 4);
+    const rb = !!m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6,
+      rk = rb ? Math.min(1, (p.sf - m.s + 4) / 5) : 0;
+    if (rb) {
+      f.root.updateMatrixWorld(true);
+      f.aF.h.getWorldPosition(dm.position);
+      const hx = dm.position.x,
+        hy = dm.position.y;
+      const o = s.p[1 - i],
+        len = m.len ? Math.min(m.len * rk, o.st === 'hit' ? Math.abs(wx(o.x) - hx) : 9) : 2.5 * rk;
+      v.rib.forEach((b, n) => {
+        b.material = mat(!m.len ? 0xffffff : n % 6 < 3 ? 0xb8242f : 0xffd05c);
+      });
+      v.rib.forEach((b, n) =>
+        b.position.set(
+          hx + ((p.dir * n) / 25) * len,
+          hy + Math.sin(n * 0.5 - tt.now * 0.6) * 0.013 * n,
+          0.2 + Math.cos(n * 0.5 - tt.now * 0.6) * 0.012 * n
+        )
+      );
+    }
+    v.rib.forEach(b => {
+      b.visible = rb;
+    });
+    const dk = !!m && m.fx === 'dark' && on;
+    v.dark.forEach((b, n) => {
+      b.visible = dk;
+      if (dk)
+        b.position.set(
+          X + (p.dir * ((tt.now * 7 + n * 47) % 400)) / 100,
+          1.1 + Math.sin(n * 2 + tt.now * 0.2) * 0.75,
+          Math.cos(n * 3) * 0.5
+        );
+    });
+    const wd = !!m && m.fx === 'wind' && on;
+    v.wind.forEach((b, n) => {
+      b.visible = wd;
+      if (wd) {
+        b.position.set(X, 0.3 + n * 0.42, 0);
+        b.rotation.z = -tt.now * 0.5 - n;
+      }
+    });
+    v.arc.visible = !!(m && m.pose === 'swing' && on);
+    if (v.arc.visible) {
+      v.arc.position.set(X, Y + 1.4, 0.3);
+      v.arc.rotation.y = p.dir > 0 ? 0 : PI;
+    }
+  }
+
+  Object.assign(G.Ve3, { slots, drawFighter });
+})(window);

@@ -20,14 +20,14 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Vịt | Bí ẩn, lướt xuyên người |
 | Nhật Minh | Tốc độ, nhảy cao |
 | Nam Tuấn | Đánh xa, khoa học |
-| Moon | Cân bằng, dễ chơi |
+| Mon | Cân bằng, dễ chơi |
 | Tiến Đào | Tầm xa, đánh bật đạn |
 | Linh Đậu | Áp sát, combo dồn dập |
 | Pe | Kiểm soát khoảng cách |
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4) và màn ăn mừng riêng khi thắng.
+Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có 4, thêm Hoodie Bách Khoa) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -60,11 +60,12 @@ node .claude/skills/hlw-combo/scripts/check.js
 | `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
 | `js/ai.js` | Máy chơi |
 | `js/net.js` | Online: rollback và phòng PeerJS |
-| `js/render.js` | Dáng đánh, HUD, bộ vẽ 2D dự phòng |
-| `js/render3d.js` | Bộ vẽ 3D (Three.js) |
+| `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
+| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): đầu, thân, sân, đạn, hiệu ứng; `render3d.js` ghép thành khung hình |
 | `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
 | `js/audio.js` | Âm thanh |
-| `js/main.js` | Menu, phím, vòng lặp |
+| `js/giao-dien/` | Phím bấm, menu, màn hồ sơ võ sĩ, phòng online |
+| `js/main.js` | Vòng lặp 60Hz và khởi động |
 | `js/vendor/` | Three.js, PeerJS |
 | `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |
 
@@ -74,19 +75,22 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v6`, file `?v=10`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v6`, file `?v=11`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
-| Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Moon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
+| Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
 | 54 | 54 | 50 | 43 | 47 | 46 | 48 | 53 | 53 | 51 |
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
-- [ ] Nhật Minh khắc Moon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
+- [ ] Nhật Minh khắc Mon (thắng khoảng 69%) nhưng kỵ Tiến Đào (khoảng 32%), theo dõi thêm
 - [ ] Nam Tuấn và Linh Đậu đang thấp nhất (43%), theo dõi thêm
 
 ## Nhật ký
+- 2026-12-25: Đổi tên võ sĩ Moon thành Mon. Mã trong code (`id`, tên file) vẫn là `moon`.
+- 2026-12-25: Đổi trang phục Áo Bách Khoa của Nam Tuấn thành Hoodie Bách Khoa.
+- 2026-12-25: Tách `render.js`, `render3d.js`, `main.js` thành các file nhỏ trong `js/ve-2d/`, `js/ve-3d/`, `js/giao-dien/`. Thiếu file js khi tải trang thì báo tải lại. Hình và luật đánh không đổi.
 - 2026-12-25: Mỗi võ sĩ có nét nhận diện riêng (kiểu tóc, màu tóc, gọng kính, tai mèo, búi tóc, băng đô). Nam Tuấn có thêm trang phục Áo Bách Khoa. Chỉ đổi hình.
 - 2026-12-25: Gom dữ liệu mỗi võ sĩ về một file trong `js/vo-si/`. Luật đánh và số liệu không đổi.
 - 2026-12-25: Xuống dòng lại toàn bộ js cho dễ đọc, thêm bảng chú giải tên viết tắt ở đầu `sim.js`. Luật đánh không đổi.
