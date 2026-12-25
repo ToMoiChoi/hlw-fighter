@@ -15,6 +15,10 @@
   // Thanh máu, đồng hồ, thanh siêu, số đòn combo
   function hud(c, s, o) {
     if (o && o.an) return; // đang kể chuyện
+    // Điện thoại cầm dọc: khung hình cao hơn 720 và chữ to hơn (render3d.js đặt cao, chu)
+    const them = (tt.cao || 720) - 720,
+      z = tt.chu || 1,
+      dong = y => 62 + (y - 62) * z; // dòng chữ dưới thanh máu
     for (let i = 0; i < 2; i++) {
       const p = s.p[i],
         C = CH[p.c],
@@ -41,7 +45,7 @@
       g.addColorStop(1, k < 0.25 ? '#d3202e' : '#ff9f1c');
       bar(50, 30, 510, 32, k, g, tt.dispHp[i]);
       const full = p.meter >= 100;
-      bar(50, 672, 330, 20, p.meter / 100, full && tt.tick % 20 < 10 ? '#fff' : full ? '#ff5fc8' : '#46b4ff');
+      bar(50, 672 + them, 330, 20, p.meter / 100, full && tt.tick % 20 < 10 ? '#fff' : full ? '#ff5fc8' : '#46b4ff');
       for (let n = 0; n < 2; n++)
         path(c, () => ell(c, 540 - n * 32, 84, 11, 11), s.wins[i] > n ? '#ff4038' : '#3a1626', 4);
       c.restore();
@@ -51,19 +55,19 @@
         c,
         C.name + (o.tags && o.tags[i] ? '  ' + o.tags[i] : ''),
         x,
-        98,
-        27,
+        dong(98),
+        27 * z,
         i ? '#8fd0ff' : '#ff9a8f',
         al
       );
       const hieu = doBua(i, 'hieu');
-      if (hieu && call[i].t <= 0) txt(c, hieu.icon + ' ' + hieu.ten, x, 124, 18, G.Bua.BAC[hieu.bac].mau, al);
-      txt(c, full ? 'SIÊU CHIÊU!' : 'NỘ', x, 664, 18, full ? '#ff9be0' : '#cfe8ff', al);
+      if (hieu && call[i].t <= 0) txt(c, hieu.icon + ' ' + hieu.ten, x, dong(124), 18 * z, G.Bua.BAC[hieu.bac].mau, al);
+      txt(c, full ? 'SIÊU CHIÊU!' : 'NỘ', x, 664 + them, 18 * z, full ? '#ff9be0' : '#cfe8ff', al);
       if (call[i].t > 0) {
         const u = call[i].t--;
         c.globalAlpha = Math.min(1, u / 15);
-        const z = Math.max(0, u - 68) * 9;
-        txt(c, call[i].n, x + (i ? z : -z), 142, 34, mauCua(s, i), al);
+        const lao = Math.max(0, u - 68) * 9;
+        txt(c, call[i].n, x + (i ? lao : -lao), dong(142), 34 * Math.min(z, 1.25), mauCua(s, i), al);
         c.globalAlpha = 1;
       }
       if (combo[i].t > 0) {
@@ -71,8 +75,8 @@
         k.t--;
         if (k.p > 0) k.p--;
         c.globalAlpha = Math.min(1, k.t / 12);
-        txt(c, k.n + ' HIT', x, 200, 54 + k.p * 3, k.n > 4 ? '#ff7b2e' : '#ffe04a', al);
-        txt(c, k.d + ' sát thương', x, 232, 22, '#fff', al);
+        txt(c, k.n + ' HIT', x, dong(200), (54 + k.p * 3) * z, k.n > 4 ? '#ff7b2e' : '#ffe04a', al);
+        txt(c, k.d + ' sát thương', x, dong(232), 22 * z, '#fff', al);
         c.globalAlpha = 1;
       }
     }
@@ -90,16 +94,16 @@
         c,
         s.tr ? 'LUYỆN TẬP' : s.wins[0] === 1 && s.wins[1] === 1 ? 'HIỆP CUỐI' : 'HIỆP ' + s.round,
         W / 2,
-        330,
+        330 + them / 3,
         96,
         '#fff'
       );
-    if (o.ai && s.ph === 'intro') txt(c, o.ai, W / 2, 225, 44, '#ffd83d');
+    if (o.ai && s.ph === 'intro') txt(c, o.ai, W / 2, 225 + them / 3, 44, '#ffd83d');
     for (const [i, p] of s.p.entries())
       if (p.st === 'win') {
         const k = Math.min(1, p.sf / 10);
         c.globalAlpha = k;
-        txt(c, mungCua(s, i).say, W / 2, 610 + (1 - k) * 30, 44, mauCua(s, i));
+        txt(c, mungCua(s, i).say, W / 2, 610 + them * 0.9 + (1 - k) * 30, 44, mauCua(s, i));
         c.globalAlpha = 1;
       }
     if (o.ping)
@@ -107,14 +111,14 @@
         c,
         Math.round(o.ping) + ' ms',
         640,
-        108,
-        17,
+        108 + 6 * (z - 1),
+        17 * z,
         o.ping < 90 ? '#8dff9a' : o.ping < 180 ? '#ffe04a' : '#ff7a5a'
       );
     tt.texts = tt.texts.filter(t => t.l-- > 0);
     for (const t of tt.texts) {
       const k = Math.min(1, (t.m - t.l) / 7);
-      txt(c, t.t, W / 2, 380, t.sz * (2.2 - 1.2 * k), t.col);
+      txt(c, t.t, W / 2, 380 + them / 3, t.sz * (2.2 - 1.2 * k), t.col);
     }
   }
   function banner(c, s) {

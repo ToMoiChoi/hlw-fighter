@@ -74,6 +74,9 @@
           ? 'Ba đòn chân rồi nối thẳng vào chiêu, không cho đối thủ thở.'
           : 'Đòn cuối đánh ngã. Bị đỡ thì dễ bị đánh trả, nên thấy trúng hãy đánh hết chuỗi.';
   };
+  // Chơi bằng nút cảm ứng (không có tenPhim) thì bỏ phần tên phím trong ngoặc
+  const tenKey = t =>
+    G.Info.tenPhim ? t.replace(/\{(\w)\}/g, (_, a) => G.Info.tenPhim(a)) : t.replace(/ \([^)]*\{[^)]*\)/, '');
   // rieng = bộ chiêu riêng của trang phục đang mặc, nếu có
   const move = (i, k, rieng) =>
     /^c\d$/.test(k)
@@ -81,7 +84,7 @@
       : Object.assign(
           {},
           MOVES[k],
-          { key: MOVES[k].key.replace(/\{(\w)\}/g, (_, a) => G.Info.tenPhim(a)) },
+          { key: tenKey(MOVES[k].key) },
           CH[i][k] && MOVES[k].tag
             ? {
                 name: rieng ? rieng.ten[k] : CH[i][k].name,
@@ -182,5 +185,5 @@
       }
     };
   }
-  G.Info = { tenPhim: a => a, TEXT, stats, move, combos, idle, preview };
+  G.Info = { tenPhim: null, TEXT, stats, move, combos, idle, preview };
 })(typeof window === 'undefined' ? globalThis : window);

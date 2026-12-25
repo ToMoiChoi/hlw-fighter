@@ -33,6 +33,15 @@
     ratio = Math.min(2, Math.max(devicePixelRatio || 1, 1.5)), // máy yếu thì adapt() tự hạ
     slow = 0,
     lastT = 0;
+  // Khung hình không phải lúc nào cũng 16:9: điện thoại cầm ngang tràn ra hai bên, cầm dọc thì cao hơn.
+  // rong: bề ngang thấy được so với khung 16:9 cùng chiều cao; ti: tỉ lệ ngang/dọc, không quá 16:9
+  let rong = 1,
+    ti = 16 / 9;
+  const ongKinh = m => {
+    m.aspect = W / H;
+    m.fov = (Math.atan((Math.tan((15 * PI) / 180) * 16) / 9 / ti) * 360) / PI;
+    m.updateProjectionMatrix();
+  };
   function size() {
     const c = gl.domElement,
       w = c.clientWidth || 1280,
@@ -40,8 +49,21 @@
     if (w === W && h === H) return;
     W = w;
     H = h;
+    rong = Math.max(1, w / h / (16 / 9));
+    ti = Math.min(16 / 9, w / h);
+    if (ti > 1.75) ti = 16 / 9; // lệch do làm tròn điểm ảnh
+    G.Ve2.tt.cao = Math.round(1280 / ti);
+    G.Ve2.tt.chu = ti < 1.6 ? 1.6 : 1;
+    ongKinh(cam);
+    if (G.Ve3.qua) ongKinh(G.Ve3.qua.cam);
     gl.setPixelRatio(ratio);
     gl.setSize(w, h, false);
+  }
+  // Xoá lớp chữ, đổi luôn chiều cao cho khớp khung hình
+  function xoa(c) {
+    const cao = G.Ve2.tt.cao;
+    if (c.canvas.height !== cao) c.canvas.height = cao;
+    c.clearRect(0, 0, 1280, cao);
   }
   function adapt() {
     const t = performance.now(),
@@ -178,9 +200,10 @@
     const gap = Math.abs(a.x - b.x) / 100,
       koz = s.ph === 'ko' && s.t < 70,
       won = (s.ph === 'ko' && s.t > 105 && s.win >= 0) || (s.ph === 'over' && s.win >= 0);
-    let vw = Math.min(12.8, Math.max(8.2, gap + 4.2)),
+    const dung = ti < 1.6; // cầm dọc: khung cao hơn nên lại gần được nhiều hơn mà nhảy vẫn không khuất
+    let vw = Math.min(12.8, Math.max(dung ? 6.4 : 8.2, gap + (dung ? 3 : 4.2))),
       tx = (wx(a.x) + wx(b.x)) / 2,
-      ty = vw * 0.5625 * 0.5 - 0.42 + (Math.max(a.y, b.y) / 100) * 0.25;
+      ty = (vw / ti) * 0.5 - (dung ? 0.85 : 0.42) + (Math.max(a.y, b.y) / 100) * 0.25;
     if (fl) {
       vw = 6;
       tx = wx(s.p[s.flash].x) + s.p[s.flash].dir * 0.5;
@@ -217,11 +240,11 @@
     sun.target.position.set(cx, 0.5, 0);
     drawDust();
     gl.render(scene, cam);
-    c.clearRect(0, 0, 1280, 720);
+    xoa(c);
     let tag = null;
     if (o.tags && s.ph === 'intro') {
       V.set(wx(s.p[o.me].x), 3.05, 0).project(cam);
-      tag = [(V.x + 1) * 640, (1 - V.y) * 360];
+      tag = [(V.x * rong + 1) * 640, ((1 - V.y) * G.Ve2.tt.cao) / 2];
     }
     R2.overlay(c, s, o, tag);
   }
@@ -237,13 +260,15 @@
     eye.w += (w - eye.w) * e;
     eye.x += (x - eye.x) * e;
     eye.y += (1.25 + top * 0.35 - eye.y) * e;
-    const D = eye.w / v.zoom / 2 / Math.tan((15 * PI) / 180) / (16 / 9),
+    const D = (eye.w * (ti < 1.6 ? 0.72 : 1)) / v.zoom / 2 / Math.tan((15 * PI) / 180) / (16 / 9),
       sx = (Math.random() - 0.5) * tt.shake,
       sy = (Math.random() - 0.5) * tt.shake,
       sn = Math.sin(v.yaw),
       cs = Math.cos(v.yaw);
     if (!hold) tt.shake *= 0.86;
-    cam.setViewOffset(1280, 720, 320, 0, 1280, 720);
+    // máy ngang: đẩy nhân vật sang nửa trái, chừa nửa phải cho chữ; máy dọc: chữ nằm dưới nên để giữa
+    if (ti < 1.6) cam.clearViewOffset();
+    else cam.setViewOffset(1280, 720, 320, 0, 1280, 720);
     cam.position.set(eye.x + sn * D + sx, eye.y + 0.55 + sy, cs * D);
     cam.lookAt(eye.x + sx, eye.y + sy, 0);
     dark.position.set(eye.x - sn * 1.6, 5, -cs * 1.6);
@@ -256,7 +281,7 @@
     sun.target.position.set(eye.x, 0.5, 0);
     if (!hold) drawDust();
     gl.render(scene, cam);
-    c.clearRect(0, 0, 1280, 720);
+    xoa(c);
   }
   // ---------- chân dung ở màn hình chọn ----------
   const faces = [];
@@ -336,7 +361,7 @@
       while (n-- > 0) G.Ve3.qua.nhip();
       G.Ve3.qua.mayQuay();
       gl.render(G.Ve3.qua.sc, G.Ve3.qua.cam);
-      c.clearRect(0, 0, 1280, 720);
+      xoa(c);
     },
     get info() {
       return {

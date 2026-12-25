@@ -181,7 +181,7 @@
     m.innerHTML = Array.from({ length: n }, () => {
       const a = Math.random() * Math.PI * 2,
         d = xa * (0.35 + Math.random() * 0.65);
-      return `<i style="--x:${(Math.cos(a) * d).toFixed(1)}cqw;--y:${(Math.sin(a) * d * 0.8).toFixed(1)}cqw;--r:${rnd(1440) - 720}deg;font-size:${(4 + Math.random() * 7).toFixed(1)}cqh">${boc(ds)}</i>`;
+      return `<i style="--x:${(Math.cos(a) * d).toFixed(1)}cqw;--y:${(Math.sin(a) * d * 0.8).toFixed(1)}cqw;--r:${rnd(1440) - 720}deg;font-size:calc(${(4 + Math.random() * 7).toFixed(1)} * var(--h))">${boc(ds)}</i>`;
     }).join('');
     h.append(m);
     setTimeout(() => m.remove(), 1300);

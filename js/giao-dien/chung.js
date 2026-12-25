@@ -52,7 +52,8 @@
           acts[b.dataset.a](b);
         })
     );
-    $('#touch').hidden = !(coarse && !html);
+    document.body.dataset.man = name; // style.css xếp sân đấu theo màn đang mở
+    G.GD.hienNut();
     $('#bPause').hidden = !!html || tt.mode === 'demo';
     if (!html) document.activeElement.blur();
   }
@@ -62,5 +63,5 @@
     if (t && n.textContent !== t) n.textContent = t;
   };
 
-  Object.assign(G.GD, { tt, SAN, IN, CH, $, ui, ctx, picks, NC, worn, swap, wearBtn, show, note });
+  Object.assign(G.GD, { tt, SAN, IN, CH, $, ui, ctx, picks, NC, worn, swap, wearBtn, coarse, show, note });
 })(window);
