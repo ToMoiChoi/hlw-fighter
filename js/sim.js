@@ -53,7 +53,7 @@
       air: 1, high: 1
     },
     throw: {
-      s: 4, a: 2, r: 24, box: [0, 60, 95, 120], dmg: 115, stun: 20, bl: 0, push: 10, lv: 2, pose: 'throw',
+      s: 7, a: 2, r: 24, box: [0, 60, 95, 120], dmg: 115, stun: 20, bl: 0, push: 10, lv: 2, pose: 'throw',
       thr: 1, kd: 1
     }
   };
@@ -101,6 +101,8 @@
   //   cd / uc      hồi chiêu thường / chiêu độc nhất
   //   inv, crb     khung hình bất tử còn lại, đang ngồi đỡ
   //   jg           đã bị hất tung trong combo này (mỗi combo chỉ một lần)
+  //   gw, gl       khung còn lại để đỡ chuẩn, khung chờ trước lần đỡ chuẩn kế (chống bấm lùi liên tục)
+  //   tv, tk       đang bị túm, các phím đã bấm để gỡ quật
   //   pi           phím đang giữ
   //   b, bt        phím vừa bấm chờ xử lý, thời gian còn nhớ
   //   b2, bm       hàng đợi phím bấm sớm, khoảng thời gian gộp hai phím bấm cùng lúc
@@ -111,7 +113,7 @@
     dir: i ? -1 : 1,
     hp: CH[c].hp,
     meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0,
-    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0
+    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0
   });
   // Trạng thái cả trận
   //   f, t         tổng số khung hình, số khung hình trong giai đoạn hiện tại
@@ -168,6 +170,10 @@
       a(p.bt);
       a(p.uc);
       a(p.dir);
+      a(p.gw);
+      a(p.gl);
+      a(p.tv);
+      a(p.tk);
       a(p.st.length);
     }
     for (const q of s.pr) {
@@ -223,6 +229,13 @@
     return ((q & 15) << 4) | (q & 16 ? IN.D : 0);
   };
   const BUF = 12; // số khung hình nhớ phím bấm sớm
+  const CHUAN = 8, // bấm lùi trong ngần này khung trước lúc đòn chạm là đỡ chuẩn
+    CHO_CHUAN = 24, // bấm lùi hụt thì phải chờ ngần này khung mới đỡ chuẩn lại được
+    KHUNG = 24, // người đánh bị khựng khi gặp đỡ chuẩn
+    GO_QUAT = 18, // khung hình để bấm đấm + đá gỡ quật
+    HOI_DO = 4, // đỡ thường được hồi sớm hơn bl ngần này khung
+    BAO = 0.05, // phần sát thương chiêu còn bào qua khi đỡ
+    KO_CHUAN = 256; // chỉ máy chơi dùng: bấm lùi nhưng không tính đỡ chuẩn
   // Bắt đầu ra đòn mv
   function start(s, i, mv, ch) {
     // ch = nối từ đòn trước
@@ -306,6 +319,9 @@
     if (p.cd > 0) p.cd--;
     if (p.uc > 0) p.uc--;
     if (p.inv > 0) p.inv--;
+    if (p.gw > 0) p.gw--;
+    if (p.gl > 0) p.gl--;
+    if (p.tv) return goQuat(s, i);
     if (p.bt > 0 && --p.bt === 0) p.b = p.b2 = 0;
     const R = inp & IN.R ? 1 : 0,
       L = inp & IN.L ? 1 : 0,
@@ -436,12 +452,49 @@
       }
     }
   }
+  // Hết thời gian bị túm: bấm đủ đấm + đá thì gỡ được, không thì bị quật ngã
+  function goQuat(s, i) {
+    const d = s.p[i],
+      a = s.p[1 - i],
+      m = CH[a.c].mv.throw;
+    d.tv = 0;
+    if (s.ph !== 'fight') set(d, 'idle');
+    else if ((d.tk & (IN.P | IN.K)) === (IN.P | IN.K)) tach(s, i);
+    else
+      strike(s, 1 - i, { dmg: m.dmg, stun: m.stun, bl: 0, push: m.push, kd: 1, thr: 1 }, d.x - a.dir * 20, 120, true, a.dir);
+  }
+  // Gỡ quật: hai người bật ra, không ai mất máu
+  function tach(s, i) {
+    for (const p of s.p) {
+      set(p, 'block');
+      p.stun = 14;
+      p.crb = p.tv = p.b = p.b2 = p.bt = 0;
+    }
+    const d = s.p[i],
+      a = s.p[1 - i];
+    a.vx = -a.dir * 12;
+    d.vx = a.dir * 12;
+    s.stop = 8;
+    s.ev.push(['tech', i, (a.x + d.x) / 2, 150]);
+  }
   // Xử lý một cú trúng: phản đòn, đỡ, hoặc ăn đòn. ai = người đánh, h = thông số đòn, last = lần trúng cuối của đòn
   function strike(s, ai, h, hx, hy, last, dir) {
     const a = s.p[ai],
       di = 1 - ai,
       d = s.p[di],
       inp = d.pi;
+    if (h.tum) {
+      // Quật: túm trước, chờ xem đối thủ có gỡ không
+      if (a.st !== 'atk') return;
+      if (d.st === 'atk' && d.mv === 'throw') return tach(s, di);
+      set(d, 'hit');
+      d.stun = 30;
+      d.vx = d.b = d.b2 = d.bt = d.tk = 0;
+      d.tv = 1;
+      s.stop = GO_QUAT;
+      s.ev.push(['grab', di, hx, hy]);
+      return;
+    }
     const dm = d.st === 'atk' && CH[d.c].mv[d.mv];
     if (dm && dm.ctr && !h.thr && d.sf >= dm.s && d.sf < dm.s + dm.a) {
       // Khiên Nguyệt: nuốt đạn, phản đòn cận chiến
@@ -474,15 +527,31 @@
       !(h.high && cr)
     ) {
       set(d, 'block');
-      d.stun = h.bl;
       d.crb = cr ? 1 : 0;
-      d.vx = dir * h.push * 0.9;
-      if (h.chip) d.hp = Math.max(1, d.hp - Math.round(h.dmg * 0.12));
-      gain(d, 3);
+      if (d.gw > 0) {
+        // Đỡ chuẩn: không mất máu, hồi ngay; người đánh gần bị khựng (trừ siêu chiêu)
+        d.gw = d.gl = 0;
+        d.stun = 4;
+        d.vx = 0;
+        gain(d, 12);
+        if (!h.proj && !h.sup) {
+          set(a, 'hit');
+          a.stun = KHUNG;
+          a.vx = a.b = a.b2 = a.bt = 0;
+        }
+        s.stop = Math.max(s.stop, 10);
+        s.ev.push(['parry', di, hx, hy]);
+        return;
+      }
+      d.stun = Math.max(4, h.bl - HOI_DO);
+      d.vx = dir * h.push * 0.35; // đẩy nhẹ để còn với tới mà trả đòn
+      if (h.chip) d.hp = Math.max(1, d.hp - Math.round(h.dmg * BAO));
+      gain(d, 8);
       gain(a, h.sup ? 0 : 3);
       s.stop = Math.max(s.stop, 4);
       s.ev.push(['block', di, hx, hy]);
     } else {
+      d.tv = 0;
       const dmg = Math.max(
         1,
         Math.round(h.dmg * (d.combo < 7 ? 1 - d.combo * 0.09 : Math.max(0.25, 0.4 - (d.combo - 7) * 0.02)))
@@ -568,6 +637,7 @@
           low: m.low,
           high: m.high,
           thr: m.thr,
+          tum: p.mv === 'throw',
           chip: m.lv > 2,
           sup: m.lv > 3,
           lift: m.lift,
@@ -725,7 +795,12 @@
         d = n & ~p.pi & 240,
         e = d & IN.S ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu
       if (p.bm > 0) p.bm--;
-      if (e) {
+      if (n & ~p.pi & (p.dir > 0 ? IN.L : IN.R) && !(n & KO_CHUAN)) {
+        if (!p.gl) p.gw = CHUAN;
+        p.gl = CHO_CHUAN;
+      }
+      if (p.tv) p.tk |= d;
+      else if (e) {
         // bấm gần như cùng lúc thì gộp (Quật), bấm nối tiếp thì xếp hàng
         if (p.b && p.bm === 0) queue(p, e);
         else {

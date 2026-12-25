@@ -573,6 +573,9 @@
       rieng = i >= 0 ? chieuCua(s, i) : null;
     if (t === 'win') tt.texts = [];
     else if (t === 'unique') call[i] = { t: 75, n: tenChieu(s, i, 'un') };
+    else if (t === 'parry') call[i] = { t: 55, n: 'ĐỠ CHUẨN!' };
+    else if (t === 'grab') call[i] = { t: 26, n: 'ĐẤM + ĐÁ ĐỂ GỠ!' };
+    else if (t === 'tech') call[i] = { t: 55, n: 'GỠ QUẬT!' };
     else if (t === 'chain') call[i] = { t: 60, n: CH[s.p[i].c].mv[x].name };
     else if (t === 'quake') {
       burst(x, FLOOR - 8, 22, ['#8b7a78', '#ff9a3c', '#d8c3b4'], 12);
@@ -608,6 +611,10 @@
     } else if (t === 'block') {
       tt.parts.push({ star: 1, x, y: fy, l: 8, r: 38, c: '#7fd0ff' });
       burst(x, fy, 6, ['#bfe9ff', '#5ab4ff'], 6);
+    } else if (t === 'parry' || t === 'tech') {
+      tt.parts.push({ star: 1, x, y: fy, l: 14, r: 80, c: t === 'parry' ? '#ffe04a' : '#9affc8' });
+      burst(x, fy, 20, ['#fff', '#ffe04a', '#7fd0ff'], 11);
+      tt.shake = Math.max(tt.shake, 7);
     } else if (t === 'clash' || t === 'reflect') {
       burst(x, fy, 18, ['#fff', '#b9fff4', '#ffd05c'], 10);
       tt.shake = 8;

@@ -21,7 +21,7 @@ Mỗi võ sĩ một file `js/vo-si/<tên>.js`; hàm dùng chung (`st`, `air`, `f
 
 ## Các bước
 1. Sửa `donNoi` và `combo` trong file võ sĩ.
-2. Chạy `node .claude/skills/hlw-combo/scripts/check.js` (khoảng 15 giây). Chạy riêng một phần: thêm `combo`, `timing` hoặc `net`.
+2. Chạy `node .claude/skills/hlw-combo/scripts/check.js` (khoảng 15 giây). Chạy riêng một phần: thêm `combo`, `timing`, `do` (luật đỡ, gỡ quật) hoặc `net`.
 3. Đạt khi: không có `RƠI`, timing đủ hết, net `khớp`, tỉ lệ thắng 40–60%. Lệch thì chỉnh sát thương trước, rồi mới tới `hp`.
 4. Mở game xem hình: Thông tin võ sĩ → Combo.
 5. Cập nhật mục "Hiện trạng" và "Nhật ký" trong `CLAUDE.md`.

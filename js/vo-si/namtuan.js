@@ -4,7 +4,7 @@
   them({
     // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
     chiSo: {
-      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1000, walk: 4.1, jump: 16.5, pow: 1.02,
+      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1080, walk: 4.1, jump: 16.5, pow: 1.08,
       reach: 1.03,
       sp: {
         name: 'Tia sáng', s: 12, a: 1, r: 19, pose: 'point', lv: 3,

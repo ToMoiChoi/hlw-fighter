@@ -1,10 +1,11 @@
 // Máy: chỉ dùng cho chế độ đấu máy và đi ải (không online) nên được phép Math.random.
 (function (G) {
   const { IN, CH } = G.Sim;
+  // par: xác suất đỡ chuẩn, go: xác suất gỡ quật. Bit 256 báo cho sim.js là lần bấm lùi này không tính đỡ chuẩn
   const LV = [
-    { think: 26, block: 0.2, atk: 0.4, combo: 0.15, sup: 0.3 },
-    { think: 14, block: 0.55, atk: 0.62, combo: 0.5, sup: 0.7 },
-    { think: 7, block: 0.85, atk: 0.8, combo: 0.9, sup: 1 }
+    { think: 26, block: 0.2, atk: 0.4, combo: 0.15, sup: 0.3, par: 0.02, go: 0.05 },
+    { think: 14, block: 0.55, atk: 0.62, combo: 0.5, sup: 0.7, par: 0.06, go: 0.25 },
+    { think: 7, block: 0.85, atk: 0.8, combo: 0.9, sup: 1, par: 0.14, go: 0.5 }
   ];
   G.makeAI = function (me, level) {
     // level lẻ (chế độ Đi ải) thì pha giữa hai mức gần nhất
@@ -16,7 +17,9 @@
       until = 0,
       guard = 0,
       last = -1,
-      tap = 0;
+      tap = 0,
+      par = 0,
+      tum = 0;
     return function (s) {
       if (s.ph !== 'fight') return 0;
       const p = s.p[me],
@@ -26,12 +29,22 @@
       const fw = o.x > p.x ? IN.R : IN.L,
         bk = fw ^ 3,
         c = CH[p.c];
+      if (p.tv) {
+        if (!tum) tum = r() < L.go ? 2 : 1;
+        else if (tum === 2) return IN.P | IN.K; // chờ một khung để chắc chắn là phím mới bấm
+        return 0;
+      }
+      tum = 0;
+      // đối thủ đang khựng trước mặt (vừa bị đỡ chuẩn): đánh trả
+      if (o.st === 'hit' && o.y === 0 && o.stun > 9 && d < 175 && (p.st === 'idle' || p.st === 'crouch') && r() < L.atk)
+        return IN.K;
       const threat = (o.st === 'atk' && d < 330) || s.pr.some(q => q.o !== me && Math.abs(q.x - p.x) < 220);
       if (threat) {
         const key = o.st === 'atk' ? s.f - o.sf : 1;
         if (Math.abs(key - last) > 1) {
           last = key;
           guard = r() < L.block ? 1 : 0;
+          par = r() < L.par ? 0 : 256;
           if (guard && c.un.ctr && p.uc === 0 && o.st === 'atk' && d < 240 && r() < 0.18) guard = 2;
         }
         if (guard === 2) {
@@ -40,7 +53,7 @@
         }
         if (guard && p.st !== 'atk' && p.st !== 'jump') {
           const m = o.st === 'atk' && CH[o.c].mv[o.mv];
-          return bk | (m && m.high ? 0 : IN.D);
+          return par | bk | (m && m.high ? 0 : IN.D);
         }
       } else last = -1;
       if (p.st === 'atk' && p.hit && r() < L.combo * 0.3) {
