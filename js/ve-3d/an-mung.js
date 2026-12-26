@@ -1,7 +1,7 @@
 // Vẽ 3D: đồ vật bay quanh người thắng
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { mungCua, winAt, wx, SP, add, grp, scene, mkShot, burst, star, ring, MK } = G.Ve3;
+  const { CANH, mungCua, winAt, wx, SP, add, grp, scene, mkShot, burst, star, ring, MK } = G.Ve3;
 
   // ---------- ăn mừng chiến thắng: đồ vật riêng của từng võ sĩ bay quanh người thắng ----------
   const cheers = {};
@@ -33,7 +33,35 @@
     }
     return mkShot(k);
   }
+  // cảnh riêng của skin huyền thoại (CANH): dựng sẵn mỗi loại một nhóm, dùng lại
+  const canh = {};
+  const mon = (k, j) => {
+    const L = canh[k] || (canh[k] = []);
+    return L[j] || (L[j] = mkProp(k));
+  };
+  // gọi lúc làm nóng để lần thắng đầu không khựng
+  function mungSan(s) {
+    for (const i of [0, 1]) {
+      const fx = mungCua(s, i).fx;
+      if (fx) {
+        const dem = {};
+        for (const [k] of CANH[fx](60)) mon(k, (dem[k] = (dem[k] || 0) + 1) - 1).visible = false;
+      }
+    }
+  }
+  function veCanh(fx, X, t) {
+    const dem = {};
+    for (const [k, x, y, z, co, goc] of CANH[fx](t)) {
+      const g = mon(k, (dem[k] = (dem[k] || 0) + 1) - 1);
+      g.visible = co > 0.01;
+      g.position.set(X + x, y, z);
+      g.scale.setScalar(Math.max(0.01, co));
+      g.rotation.set(0, k === 'rong' ? goc : 0, k === 'rong' ? 0 : goc);
+      if (k === 'rong') g.than.forEach((m, j) => m.position.set(-0.3 - j * 0.23, Math.sin(j * 0.6 - t * 0.35) * Math.min(0.28, 0.05 * j), 0));
+    }
+  }
   function drawWin(s) {
+    for (const k in canh) canh[k].forEach(g => (g.visible = false));
     for (const k in cheers)
       cheers[k].forEach(g => {
         g.visible = false;
@@ -41,7 +69,9 @@
     for (const [i, p] of s.p.entries())
       if (p.st === 'win') {
         const w = mungCua(s, i),
-          X = wx(p.x),
+          X = wx(p.x);
+        if (w.fx) veCanh(w.fx, X, p.sf);
+        const
           L = cheers[w.k] || (cheers[w.k] = Array.from({ length: 9 }, () => mkProp(w.k)));
         L.forEach((g, j) => {
           const [x, y, z, k] = winAt(w.go, j, 9, p.sf),
@@ -65,5 +95,5 @@
       }
   }
 
-  Object.assign(G.Ve3, { drawWin });
+  Object.assign(G.Ve3, { drawWin, mungSan });
 })(window);

@@ -130,6 +130,57 @@
       }
       c.restore();
     }
+    if (L.tach) path(c, () => c.roundRect(h[0] - 4, h[1] - 14, 24, 28, 5), L.tach, 4);
+    if (L.canBot) {
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      path(c, () => c.roundRect(10, -5, 90, 10, 5), '#8a5a34', 3);
+      path(c, () => c.roundRect(24, -12, 62, 24, 8), '#d9a868', 4);
+      c.restore();
+    }
+    if (L.keoGay) {
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      for (const [w, col, gach] of [[20, '#1b1020', []], [13, '#ffffff', []], [13, '#d3222e', [12, 12]]]) {
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.setLineDash(gach);
+        c.beginPath();
+        c.moveTo(-10, 0);
+        c.lineTo(92, 0);
+        c.arc(92, 17, 17, -Math.PI / 2, Math.PI / 2);
+        c.stroke();
+      }
+      c.setLineDash([]);
+      c.restore();
+    }
+    if (L.quat) {
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      path(c, () => c.roundRect(-8, -4, 44, 8, 4), '#8a6a2c', 3);
+      path(c, () => ell(c, 62, 0, 30, 29), L.quat, 4);
+      c.strokeStyle = '#8a6a2c';
+      c.lineWidth = 2.5;
+      c.beginPath();
+      for (const a of [-0.6, 0, 0.6]) {
+        c.moveTo(36, 0);
+        c.lineTo(36 + Math.cos(a) * 46, Math.sin(a) * 34);
+      }
+      c.stroke();
+      c.restore();
+    }
+    if (L.dienThoai) {
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f);
+      path(c, () => c.roundRect(-8, -2, 16, 28, 4), '#22202a', 3);
+      c.fillStyle = '#8fdcff';
+      c.fillRect(-4, 3, 8, 17);
+      c.restore();
+    }
     if (L.mayDo) {
       c.save();
       c.translate(h[0], h[1]);

@@ -89,7 +89,18 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Áo len xanh lá', '#24503c', '#4a4a56', { nk: 'crew', nkc: '#1a3c2d' }),
-      noel('#c9971f'),
+      // Noel: Công Chúa Băng Đăng. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#f2d675', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, tiara: '#8fe8ff', vayN: ['#fff2c8', 0.7, '#8fe8ff'],
+        chieu: {
+          col: '#ffe27a', mau: ['#ffe27a', '#8fe8ff', '#fff2c8'], dan: { bow: 'vonghoa' },
+          ten: {
+            sp: 'Quất Dây Kim Tuyến', un: 'Trói Dây Đèn', su: 'LỐC XOÁY KIM TUYẾN',
+            ti: 'Vũ Điệu Đêm Đông', kh: 'Lụa Tuyết Buông', s2: 'DẠ TIỆC BÔNG TUYẾT'
+          },
+          anMung: { say: 'Vở diễn Giáng sinh hạ màn!', k: 'vonghoa', go: 'rain', cs: ['#ffe27a', '#8fe8ff', '#fff2c8'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Kalifa', '#1d1b24', '#3a3446', {
         skin: '#f7d6bc', sl: '#1d1b24', fore: '#1d1b24', shoe: '#0f0d14', hair: '#f5d878', kinh: ['vuong', '#2a2430'],

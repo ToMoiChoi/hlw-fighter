@@ -32,6 +32,11 @@
   // Thân: hoNguc áo mở hở ngực; seoX sẹo chữ X; soMi [áo trong, cà vạt]; that khăn thắt lưng; vayN váy [màu, độ dài, viền]; aoVai áo choàng ngắn [màu, viền];
   //   duoi đuôi tròn; dayXich dây chuyền; beo độ to ngang của thân. Tay chân: cang màu cẳng chân; longQuan gấu quần lông; xamTrai tay trái xăm; hinhXam hình xăm nhỏ;
   //   logPose la bàn cổ tay; gangThu găng chân thú; tayTo bắp tay thép; kiem kiếm; chuy chuỳ gai; gay gậy thời tiết; du dù [màu, viền]
+  // Đồ Noel và trang phục mới: rauNoel râu trắng; khan khăn quàng (màu); denNhay dây đèn; tuiQua bao quà (màu); chuong chuông cổ;
+  //   haoQuang vòng sáng (màu); keoGay cầm kẹo gậy; muiCaRot mũi cà rốt; hat yeutinh mũ yêu tinh; lua xe bốc lửa
+  // hopLung hộp đeo lưng, coDua cờ đua, tach ly cacao, canBot cây cán bột, xeTruot xe trượt tuyết; saoDinh, chupTai, noTo, tiara, vuongChau, vongLa, cayNon đội đầu
+  // anMung của skin huyền thoại có thêm p, hop, bay (lơ lửng), fx (cảnh quanh người thắng, CANH ở ve-2d/dang.js)
+  // chieu không có moTa thì dùng lời mô tả của bản gốc
   // mat có thêm: kieu tron | sac (mắt kiểu One Piece), mauMay màu lông mày, cuoi cười nhe răng
   // chieu có thêm: day hai màu dải lụa, trum hiệu ứng thay cho trùm chăn
   // Kiểu dáng của từng người, cũng khai báo trong `hinh` (tên kiểu là khoá của bảng trong file vẽ, 2D và 3D dùng chung tên):

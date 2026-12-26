@@ -109,7 +109,18 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Hoodie oải hương', '#8f7fd0', '#4a4658', { nk: 'hood', nkc: '#7a6abb' }),
-      noel('#d63a64'),
+      // Noel: Yêu Tinh Gói Quà. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#7ac143', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 'yeutinh', hopLung: '#8a4fd0', shoe: '#d3222e',
+        chieu: {
+          col: '#9be04a', mau: ['#9be04a', '#8a4fd0', '#d3222e'], dan: { trap: 'hopbatngo' },
+          ten: {
+            sp: 'Bánh Gừng Nảy', un: 'Cây Thông Lò Xo', su: 'QUÀ ĐÊM THÁNH',
+            ti: 'Bánh Gừng Lăn', kh: 'Bánh Rơi Trúng Đầu', s2: 'BÃO BÁNH GỪNG'
+          },
+          anMung: { say: 'Đứa nào ngoan mới có bánh!', k: 'hopbatngo', go: 'fount', cs: ['#9be04a', '#8a4fd0', '#d3222e'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Nico Robin', '#5a4fc0', '#f0c4a4', {
         skin: '#f0c4a4', sl: '#f0c4a4', fore: '#f0c4a4', cang: '#f0c4a4', shoe: '#4a3a8a', hair: '#1b1826', kinh: 0, bui: 0,

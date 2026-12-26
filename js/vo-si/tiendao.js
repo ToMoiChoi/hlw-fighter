@@ -1,6 +1,6 @@
 // Tiến Đào: Tầm xa – đánh bật đạn. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
 (function (G) {
-  const { them, st, air, fin, END, UP, wearing, deer } = G.VoSi;
+  const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
@@ -100,7 +100,18 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Hoodie xanh', '#27365e', '#7d9cc4', { nk: 'hood', nkc: '#1e2b4d' }),
-      deer('#8a5a34'),
+      // Noel: Vua Kẹo Gậy. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#12a594', {
+        nk: 'crew', pt: ['stripe', '#12a594', '#ffffff', '#9fe8dd'], ps: 1, pl: 1, btn: 0, santa: 0, hat: 0, chupTai: '#d3222e', keoGay: 1, bat: 0,
+        chieu: {
+          col: '#20d5c0', mau: ['#20d5c0', '#ffffff', '#d3222e'], dan: { lua: 'keogay', saochoi: 'khucgo', ball: 'keomut' },
+          ten: {
+            sp: 'Vụt Kẹo Gậy', un: 'Cầu Tuyết Nảy', su: 'HOME RUN CÂY THÔNG',
+            ti: 'Chạy Về Lò Sưởi', kh: 'Đập Chuông Từ Mây', s2: 'MƯA CẦU TUYẾT'
+          },
+          anMung: { say: 'Cú này bay qua tận Bắc Cực!', k: 'keomut', go: 'fount', cs: ['#20d5c0', '#ffffff', '#d3222e'] }
+        }
+      }),
       // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('Long Thần', '#1f1c28', '#2a2030', {
         sl: '#8e1420', fore: '#ffc02e', nk: 'turtle', nkc: '#ffc02e', shoe: '#ffc02e', pr: '#ffc02e',
@@ -119,7 +130,7 @@
             kh: 'Đang nhảy thì đập viên ngọc rồng bay chéo xuống rất nhanh.',
             s2: 'Sáu viên ngọc rồng bốc cháy rơi xuống chỗ đối thủ, viên cuối đánh ngã.'
           },
-          anMung: {
+          anMung: { p: ['swingw', 'upper', 20], hop: 0, spin: 0, bay: 0.55, fx: 'longthan',
             say: 'Rồng thiêng đã thức giấc!', k: 'ngocrong', go: 'orbit', p: ['swingw', 'swing', 20],
             cs: ['#ffe04a', '#ff6a24', '#e01f1f']
           }

@@ -1,6 +1,6 @@
 // Vẽ 2D: ghép đầu, thân, tay chân thành người; ảnh chân dung
 (function (G) {
-  const { tt, CH, FLOOR, INK, LOOK, lookOf, arm, leg, torso, head } = G.Ve2;
+  const { tt, CH, FLOOR, INK, LOOK, lookOf, arm, leg, torso, head, path, ell } = G.Ve2;
 
   function figure(c, ci, a, x, y, dir, o) {
     // y = độ cao so với sàn (dương là lên)
@@ -43,6 +43,21 @@
     }
     c.restore();
     const hf = arm(c, F[0], F[1], a[1], a[2], L, 1);
+    if (o.xe && L.xe) {
+      // xe máy che phần chân lúc lao tới; up = hông cách sàn
+      c.save();
+      c.rotate(-rot);
+      c.translate(0, up);
+      path(c, () => c.roundRect(-70, -72, 120, 34, 17), L.xe, 5);
+      path(c, () => c.roundRect(-62, -86, 70, 16, 8), '#22202a', 4);
+      path(c, () => (c.moveTo(34, -52), c.lineTo(58, -108), c.lineTo(74, -104), c.lineTo(62, -44), c.closePath()), L.xe, 5);
+      path(c, () => c.roundRect(40, -124, 32, 9, 4), '#22202a', 3);
+      for (const x of [-62, 66]) {
+        path(c, () => ell(c, x, -28, 28, 28), '#22202a', 4);
+        path(c, () => ell(c, x, -28, 11, 11), '#c9d2de', 3);
+      }
+      c.restore();
+    }
     if (o.ribbon) {
       c.strokeStyle = INK;
       const rb = w => {

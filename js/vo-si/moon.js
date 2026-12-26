@@ -91,7 +91,18 @@
       wearing('Quần kẻ ở nhà', '#1f2a44', '#8f2432', {
         nk: 'crew', nkc: '#162036', pl: ['plaid', '#8f2432', '#1b2748', '#f0e6e0']
       }),
-      noel('#d3222e'),
+      // Noel: Thiên Thần Tuyết. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#bfe3ff', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, haoQuang: '#ffd84a', canh: ['#ffffff', '#8fdcff'], leg: '#bfe3ff',
+        chieu: {
+          col: '#a8c8ff', mau: ['#ffffff', '#a8c8ff', '#ffd84a'], dan: { vee: 'bongtuyet', bigvee: 'caythong', trang: 'saobac' },
+          ten: {
+            sp: 'Sóng Bông Tuyết', un: 'Khiên Hào Quang', su: 'CÂY THÔNG HOÀ BÌNH',
+            ti: 'Gót Sao Giáng Sinh', kh: 'Sao Đỉnh Thông Rơi', s2: 'ĐÊM SAO BETHLEHEM'
+          },
+          anMung: { say: 'Giáng sinh hoà bình nhé mọi người!', k: 'bongtuyet', go: 'rain', cs: ['#ffffff', '#a8c8ff', '#ffd84a'] }
+        }
+      }),
       // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('Băng Thần', '#dcefff', '#2a4674', {
         sl: '#ffffff', nk: 'turtle', nkc: '#8fc7f0', shoe: '#c4dcf2', hair: '#dfe9f7',
@@ -110,7 +121,7 @@
             kh: 'Đang nhảy thì phóng một ngôi sao băng bay chéo xuống.',
             s2: 'Bảy ngôi sao băng rơi xuống quanh đối thủ, ngôi cuối đánh ngã.'
           },
-          anMung: {
+          anMung: { p: ['guard', 'point', 46], hop: 0, spin: 0, bay: 0.5, fx: 'bangthan',
             say: 'Mùa đông đã đến!', k: 'saobang', go: 'orbit', cs: ['#8fdcff', '#ffffff', '#4fa8f0']
           }
         }

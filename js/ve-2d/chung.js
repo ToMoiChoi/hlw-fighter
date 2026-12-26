@@ -46,7 +46,7 @@
   const mauCua = (s, i) => (chieuCua(s, i) || LOOK[CH[s.p[i].c].id]).col;
   const doBua = (i, may) => G.Bua.tim(may, deo[i][may]);
   const mungCua = (s, i) => {
-    const w = (chieuCua(s, i) || {}).anMung || WIN[CH[s.p[i].c].id],
+    const w = { ...WIN[CH[s.p[i].c].id], ...(chieuCua(s, i) || {}).anMung },
       noi = doBua(i, 'noi');
     return noi ? { ...w, say: noi.ten } : w;
   };

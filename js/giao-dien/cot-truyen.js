@@ -401,6 +401,20 @@
       mo2: 'Oáp… mất khoá thôi mà… Khoan, mất luôn giấc ngủ trưa hả? Phải điều tra!',
       ket2: 'Vậy là ngủ nhiều như mình… mà vẫn chưa đủ hả? Tuyệt vời. Zzz.',
       mong: 'Cậu ngủ giỏi nhất xóm, mà toàn ngủ ban ngày. Ca đêm là một mình tôi gánh!'
+    },
+    cobay: {
+      mo: 'Đứa nào ăn kẹo mà chưa trả tiền? Cô ghi sổ hết đó!',
+      ket: 'Ủa… tên trong sổ là tên cô? Thôi, khoản này xoá nợ.',
+      mo2: 'Trộm ổ khoá hả? Để cô hắt cho tỉnh ra!',
+      ket2: 'Trà đá bán cả ngày, tối về cũng phải cho mình một giấc ngon.',
+      mong: 'Cô cộng sổ tới khuya, tôi ngủ mà cứ lẩm bẩm nhân chia.'
+    },
+    teo: {
+      mo: 'Đơn này gấp! Tìm được kẻ trộm là em giao tận tay công an.',
+      ket: 'Người gửi là em, người nhận cũng là em… vậy ai trả phí ship?',
+      mo2: 'Mất khoá hả? Để em chạy một cuốc, năm phút là tới!',
+      ket2: 'Tắt ứng dụng, đi ngủ. Đơn nào cũng để mai giao.',
+      mong: 'Anh chạy đơn cả ngày, đêm nào em cũng phải bấm còi trong mơ.'
     }
   };
 

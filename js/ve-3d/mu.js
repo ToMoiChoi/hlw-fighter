@@ -28,6 +28,91 @@
         add(e, new T.ConeGeometry(0.13, 0.27, 4), L.hair, [0, 0.08, 0], null, [0.55, 1, 1]);
         add(e, new T.ConeGeometry(0.08, 0.17, 4), L.tai, [0.045, 0.06, 0], null, [0.5, 1, 1], false);
       }
+    if (L.hat === 'xo') {
+      // xô úp ngược làm mũ người tuyết
+      const g = grp(h, C[0] - 0.04, C[1] + 0.36, 0);
+      g.rotation.z = 0.16;
+      add(g, cyl(0.24, 0.37, 0.38), 0x4f8fe8, [0, 0.05, 0]);
+      add(g, tor(0.37, 0.035), 0x2a5fb0, [0, -0.14, 0], [PI / 2, 0, 0]);
+      add(g, tor(0.3, 0.016, PI), 0xc9d2de, [0, -0.02, 0], [0, PI / 2, 0]);
+    }
+    if (L.hat === 'muNgu') {
+      // mũ ngủ chóp dài đổ ra sau, quả bông
+      add(h, cyl(0.17, 0.4, 0.32), 0x8a4a24, [C[0] - 0.06, C[1] + 0.34, 0], [0, 0, 0.3]);
+      add(h, new T.ConeGeometry(0.18, 0.5, 14), 0x8a4a24, [C[0] - 0.36, C[1] + 0.46, 0], [0, 0, 1.75]);
+      add(h, tor(0.39, 0.055), 0x6fc3d8, [C[0] - 0.02, C[1] + 0.21, 0], [PI / 2, 0.3, 0]);
+      add(h, SP, 0x6fc3d8, [C[0] - 0.63, C[1] + 0.4, 0], null, [0.1, 0.1, 0.1]);
+    }
+    if (L.saoDinh) {
+      const s = new T.Shape();
+      for (let i = 0; i < 10; i++) s[i ? 'lineTo' : 'moveTo'](Math.sin(i * 0.6283) * (i % 2 ? 0.09 : 0.21), Math.cos(i * 0.6283) * (i % 2 ? 0.09 : 0.21));
+      add(h, new T.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: false }), 0xffd23c, [C[0] - 0.03, C[1] + 0.68, 0], [0, PI / 2 - 0.4, 0]);
+    }
+    if (L.chupTai) {
+      add(h, tor(0.4, 0.035, PI), 0x3a3644, [C[0] - 0.03, C[1], 0], [0, PI / 2, 0]);
+      for (const k of [-1, 1]) add(h, SP, L.chupTai, [C[0] - 0.03, C[1] - 0.02, k * 0.4], null, [0.16, 0.17, 0.1]);
+    }
+    if (L.noTo) {
+      for (const k of [-1, 1]) add(h, SP, L.noTo, [C[0] - 0.02, C[1] + 0.45, k * 0.2], [k * 0.5, 0, 0], [0.1, 0.13, 0.21]);
+      add(h, SP, 0xffd23c, [C[0] + 0.03, C[1] + 0.43, 0], null, [0.09, 0.09, 0.09]);
+    }
+    if (L.tiara) {
+      // vương miện pha lê thấp phía trước
+      for (let i = -2; i <= 2; i++) {
+        const a = i * 0.36;
+        add(h, new T.SphereGeometry(1, 4, 2), L.tiara, [C[0] + Math.cos(a) * 0.31, C[1] + 0.33 + (2 - Math.abs(i)) * 0.03, Math.sin(a) * 0.32], [0, -a, 0], [0.04, 0.15 - Math.abs(i) * 0.035, 0.055]);
+      }
+    }
+    if (L.vuongChau) {
+      // vương miện kết trân châu
+      const g = grp(h, C[0] - 0.01, C[1] + 0.37, 0);
+      add(g, tor(0.27, 0.03), L.vuongChau, [0, 0, 0], [PI / 2, 0, 0]);
+      add(g, tor(0.21, 0.025), L.vuongChau, [0, 0.11, 0], [PI / 2, 0, 0]);
+      for (let i = 0; i < 9; i++) add(g, SP, 0x3a1c14, [Math.cos(i * 0.698) * 0.25, 0.07, Math.sin(i * 0.698) * 0.25], null, [0.062, 0.062, 0.062]);
+      add(g, SP, 0xff5fa2, [0, 0.24, 0], null, [0.09, 0.11, 0.09]);
+    }
+    if (L.vongLa) {
+      // vòng lá nhựa ruồi trên tóc
+      for (let i = 0; i < 16; i++) {
+        const a = i * 0.3927;
+        add(h, SP, i % 2 ? 0x2f8a4c : 0x1f6a38, [C[0] + Math.cos(a) * 0.37, C[1] + 0.3, Math.sin(a) * 0.38], [0, -a, 0.4], [0.1, 0.045, 0.065]);
+        if (i % 5 === 0) add(h, SP, 0xd3222e, [C[0] + Math.cos(a) * 0.41, C[1] + 0.32, Math.sin(a) * 0.42], null, [0.05, 0.05, 0.05]);
+      }
+    }
+    if (L.cayNon) {
+      // cây thông tí hon cắm trên mũ bảo hiểm
+      add(h, new T.ConeGeometry(0.14, 0.2, 10), 0x2f8a4c, [C[0] - 0.02, C[1] + 0.62, 0]);
+      add(h, new T.ConeGeometry(0.1, 0.17, 10), 0x2f8a4c, [C[0] - 0.02, C[1] + 0.73, 0]);
+      add(h, SP, glow(0xffd23c), [C[0] - 0.02, C[1] + 0.83, 0], null, [0.04, 0.04, 0.04], false);
+    }
+    if (L.hat === 'yeutinh') {
+      // mũ yêu tinh: chóp xanh cong, vành đỏ, quả chuông
+      const g = grp(h, C[0] - 0.04, C[1] + 0.24, 0);
+      g.rotation.z = 0.2;
+      add(g, new T.ConeGeometry(0.39, 0.62, 24), 0x2f9c4a, [0, 0.27, 0]);
+      add(g, tor(0.375, 0.055), 0xd3222e, [0, 0, 0], [PI / 2, 0, 0]);
+      add(g, SP, 0xffd23c, [0, 0.62, 0], null, [0.085, 0.085, 0.085]);
+      for (const k of [-1, 1]) add(h, new T.ConeGeometry(0.07, 0.24, 8), L.skin, [C[0] - 0.02, C[1] + 0.02, k * 0.42], [k * 1.15, 0, 0]);
+    }
+    if (L.rauNoel) {
+      // râu và ria trắng xù
+      for (const [x, y, z, r] of [[0.27, -0.27, 0, 0.17], [0.25, -0.22, 0.16, 0.13], [0.25, -0.22, -0.16, 0.13], [0.2, -0.13, 0.29, 0.09], [0.2, -0.13, -0.29, 0.09], [0.26, -0.43, 0.06, 0.11], [0.26, -0.43, -0.06, 0.11], [0.25, -0.55, 0, 0.08]])
+        add(h, SP, 0xfdfdff, [C[0] + x, C[1] + y, z], null, [r * 0.85, r, r]);
+      for (const k of [-1, 1]) add(h, cap(0.035, 0.11), 0xffffff, [C[0] + 0.39, C[1] - 0.13, k * 0.08], [k * 1.2, 0, 0]);
+    }
+    if (L.muiCaRot) add(h, new T.ConeGeometry(0.065, 0.34, 10), 0xff8a24, [C[0] + 0.5, C[1] - 0.06, 0], [0, 0, -PI / 2]);
+    if (L.haoQuang) add(h, tor(0.25, 0.032), glow(L.haoQuang), [C[0] - 0.02, C[1] + 0.62, 0], [PI / 2, 0.15, 0], null, false);
+    if (L.hat === 'baohiem') {
+      // mũ bảo hiểm nửa đầu, đội hơi lệch, quai dưới cằm
+      const g = grp(h, C[0] - 0.02, C[1] + 0.13, 0);
+      g.rotation.z = 0.14;
+      g.rotation.x = 0.08;
+      add(g, new T.SphereGeometry(0.43, 28, 14, 0, PI * 2, 0, PI / 2), mat(L.non, { side: T.DoubleSide }), [0, 0, 0], null, [1.02, 0.98, 1]);
+      add(g, tor(0.43, 0.028), 0x22202a, [0, 0, 0], [PI / 2, 0, 0]);
+      add(g, BX, 0x22202a, [0.45, 0.02, 0], [0, 0, -0.15], [0.16, 0.035, 0.42]);
+      add(g, SP, 0xffffff, [0, 0.42, 0], null, [0.2, 0.025, 0.07], false);
+      for (const k of [-1, 1]) add(h, cap(0.014, 0.4), 0x22202a, [C[0] + 0.07, C[1] - 0.12, k * 0.37], [k * 0.14, 0, 0.25], null, false);
+    }
     if (L.hat === 'cunhan') {
       // mũ tốt nghiệp: đế, tấm vuông, tua vàng
       const g = grp(h, C[0] - 0.02, C[1] + 0.3, 0);

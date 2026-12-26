@@ -97,7 +97,18 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Hoodie đua xe', '#b9bcc4', '#25232b', { nk: 'hood', nkc: '#a4a7b0' }),
-      noel('#2467c4'),
+      // Noel: Ông Già Noel. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#c81f2e', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, rauNoel: 1, tuiQua: '#8a5a34', that: '#1b1822',
+        chieu: {
+          col: '#ff4438', mau: ['#c81f2e', '#ffffff', '#8a5a34'], dan: { chat: 'cautuyet', noti: 'tatnoel' },
+          ten: {
+            sp: 'Ném Cầu Tuyết', un: 'Ống Khói Sập', su: 'BÃO CHUÔNG NGÂN',
+            ti: 'Xe Trượt Húc Tường', kh: 'Ông Già Rơi Ống Khói', s2: 'CỐI XAY ĐÊM GIÁNG SINH'
+          },
+          anMung: { say: 'Hô hô hô! Cối đá phát quà đây!', k: 'tatnoel', go: 'rain', cs: ['#c81f2e', '#ffffff', '#8a5a34'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Jinbe', '#d8664a', '#2a2836', {
         fore: '#4f86c0', skin: '#4f86c0', cang: '#4f86c0', shoe: '#8a5a34', hair: '#15131c', kinh: 0, toc: 'bu',

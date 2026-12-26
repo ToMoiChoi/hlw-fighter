@@ -215,6 +215,24 @@
       c.stroke();
     }
   }
+  // đạn Noel vẽ bằng vài hình: ['o', màu, x, y, rx, ry] hình tròn, ['r', màu, x, y, rộng, cao] chữ nhật
+  const HINH_NOEL = {
+    tatnoel: [['r', '#d3222e', -18, -26, 26, 48], ['o', '#d3222e', 4, 22, 24, 13], ['r', '#ffffff', -22, -36, 34, 14]],
+    nguoituyet: [['o', '#ffffff', 0, 14, 28, 26], ['o', '#ffffff', 0, -20, 20, 19], ['r', '#2f6fd8', -13, -52, 26, 17], ['r', '#ff8a24', 8, -22, 24, 7]],
+    quachau: [['o', '#e0362e', 0, 4, 29, 29], ['r', '#ffd23c', -9, -36, 18, 13]],
+    denbong: [['o', '#5dff8a', 8, 0, 30, 21], ['r', '#44505e', -34, -12, 18, 24]],
+    cauthuy: [['o', '#bfeaff', 0, -8, 30, 30], ['r', '#8a5a34', -28, 18, 56, 16]],
+    saobac: [['o', '#dfe8f5', 0, 0, 12, 52], ['o', '#dfe8f5', 0, 0, 38, 12]],
+    khucgo: [['r', '#6a3f22', -90, -55, 180, 110], ['o', '#e8c890', 90, 0, 24, 52], ['o', '#ffffff', -10, -54, 55, 16]],
+    keomut: [['r', '#ffffff', -4, 10, 8, 44], ['o', '#20d5c0', 0, -10, 28, 28], ['o', '#ffffff', 0, -10, 14, 14]],
+    vonghoa: [['o', '#2f8a4c', 0, 0, 36, 36], ['o', '#1b1020', 0, 0, 18, 18], ['o', '#d3222e', 0, 34, 16, 9]],
+    hopbatngo: [['r', '#8a4fd0', -26, -6, 52, 40], ['o', '#ffd9c0', 0, -30, 18, 18], ['r', '#9be04a', -14, -62, 28, 16]],
+    cacao: [['r', '#d3222e', -30, -28, 56, 58], ['o', '#d3222e', 32, 0, 14, 18], ['r', '#ffffff', -16, -42, 20, 16]],
+    ungtuyet: [['r', '#7a4a2c', -18, -30, 30, 50], ['o', '#7a4a2c', 8, 22, 28, 15], ['r', '#ffffff', -24, -38, 42, 13]],
+    muffin: [['r', '#c98a4a', -24, 2, 48, 30], ['o', '#ff8fb4', 0, -6, 32, 18], ['o', '#ff8fb4', 0, -24, 20, 13], ['o', '#d3222e', 0, -40, 8, 8]],
+    thiep: [['r', '#f4ead8', -34, -23, 68, 46], ['o', '#c0262e', 0, 0, 10, 10]],
+    hopchay: [['o', '#ff7a1e', -26, -22, 22, 30], ['r', '#3a2a22', -26, -20, 52, 42], ['r', '#ffc81e', -6, -20, 12, 42]]
+  };
   function shot(c, q, loai = q.k) {
     if (loai !== q.k) q = Object.assign({}, q, { k: loai });
     c.save();
@@ -579,6 +597,125 @@
         c.fillStyle = sz > 100 ? '#ffffff' : '#9db4e6';
         c.fillText('Z', x, y + nhun);
       }
+    } else if (q.k === 'tra') {
+      c.scale(d, 1);
+      for (const [x, y, rx, ry] of [[0, 0, 42, 22], [-48, -4, 14, 11], [-72, 6, 9, 7]])
+        path(c, () => ell(c, x, y, rx, ry), '#d08a3a', 4);
+      for (const [x, y] of [[6, -12], [-16, 2], [18, 2]]) path(c, () => c.rect(x, y, 13, 13), '#dff6ff', 3);
+    } else if (q.k === 'da') {
+      c.globalAlpha = q.wait > 0 ? 0.6 : Math.min(1, q.life / 15);
+      path(c, () => ell(c, 0, 20, 62, 10), '#9fdcff', 3);
+      for (const [x, y, s] of [[-44, 4, 18], [-20, -6, 22], [6, 2, 20], [30, -2, 17], [-4, 10, 15]])
+        path(c, () => c.rect(x, y, s, s), '#dff6ff', 3);
+    } else if (q.k === 'dep') {
+      c.rotate(q.age * 0.35 * d);
+      path(c, () => c.roundRect(-38, -17, 76, 34, 17), '#f0c23c', 4);
+      c.fillStyle = '#8a6410';
+      for (let i = 0; i < 8; i++) {
+        c.beginPath();
+        c.arc(-24 + (i % 4) * 14, i < 4 ? -7 : 7, 4, 0, TAU);
+        c.fill();
+      }
+      path(c, () => (c.moveTo(14, -18), c.quadraticCurveTo(40, 0, 14, 18)), null, 9);
+    } else if (q.k === 'cautuyet' || q.k === 'tranchau') {
+      const mau = q.k === 'cautuyet' ? '#ffffff' : '#4a2418';
+      for (const [x, r] of [[0, 30], [-42, 12], [-64, 8]]) path(c, () => ell(c, x * d, 0, r, r), mau, 4);
+      path(c, () => ell(c, -8, -10, 8, 6), '#ffffff', 0.01);
+    } else if (q.k === 'keogay') {
+      c.rotate(q.age * 0.2 * d);
+      for (const [w, col, gach] of [[26, '#1b1020', []], [18, '#ffffff', []], [18, '#d3222e', [13, 13]]]) {
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.setLineDash(gach);
+        c.beginPath();
+        c.moveTo(0, 40);
+        c.lineTo(0, -22);
+        c.arc(17, -22, 17, Math.PI, 0);
+        c.stroke();
+      }
+      c.setLineDash([]);
+    } else if (q.k === 'chuongvang') {
+      c.rotate(Math.sin(q.age * 0.5) * 0.45);
+      path(c, () => (c.moveTo(-34, 24), c.quadraticCurveTo(-24, -40, 0, -34), c.quadraticCurveTo(24, -40, 34, 24), c.closePath()), '#ffc81e', 5);
+      path(c, () => ell(c, 0, 30, 9, 9), '#a87a10', 3);
+      path(c, () => ell(c, 0, -36, 15, 8), '#d3222e', 3);
+    } else if (q.k === 'banhgung') {
+      c.rotate(q.age * 0.22 * d);
+      for (const [x, y, rx, ry, a] of [[-24, -2, 17, 9, 0.3], [24, -2, 17, 9, -0.3], [-13, 30, 10, 18, 0.4], [13, 30, 10, 18, -0.4], [0, 6, 19, 24, 0], [0, -26, 20, 19, 0]]) path(c, () => ell(c, x, y, rx, ry, a), '#b8743a', 4);
+      for (const x of [-7, 7]) path(c, () => ell(c, x, -29, 2.5, 3), '#3a1c10', 0.01);
+      for (const y of [0, 14]) path(c, () => ell(c, 0, y, 4, 4), '#d3222e', 2);
+    } else if (q.k === 'bongtuyet') {
+      c.rotate(q.age * 0.12 * d);
+      for (const [w, col] of [[14, '#1b1020'], [7, '#dff4ff']]) {
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.beginPath();
+        for (let i = 0; i < 6; i++) {
+          c.moveTo(0, 0);
+          c.lineTo(Math.cos((i * Math.PI) / 3) * 40, Math.sin((i * Math.PI) / 3) * 40);
+        }
+        c.stroke();
+      }
+    } else if (q.k === 'caythong') {
+      const t = Math.max(0.7, q.h / 215);
+      c.scale(t, t);
+      path(c, () => c.rect(-13, 76, 26, 30), '#6a4a2c', 4);
+      for (const [y, r] of [[30, 76], [-22, 60], [-68, 42]]) path(c, () => (c.moveTo(-r, y + 48), c.lineTo(0, y - 36), c.lineTo(r, y + 48), c.closePath()), '#2f8a4c', 5);
+      for (let i = 0; i < 9; i++) path(c, () => ell(c, Math.sin(i * 2.4) * (50 - i * 4), 60 - i * 15, 7, 7), ['#ff3b4e', '#ffd23c', '#4fd0ff'][i % 3], 2);
+      path(c, () => ell(c, 0, -106, 13, 13), '#ffd23c', 3);
+    } else if (q.k === 'lytra') {
+      const t = Math.max(1, q.h / 90);
+      c.scale(t, t);
+      c.rotate(q.h > 150 ? Math.PI : q.age * 0.18 * d);
+      path(c, () => c.rect(8, -66, 9, 34), '#d3222e', 3);
+      path(c, () => (c.moveTo(-32, -34), c.lineTo(32, -34), c.lineTo(23, 38), c.lineTo(-23, 38), c.closePath()), '#d8a070', 5);
+      path(c, () => c.roundRect(-37, -42, 74, 11, 5), '#f7f3fa', 3);
+      for (const [x, y] of [[-13, 28], [1, 30], [14, 26], [-5, 19]]) path(c, () => ell(c, x, y, 6, 6), '#3a1c14', 2);
+    } else if (HINH_NOEL[q.k]) {
+      const t = Math.max(1, q.h / 80);
+      c.scale(t, t);
+      c.rotate(q.age * 0.12 * d);
+      for (const [kieu, mau, ...v] of HINH_NOEL[q.k])
+        path(c, () => (kieu === 'o' ? ell(c, ...v) : c.rect(...v)), mau, 4);
+    } else if (q.k === 'goi') {
+      path(c, () => ell(c, 0, -70, 100, 50), '#fff', 5);
+      c.fillStyle = '#c0303c';
+      c.font = '900 40px Arial';
+      c.textAlign = 'center';
+      c.fillText('TRẢ NỢ!', 0, -56);
+    } else if (q.k === 'sono') {
+      c.globalAlpha = Math.min(1, q.life / 10);
+      path(c, () => c.roundRect(-q.w / 2, -q.h / 2, q.w, q.h, 12), '#2f8a6a', 6);
+      path(c, () => c.rect(-q.w * 0.3, -q.h * 0.36, q.w * 0.68, q.h * 0.72), '#fff6df', 4);
+      c.fillStyle = '#c0303c';
+      c.font = '900 52px Arial';
+      c.textAlign = 'center';
+      c.fillText('SỔ', q.w * 0.04, -4);
+      c.fillText('NỢ', q.w * 0.04, 54);
+    } else if (q.k === 'ghe') {
+      c.rotate(q.age * 0.25 * d);
+      for (const k of [-1, 1]) path(c, () => (c.moveTo(k * 22, -18), c.lineTo(k * 36, 38), c.lineTo(k * 24, 40), c.lineTo(k * 10, -18), c.closePath()), '#c4222e', 4);
+      path(c, () => c.roundRect(-36, -32, 72, 18, 6), '#e0303c', 4);
+    } else if (q.k === 'goihang' || q.k === 'bom') {
+      const s = q.k === 'bom' ? 1.7 : 1,
+        no = q.k === 'bom' && !(q.wait > 0 && q.n === 5) && q.age > 6;
+      if (no) path(c, () => ell(c, 0, 0, 95 + (q.age % 6) * 7, 95 + (q.age % 6) * 7), 'rgba(255,138,46,.6)', 0.01);
+      c.rotate(q.k === 'bom' ? Math.sin(q.age * 1.4) * 0.06 : q.age * 0.15 * d);
+      c.scale(s, s);
+      path(c, () => c.rect(-32, -25, 64, 50), '#c99a5c', 4);
+      c.fillStyle = '#f2dfae';
+      c.fillRect(-7, -23, 14, 46);
+      if (q.k === 'bom') path(c, () => ell(c, 18, -36 - (q.age % 4), 8, 8), '#ffd23c', 3);
+    } else if (q.k === 'saovang') {
+      c.rotate(q.age * 0.18 * d);
+      path(c, () => {
+        for (let i = 0; i < 10; i++) {
+          const a = (i * Math.PI) / 5,
+            r = i % 2 ? 25 : 56;
+          c.lineTo(Math.sin(a) * r, -Math.cos(a) * r);
+        }
+        c.closePath();
+      }, '#ffc81e', 5);
     } else if (q.k === 'gift') {
       c.rotate(q.age * 0.12 * d);
       gift(c, q.w, q.h);

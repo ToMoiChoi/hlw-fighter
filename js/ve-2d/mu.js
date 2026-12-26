@@ -40,6 +40,49 @@
       path(c, () => c.roundRect(X - 44, Y - 38, 86, 16, 8), '#fff', 4);
       path(c, () => ell(c, X - 54, Y - 48, 11, 11), '#fff', 4);
     }
+    if (L.hat === 'xo') path(c, () => (c.moveTo(X - 36, Y - 32), c.lineTo(X - 22, Y - 80), c.lineTo(X + 24, Y - 80), c.lineTo(X + 38, Y - 32), c.closePath()), '#4f8fe8', 4);
+    if (L.hat === 'muNgu') {
+      path(c, () => (c.moveTo(X - 40, Y - 30), c.quadraticCurveTo(X - 20, Y - 92, X - 72, Y - 52), c.quadraticCurveTo(X + 10, Y - 68, X + 40, Y - 30), c.closePath()), '#8a4a24', 4);
+      path(c, () => ell(c, X - 72, Y - 50, 10, 10), '#6fc3d8', 3);
+    }
+    if (L.saoDinh)
+      path(c, () => {
+        for (let i = 0; i < 10; i++) c.lineTo(X + Math.sin(i * 0.6283) * (i % 2 ? 9 : 21), Y - 76 - Math.cos(i * 0.6283) * (i % 2 ? 9 : 21));
+        c.closePath();
+      }, '#ffd23c', 4);
+    if (L.chupTai) for (const k of [-1, 1]) path(c, () => ell(c, X + k * 40, Y, 12, 18), L.chupTai, 4);
+    if (L.noTo) {
+      for (const k of [-1, 1]) path(c, () => ell(c, X + k * 20, Y - 52, 20, 12, k * 0.4), L.noTo, 4);
+      path(c, () => ell(c, X, Y - 50, 8, 8), '#ffd23c', 3);
+    }
+    if (L.tiara) path(c, () => (c.moveTo(X - 28, Y - 36), c.lineTo(X - 18, Y - 58), c.lineTo(X - 9, Y - 46), c.lineTo(X, Y - 70), c.lineTo(X + 9, Y - 46), c.lineTo(X + 18, Y - 58), c.lineTo(X + 28, Y - 36), c.closePath()), L.tiara, 4);
+    if (L.vuongChau) {
+      path(c, () => c.roundRect(X - 30, Y - 52, 60, 14, 7), L.vuongChau, 4);
+      for (const x of [-18, 0, 18]) path(c, () => ell(c, X + x, Y - 58, 8, 8), '#3a1c14', 3);
+    }
+    if (L.vongLa) for (let i = -3; i <= 3; i++) path(c, () => ell(c, X + i * 12, Y - 38 - (9 - i * i), 9, 6, i), i % 3 ? '#2f8a4c' : '#d3222e', 3);
+    if (L.cayNon) path(c, () => (c.moveTo(X - 14, Y - 74), c.lineTo(X, Y - 108), c.lineTo(X + 14, Y - 74), c.closePath()), '#2f8a4c', 3);
+    if (L.hat === 'yeutinh') {
+      path(c, () => (c.moveTo(X - 40, Y - 30), c.quadraticCurveTo(X - 30, Y - 80, X - 6, Y - 102), c.quadraticCurveTo(X + 30, Y - 70, X + 40, Y - 30), c.closePath()), '#2f9c4a', 4);
+      path(c, () => c.roundRect(X - 44, Y - 38, 88, 13, 6), '#d3222e', 3);
+      path(c, () => ell(c, X - 6, Y - 104, 9, 9), '#ffd23c', 3);
+    }
+    if (L.rauNoel) {
+      for (const [x, y, r] of [[-20, 16, 13], [34, 14, 12], [-10, 30, 15], [24, 30, 15], [7, 42, 17], [7, 60, 11]]) path(c, () => ell(c, X + x, Y + y, r, r), '#fdfdff', 3);
+      for (const k of [-1, 1]) path(c, () => ell(c, X + 9 + k * 11, Y + 16, 13, 6, k * 0.3), '#ffffff', 3);
+    }
+    if (L.muiCaRot) path(c, () => (c.moveTo(X + 6, Y + 4), c.lineTo(X + 52, Y + 11), c.lineTo(X + 6, Y + 18), c.closePath()), '#ff8a24', 3);
+    if (L.haoQuang) {
+      c.strokeStyle = L.haoQuang;
+      c.lineWidth = 8;
+      c.beginPath();
+      c.ellipse(X, Y - 78, 34, 10, 0, 0, TAU);
+      c.stroke();
+    }
+    if (L.hat === 'baohiem') {
+      path(c, () => (c.moveTo(X - 42, Y - 24), c.quadraticCurveTo(X - 40, Y - 76, X + 2, Y - 76), c.quadraticCurveTo(X + 40, Y - 76, X + 42, Y - 34), c.closePath()), L.non, 4);
+      path(c, () => c.roundRect(X + 24, Y - 40, 34, 9, 4), '#22202a', 3);
+    }
     if (L.hat === 'rom') {
       path(
         c,

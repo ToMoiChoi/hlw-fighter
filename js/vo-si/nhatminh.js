@@ -89,7 +89,18 @@
       wearing('Cổ lọ quần kẻ', '#221f26', '#6b2737', {
         nk: 'turtle', nkc: '#f3eee6', pl: ['plaid', '#6b2737', '#2a1a26', '#d9b8a0']
       }),
-      noel('#ee86ac'),
+      // Noel: Tuần Lộc Mũi Đỏ. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#a0592d', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 'sung', muiHong: '#ff2a3a', longQuan: '#f4ead8', duoi: '#f4ead8',
+        chieu: {
+          col: '#ff7a2e', mau: ['#a0592d', '#ff2a3a', '#f4ead8'], dan: { carrot: 'quachau' },
+          ten: {
+            sp: 'Vó Lộc Liên Hoàn', un: 'Lộc Đạp Trăng', su: 'MƯA KẸO GẬY',
+            ti: 'Lộc Trượt Tuyết', kh: 'Lộc Đạp Mây', s2: 'VẠN VÓ KÉO XE'
+          },
+          anMung: { say: 'Thỏ đổi nghề làm tuần lộc rồi!', k: 'quachau', go: 'fount', cs: ['#a0592d', '#ff2a3a', '#f4ead8'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Carrot', '#ff9a2e', '#fff3e2', {
         sl: '#fff3e2', fore: '#fff3e2', skin: '#fff0e0', shoe: '#8a5230', hair: '#ffd95c', toc: 'song', ngan: 1,

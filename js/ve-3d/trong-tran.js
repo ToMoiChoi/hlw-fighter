@@ -1,7 +1,7 @@
 // Vẽ 3D: một võ sĩ trong trận, kèm ruy băng, vệt gậy và các thứ đi theo người
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const {
+  const { lookOf, mungCua,
     tt, T, CH, LOOK, skin, chieuCua, mauCua, tuyetT, WIN, winHop, poseOf, PI, wx, mat, glow, SP, tor, add, grp,
     build, pose, scene, dm, burst, decal, moonT, pop, MK, doBua, doiMu, bayQuanh
   } = G.Ve3;
@@ -54,9 +54,9 @@
     }
     const m = p.st === 'atk' ? CH[p.c].mv[p.mv] : null,
       on = m && p.sf >= m.s && p.sf < m.s + m.a,
-      won = p.st === 'win' && WIN[CH[p.c].id],
+      won = p.st === 'win' && mungCua(s, i),
       up = (won && won.up) || (m && RAISED.has(m.pose) && p.sf < m.s + m.a + 5 && p.sf >= m.s - 2);
-    let [q, k] = poseOf(p);
+    let [q, k] = poseOf(p, won);
     if (up) {
       q = q.slice();
       q[1] = q[3] = 2.35;
@@ -72,7 +72,7 @@
     f.yaw += (ty - f.yaw) * 0.22;
     f.raise += ((up ? 0.75 : 0) - f.raise) * 0.3;
     const X = wx(p.x) + (s.stop && s.flash < 0 && p.st === 'hit' ? (tt.now % 2 ? 0.05 : -0.05) : 0),
-      Y = p.y / 100 + (won ? winHop(p) : 0),
+      Y = p.y / 100 + (won ? winHop(p, won) : 0),
       mood = ['hit', 'knock', 'down'].includes(p.st)
         ? 'hurt'
         : p.st === 'atk' || p.st === 'win'
@@ -84,6 +84,11 @@
       spin: m && m.pose === 'spin' && on ? p.sf * 0.6 : won && won.spin ? p.sf * won.spin : 0,
       vee: LOOK[CH[p.c].id].tayV && !chieuCua(s, i) && (up || p.st === 'win')
     });
+    if (f.xe) {
+      f.xe.visible = (p.st === 'atk' && ['ti', 'kh', 's2'].includes(p.mv)) || !!(won && won.fx === 'hoatoc'); // thắng thì ngồi trên xe
+      f.xe.position.y = Y - f.root.position.y; // gốc người ở hông, xe đặt xuống sàn
+      if (f.xe.visible && !s.stop && lookOf(p.c, skin[i]).lua) burst(X - p.dir * 0.7, Y + 0.35, 4, [0xffe04a, 0xff7a1e, 0xff3b2e], 5);
+    }
     f.root.visible = !(p.inv && tt.now % 6 < 2) && !(m && m.tele && p.sf >= m.van[0] && p.sf < m.van[1]);
     doiMu(f, (doBua(i, 'doi') || {}).id);
     if (f.muG && f.muG.quay) f.muG.quay.rotation.y = tt.now * 0.35;

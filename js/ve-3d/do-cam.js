@@ -100,6 +100,42 @@
         add(m.e, SP, L.vit[0], [-0.07, -0.14, 0], [0, 0, -0.15], [0.16, 0.3, 0.09]);
         for (const y of [-0.16, -0.3]) add(m.e, SP, L.vit[0], [-0.18, y, 0], [0, 0, -0.7], [0.07, 0.17, 0.06]);
       }
+    if (L.tach) {
+      // ly cacao nóng bốc khói
+      add(aF.h, cyl(0.12, 0.1, 0.22), L.tach, [0.1, -0.06, 0]);
+      add(aF.h, tor(0.065, 0.02), L.tach, [0.23, -0.06, 0]);
+      for (let i = 0; i < 3; i++) add(aF.h, SP, glow(0xffffff, 0.55), [0.1 + Math.sin(i * 2) * 0.05, 0.12 + i * 0.11, 0], null, [0.045 - i * 0.008, 0.06, 0.04], false);
+    }
+    if (L.canBot) {
+      // cây cán bột
+      const g = grp(aF.h, 0.02, 0, 0.02);
+      g.rotation.z = 0.25;
+      add(g, cyl(0.11, 0.11, 0.62), 0xd9a868, [0, -0.55, 0]);
+      for (const y of [-0.17, -0.93]) add(g, cyl(0.04, 0.04, 0.18), 0x8a5a34, [0, y, 0]);
+    }
+    if (L.keoGay) {
+      // kẹo gậy sọc đỏ trắng, đầu móc
+      const g = grp(aF.h, 0.02, 0, 0.03);
+      g.rotation.z = 0.2;
+      for (let i = 0; i < 8; i++) add(g, cyl(0.05, 0.05, 0.135), i % 2 ? 0xffffff : 0xd3222e, [0, -0.03 - i * 0.135, 0]);
+      for (let i = 0; i < 5; i++) {
+        const a = (i + 0.5) * (PI / 5);
+        add(g, SP, i % 2 ? 0xffffff : 0xd3222e, [0.17 - Math.cos(a) * 0.17, -1.04 - Math.sin(a) * 0.17, 0], null, [0.064, 0.064, 0.055]);
+      }
+    }
+    if (L.quat) {
+      // quạt nan: cán tre, lá quạt tròn
+      const g = grp(aF.h, 0.02, 0, 0.03);
+      g.rotation.z = 0.25;
+      add(g, cyl(0.022, 0.022, 0.42), 0x8a6a2c, [0, -0.2, 0]);
+      add(g, SP, L.quat, [0, -0.62, 0], null, [0.29, 0.3, 0.035]);
+      add(g, tor(0.29, 0.022), 0xa8842c, [0, -0.62, 0], null, null, false);
+      for (const a of [-0.6, 0, 0.6]) add(g, cap(0.012, 0.44), 0xa8842c, [Math.sin(a) * 0.12, -0.62, 0.037], [0, 0, a], null, false);
+    }
+    if (L.dienThoai) {
+      add(aF.h, slab(0.13, 0.24, 0.045, 0.03), 0x22202a, [0.07, -0.08, 0]);
+      add(aF.h, BX, glow(0x8fdcff), [0.07, -0.08, 0.027], null, [0.09, 0.18, 0.006], false);
+    }
     if (L.mayDo) {
       add(aF.h, slab(0.13, 0.2, 0.06, 0.03), 0x4d2f26, [0.05, -0.12, 0], [0, 0, 0]);
       add(aF.h, SP, glow(L.chieu ? 0xffe04a : 0x8ffff2), [0.05, -0.25, 0], null, [0.04, 0.04, 0.04], false);

@@ -105,7 +105,18 @@
       wearing('Áo len sinh viên', '#c9ccd2', '#7a2733', {
         nk: 'collar', nkc: '#24406e', pt: ['stripe', '#c9ccd2', '#24406e', '#f4f6fb']
       }),
-      noel('#1f8f7d'),
+      // Noel: Cây Thông Đèn Nháy. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#14532d', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, denNhay: 1, saoDinh: 1,
+        chieu: {
+          col: '#5dff8a', mau: ['#5dff8a', '#ff3b4e', '#4fd0ff'], dan: { beam: 'denbong', flask: 'cauthuy' },
+          ten: {
+            sp: 'Tia Băng Đèn Nháy', un: 'Bom Tuyết Phản Ứng', su: 'CHẬP ĐIỆN CÂY THÔNG',
+            ti: 'Găng Tay Đèn Nháy', kh: 'Mưa Tuyết Nhân Tạo', s2: 'TIA SÁNG ĐÊM THÁNH'
+          },
+          anMung: { say: 'Đấu nối đúng sơ đồ. Đèn sáng!', k: 'denbong', go: 'orbit', cs: ['#5dff8a', '#ff3b4e', '#4fd0ff'] }
+        }
+      }),
       wearing('Hoodie Bách Khoa', '#c8202f', '#2f4470', {
         nk: 'hood', nkc: '#9c1522', chu: ['BÁCH', 'KHOA', '#ffe04a'], fore: '#ffd23c', shoe: '#ffd23c',
         hat: 'cunhan', rang: '#ffc02e', kinh: ['nua', '#ffd23c'],
@@ -124,7 +135,7 @@
             kh: 'Đang nhảy thì thả bánh răng xuống, chạm đất thành bảng mạch rò điện.',
             s2: 'Phóng liên tục 8 tia sét cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
           },
-          anMung: { say: 'Đồ án 10 điểm!', k: 'banhrang', go: 'orbit', cs: ['#ffd23c', '#c8202f', '#ffffff'] }
+          anMung: { p: ['vsign', 'castw', 30], hop: 0.15, spin: 0, bay: 0.35, fx: 'bachkhoa', say: 'Đồ án 10 điểm!', k: 'banhrang', go: 'orbit', cs: ['#ffd23c', '#c8202f', '#ffffff'] }
         }
       }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường

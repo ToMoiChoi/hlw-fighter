@@ -101,6 +101,38 @@
       path(c, () => (c.moveTo(-10, -93), c.lineTo(22, -93), c.lineTo(8, -34), c.closePath()), L.soMi[0], 3);
       path(c, () => (c.moveTo(3, -90), c.lineTo(12, -90), c.lineTo(14, -50), c.lineTo(8, -40), c.lineTo(2, -50), c.closePath()), L.soMi[1], 3);
     }
+    if (L.thung) {
+      path(c, () => c.roundRect(-66, -92, 40, 66, 7), L.thung, 4);
+      path(c, () => c.roundRect(-70, -98, 48, 13, 4), '#16202a', 3);
+      c.fillStyle = '#ffd23c';
+      c.fillRect(-64, -60, 36, 10);
+    }
+    if (L.tuiQua) {
+      path(c, () => ell(c, -46, -52, 30, 38), L.tuiQua, 4);
+      path(c, () => c.roundRect(-52, -100, 24, 18, 5), L.tuiQua, 3);
+      path(c, () => c.rect(-48, -112, 16, 14), '#ffd84a', 3);
+    }
+    if (L.khan) {
+      path(c, () => c.roundRect(-20, -98, 44, 14, 7), L.khan, 4);
+      path(c, () => c.roundRect(8, -90, 13, 36, 5), L.khan, 4);
+    }
+    if (L.chuong) path(c, () => ell(c, 7, -82, 9, 10), '#ffc81e', 3);
+    if (L.denNhay)
+      for (let i = 0; i < 14; i++) path(c, () => ell(c, Math.sin(i * 1.9) * 26, -86 + i * 6.2, 4.5, 4.5), ['#ff3b4e', '#ffd23c', '#4fd0ff', '#7dff6a'][i % 4], 2);
+    if (L.hopLung) {
+      path(c, () => c.rect(-66, -86, 38, 50), L.hopLung, 4);
+      c.fillStyle = '#ffd84a';
+      c.fillRect(-52, -84, 10, 46);
+    }
+    if (L.coDua) {
+      path(c, () => c.rect(-52, -150, 6, 70), '#3a3644', 2);
+      for (let i = 0; i < 12; i++) path(c, () => c.rect(-100 + (i % 4) * 12, -150 + Math.floor(i / 4) * 12, 12, 12), (i + Math.floor(i / 4)) % 2 ? '#ffffff' : '#1b1822', 1);
+    }
+    if (L.tapDe) {
+      path(c, () => c.roundRect(-13, -70, 32, 34, 5), L.tapDe, 4);
+      path(c, () => (c.moveTo(-24, -34), c.lineTo(28, -34), c.lineTo(32, 26), c.quadraticCurveTo(3, 34, -28, 26), c.closePath()), L.tapDe, 4);
+      path(c, () => c.roundRect(-6, -14, 22, 18, 4), '#fff0c8', 3);
+    }
     if (L.vayN) {
       const [mau, dai = 0.42, vien] = L.vayN,
         y = -10 + dai * 104,

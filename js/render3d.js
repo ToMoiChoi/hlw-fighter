@@ -132,6 +132,7 @@
     drawFighter(thu, 0);
     drawFighter(thu, 1);
     drawShots(thu);
+    G.Ve3.mungSan(thu);
     for (const k in MK) if (!pops[k]) pop(k, 0, 1, 0, 1);
     drawDust();
     const cu = [];
@@ -305,7 +306,7 @@
   function veMat(cv, ci, sk, key) {
     if (!faces[key]) {
       const L = lookOf(ci, sk),
-          tall = L.toc === 'gai' || ['taiTho', 'hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit', 'sungTo', 'vuongNho'].some(k => L[k]),
+          tall = L.toc === 'gai' || ['taiTho', 'hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit', 'sungTo', 'vuongNho', 'haoQuang', 'saoDinh', 'noTo', 'vuongChau', 'cayNon'].some(k => L[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),

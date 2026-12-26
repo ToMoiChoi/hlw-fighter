@@ -2,7 +2,7 @@
 (function (G) {
   const {
     tt, CH, WORLD, W, H, FLOOR, TAU, LOOK, WIN, skin, skins, dress, lookOf, winHop, winAt, call, combo,
-    chieuCua, mauCua, mungCua, doBua, loaiDan, poseOf, figure, portrait, stage, shot, vitCon, burst, event, txt, hud, banner
+    chieuCua, mauCua, mungCua, doBua, loaiDan, poseOf, CANH, figure, portrait, stage, shot, vitCon, burst, event, txt, hud, banner
   } = G.Ve2;
 
   let camX = 210;
@@ -65,6 +65,15 @@
       if (s.p[i].st === 'win') {
         const p = s.p[i],
           w = mungCua(s, i);
+        if (w.fx)
+          for (const [kk, x, y, , co] of CANH[w.fx](p.sf)) {
+            if (co <= 0.01) continue;
+            c.save();
+            c.translate(p.x + x * 100, FLOOR - y * 100);
+            c.scale(co, co);
+            shot(c, { k: kk, x: 0, y: FLOOR, d: 1, vx: -1, vy: 0, w: 80, h: 80, age: p.sf, life: 99, wait: 0 });
+            c.restore();
+          }
         for (let j = 0; j < 9; j++) {
           const [x, y, , k] = winAt(w.go, j, 9, p.sf);
           if (k <= 0) continue;
@@ -89,7 +98,8 @@
     for (const i of ord) {
       const p = s.p[i],
         v = view[i],
-        [q, k] = poseOf(p);
+        won = p.st === 'win' && mungCua(s, i),
+        [q, k] = poseOf(p, won);
       if (!v.a) v.a = q.slice();
       const kk = s.stop && s.flash < 0 ? 0 : k;
       for (let n = 0; n < 10; n++) v.a[n] += (q[n] - v.a[n]) * kk;
@@ -177,10 +187,11 @@
           ? 'yell'
           : 'ok';
       const jx = s.stop && s.flash < 0 && p.st === 'hit' ? (tt.tick % 2 ? 5 : -5) : 0;
-      figure(c, p.c, v.a, p.x + jx, p.y + (p.st === 'win' ? winHop(p) * 100 : 0), p.dir, {
+      figure(c, p.c, v.a, p.x + jx, p.y + (won ? winHop(p, won) * 100 : 0), p.dir, {
         mood,
         sk: skin[i],
         doi: (doBua(i, 'doi') || {}).icon,
+        xe: p.st === 'atk' && ['ti', 'kh', 's2'].includes(p.mv),
         alpha: m && m.ghost && on ? 0.5 : p.inv && tt.tick % 6 < 3 ? 0.6 : 0,
         sx:
           m && m.pose === 'spin' && on
@@ -308,7 +319,7 @@
     if (tag) txt(c, '▼ BẠN', tag[0], tag[1], 26, '#8dff9a');
   };
   G.Render = {
-    draw, event, reset, portrait, LOOK, lookOf, skin, skins, dress, WIN, winAt, winHop, poseOf, overlay,
+    draw, event, reset, portrait, LOOK, lookOf, skin, skins, dress, WIN, winAt, winHop, poseOf, CANH, overlay,
     chieuCua, mauCua, mungCua, doBua, loaiDan, hoaTuyet,
     chieu: (ci, sk) => lookOf(ci, sk).chieu,
     clearFx: () => {
