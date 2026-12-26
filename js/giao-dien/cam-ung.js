@@ -104,6 +104,16 @@
     for (const i of pad.children) i.classList.toggle('on', !!(tt.tDir & IN[i.dataset.d]));
   };
 
+  // Safari trên iPhone bỏ qua user-scalable=no: bấm dồn một nút hay hai ngón cùng chạm là trang bị phóng to.
+  // Chặn ở nút đánh và cả màn đang đánh (pointer event vẫn chạy); nút thường và thanh kéo thì để yên, không là mất click
+  const chanZoom = e => {
+    const t = e.target;
+    if (e.cancelable && (khung.contains(t) || (!ui.firstChild && !t.closest('button, input')))) e.preventDefault();
+  };
+  addEventListener('touchstart', chanZoom, { passive: false });
+  addEventListener('touchend', chanZoom, { passive: false });
+  addEventListener('gesturestart', e => e.preventDefault()); // chụm hai ngón (chỉ Safari có sự kiện này)
+
   // ---- kéo nút khi chỉnh ----
   const sua = () => tt.screen === 'chinhnut';
   let keo = null; // [ngón tay, tên nút, lệch x, lệch y]
