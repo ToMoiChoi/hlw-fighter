@@ -5,7 +5,7 @@
   // Mỗi câu: [ai nói, lời, hình]. Ai nói: 'ke' người kể, 'ta' võ sĩ của người chơi, 'no' đối thủ. hình: biểu tượng kèm lời kể
   // {ten} tên võ sĩ của người chơi; {mo} {ket} {mo2} {ket2} {mong} câu riêng của từng võ sĩ, lấy ở GIONG
   const MO_DAU = [
-    ['ke', 'Xóm HLW, đêm Halloween. Cả xóm nhịn ăn vặt suốt một năm để gom đầy Hũ Kẹo Vĩnh Cửu.', '🎃'],
+    ['ke', 'Xóm Kẹo, đêm Halloween. Cả xóm nhịn ăn vặt suốt một năm để gom đầy Hũ Kẹo Vĩnh Cửu.', '🎃'],
     ['ke', 'Đúng nửa đêm, đèn tắt phụt. Đèn sáng lại thì… hũ trống trơn!', '😱'],
     ['ke', 'Trên bàn chỉ còn mẩu giấy: "Ngon lắm, cảm ơn. Ký tên: Kẻ Trộm Kẹo."', '📜'],
     ['ta', '{mo}'],
@@ -163,7 +163,7 @@
   // Chín trang đầu mỗi trang một chữ, ghép lại: "Kẻ giữ khoá là người đang đọc trang này"
   const MO_DAU2 = [
     ['ke', 'Sáng hôm sau. Hũ kẹo đã đầy lại, nhưng cái ổ khoá mới tinh thì không cánh mà bay.', '🔓'],
-    ['ke', 'Dưới đáy hũ lộ ra một ngăn bí mật. Bên trong là bìa của một quyển sách cổ: "BÍ KÍP XÓM HLW".', '📜'],
+    ['ke', 'Dưới đáy hũ lộ ra một ngăn bí mật. Bên trong là bìa của một quyển sách cổ: "BÍ KÍP XÓM KẸO".', '📜'],
     ['ke', 'Chỉ còn mỗi cái bìa. Đêm qua gió đã thổi mười trang giấy bay khắp xóm.', '🍃'],
     ['ke', 'Và từ sáng nay, ai nhặt được một trang cũng tự nhiên biết thêm chiêu lạ…', '✨'],
     ['ta', '{mo2}'],
