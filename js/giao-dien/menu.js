@@ -37,7 +37,7 @@
     if (tt.mode !== 'demo') demo();
     show(
       'home',
-      `<h1>HLW FIGHTER</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt wide" data-a="doi">⚙️ ${G.GD.tenCaiDat}</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
+      `<h1>KẸO HAY ĐÒN</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt wide" data-a="doi">⚙️ ${G.GD.tenCaiDat}</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
       {
         net: G.GD.online,
         leo: () => pick('leo'),
