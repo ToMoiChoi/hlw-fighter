@@ -57,8 +57,9 @@
     axew: { t: -0.4, F: [0.2, 1.6], B: [0.8, 2.2], f: [2.75, 2.7], b: [-0.1, -0.2] },
     axe: { t: 0.2, F: [-0.5, 0.5], B: [0.6, 1.9], f: [1.2, 1.1], b: [-0.2, -0.45] }
   };
-  const winHop = p => {
-    const w = WIN[CH[p.c].id];
+  // w = màn ăn mừng đang dùng (mungCua); bay = độ cao lơ lửng của skin huyền thoại
+  const winHop = (p, w = WIN[CH[p.c].id]) => {
+    if (w.bay) return w.bay * Math.min(1, p.sf / 45) + Math.sin(p.sf * 0.08) * 0.08;
     return w.hop * (w.slow ? 0.5 + 0.5 * Math.sin(p.sf * 0.07) : Math.abs(Math.sin(p.sf * 0.13)));
   };
   // vị trí đồ vật thứ j lúc t khung hình, so với chân người thắng (1 đơn vị = 100px): [x, y, z, độ lớn]
@@ -87,9 +88,53 @@
     ];
   }
 
+  // cảnh ăn mừng huyền thoại lúc t khung hình: mỗi món [loại đạn, x, y, z, cỡ, góc xoay], đơn vị 100px so với chân người thắng
+  const vong = (n, f) => Array.from({ length: n }, (_, j) => f(j, (j * TAU) / n));
+  const moc = (t, tre, dai = 24) => Math.min(1, Math.max(0, (t - tre) / dai));
+  const CANH = {
+    // vòng hồn ma xoáy dưới chân và hồn bay thẳng lên
+    tuthan: t => [
+      ...vong(8, (j, a) => ['ghost', Math.cos(a - t * 0.06) * 1.7, 0.5, Math.sin(a - t * 0.06), 0.8 * moc(t, j * 3), 0]),
+      ...vong(5, j => ['ghost', (j - 2) * 0.9, ((t * 0.035 + j * 0.9) % 4) + 0.2, -0.8, 0.55, 0])
+    ],
+    // vịt vàng khổng lồ giáng xuống sau lưng, đàn con nhảy quanh
+    vitvang: t => [
+      ['vitcon', 0, 6 - 4.6 * moc(t, 0, 60), -1.4, 4.2, 0],
+      ...vong(8, (j, a) => ['vitcon', Math.cos(a) * 2.2, 0.3 + Math.abs(Math.sin(t * 0.14 + j)) * 0.9, Math.sin(a) * 0.8, moc(t, 30 + j * 5), 0])
+    ],
+    // vương miện băng trồi lên từ sàn, sao băng rơi
+    bangthan: t => [
+      ...vong(5, j => ['vuongmien', (j - 2) * 1.35, -0.8 + 1.7 * moc(t, j * 7), -0.9, 0.55 + (j % 2) * 0.3, 0]),
+      ...vong(7, j => ['saobang', ((j * 1.7) % 5) - 2.5, 4.2 - ((t * 0.05 + j * 0.8) % 4), -0.3, 0.6, t * 0.1])
+    ],
+    // rồng lửa lượn quanh, bảy viên ngọc quay trên đầu
+    longthan: t => [
+      ['rong', Math.cos(t * 0.05) * 2.1, 2 + Math.sin(t * 0.09) * 0.7, Math.sin(t * 0.05) * 1.2, moc(t, 0) * 0.9, Math.sin(t * 0.05) > 0 ? Math.PI : 0],
+      ...vong(7, (j, a) => ['ngocrong', Math.cos(a + t * 0.04) * 1.5, 3.2 + Math.sin(a + t * 0.04) * 0.25, 0, 0.55 * moc(t, j * 6), 0])
+    ],
+    // bánh răng lớn quay sau lưng, sét đánh hai bên
+    bachkhoa: t => [
+      ['banhrang', -1.5, 1.6, -1, 2.6 * moc(t, 0), t * 0.05],
+      ['banhrang', 1.4, 2.7, -1.1, 1.8 * moc(t, 10), -t * 0.08],
+      ...vong(4, j => ['setdien', [-2.9, 2.9, -1.9, 1.9][j], 1.6, -0.9, Math.floor(t / 6 + j) % 3 ? 1.9 : 0, Math.PI / 2])
+    ],
+    // ngai ly trà sữa khổng lồ dưới chân, trân châu phun
+    trasua: t => [
+      ['lytra', 0, -1.2 + 1.5 * moc(t, 0, 45), -0.9, 2.6, 0],
+      ...vong(12, j => {
+        const u = ((t + j * 7) % 70) / 70;
+        return ['tranchau', (j % 2 ? 1 : -1) * u * (1 + (j % 4) * 0.5), 1 + 9 * u * (1 - u), -0.5, 0.6, 0];
+      })
+    ],
+    // vòng lửa quay quanh xe, kiện hàng bắn lên như pháo hoa
+    hoatoc: t => [
+      ...vong(9, (j, a) => ['boro', Math.cos(a + t * 0.1) * 2.3, 0.25, Math.sin(a + t * 0.1) * 0.9 - 0.6, 0.4, a + t * 0.1 + Math.PI / 2]),
+      ...vong(4, j => ['hopchay', [-2.6, -1.6, 1.6, 2.6][j], ((t * 0.07 + j) % 4) + 0.8, -1, 0.55, t * 0.15 + j])
+    ]
+  };
   const flat = q => [q.t, q.F[0], q.F[1], q.B[0], q.B[1], q.f[0], q.f[1], q.b[0], q.b[1], q.rot || 0];
   // Chọn dáng theo trạng thái người chơi. Trả về [các góc, tốc độ chuyển dáng]; bản 3D dùng chung
-  function poseOf(p) {
+  function poseOf(p, an) {
     let q = P.idle,
       k = 0.3;
     const n = p.sf;
@@ -129,7 +174,7 @@
       q = P.down;
       k = 0.5;
     } else if (p.st === 'win') {
-      const w = WIN[CH[p.c].id].p;
+      const w = (an || WIN[CH[p.c].id]).p;
       q = P[w[Math.floor(n / w[2]) % 2]];
       k = 0.22;
     } else if (p.st === 'atk') {
@@ -153,5 +198,5 @@
     return [flat(q), k];
   }
 
-  Object.assign(G.Ve2, { winHop, winAt, poseOf });
+  Object.assign(G.Ve2, { winHop, winAt, poseOf, CANH });
 })(window);

@@ -28,17 +28,19 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Pe | Kiểm soát khoảng cách |
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
+| Cô Bảy | Bán trà đá, giữ khoảng cách |
+| Tèo | Shipper, tốc độ, áp sát |
 
-Mỗi người có 6 chiêu, trong đó 2 chiêu Siêu, và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 4 trang phục để chọn, có một bộ hoá trang nhân vật One Piece (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
+Mỗi người có 6 chiêu, trong đó 2 chiêu Siêu, và 6 combo riêng (3 ngắn, 3 dài đánh trên không), vài trang phục để chọn, 10 người đầu có thêm một bộ hoá trang nhân vật One Piece (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
 |---|---|---|
 | Di chuyển / nhảy / ngồi | `A` `D` / `W` / `S` | `←` `→` / `↑` / `↓` |
-| Đấm | `F` | `J` |
-| Đá | `G` | `K` |
-| Chiêu | `H` | `L` |
-| Siêu | `R` | `I` |
+| Đấm | `J` | `1` (phím số bên phải) |
+| Đá | `K` | `2` |
+| Chiêu | `L` | `3` |
+| Siêu | `I` | `5` |
 
 Đổi phím ở **Cài đặt phím** trên trang chủ hoặc trong bảng tạm dừng, bộ phím được lưu trên máy.
 

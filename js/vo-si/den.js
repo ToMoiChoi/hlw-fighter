@@ -99,7 +99,18 @@
       wearing('Đồ ngủ sao đêm', '#33407a', '#33407a', {
         nk: 'collar', nkc: '#f0c65a', btn: 1, pt: null, ps: 0, pl: 0, pr: '#ffd84a'
       }),
-      noel('#2f8a4c', { pt: null, ps: 0, pl: 0, btn: 0 }),
+      // Noel: Người Bánh Gừng. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#d99a52', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 1, santa: 0, hat: 'muNgu', pillow: 0, canBot: 1,
+        chieu: {
+          col: '#e8a860', mau: ['#d99a52', '#ffffff', '#7a4a24'], dan: { pillow: 'banhgung', pil: 'banhgung' },
+          ten: {
+            sp: 'Bánh Gừng Bay Vòng', un: 'Trùm Chăn Lò Sưởi', su: 'ĐẠI CHIẾN BÁNH GỪNG',
+            ti: 'Gõ Kẹo Gậy', kh: 'Rơi Bịch Vào Tất', s2: 'NGÁY RA BÃO TUYẾT'
+          },
+          anMung: { say: 'Ăn bánh xong… ngủ tới Tết… Zzz', k: 'banhgung', go: 'orbit', cs: ['#d99a52', '#ffffff', '#7a4a24'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Perona', '#1b1822', '#1b1822', {
         skin: '#fbe3dc', sl: '#fbe3dc', fore: '#1b1822', shoe: '#c9202f', hair: '#ff9ac8', toc: 'haiDuoi', ngan: 0,

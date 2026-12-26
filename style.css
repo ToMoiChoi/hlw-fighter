@@ -169,6 +169,11 @@ input {
     width: 74cqw
 }
 
+/* 12 võ sĩ ở màn chọn: 6 cột thành hai hàng */
+.grid.vs {
+    grid-template-columns: repeat(6, 1fr)
+}
+
 .card {
     padding: 0;
     overflow: hidden;
@@ -1347,6 +1352,10 @@ button.doi {
     .grid {
         width: 94cqw;
         gap: 10px 1.6cqw
+    }
+
+    .grid.vs {
+        grid-template-columns: repeat(4, 1fr)
     }
 
     /* tên nằm dưới ảnh, khỏi che mặt */

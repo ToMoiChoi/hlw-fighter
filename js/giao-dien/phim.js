@@ -4,10 +4,10 @@
 
   // Phím gốc: việc -> mã phím (KeyboardEvent.code) của từng người chơi
   const GOC = [
-      { L: 'KeyA', R: 'KeyD', U: 'KeyW', D: 'KeyS', P: 'KeyF', K: 'KeyG', S: 'KeyH', X: 'KeyR' },
+      { L: 'KeyA', R: 'KeyD', U: 'KeyW', D: 'KeyS', P: 'KeyJ', K: 'KeyK', S: 'KeyL', X: 'KeyI' },
       {
-        L: 'ArrowLeft', R: 'ArrowRight', U: 'ArrowUp', D: 'ArrowDown', P: 'KeyJ', K: 'KeyK', S: 'KeyL',
-        X: 'KeyI'
+        L: 'ArrowLeft', R: 'ArrowRight', U: 'ArrowUp', D: 'ArrowDown', P: 'Numpad1', K: 'Numpad2', S: 'Numpad3',
+        X: 'Numpad5'
       }
     ],
     KHOA = 'hlw-phim',

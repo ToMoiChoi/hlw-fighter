@@ -90,7 +90,7 @@
           CH[i][k] && MOVES[k].tag
             ? {
                 name: rieng ? rieng.ten[k] : CH[i][k].name,
-                text: (rieng ? rieng.moTa : TEXT[CH[i].id])[k],
+                text: ((rieng && rieng.moTa) || TEXT[CH[i].id])[k],
                 gap: TEXT[CH[i].id].gap[k]
               }
             : null

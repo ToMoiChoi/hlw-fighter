@@ -84,7 +84,7 @@
     );
   }
   const cards = (a, b) =>
-    `<div class="grid">${CH.map((c, i) => `<button class="card ${a === i ? 'a' : ''} ${b === i ? 'b' : ''}" data-a="c" data-i="${i}"><canvas width="240" height="${200}"></canvas><span>${c.name}</span></button>`).join('')}</div>`;
+    `<div class="grid vs">${CH.map((c, i) => `<button class="card ${a === i ? 'a' : ''} ${b === i ? 'b' : ''}" data-a="c" data-i="${i}"><canvas width="240" height="${200}"></canvas><span>${c.name}</span></button>`).join('')}</div>`;
   const paint = (k = 0) =>
     ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, i, worn(k, i)));
   // k = người chơi nào; trang phục đang mặc có thể đổi tên chiêu

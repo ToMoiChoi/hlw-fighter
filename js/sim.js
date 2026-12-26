@@ -19,6 +19,7 @@
   //   lao           chiêu trên không: tới khung at thì bay theo hướng vx, vy
   //   dap, tre      đạn tạo ra lúc chạm đất, số khung hình khựng lại sau khi chạm đất
   //   cd            thời gian hồi (ti và kh dùng chung đồng hồ với chiêu thường)
+  //   truot         trúng thì ngã trượt dài; kep: độ lệch x của đạn aim lật theo hướng người đánh (đạn kẹp hai bên)
   //   spawn         đạn được tạo ra; theo = độ cao tính từ người đánh; at = khung hình tạo, k = loại đạn, aim = canh theo vị trí đối thủ
 
   // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 Ngồi + Siêu, pow hệ số sát thương, reach hệ số tầm đánh
@@ -65,7 +66,7 @@
     STR = G.VoSi.lay('donNoi'),
     COMBO = G.VoSi.lay('combo');
   // ret: đạn quay về như boomerang; land: rơi tới sàn thì nằm lại; wait: khung hình chờ trước khi có tác dụng; wrap: hiệu ứng trùm chăn
-  const still = q => q.k === 'pool' || q.k === 'trap'; // vật nằm trên sàn: không va đạn, không bị đánh bật, không khoá Chiêu
+  const still = q => q.k === 'pool' || q.k === 'trap' || q.k === 'da'; // vật nằm trên sàn: không va đạn, không bị đánh bật, không khoá Chiêu
   // un = chiêu độc nhất (Ngồi + Chiêu). leap: bật nhảy; van: khung tàng hình; tele: dịch chuyển; ctr: phản đòn; lift: hất tung; pull: kéo lại gần; rng: tầm máy dùng chiêu
   const RIPOSTE = {
     s: 5, a: 6, r: 18, pose: 'punch', lv: 3, van: [0, 8], vx: 20, box: [0, 10, 200, 230], dmg: 95, stun: 24,
@@ -278,7 +279,7 @@
     ds.forEach((q, n) => {
       s.pr.push({
         o: i,
-        x: q.aim ? o.x + q.x : p.x + p.dir * q.x,
+        x: q.aim ? o.x + (q.kep ? p.dir : 1) * q.x : p.x + p.dir * q.x,
         y: (q.theo ? p.y : 0) + q.y,
         vx: q.vx * p.dir,
         vy: q.vy || 0,
@@ -302,6 +303,7 @@
         bn: q.bn || 0,
         ret: q.ret || 0,
         lift: q.lift || 0,
+        truot: q.truot || 0,
         land: q.land || 0
       });
       if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
@@ -624,9 +626,9 @@
       } // hất tung: còn đánh tiếp được
       else if (kd) {
         set(d, 'knock');
-        d.vy = h.push > 18 ? 15 : 10;
+        d.vy = h.truot ? 5 : h.push > 18 ? 15 : 10;
         d.y = Math.max(d.y, 0.01);
-        d.vx = dir * (4 + h.push * 0.4);
+        d.vx = dir * (h.truot ? 17 : 4 + h.push * 0.4); // truot: ngã trượt dài trên sàn
       } else {
         set(d, 'hit');
         d.stun = Math.max(9, h.stun - Math.floor(d.combo / 2));
@@ -767,7 +769,8 @@
           chip: 1,
           sup: q.big,
           proj: 1,
-          lift: q.lift
+          lift: q.lift,
+          truot: q.truot
         },
         o.x - q.d * 15,
         Math.min(Math.max(q.y, hb[1] + 25), hb[1] + hb[3] - 25),

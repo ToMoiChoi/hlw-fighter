@@ -1,7 +1,7 @@
 // Vẽ 3D: thân áo
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
-  const { T, PI, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, fabric, AO_GOC } = G.Ve3;
+  const { T, PI, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric, AO_GOC } = G.Ve3;
 
   // bánh răng nằm trong mặt phẳng XY, bán kính r
   function banhRang(g, r, c) {
@@ -86,6 +86,59 @@
       add(b, BX, L.soMi[1], [0.24, 0.6, 0], [0, 0, -0.05], [0.03, 0.34, 0.075]);
       add(b, SP, L.soMi[1], [0.215, 0.8, 0], null, [0.04, 0.045, 0.05]);
       for (const y of [0.26, 0.12]) add(b, SP, 0x3a3644, [0.2, y, 0.03], null, [0.02, 0.022, 0.022], false);
+    }
+    if (L.khan) {
+      add(b, tor(0.165, 0.065), L.khan, [0.01, 0.87, 0], [PI / 2, 0, 0]);
+      add(b, slab(0.05, 0.36, 0.11, 0.02), L.khan, [0.25, 0.66, 0.1], [0.12, 0, 0.1]);
+    }
+    if (L.chuong) {
+      add(b, tor(0.14, 0.022), 0xd3222e, [0.01, 0.86, 0], [PI / 2, 0, 0], null, false);
+      add(b, SP, 0xffc81e, [0.2, 0.77, 0], null, [0.075, 0.08, 0.075]);
+      add(b, SP, 0x7a5a10, [0.27, 0.74, 0], null, [0.015, 0.02, 0.035], false);
+    }
+    if (L.denNhay) {
+      // dây đèn quấn quanh người, bóng nhiều màu
+      for (let i = 0; i < 30; i++) {
+        const u = i / 30,
+          a = u * PI * 5.4;
+        add(b, SP, glow([0xff3b4e, 0xffd23c, 0x4fd0ff, 0x7dff6a][i % 4]), [Math.cos(a) * 0.255, 0.06 + u * 0.74, Math.sin(a) * 0.295], null, [0.034, 0.034, 0.034], false);
+      }
+      add(b, new T.ConeGeometry(0.09, 0.14, 5), 0xffd23c, [0.25, 0.76, 0], [0, 0, -0.5]);
+    }
+    if (L.tuiQua) {
+      // bao quà vác sau lưng, miệng buộc dây, ló hộp quà
+      add(b, SP, L.tuiQua, [-0.45, 0.42, 0], null, [0.31, 0.38, 0.33]);
+      add(b, cyl(0.1, 0.16, 0.16), L.tuiQua, [-0.4, 0.82, 0], [0, 0, -0.25]);
+      add(b, tor(0.11, 0.028), 0xffd23c, [-0.42, 0.77, 0], [PI / 2, -0.25, 0], null, false);
+      add(b, BX, 0xffd84a, [-0.44, 0.94, 0.05], [0.3, 0.5, 0.2], [0.15, 0.15, 0.15]);
+      for (const k of [-1, 1]) add(b, cap(0.022, 0.5), 0x5a3a22, [0.17, 0.55, k * 0.17], [0, 0, 0.12], null, false);
+    }
+    if (L.hopLung) {
+      // hộp quà đeo lưng, thắt nơ
+      add(b, BX, L.hopLung, [-0.43, 0.46, 0], null, [0.36, 0.46, 0.48]);
+      add(b, BX, 0xffd84a, [-0.43, 0.46, 0], null, [0.375, 0.47, 0.1], false);
+      for (const k of [-1, 1]) add(b, SP, 0xffd84a, [-0.43, 0.74, k * 0.11], [k * 0.6, 0, 0], [0.07, 0.07, 0.13]);
+    }
+    if (L.coDua) {
+      // cờ đua ca rô cắm sau lưng
+      add(b, cyl(0.02, 0.02, 1.1), 0x3a3644, [-0.34, 0.9, 0.2], [0, 0, 0.35]);
+      for (let i = 0; i < 12; i++) add(b, BX, (i + Math.floor(i / 4)) % 2 ? 0xffffff : 0x1b1822, [-0.62 - (i % 4) * 0.12, 1.38 - Math.floor(i / 4) * 0.12, 0.2], null, [0.12, 0.12, 0.02], false);
+    }
+    if (L.tapDe) {
+      // tạp dề: yếm trước ngực, dây đeo cổ, thân dưới xoè và túi
+      add(b, slab(0.05, 0.3, 0.26, 0.02), L.tapDe, [0.235, 0.45, 0]);
+      // thân dưới là tấm cong ôm nửa trước người
+      add(b, new T.CylinderGeometry(0.245, 0.31, 0.44, 24, 1, true, PI / 2 - 1.05, 2.1), mat(L.tapDe, { side: T.DoubleSide }), [0, 0.0, 0], null, [0.98, 1, 1.12]);
+      add(b, slab(0.025, 0.12, 0.19, 0.01), 0xfff0c8, [0.285, -0.03, 0], [0, 0, 0.14], null, false);
+      for (const k of [-1, 1]) add(b, cap(0.018, 0.28), L.tapDe, [0.19, 0.71, k * 0.11], [k * -0.25, 0, 0.35], null, false);
+      add(b, tor(0.235, 0.025), L.tapDe, [0, 0.22, 0], [PI / 2, 0, 0], [0.95, 1.12, 1], false);
+    }
+    if (L.thung) {
+      // thùng giao hàng đeo sau lưng
+      add(b, slab(0.34, 0.6, 0.54, 0.05), L.thung, [-0.43, 0.48, 0]);
+      add(b, slab(0.37, 0.1, 0.57, 0.02), 0x16202a, [-0.43, 0.77, 0]);
+      add(b, BX, 0xffd23c, [-0.43, 0.42, 0], null, [0.36, 0.09, 0.56], false);
+      for (const k of [-1, 1]) add(b, cap(0.025, 0.5), 0x16202a, [0.17, 0.55, k * 0.17], [0, 0, 0.12], null, false);
     }
     if (L.vayN) {
       // váy: màu, độ dài, viền

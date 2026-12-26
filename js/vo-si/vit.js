@@ -85,7 +85,18 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Áo len đêm', '#26304a', '#6f8fb8', { nk: 'crew', nkc: '#1b2338' }),
-      noel('#4a3a8f'),
+      // Noel: Người Tuyết. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#f4f8ff', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 1, santa: 0, hat: 'xo', khan: '#2f6fd8', muiCaRot: 1, beo: 1.18, shoe: '#3a3644',
+        chieu: {
+          col: '#8fd8ff', mau: ['#f4f8ff', '#2f6fd8', '#ff8a24'], dan: { ghost: 'nguoituyet' },
+          ten: {
+            sp: 'Hơi Lạnh Lướt', un: 'Tan Chảy Đổi Chỗ', su: 'NUỐT VÀO BÃO TUYẾT',
+            ti: 'Ba Bước Trên Tuyết', kh: 'Cục Tuyết Bổ Nhào', s2: 'TRĂM BÔNG TUYẾT RƠI'
+          },
+          anMung: { say: '… … … (tan một nửa)', k: 'nguoituyet', go: 'orbit', cs: ['#f4f8ff', '#2f6fd8', '#ff8a24'] }
+        }
+      }),
       // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('Tử Thần', '#1c1726', '#15111d', {
         sl: '#2a2136', fore: '#15111d', nk: 'turtle', nkc: '#0f0c16', shoe: '#5c1020', skin: '#d9d3e2', pr: '#ff2b4e',
@@ -104,7 +115,7 @@
             kh: 'Từ trên không lao chéo xuống đầu đối thủ. Phải đứng mới đỡ được.',
             s2: 'Thả 7 hồn ma từ địa ngục bay ra ở nhiều độ cao, hồn cuối đánh ngã.'
           },
-          anMung: { say: 'Đến giờ rồi…', k: 'ghost', go: 'orbit', cs: ['#ff2b4e', '#7a0f2a', '#efeaf6'] }
+          anMung: { p: ['cast', 'point', 40], hop: 0, spin: 0, bay: 1.1, fx: 'tuthan', say: 'Đến giờ rồi…', k: 'ghost', go: 'orbit', cs: ['#ff2b4e', '#7a0f2a', '#efeaf6'] }
         }
       }),
       wearing('👑 Vịt Vàng', '#ffd21f', '#ffd21f', {
@@ -122,7 +133,7 @@
             kh: 'Từ trên không lao chéo xuống đầu đối thủ. Phải đứng mới đỡ được.',
             s2: 'Bảy chú vịt con bay ra ở nhiều độ cao, chú cuối đánh ngã. Cạc!'
           },
-          anMung: { say: "I'm Vịt! Cạc cạc!", k: 'vitcon', go: 'orbit', cs: ['#ffe04a', '#ff8a1c', '#ffffff'] }
+          anMung: { p: ['cheer', 'crouch', 12], hop: 0.9, spin: 0, bay: 0, fx: 'vitvang', say: "I'm Vịt! Cạc cạc!", k: 'vitcon', go: 'orbit', cs: ['#ffe04a', '#ff8a1c', '#ffffff'] }
         }
       }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường

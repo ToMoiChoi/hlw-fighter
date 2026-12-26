@@ -5,7 +5,7 @@
     R2 = G.Render,
     { Sim } = G,
     { CH, WORLD } = Sim,
-    { LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, chieuCua, mauCua, mungCua, doBua, loaiDan, hoaTuyet } = R2,
+    { LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, CANH, chieuCua, mauCua, mungCua, doBua, loaiDan, hoaTuyet } = R2,
     PI = Math.PI,
     INK = 0x1b1020,
     TAM = [0.02, 0.36, 0]; // tâm đầu so với cổ
@@ -285,7 +285,7 @@
   }
 
   G.Ve3 = {
-    tt, T, R2, CH, LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, chieuCua, mauCua, mungCua, doBua, loaiDan,
+    tt, T, R2, CH, LOOK, lookOf, skin, WIN, winAt, winHop, poseOf, CANH, chieuCua, mauCua, mungCua, doBua, loaiDan,
     hoaTuyet, PI, TAM, gl, coarse, wx, ramp, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, slab, fabric,
     giftBox, pillowOf, bakeNode
   };

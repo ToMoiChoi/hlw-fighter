@@ -39,10 +39,10 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v11`, file `?v=30`.
+- 12 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v12`, file `?v=36`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, chưa xuất hiện trong đi ải.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
-- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 49, Nhật Minh 52, Nam Tuấn 52, Mon 49, Tiến Đào 50, Linh Đậu 50, Pe 49, Urin 48, Dền 50 (%).
+- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 49, Nhật Minh 52, Nam Tuấn 52, Mon 49, Tiến Đào 50, Linh Đậu 50, Pe 49, Urin 48, Dền 50, Cô Bảy 51, Tèo 49 (%, ba số cuối đo lại ngày 2026-12-27; lần đo đó 10 người cũ từ 46 đến 54).
 
 ## Còn phải làm
 - [ ] Thử trên điện thoại thật (mới thử bằng chế độ giả lập của Chrome), nhất là iPhone
@@ -52,6 +52,10 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
 
 ## Nhật ký
+- 2026-12-27: Skin Noel không còn trùng mũ, phụ kiện, đạn, đồ ăn mừng. 7 skin đặc biệt (Tử Thần, Vịt Vàng, Băng Thần, Long Thần, Bách Khoa, Trà Sữa, Hoả Tốc) có dáng thắng và cảnh ăn mừng riêng (`p`, `hop`, `bay`, `fx` trong `anMung`; cảnh ở `CANH` trong `js/ve-2d/dang.js`). Chỉ đổi hình.
+- 2026-12-27: Làm lại skin Noel cho cả 12 võ sĩ (mỗi người một chủ đề, phụ kiện, tên chiêu, đạn và câu ăn mừng riêng), thêm skin đặc biệt cho Cô Bảy và Tèo. Chỉ đổi hình và tên chiêu.
+- 2026-12-27: Thêm hai võ sĩ Cô Bảy (bán trà đá, giữ khoảng cách) và Tèo (shipper, áp sát, có xe máy), mỗi người 3 trang phục. Bãi đá của Cô Bảy là loại vật nằm sàn mới `da` trong `sim.js`; đạn có thêm `truot` (ngã trượt dài) và `kep` (kẹp hai bên), chú giải ở đầu `sim.js`. Màn chọn võ sĩ thành 6 cột. Phòng online lên `v12`.
+- 2026-12-27: Đổi phím gốc: người chơi 1 `A S W D` + `J K L I`, người chơi 2 phím mũi tên + số `1 2 3 5` bên phải. Ai đã tự đổi phím thì giữ bộ đã lưu. Luật đánh không đổi.
 - 2026-12-26: Cốt truyện đổi tên xóm từ "Xóm HLW" thành "Xóm Kẹo".
 - 2026-12-26: Đổi tên game từ HLW Fighter thành Kẹo Hay Đòn. Đường dẫn, mã phòng và dữ liệu lưu trên máy giữ tên cũ `hlw`. Luật đánh không đổi.
 - 2026-12-26: Sửa lỗi trên iPhone bấm dồn một nút thì trang tự phóng to (chặn chạm đúp và chụm ngón ở `cam-ung.js`). Luật đánh không đổi.

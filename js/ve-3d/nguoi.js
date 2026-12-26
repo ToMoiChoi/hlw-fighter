@@ -2,7 +2,7 @@
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const {
-    tt, T, CH, lookOf, PI, SP, cap, tor, add, grp, fabric, bakeNode, headOf, bodyOf, doCam
+    tt, T, CH, lookOf, PI, SP, cyl, glow, cap, tor, slab, add, grp, fabric, bakeNode, headOf, bodyOf, doCam
   } = G.Ve3;
 
   // Chất liệu của người: thêm ánh sáng viền phía trên, và vệt bóng chạy ngang mái tóc (đỉnh có bong = 1)
@@ -35,8 +35,8 @@
   const CAO_TOC = { gai: 0.95, bong: 0.85, vuotCao: 0.85 }; // đỉnh đầu của các kiểu tóc cao
   function build(ci, sk) {
     const id = CH[ci].id,
-      L = lookOf(ci, sk),
-      root = new T.Group(),
+      L = lookOf(ci, sk);
+    const root = new T.Group(),
       tilt = grp(root),
       beo = (L.fit && L.beo) || 1,
       wide = L.vaiRong && !L.fit ? 0.28 : 0.27 * (beo - 1),
@@ -102,6 +102,31 @@
     const aF = arm(0.3),
       aB = arm(-0.3);
     doCam(aF, aB, L);
+    let xe = null;
+    if (L.xe && L.xeTruot) {
+      // xe trượt tuyết của ông già Noel
+      xe = grp(root);
+      add(xe, slab(1.35, 0.32, 0.56, 0.12), L.xe, [-0.05, 0.44, 0]);
+      add(xe, cap(0.1, 0.42), L.xe, [0.62, 0.68, 0], [0, 0, 0.3], [1, 1, 2.4]);
+      for (const z of [-0.26, 0.26]) {
+        add(xe, cap(0.035, 1.5), 0xffd23c, [0, 0.07, z], [0, 0, PI / 2]);
+        add(xe, tor(0.16, 0.035, PI * 0.8), 0xffd23c, [0.8, 0.22, z], [0, 0, -PI / 2]);
+        for (const x of [-0.45, 0.35]) add(xe, cyl(0.025, 0.025, 0.24), 0xffd23c, [x, 0.19, z]);
+      }
+    } else if (L.xe) {
+      // xe máy, chỉ hiện lúc ra chiêu Tiến + Chiêu (xem trong-tran.js). Gốc ở mặt sàn, đầu xe về +X
+      xe = grp(root);
+      for (const x of [-0.62, 0.66]) {
+        add(xe, tor(0.23, 0.085), 0x22202a, [x, 0.31, 0]);
+        add(xe, SP, 0xc9d2de, [x, 0.31, 0], null, [0.1, 0.1, 0.08]);
+      }
+      add(xe, cap(0.17, 0.62), L.xe, [-0.14, 0.55, 0], [0, 0, PI / 2]);
+      add(xe, cap(0.08, 0.5), 0x22202a, [-0.2, 0.73, 0], [0, 0, PI / 2], [1, 1, 1.2]);
+      add(xe, cap(0.13, 0.48), L.xe, [0.52, 0.68, 0], [0, 0, 0.45]);
+      add(xe, cyl(0.035, 0.035, 0.42), 0xc9d2de, [0.45, 1.0, 0], [0, 0, 0.35]);
+      add(xe, cyl(0.03, 0.03, 0.56), 0x22202a, [0.38, 1.18, 0], [PI / 2, 0, 0]);
+      add(xe, SP, glow(0xffe9a8), [0.72, 0.86, 0], null, [0.09, 0.09, 0.09], false);
+    }
     bakeNode(root, 0);
     const own = [];
     root.traverse(m => {
@@ -114,8 +139,8 @@
       if (m.userData.ol) ols.push(m);
     });
     return {
-      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong || L.sungTo || L.vuongNho ? 0.92 : L.bui ? 0.85 : CAO_TOC[L.toc] || 0.78, // chỗ đặt đồ bựa đội đầu
-      root, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
+      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong || L.sungTo || L.vuongNho || L.haoQuang || L.saoDinh || L.noTo || L.vuongChau || L.cayNon ? 0.92 : L.bui ? 0.85 : CAO_TOC[L.toc] || 0.78, // chỗ đặt đồ bựa đội đầu
+      root, xe, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
     };
   }
   const hipY = a => {

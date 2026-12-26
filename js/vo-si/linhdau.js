@@ -1,6 +1,6 @@
 // Linh Đậu: Áp sát – combo dồn dập. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
 (function (G) {
-  const { them, st, air, fin, END, UP, wearing, deer } = G.VoSi;
+  const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
@@ -90,7 +90,18 @@
       wearing('Áo khoác sọc', '#f1ece2', '#efeae4', {
         nk: 'crew', nkc: '#5b6470', btn: 1, pt: ['stripe', '#f1ece2', '#5b6470', '#c9cdd2'], ps: 1
       }),
-      deer('#b07a48'),
+      // Noel: Mèo Chuông Vàng. Đổi hình và tên chiêu, sát thương và tầm đánh giữ nguyên
+      noel('#c2306b', {
+        nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, chuong: 1, noTo: '#ff5fa2',
+        chieu: {
+          col: '#ffc83c', mau: ['#ffc83c', '#ff5fa2', '#c2306b'], dan: { paw: 'chuongvang' },
+          ten: {
+            sp: 'Vồ Quà Đêm Khuya', un: 'Vuốt Bão Tuyết', su: 'CUỒNG PHONG TUYẾT TRẮNG',
+            ti: 'Mèo Lẻn Dưới Cây Thông', kh: 'Mèo Rơi Vào Tất', s2: 'MƯA CHUÔNG VÀNG'
+          },
+          anMung: { say: 'Meo ri cờ rít mớt!', k: 'chuongvang', go: 'orbit', cs: ['#ffc83c', '#ff5fa2', '#c2306b'] }
+        }
+      }),
       // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
       wearing('☠️ Nami', '#ffffff', '#f7d0ae', {
         skin: '#f7d0ae', sl: '#ffffff', fore: '#f7d0ae', cang: '#f7d0ae', shoe: '#e0782a', hair: '#ff8a2e', tai: 0,
