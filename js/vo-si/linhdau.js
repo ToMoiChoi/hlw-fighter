@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, deer } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'linhdau', name: 'Linh Đậu', tag: 'Áp sát – combo dồn dập', hp: 1130, walk: 5, jump: 17.5, pow: 1,
       reach: 0.98,
@@ -17,6 +18,26 @@
       su: {
         name: 'CUỒNG PHONG', s: 9, a: 48, r: 24, pose: 'spin', lv: 4, vx: 7.5, box: [-70, 20, 180, 200], n: 7,
         gap: 7, dmg: 60, stun: 24, bl: 14, push: 5, kd: 1, fx: 'wind'
+      },
+      ti: {
+        name: 'Mèo Luồn Cào Lén', s: 8, a: 16, r: 18, cd: 60, pose: 'claw', lv: 3, vx: 13, box: [0, 30, 120, 140], n: 2,
+        gap: 8, dmg: 46, stun: 22, bl: 13, push: 6, kd: 1, rng: [110, 280]
+      },
+      kh: {
+        name: 'Mèo Rơi Đủ Bốn Chân', s: 7, a: 40, r: 15, cd: 60, pose: 'pounce', lv: 3, air: 1, high: 1,
+        lao: { at: 7, vx: 9, vy: -17 }, tre: 13, box: [-10, -10, 110, 130], dmg: 80, stun: 22, bl: 14, push: 7, kd: 1,
+        rng: [60, 260]
+      },
+      s2: {
+        name: 'MƯA BÀN CHÂN MÈO', s: 10, a: 54, r: 20, pose: 'cheer', lv: 4, rng: [0, 600],
+        spawn: [0, 1, 2, 3, 4].map(i => ({
+          at: 10 + i * 11,
+          k: 'paw', aim: 1,
+          x: [0, -50, 50, 0, 0][i],
+          y: 560, vx: 0, vy: -20, w: 150, h: 130, dmg: 72, stun: 32, bl: 15, push: 1,
+          kd: i === 4 ? 1 : 0,
+          big: 1
+        }))
       }
     },
 
@@ -48,9 +69,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Tay ngắn nhưng nhanh. Luôn bám sát, cào hất tung rồi đánh tiếp khi đối thủ còn trên không.',
-      gap: { sp: 180, un: 120, su: 180 }, sp: 'Chồm tới vồ, đánh ngã đối thủ.',
+      gap: { sp: 180, un: 120, su: 180, ti: 220, kh: 180, s2: 300 }, sp: 'Chồm tới vồ, đánh ngã đối thủ.',
       un: 'Cào 3 nhát, nhát cuối hất tung để đánh tiếp trên không.',
-      su: 'Xoay như lốc và lao tới, đánh 7 lần.'
+      su: 'Xoay như lốc và lao tới, đánh 7 lần.',
+      ti: 'Luồn sát vào cào hai nhát, nhát sau đánh ngã.',
+      kh: 'Đang nhảy thì chụp cả bốn chân xuống đầu đối thủ. Phải đứng mới đỡ được.',
+      s2: 'Năm bàn chân mèo khổng lồ giậm xuống đầu đối thủ, cái cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -66,7 +90,30 @@
       wearing('Áo khoác sọc', '#f1ece2', '#efeae4', {
         nk: 'crew', nkc: '#5b6470', btn: 1, pt: ['stripe', '#f1ece2', '#5b6470', '#c9cdd2'], ps: 1
       }),
-      deer('#b07a48')
+      deer('#b07a48'),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Nami', '#ffffff', '#f7d0ae', {
+        skin: '#f7d0ae', sl: '#ffffff', fore: '#f7d0ae', cang: '#f7d0ae', shoe: '#e0782a', hair: '#ff8a2e', tai: 0,
+        toc: 'song', ngan: 1, nk: 'crew', nkc: '#2f6fd8', pt: ['stripe', '#ffffff', '#4f8fe8', '#ffffff'], ps: 0,
+        vayN: ['#ff8a2e', 0.4, '#ffffff'], gay: '#4fa8f0', hinhXam: '#2f6fd8', logPose: 1,
+        mat: { iris: '#8a4a24', to: 1.08, mi: 1, may: 0.7, xech: 0.12 },
+        chieu: {
+          col: '#ff9a3c', mau: ['#ffe04a', '#4fa8f0', '#ffffff'], dan: { paw: 'maydien' },
+          ten: {
+            sp: 'Mèo Trộm Đột Kích', un: 'Gust Sword', su: 'CYCLONE TEMPO',
+            ti: 'Swing Arm', kh: 'Mirage Tempo', s2: 'THUNDERBOLT TEMPO'
+          },
+          moTa: {
+            sp: 'Chồm tới giật đồ, đánh ngã đối thủ.',
+            un: 'Gió xoáy chém 3 nhát, nhát cuối hất tung để đánh tiếp trên không.',
+            su: 'Xoay như lốc và lao tới, đánh 7 lần.',
+            ti: 'Luồn sát vào quất gậy hai nhát, nhát sau đánh ngã.',
+            kh: 'Đang nhảy thì ẩn mình trong ảo ảnh rồi chụp xuống. Phải đứng mới đỡ được.',
+            s2: 'Năm đám mây giông rơi xuống đầu đối thủ, đám cuối đánh ngã.'
+          },
+          anMung: { say: 'Kho báu là của tôi hết!', k: 'maydien', go: 'orbit', cs: ['#ffe04a', '#4fa8f0', '#ffffff'] }
+        }
+      })
     ],
 
     // Ăn mừng khi thắng

@@ -38,17 +38,19 @@
       L = lookOf(ci, sk),
       root = new T.Group(),
       tilt = grp(root),
-      wide = L.vaiRong && !L.fit ? 0.28 : 0,
+      beo = (L.fit && L.beo) || 1,
+      wide = L.vaiRong && !L.fit ? 0.28 : 0.27 * (beo - 1),
       legM = L.pl ? fabric(L.pl === 1 ? L.pt : L.pl, 2, 2) : L.leg,
-      slM = L.ps ? fabric(L.pt, 2, 2) : L.sl,
-      foM = L.ps ? slM : L.fore,
+      slV = L.ps ? fabric(L.pt, 2, 2) : L.sl,
+      foV = L.ps ? slV : L.fore,
       sang = new T.Color(L.shoe).getHSL({}).l > 0.5,
       deGiay = sang ? 0x6a5a6c : 0xf4eee6; // giày sáng thì đế sẫm và ngược lại
     const leg = z => {
       const a = grp(tilt, 0, 0, z);
       add(a, cap(0.135, 0.4), legM, [0, -0.27, 0]);
+      if (L.longQuan) for (let i = 0; i < 8; i++) add(a, SP, L.longQuan, [Math.cos(i * 0.785) * 0.115, -0.46, Math.sin(i * 0.785) * 0.115], null, [0.05, 0.05, 0.05]);
       const k = grp(a, 0, -0.54, 0);
-      add(k, cap(0.105, 0.42), legM, [0, -0.27, 0]);
+      add(k, cap(0.105, 0.42), L.cang || legM, [0, -0.27, 0]);
       if (L.santa) add(k, tor(0.115, 0.045), '#fff', [0, -0.42, 0], [PI / 2, 0, 0]);
       const f = grp(k, 0, -0.54, 0);
       add(f, cap(0.095, 0.17), L.shoe, [0.07, -0.01, 0], [0, 0, PI / 2]);
@@ -61,8 +63,12 @@
       chest = grp(torso),
       head = grp(torso, 0.02, 0.9, 0);
     bodyOf(chest, L);
+    chest.scale.set(beo, 1, beo);
     const face = headOf(head, id, L);
     const arm = z => {
+      const trai = z < 0 && L.xamTrai, // tay trái xăm vảy
+        slM = trai || slV,
+        foM = trai || foV;
       const a = grp(torso, 0.02, 0.77, z + Math.sign(z) * wide),
         rolled = !L.fit && L.tayNgan && !L.vaiRong;
       add(a, SP, slM, [0, 0, 0], null, [0.125, 0.125, 0.12]);
@@ -73,6 +79,16 @@
       if (L.santa) add(e, tor(0.085, 0.04), '#fff', [0, -0.32, 0], [PI / 2, 0, 0]);
       if (!L.fit && L.coTay)
         add(e, tor(0.085, 0.035), L.coTay, [0, -0.32, 0], [PI / 2, 0, 0]);
+      if (z < 0 && L.hinhXam) {
+        // hình xăm ở bắp tay trái
+        add(a, tor(0.045, 0.014), L.hinhXam, [0.0, -0.17, -0.102], null, null, false);
+        add(a, SP, L.hinhXam, [0.0, -0.17, -0.1], null, [0.018, 0.018, 0.01], false);
+      }
+      if (z < 0 && L.logPose) {
+        // la bàn Log Pose ở cổ tay trái
+        add(e, tor(0.08, 0.022), 0x6a4a2c, [0, -0.3, 0], [PI / 2, 0, 0]);
+        add(e, SP, 0xbfeaff, [0.06, -0.3, -0.07], null, [0.062, 0.062, 0.062]);
+      }
       const h = grp(e, 0, -0.42, 0);
       add(h, SP, L.skin, [0, 0, 0], null, [0.1, 0.105, 0.088]);
       for (let i = 0; i < 4; i++) // bốn ngón nắm lại
@@ -98,7 +114,7 @@
       if (m.userData.ol) ols.push(m);
     });
     return {
-      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong ? 0.92 : L.bui ? 0.85 : CAO_TOC[L.toc] || 0.78, // chỗ đặt đồ bựa đội đầu
+      cao: L.hat || L.vit || L.chum || L.mien || L.sungrong || L.sungTo || L.vuongNho ? 0.92 : L.bui ? 0.85 : CAO_TOC[L.toc] || 0.78, // chỗ đặt đồ bựa đội đầu
       root, tilt, torso, chest, head, face, lF, lB, aF, aB, own, ols, ghost: 0, a: null, yaw: null, raise: 0
     };
   }

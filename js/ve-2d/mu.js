@@ -40,6 +40,105 @@
       path(c, () => c.roundRect(X - 44, Y - 38, 86, 16, 8), '#fff', 4);
       path(c, () => ell(c, X - 54, Y - 48, 11, 11), '#fff', 4);
     }
+    if (L.hat === 'rom') {
+      path(
+        c,
+        () => {
+          c.moveTo(X - 38, Y - 28);
+          c.quadraticCurveTo(X - 34, Y - 72, X, Y - 72);
+          c.quadraticCurveTo(X + 34, Y - 72, X + 38, Y - 28);
+          c.closePath();
+        },
+        '#f0c85a'
+      );
+      path(c, () => c.rect(X - 38, Y - 42, 76, 13), '#d3222e', 3);
+      path(c, () => ell(c, X, Y - 27, 62, 9), '#f0c85a');
+    }
+    if (L.hat === 'chop') {
+      const y = Y - (L.toc === 'afro' ? 56 : 30);
+      path(c, () => c.rect(X - 32, y - 52, 64, 52), '#1b1822');
+      path(c, () => c.rect(X - 32, y - 15, 64, 12), L.dai, 3);
+      path(c, () => c.roundRect(X - 52, y - 4, 104, 9, 4), '#1b1822', 4);
+    }
+    if (L.vuongNho) {
+      path(c, () => (c.moveTo(X - 18, Y - 44), c.lineTo(X - 22, Y - 68), c.lineTo(X - 9, Y - 58), c.lineTo(X, Y - 72), c.lineTo(X + 9, Y - 58), c.lineTo(X + 22, Y - 68), c.lineTo(X + 18, Y - 44), c.closePath()), L.vuongNho, 4);
+      c.fillStyle = INK;
+      c.fillRect(X - 2, Y - 88, 5, 20);
+      c.fillRect(X - 8, Y - 83, 17, 5);
+    }
+    if (L.sungTo)
+      for (const k of [-1, 1])
+        path(
+          c,
+          () => {
+            c.moveTo(X + k * 28, Y - 40);
+            c.quadraticCurveTo(X + k * 62, Y - 44, X + k * 60, Y - 104);
+            c.quadraticCurveTo(X + k * 46, Y - 62, X + k * 24, Y - 54);
+            c.closePath();
+          },
+          L.sungTo,
+          4
+        );
+    if (L.rau === 'rong') {
+      for (const [x, k] of [[-2, -1], [20, 1]])
+        path(
+          c,
+          () => {
+            c.moveTo(X + 9, Y + 12);
+            c.quadraticCurveTo(X + x + k * 12, Y + 12, X + x + k * 8, Y + 74);
+            c.quadraticCurveTo(X + x + k * 2, Y + 30, X + 9, Y + 18);
+            c.closePath();
+          },
+          L.hair,
+          2
+        );
+      path(c, () => (c.moveTo(X - 6, Y + 30), c.lineTo(X + 8, Y + 62), c.lineTo(X + 23, Y + 28), c.closePath()), L.hair, 3);
+    }
+    if (L.rau === 'jinbe') {
+      for (const k of [-1, 1])
+        path(
+          c,
+          () => {
+            c.moveTo(X + k * 30, Y - 12);
+            for (const [x, y] of [[50, -8], [38, 4], [52, 14], [34, 18], [40, 32], [24, 24]]) c.lineTo(X + k * x, Y + y);
+            c.closePath();
+          },
+          '#ffc83c',
+          3
+        );
+      path(c, () => ell(c, X + 9, Y + 38, 8, 11), L.hair, 3);
+    }
+    if (L.muiTo) path(c, () => ell(c, X + 9, Y + 11, 10, 8), L.skin, 3);
+    if (L.muiHong) path(c, () => ell(c, X + 9, Y + 11, 4, 3), L.muiHong, 2);
+    if (L.kinhTran) for (const x of [-7, 21]) path(c, () => ell(c, X + x, Y - 27, 12, 9), L.kinhTran, 4);
+    if (L.nanh)
+      for (const x of [-1, 18])
+        path(
+          c,
+          () => {
+            c.moveTo(X + x - 4, Y + 22);
+            c.lineTo(X + x, Y + 8);
+            c.lineTo(X + x + 4, Y + 22);
+            c.closePath();
+          },
+          '#fff',
+          3
+        );
+    if (L.seo) {
+      c.strokeStyle = L.seo === 'ma' ? '#8a3a34' : '#274a78';
+      c.lineWidth = 3;
+      c.beginPath();
+      if (L.seo === 'ma') {
+        c.moveTo(X - 13, Y + 14);
+        c.lineTo(X - 1, Y + 14);
+      } else {
+        c.moveTo(X - 2, Y - 24);
+        c.lineTo(X - 12, Y - 12);
+        c.lineTo(X - 3, Y - 6);
+        c.lineTo(X - 14, Y + 12);
+      }
+      c.stroke();
+    }
     if (L.hat === 'cunhan') {
       // mũ tốt nghiệp: đế, tấm vuông, tua vàng
       path(
@@ -113,9 +212,9 @@
             col,
             z === 1 ? 5 : 1
           );
-    if (L.taiTho) taiTho(c);
+    if (L.taiTho) taiTho(c, L.taiTho);
   }
-  function taiTho(c) {
+  function taiTho(c, mau) {
     for (const [x, r] of [
       [-14, -0.25],
       [14, 0.12]
@@ -123,8 +222,8 @@
       c.save();
       c.translate(X + x, Y - 32);
       c.rotate(r + Math.sin(tt.tick * 0.08) * 0.04);
-      path(c, () => ell(c, 0, -30, 12, 34), '#a08b84');
-      c.fillStyle = '#ff8fb4';
+      path(c, () => ell(c, 0, -30, 12, 34), mau[0] || '#a08b84');
+      c.fillStyle = mau[1] || '#ff8fb4';
       c.beginPath();
       c.ellipse(0, -28, 6, 24, 0, 0, TAU);
       c.fill();

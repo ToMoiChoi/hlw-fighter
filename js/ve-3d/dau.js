@@ -80,7 +80,14 @@
       hurt = grp(h),
       yell = grp(h),
       calm = grp(h);
-    if (L.deoMatNa) matNaOf(h, L);
+    if (L.soNguoi) {
+      // đầu lâu: hốc mắt to, lỗ mũi, hàm răng nhe
+      const N = glow(0x1b1020);
+      for (const k of [-1, 1]) add(h, SP, N, [F - 0.025, Y + 0.02, k * 0.135], [0, k * -0.3, 0], [0.04, 0.1, 0.09], false);
+      for (const k of [-1, 1]) add(h, SP, N, [F + 0.0, Y - 0.105, k * 0.022], [k * 0.3, 0, 0], [0.02, 0.035, 0.014], false);
+      add(h, BX, N, [F - 0.035, Y - 0.215, 0], null, [0.06, 0.016, 0.26], false);
+      for (let i = -3; i < 4; i++) add(h, BX, N, [F - 0.035 - Math.abs(i) * 0.004, Y - 0.215, i * 0.04], null, [0.06, 0.085, 0.01], false);
+    } else if (L.deoMatNa) matNaOf(h, L);
     else {
       for (const [g, ten] of [
         [ok, 'ok'],

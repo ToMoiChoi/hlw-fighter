@@ -24,9 +24,16 @@
   // mien vương miện băng, choang áo choàng, truong quyền trượng (đều là màu)
   // rang bánh răng lớn sau lưng, sungrong cặp sừng rồng, bat gậy bóng chày (đều là màu; bat: 1 = gậy đen)
   // chieu = bộ chiêu riêng của trang phục, chỉ đổi hình và tên: col màu chính, mau màu tia lửa, manh mảnh vỡ 3D khi đánh mạnh, dan loại đạn thay thế,
-  //   ten và moTa của sp/un/su, anMung thay cho phần cùng tên của võ sĩ
+  //   ten và moTa của sp/un/su/ti/kh/s2, anMung thay cho phần cùng tên của võ sĩ
   // choang có thể kèm coChoang (màu cổ). chum mũ trùm nhọn, matNa [mặt nạ, mắt], canh đôi cánh dơi [màng, xương], luoiHai lưỡi hái (màu lưỡi)
   // vit bộ đồ con vịt [lông, mỏ, bụng]: mũ vịt có mỏ, cánh, đuôi. chieu.toi = đồ vật thay cho khối bóng tối của siêu chiêu
+  // Nhân vật One Piece (☠️). Đầu: hat rom (mũ rơm) | chop (mũ chóp, dai màu băng mũ); vuongNho vương miện nhỏ; kinhTran kính đẩy lên trán; muiTo, muiHong mũi;
+  //   nanh răng nanh; seo sẹo (ma | set); rau râu (rong | jinbe); sungTo sừng to; soNguoi đầu lâu; toc có thêm afro, bom, bu, haiDuoi
+  // Thân: hoNguc áo mở hở ngực; seoX sẹo chữ X; soMi [áo trong, cà vạt]; that khăn thắt lưng; vayN váy [màu, độ dài, viền]; aoVai áo choàng ngắn [màu, viền];
+  //   duoi đuôi tròn; dayXich dây chuyền; beo độ to ngang của thân. Tay chân: cang màu cẳng chân; longQuan gấu quần lông; xamTrai tay trái xăm; hinhXam hình xăm nhỏ;
+  //   logPose la bàn cổ tay; gangThu găng chân thú; tayTo bắp tay thép; kiem kiếm; chuy chuỳ gai; gay gậy thời tiết; du dù [màu, viền]
+  // mat có thêm: kieu tron | sac (mắt kiểu One Piece), mauMay màu lông mày, cuoi cười nhe răng
+  // chieu có thêm: day hai màu dải lụa, trum hiệu ứng thay cho trùm chăn
   // Kiểu dáng của từng người, cũng khai báo trong `hinh` (tên kiểu là khoá của bảng trong file vẽ, 2D và 3D dùng chung tên):
   //   toc kiểu tóc (ve-2d/toc.js, ve-3d/toc.js); ao kiểu áo gốc (ve-2d/ao-goc.js, ve-3d/ao-goc.js), không cần nếu trang phục gốc đã có fit
   //   mat nét mặt: iris màu mắt; to độ lớn mắt; mi lông mi dài; may độ dày lông mày; xech mày xếch; ma má hồng; meu miệng mếu

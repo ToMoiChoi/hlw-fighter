@@ -117,7 +117,7 @@
         }
         c.restore();
       }
-      if ((m && m.ghost) || (m && p.mv === 'super' && m.vx)) {
+      if ((m && m.ghost) || (m && m.lv === 4 && m.vx)) {
         v.trail.push([p.x, p.y, v.a.slice(), p.dir]);
       } else v.trail.shift();
       if (v.trail.length > 8) v.trail.shift();
@@ -188,7 +188,7 @@
             : p.st === 'win' && WIN[CH[p.c].id].spin
               ? Math.cos(p.sf * WIN[CH[p.c].id].spin) * 0.9 + 0.1
               : 1,
-        ribCol: m && m.len ? '#d8303c' : 0,
+        ribCol: m ? ((chieuCua(s, i) || {}).day || [m.len ? '#d8303c' : 0])[0] : 0,
         ribbon:
           m && m.fx === 'ribbon' && p.sf >= m.s - 2 && p.sf < m.s + m.a + 6
             ? Math.min(1, (p.sf - m.s + 4) / 5) *

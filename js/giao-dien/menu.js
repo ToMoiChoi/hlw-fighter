@@ -57,7 +57,8 @@
       return `<table>${[
         ['Đi / nhảy / ngồi', 'Giữ hoặc rê ngón tay trên cần ◀ ▶ / ▲ / ▼'],
         ['Chiêu độc nhất', 'Giữ ▼ rồi bấm CHIÊU'],
-        ['Siêu chiêu', 'Đầy thanh NỘ thì bấm SIÊU'],
+        ['Lao tới · trên không', 'Giữ hướng tiến, hoặc đang nhảy, rồi bấm CHIÊU'],
+        ['Siêu chiêu', 'Đầy thanh NỘ thì bấm SIÊU, hoặc giữ ▼ rồi bấm SIÊU'],
         ['Quật', 'Áp sát rồi bấm QUẬT. Bị túm thì bấm QUẬT ngay để gỡ']
       ]
         .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`)
@@ -69,7 +70,8 @@
       hang('Đấm · Đá', p => `${p('P')} · ${p('K')}`) +
       hang('Chiêu đặc biệt', p => p('S')) +
       hang('Chiêu độc nhất (ngồi + chiêu)', p => `${p('D')} + ${p('S')}`) +
-      hang('Siêu chiêu (đầy thanh NỘ)', p => p('X')) +
+      hang('Chiêu lao tới · trên không', p => `Tiến + ${p('S')} · ${p('U')} rồi ${p('S')}`) +
+      hang('Siêu chiêu (đầy thanh NỘ)', p => `${p('X')} hoặc ${p('D')} + ${p('X')}`) +
       hang('Quật', p => `${p('P')} + ${p('K')} khi áp sát`) +
       '</table>'
     );
@@ -77,7 +79,7 @@
   function help(back) {
     show(
       'help',
-      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> thắng để mở ải sau, 3 ải cuối là trùm. Tiến độ lưu riêng cho từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò chứ không mạnh hơn.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem chuỗi ở Thông tin võ sĩ hoặc khi tạm dừng.${G.GD.coarse ? '' : '<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.'}</p><div class="row"><button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button data-a="b">Quay lại</button></div>`,
+      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> 2 phần truyện, mỗi phần 10 ải, 3 ải cuối là trùm. Lưu riêng từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem ở Thông tin võ sĩ.${G.GD.coarse ? '' : '<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.'}</p><div class="row"><button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button data-a="b">Quay lại</button></div>`,
       { b: back, doi: () => G.GD.caiDatNut(() => help(back)) }
     );
   }
@@ -87,8 +89,8 @@
     ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, i, worn(k, i)));
   // k = người chơi nào; trang phục đang mặc có thể đổi tên chiêu
   const info = (k, c) => {
-    const [sp, un, su] = ['sp', 'un', 'su'].map(m => Info.move(c, m, Render.chieu(c, worn(k, c))).name);
-    return `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${sp} · <b>Độc nhất (▼ + Chiêu): ${un}</b> · Siêu chiêu: ${su}</p>`;
+    const [sp, un, su, ti, kh, s2] = ['sp', 'un', 'su', 'ti', 'kh', 's2'].map(m => Info.move(c, m, Render.chieu(c, worn(k, c))).name);
+    return `<p class="info"><b>${CH[c].name}</b> · ${CH[c].tag}<br>Chiêu: ${sp} · <b>Độc nhất (▼ + Chiêu): ${un}</b> · Lao tới (tiến + Chiêu): ${ti} · Trên không: ${kh}<br>Siêu: ${su} · Ngồi + Siêu: ${s2}</p>`;
   };
   const stageBtn = n => `<button class="sm alt" data-a="s">Sân: ${SAN[n]}</button>`;
   function pick(m, step = 0) {

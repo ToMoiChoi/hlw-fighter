@@ -16,9 +16,12 @@
   //   n, gap        số lần trúng, khoảng cách giữa hai lần
   //   nx, end, str  đòn kế tiếp theo nút bấm, đòn kết, đánh dấu đòn nối riêng
   //   lift, jug     hất tung, độ nảy khi đánh người đang bay
-  //   spawn         đạn được tạo ra; at = khung hình tạo, k = loại đạn, aim = canh theo vị trí đối thủ
+  //   lao           chiêu trên không: tới khung at thì bay theo hướng vx, vy
+  //   dap, tre      đạn tạo ra lúc chạm đất, số khung hình khựng lại sau khi chạm đất
+  //   cd            thời gian hồi (ti và kh dùng chung đồng hồ với chiêu thường)
+  //   spawn         đạn được tạo ra; theo = độ cao tính từ người đánh; at = khung hình tạo, k = loại đạn, aim = canh theo vị trí đối thủ
 
-  // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, pow hệ số sát thương, reach hệ số tầm đánh
+  // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 Ngồi + Siêu, pow hệ số sát thương, reach hệ số tầm đánh
   //             mv toàn bộ đòn theo tên, cb danh sách combo (cả hai được ghép ở vòng lặp sau COMBO)
   // Người chơi: xem player(). Trận đấu: xem create()
   // ============================================================
@@ -72,9 +75,9 @@
     k: 'pool', y: 26, vx: 0, vy: 0, g: 0, w: 200, h: 48, life: 120, n: 3, gap: 34, wait: 0, dmg: 24, stun: 15,
     bl: 10, push: 2, age: 0
   };
-  // Ghép BASE + STR (đòn nối) + ba chiêu thành c.mv, và COMBO thành c.cb
+  // Ghép BASE + STR (đòn nối) + sáu chiêu thành c.mv, và COMBO thành c.cb
   for (const c of CH) {
-    c.mv = { special: c.sp, super: c.su, unique: c.un, riposte: RIPOSTE };
+    c.mv = { special: c.sp, super: c.su, unique: c.un, ti: c.ti, kh: c.kh, s2: c.s2, riposte: RIPOSTE };
     for (const k in BASE) {
       const b = BASE[k];
       c.mv[k] = Object.assign({}, b, {
@@ -203,7 +206,7 @@
     if (p.st === 'atk') {
       const m = CH[p.c].mv[p.mv];
       if (m.ghost && p.sf >= m.s && p.sf < m.s + m.a) return null;
-      if (p.mv === 'super' && p.sf <= m.s) return null;
+      if (m.lv === 4 && p.sf <= m.s) return null;
     }
     const cr = p.st === 'crouch' || (p.st === 'atk' && CH[p.c].mv[p.mv].cr) || (p.st === 'block' && p.crb);
     return p.y > 0 ? [p.x - 34, p.y + 20, 68, 190] : [p.x - 36, 0, 72, cr ? 165 : 250];
@@ -231,6 +234,7 @@
     return ((q & 15) << 4) | (q & 16 ? IN.D : 0);
   };
   const BUF = 12; // số khung hình nhớ phím bấm sớm
+  const CAO_KH = 70; // phải lên cao ngần này mới ra được chiêu trên không (đang thấp thì phím được nhớ lại chờ)
   const NHO_NHAY = 10; // như trên, cho phím nhảy (bấm lúc sắp đáp đất hoặc sắp xong đòn)
   const CHUAN = 8, // bấm lùi trong ngần này khung trước lúc đòn chạm là đỡ chuẩn
     CHO_CHUAN = 24, // bấm lùi hụt thì phải chờ ngần này khung mới đỡ chuẩn lại được
@@ -254,12 +258,54 @@
     p.ch = ch ? 1 : 0;
     if (m.name && m.str) s.ev.push(['chain', i, mv]);
     if (!m.air) p.vx = 0;
-    if (mv === 'super') {
+    if (m.lao) {
+      // khựng lại một nhịp trên không trước khi lao xuống
+      p.vx *= 0.3;
+      p.vy = 3;
+    }
+    if (m.lv === 4) {
       p.meter = 0;
       s.stop = 42;
       s.flash = i;
       s.ev.push(['super', i]);
-    } else s.ev.push([mv === 'special' || mv === 'unique' ? mv : 'whoosh', i]);
+    } else if (mv === 'ti' || mv === 'kh') s.ev.push(['special', i, mv]);
+    else s.ev.push([mv === 'special' || mv === 'unique' ? mv : 'whoosh', i]);
+  }
+  // Tạo các viên đạn trong ds ngay lúc này. im: chỉ báo sự kiện một lần (sóng đất toả hai bên)
+  function tha(s, i, ds, im) {
+    const p = s.p[i],
+      o = s.p[1 - i];
+    ds.forEach((q, n) => {
+      s.pr.push({
+        o: i,
+        x: q.aim ? o.x + q.x : p.x + p.dir * q.x,
+        y: (q.theo ? p.y : 0) + q.y,
+        vx: q.vx * p.dir,
+        vy: q.vy || 0,
+        w: q.w,
+        h: q.h,
+        k: q.k,
+        dmg: q.dmg,
+        stun: q.stun,
+        bl: q.bl,
+        push: q.push,
+        kd: q.kd || 0,
+        n: q.n || 1,
+        gap: q.gap || 1,
+        wait: q.wait || 0,
+        life: q.life || 170,
+        big: q.big || 0,
+        d: p.dir,
+        age: 0,
+        low: q.low || 0,
+        g: q.g || 0,
+        bn: q.bn || 0,
+        ret: q.ret || 0,
+        lift: q.lift || 0,
+        land: q.land || 0
+      });
+      if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
+    });
   }
   // Chọn đòn theo phím đang chờ, xét theo thứ tự: siêu, độc nhất, chiêu, đòn nối, quật, đá, đấm
   function pick(s, i, lv) {
@@ -271,8 +317,19 @@
       m = p.st === 'atk' ? CH[p.c].mv[p.mv] : 0;
     if (!b || (m && m.end)) return false;
     if (!air && b & IN.X && p.meter >= 100 && lv < 4) {
-      start(s, i, 'super');
+      start(s, i, cr || b & IN.D ? 's2' : 'super');
       return true;
+    }
+    // Tiến + Chiêu: chỉ khi không đang ra đòn, để combo kết bằng Chiêu không bị đổi khi lỡ giữ phím tiến
+    // Nhảy + Chiêu: đang bay lên, hoặc đòn nhảy vừa trúng
+    const k = air ? 'kh' : lv === 0 && !cr && !(b & IN.D) && p.pi & (p.dir > 0 ? IN.R : IN.L) ? 'ti' : '';
+    if (k && b & IN.S && lv < 3 && p.cd === 0 && (!air || p.y > CAO_KH)) {
+      const v = CH[p.c][k];
+      if (!(v.spawn && s.pr.some(q => q.o === i && !still(q)))) {
+        start(s, i, k);
+        p.cd = v.cd;
+        return true;
+      }
     }
     if (!air && (cr || b & IN.D) && b & IN.S && lv < 3) {
       if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) {
@@ -285,6 +342,7 @@
       b & IN.S &&
       lv < 3 &&
       p.cd === 0 &&
+      k !== 'ti' &&
       !(CH[p.c].sp.spawn && s.pr.some(q => q.o === i && !still(q)))
     ) {
       start(s, i, 'special');
@@ -380,6 +438,10 @@
           p.y = 0.01;
           if (m.pose === 'moonkick') s.ev.push(['moonkick', i, p.x, p.dir]);
         }
+        if (m.lao && p.sf === m.lao.at) {
+          p.vx = m.lao.vx * p.dir;
+          p.vy = m.lao.vy;
+        }
         if (m.van && m.tele && p.sf === m.van[0]) s.ev.push(['vanish', i, p.x, p.dir]);
         if (m.tele === p.sf) {
           // hiện ra sau lưng; sát tường thì hiện ngay trước mặt
@@ -395,38 +457,7 @@
         if (m.pose === 'claw' && on && (p.sf - m.s) % m.gap === 0)
           s.ev.push(['claw', i, p.x, p.dir, (p.sf - m.s) / m.gap]);
         if (m.spawn)
-          for (const q of m.spawn)
-            if (q.at === p.sf) {
-              s.pr.push({
-                o: i,
-                x: q.aim ? o.x + q.x : p.x + p.dir * q.x,
-                y: q.y,
-                vx: q.vx * p.dir,
-                vy: q.vy || 0,
-                w: q.w,
-                h: q.h,
-                k: q.k,
-                dmg: q.dmg,
-                stun: q.stun,
-                bl: q.bl,
-                push: q.push,
-                kd: q.kd || 0,
-                n: q.n || 1,
-                gap: q.gap || 1,
-                wait: q.wait || 0,
-                life: q.life || 170,
-                big: q.big || 0,
-                d: p.dir,
-                age: 0,
-                low: q.low || 0,
-                g: q.g || 0,
-                bn: q.bn || 0,
-                ret: q.ret || 0,
-                lift: q.lift || 0,
-                land: q.land || 0
-              });
-              s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
-            }
+          for (const q of m.spawn) if (q.at === p.sf) tha(s, i, [q]);
         if (p.sf >= m.s + m.a + m.r) set(p, p.y > 0 ? 'jump' : 'idle');
       }
     } else if (p.st === 'hit' || p.st === 'block') {
@@ -452,6 +483,13 @@
         p.vy = 0;
         if (p.st === 'knock') {
           set(p, 'down');
+          s.ev.push(['thud', i]);
+        } else if (p.st === 'atk' && c.mv[p.mv].tre) {
+          // chiêu trên không chạm đất: khựng lại một lúc, đối thủ đỡ được thì có dịp đánh trả
+          const m = c.mv[p.mv];
+          p.sf = m.s + m.a + m.r - m.tre;
+          p.vx = 0;
+          if (m.dap) tha(s, i, m.dap, 1);
           s.ev.push(['thud', i]);
         } else if (p.st === 'jump' || (p.st === 'atk' && c.mv[p.mv].air)) {
           set(p, 'idle');
@@ -807,7 +845,7 @@
       const p = s.p[i],
         n = fight ? (i ? i1 : i0) : 0,
         d = n & ~p.pi & 240,
-        e = d & IN.S ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu
+        e = d & (IN.S | IN.X) ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu, Siêu
       if (p.bm > 0) p.bm--;
       if (n & ~p.pi & (p.dir > 0 ? IN.L : IN.R) && !(n & KO_CHUAN)) {
         if (!p.gl) p.gw = CHUAN;

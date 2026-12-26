@@ -15,6 +15,7 @@
     over: 0, // đã hiện màn kết quả chưa
     ai: [], // máy chơi của hai bên
     stageNo: 0, // số thứ tự sân trong SAN
+    phan: 0, // đi ải: phần truyện đang chơi, tính từ 0
     man: 0, // đi ải: ải đang chọn, tính từ 0
     diff: 1, // độ khó: 0 Dễ, 1 Vừa, 2 Khó
     press: [0, 0], // phím vừa bấm giữa hai khung hình

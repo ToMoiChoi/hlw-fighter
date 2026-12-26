@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, deer } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'tiendao', name: 'Tiến Đào', tag: 'Tầm xa – đánh bật đạn', hp: 930, walk: 4, jump: 16.5, pow: 0.96,
       reach: 1.05,
@@ -28,6 +29,30 @@
             push: 20, kd: 1, big: 1
           }
         ]
+      },
+      ti: {
+        name: 'Chạy Về Gôn', s: 10, a: 16, r: 18, cd: 60, pose: 'swing', lv: 3, vx: 11, box: [0, 40, 170, 150], n: 2,
+        gap: 8, dmg: 54, stun: 22, bl: 15, push: 11, kd: 1, rng: [140, 310]
+      },
+      kh: {
+        name: 'Đập Bóng Từ Mây', s: 9, a: 1, r: 23, cd: 60, pose: 'swing', lv: 3, air: 1, rng: [150, 420],
+        spawn: [
+          {
+            at: 10, k: 'ball', theo: 1, x: 70, y: 100, vx: 13, vy: -8, w: 56, h: 56, dmg: 82, stun: 21, bl: 13,
+            push: 8
+          }
+        ]
+      },
+      s2: {
+        name: 'MƯA BÓNG LỬA', s: 11, a: 56, r: 24, pose: 'swing', lv: 4, rng: [420, 800],
+        spawn: [0, 1, 2, 3, 4, 5].map(i => ({
+          at: 12 + i * 9,
+          k: 'lua', aim: 1,
+          x: [-60, 60, 0, -30, 30, 0][i],
+          y: 560, vx: 0, vy: -17, w: 84, h: 84, dmg: 74, stun: 30, bl: 14, push: 1,
+          kd: i === 5 ? 1 : 0,
+          big: 1
+        }))
       }
     },
 
@@ -56,9 +81,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Gậy dài nên đánh trúng từ xa. Gặp người hay bắn đạn thì vung gậy đánh bật lại.',
-      gap: { sp: 150, un: 380, su: 250 }, sp: 'Vung gậy tầm rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
+      gap: { sp: 150, un: 380, su: 250, ti: 250, kh: 270, s2: 380 }, sp: 'Vung gậy tầm rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
       un: 'Đánh quả bóng bốc cháy nảy đất hai lần. Trúng thì hất tung đối thủ, đứng gần có thể đánh tiếp.',
-      su: 'Lao tới vung một cú cực mạnh, rồi đánh quả bóng thành sao chổi bay hết sân. Đứng xa vẫn trúng.'
+      su: 'Lao tới vung một cú cực mạnh, rồi đánh quả bóng thành sao chổi bay hết sân. Đứng xa vẫn trúng.',
+      ti: 'Vừa chạy vừa vung gậy hai lần, lần sau đánh ngã.',
+      kh: 'Đang nhảy thì đập quả bóng bay chéo xuống rất nhanh.',
+      s2: 'Sáu quả bóng lửa từ trên trời rơi xuống chỗ đối thủ, quả cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -79,17 +107,45 @@
         choang: '#b8161f', bat: '#f0a81c', sungrong: '#ffc02e', bang: '#d3202e', ngon: '#ff4a1e',
         kinh: ['tron', '#ffc02e'],
         chieu: {
-          col: '#ff6a24', mau: ['#ffe04a', '#ff6a24', '#e01f1f'], dan: { lua: 'ngocrong', saochoi: 'rong' },
-          ten: { sp: 'Đuôi Rồng Quét', un: 'Ngọc Rồng Lửa', su: 'RỒNG LỬA XUẤT KÍCH' },
+          col: '#ff6a24', mau: ['#ffe04a', '#ff6a24', '#e01f1f'], dan: { lua: 'ngocrong', ball: 'ngocrong', saochoi: 'rong' },
+          ten: { sp: 'Đuôi Rồng Quét', un: 'Ngọc Rồng Lửa', su: 'RỒNG LỬA XUẤT KÍCH',
+            ti: 'Rồng Lượn Hai Vòng', kh: 'Ngọc Rồng Giáng Thế', s2: 'MƯA NGỌC RỒNG'
+          },
           moTa: {
             sp: 'Vung gậy vàng thành vệt lửa rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
             un: 'Đánh viên ngọc rồng bốc cháy nảy đất hai lần. Trúng thì hất tung đối thủ.',
-            su: 'Lao tới vung gậy cực mạnh, rồi gọi rồng lửa bay hết sân. Đứng xa vẫn trúng.'
+            su: 'Lao tới vung gậy cực mạnh, rồi gọi rồng lửa bay hết sân. Đứng xa vẫn trúng.',
+            ti: 'Vừa lướt vừa vung gậy vàng hai lần, lần sau đánh ngã.',
+            kh: 'Đang nhảy thì đập viên ngọc rồng bay chéo xuống rất nhanh.',
+            s2: 'Sáu viên ngọc rồng bốc cháy rơi xuống chỗ đối thủ, viên cuối đánh ngã.'
           },
           anMung: {
             say: 'Rồng thiêng đã thức giấc!', k: 'ngocrong', go: 'orbit', p: ['swingw', 'swing', 20],
             cs: ['#ffe04a', '#ff6a24', '#e01f1f']
           }
+        }
+      }),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Kaido', '#e8b48c', '#d9cfe8', {
+        skin: '#e8b48c', sl: '#e8b48c', fore: '#e8b48c', shoe: '#2a2430', hair: '#1b1722', kinh: 0, bang: 0, ngon: 0, bat: 0,
+        toc: 'bom', nk: 'ko', hoNguc: 1, seoX: 1, that: '#7a4fb0', choang: '#5a4a9a', coChoang: '#8d7bd0', xamTrai: '#a83a3a',
+        sungTo: '#e6dfd0', rau: 'rong', chuy: '#34303c', beo: 1.35,
+        mat: { kieu: 'sac', iris: '#d9a01e', may: 1.9, xech: 0.42, meu: 1 },
+        chieu: {
+          col: '#a06bff', mau: ['#ffe04a', '#ff6a24', '#a06bff'], dan: { lua: 'boro', ball: 'boro', saochoi: 'rong' },
+          ten: {
+            sp: 'Kim Cang Chuỳ', un: 'Bolo Breath', su: 'RAIMEI HAKKE',
+            ti: 'Kundari Ryusei', kh: 'Bolo Breath Giáng Thiên', s2: 'HỎA LONG ĐẠI CỰ'
+          },
+          moTa: {
+            sp: 'Vung chuỳ gai quét rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
+            un: 'Phun cầu lửa nảy đất hai lần. Trúng thì hất tung đối thủ.',
+            su: 'Lao tới nện một chuỳ sấm sét, rồi rồng lửa bay hết sân. Đứng xa vẫn trúng.',
+            ti: 'Vừa lướt vừa quật chuỳ hai lần, lần sau đánh ngã.',
+            kh: 'Đang nhảy thì phun cầu lửa bay chéo xuống rất nhanh.',
+            s2: 'Sáu quả cầu lửa trút xuống chỗ đối thủ, quả cuối đánh ngã.'
+          },
+          anMung: { say: 'Worororo! Còn ai nữa không?', k: 'boro', go: 'orbit', cs: ['#ffe04a', '#ff6a24', '#a06bff'] }
         }
       })
     ],

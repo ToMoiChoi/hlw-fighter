@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1080, walk: 5.3, jump: 18.5, pow: 1.08,
       reach: 1.03,
@@ -25,6 +26,19 @@
           kd: i === 6 ? 1 : 0,
           big: 1
         }))
+      },
+      ti: {
+        name: 'Thỏ Trượt Cỏ', s: 9, a: 14, r: 21, cd: 60, pose: 'ckick', lv: 3, cr: 1, low: 1, vx: 14,
+        box: [0, 0, 130, 60], dmg: 78, stun: 22, bl: 13, push: 7, kd: 1, rng: [130, 290]
+      },
+      kh: {
+        name: 'Thỏ Đạp Mây', s: 7, a: 40, r: 15, cd: 60, pose: 'jkick', lv: 3, air: 1, high: 1,
+        lao: { at: 7, vx: 12, vy: -15 }, tre: 13, box: [0, -10, 110, 110], dmg: 76, stun: 22, bl: 14, push: 7, kd: 1,
+        rng: [110, 320]
+      },
+      s2: {
+        name: 'VẠN CƯỚC NGỌC THỐ', s: 8, a: 54, r: 24, pose: 'flurry', lv: 4, vx: 6, box: [0, 50, 145, 160], n: 9,
+        gap: 6, dmg: 48, stun: 25, bl: 14, push: 6, kd: 1, rng: [0, 330]
       }
     },
 
@@ -54,9 +68,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Nhanh nhất và nhảy cao nhất. Áp sát ra đòn rồi rút, thấy ai nhảy vào thì đá móc lên.',
-      gap: { sp: 150, un: 90, su: 350 }, sp: 'Lao tới đá liền 4 cú, cú cuối đánh ngã.',
+      gap: { sp: 150, un: 90, su: 350, ti: 230, kh: 220, s2: 200 }, sp: 'Lao tới đá liền 4 cú, cú cuối đánh ngã.',
       un: 'Đá móc bay lên rất nhanh, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
-      su: 'Gọi 7 củ cà rốt rơi xuống đúng chỗ đối thủ.'
+      su: 'Gọi 7 củ cà rốt rơi xuống đúng chỗ đối thủ.',
+      ti: 'Trượt dài sát đất rồi quét ngã đối thủ. Phải ngồi mới đỡ được.',
+      kh: 'Đang nhảy thì đạp mây lao chéo xuống. Phải đứng mới đỡ được.',
+      s2: 'Vừa lao tới vừa đá liền 9 cú, cú cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -72,7 +89,30 @@
       wearing('Cổ lọ quần kẻ', '#221f26', '#6b2737', {
         nk: 'turtle', nkc: '#f3eee6', pl: ['plaid', '#6b2737', '#2a1a26', '#d9b8a0']
       }),
-      noel('#ee86ac')
+      noel('#ee86ac'),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Carrot', '#ff9a2e', '#fff3e2', {
+        sl: '#fff3e2', fore: '#fff3e2', skin: '#fff0e0', shoe: '#8a5230', hair: '#ffd95c', toc: 'song', ngan: 1,
+        nk: 'ko', vayN: ['#ff9a2e'], that: '#fff8ec', choang: '#3f8f4a', coChoang: '#2f7038', taiTho: ['#fff3e2', '#ffb0b8'],
+        duoi: '#ffffff', gangThu: '#ffffff', muiHong: '#ff8fa0',
+        mat: { iris: '#8a4a24', to: 1.16, mi: 1, may: 0.7, xech: 0.05, ma: 1 },
+        chieu: {
+          col: '#ffd23c', mau: ['#ffe04a', '#ffffff', '#ff8a24'],
+          ten: {
+            sp: 'Electro Liên Cước', un: 'Thỏ Đạp Trăng: Electro', su: 'MƯA CÀ RỐT ZOU',
+            ti: 'Thỏ Trượt Cỏ', kh: 'Vuốt Thỏ Bổ Nhào', s2: 'SULONG: TRĂNG TRÒN'
+          },
+          moTa: {
+            sp: 'Lao tới đá liền 4 cú toé điện, cú cuối đánh ngã.',
+            un: 'Đá móc thẳng lên trời, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
+            su: 'Bảy củ cà rốt từ đảo voi Zou cắm xuống đúng chỗ đối thủ.',
+            ti: 'Trượt dài sát đất rồi quét ngã đối thủ. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì lao chéo xuống. Phải đứng mới đỡ được.',
+            s2: 'Nhìn trăng tròn, vừa lao tới vừa đánh liền 9 cú, cú cuối đánh ngã.'
+          },
+          anMung: { say: 'Garchu! Cà rốt của tớ đâu?', k: 'carrot', go: 'orbit', cs: ['#ffe04a', '#ffffff', '#ff8a24'] }
+        }
+      })
     ],
 
     // Ăn mừng khi thắng

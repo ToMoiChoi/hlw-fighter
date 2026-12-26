@@ -82,14 +82,19 @@
               ? c.sp.vx * c.sp.a + c.sp.box[2] - 20
               : c.sp.box[2];
       const sur = c.su.spawn ? 600 : (c.su.vx || 0) * c.su.a + c.su.box[2] - 30;
-      if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
+      const tam = v => d >= v.rng[0] && d <= v.rng[1],
+        dat = p.y === 0;
+      if (go && p.meter >= 100 && c.s2.rng && tam(c.s2) && r() < L.sup * 0.45) hold = IN.D | IN.X;
+      else if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
+      else if (go && !dat && p.cd === 0 && tam(c.kh) && r() < 0.45) hold = IN.S;
+      else if (go && dat && p.cd === 0 && tam(c.ti) && r() < 0.22) hold = fw | IN.S;
       else if (go && p.uc === 0 && !c.un.ctr && d >= c.un.rng[0] && d <= c.un.rng[1] && r() < 0.3)
         hold = IN.D | IN.S;
       else if (go && d < 85 && r() < 0.25) hold = IN.P | IN.K;
       else if (go && d < 125) hold = r() < 0.4 ? IN.P : r() < 0.6 ? IN.K : IN.D | (r() < 0.5 ? IN.K : IN.P);
       else if (go && d < 165) hold = r() < 0.6 ? IN.K : IN.D | IN.K;
       else if (go && d < spr && r() < 0.4) hold = IN.S;
-      else if (d < 330 && r() < 0.18) {
+      else if (d < Math.max(330, c.kh.rng[1]) && r() < 0.18) {
         hold = IN.U | fw;
         until = s.f + 14;
       } else if (p.y > 0 && d < 200) hold = IN.K;

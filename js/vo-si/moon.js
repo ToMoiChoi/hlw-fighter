@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'moon', name: 'Mon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
       sp: {
@@ -16,6 +17,30 @@
           at: 12 + i * 18,
           k: 'bigvee', x: 90, y: 130, vx: 12, w: 130, h: 180, dmg: 58, stun: 28, bl: 16, push: 5, n: 3,
           gap: 6, kd: i, big: 1
+        }))
+      },
+      ti: {
+        name: 'Gót Trăng Khuyết', s: 11, a: 10, r: 20, cd: 60, pose: 'axe', lv: 3, high: 1, vx: 13,
+        box: [0, 30, 130, 200], dmg: 84, stun: 22, bl: 14, push: 9, kd: 1, rng: [120, 250]
+      },
+      kh: {
+        name: 'Trăng Rơi', s: 9, a: 1, r: 24, cd: 65, pose: 'slash', lv: 3, air: 1, rng: [140, 380],
+        spawn: [
+          {
+            at: 10, k: 'trang', theo: 1, x: 60, y: 110, vx: 11, vy: -7, w: 80, h: 80, dmg: 72, stun: 21, bl: 14,
+            push: 8
+          }
+        ]
+      },
+      s2: {
+        name: 'ĐÊM TRĂNG VỠ', s: 10, a: 52, r: 20, pose: 'cheer', lv: 4, rng: [0, 650],
+        spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({
+          at: 10 + i * 7,
+          k: 'trang', aim: 1,
+          x: [0, 80, -80, 40, -40, 60, 0][i],
+          y: 540, vx: 0, vy: -16, w: 88, h: 90, dmg: 56, stun: 30, bl: 14, push: 1,
+          kd: i === 6 ? 1 : 0,
+          big: 1
         }))
       }
     },
@@ -45,9 +70,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Không quá mạnh hay yếu ở điểm nào, hợp người mới. Đoán đúng lúc đối thủ đánh để phản đòn.',
-      gap: { sp: 380, un: 120, su: 380 }, sp: 'Bắn sóng hình chữ V về phía trước.',
+      gap: { sp: 380, un: 120, su: 380, ti: 210, kh: 260, s2: 350 }, sp: 'Bắn sóng hình chữ V về phía trước.',
       un: 'Thủ thế: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-      su: 'Bắn hai chữ V khổng lồ, mỗi chữ trúng tối đa 3 lần.'
+      su: 'Bắn hai chữ V khổng lồ, mỗi chữ trúng tối đa 3 lần.',
+      ti: 'Bước dài rồi bổ gót chân từ trên xuống. Phải đứng mới đỡ được.',
+      kh: 'Đang nhảy thì chém ra một vầng trăng khuyết bay chéo xuống.',
+      s2: 'Bảy mảnh trăng vỡ rơi xuống quanh đối thủ, mảnh cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -70,16 +98,43 @@
         kinh: ['vuong', '#5a9fd6'], pr: '#4fb0ee', mien: '#8fe0ff', choang: '#2f62ab', truong: '#8fe0ff',
         chieu: {
           col: '#8fdcff', manh: 'bangvo', mau: ['#ffffff', '#8fdcff', '#4fa8f0'],
-          dan: { vee: 'saobang', bigvee: 'vuongmien' },
-          ten: { sp: 'Sao Băng Giá', un: 'Khiên Hoa Tuyết', su: 'VƯƠNG MIỆN ĐÊM ĐÔNG' },
+          dan: { vee: 'saobang', bigvee: 'vuongmien', trang: 'saobang' },
+          ten: { sp: 'Sao Băng Giá', un: 'Khiên Hoa Tuyết', su: 'VƯƠNG MIỆN ĐÊM ĐÔNG',
+            ti: 'Gót Băng Nứt', kh: 'Sao Băng Rơi', s2: 'BÃO SAO BĂNG'
+          },
           moTa: {
             sp: 'Phóng một ngôi sao băng xoay tròn về phía trước.',
             un: 'Dựng khiên hoa tuyết: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-            su: 'Gọi hai vương miện băng khổng lồ, mỗi cái trúng tối đa 3 lần.'
+            su: 'Gọi hai vương miện băng khổng lồ, mỗi cái trúng tối đa 3 lần.',
+            ti: 'Bước dài rồi bổ gót chân phủ băng từ trên xuống. Phải đứng mới đỡ được.',
+            kh: 'Đang nhảy thì phóng một ngôi sao băng bay chéo xuống.',
+            s2: 'Bảy ngôi sao băng rơi xuống quanh đối thủ, ngôi cuối đánh ngã.'
           },
           anMung: {
             say: 'Mùa đông đã đến!', k: 'saobang', go: 'orbit', cs: ['#8fdcff', '#ffffff', '#4fa8f0']
           }
+        }
+      }),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Luffy', '#d3222e', '#2f5fae', {
+        fore: '#d3222e', cang: '#f3c9a0', skin: '#f3c9a0', shoe: '#c9a05c', hair: '#17131a', kinh: 0, nk: 'ko', nkc: '#a81822',
+        hoNguc: 1, seoX: 1, that: '#ffd23c', longQuan: '#f4f6fb', hat: 'rom', seo: 'ma',
+        mat: { kieu: 'tron', may: 0.7, xech: 0.05, cuoi: 1 },
+        chieu: {
+          col: '#ff4a4f', mau: ['#ffe04a', '#ff4a4f', '#ffffff'], dan: { vee: 'namdam', bigvee: 'namdam', trang: 'namdam' },
+          ten: {
+            sp: 'Gomu Gomu no Pistol', un: 'Haki Vũ Trang', su: 'GOMU GOMU NO ELEPHANT GUN',
+            ti: 'Gomu Gomu no Ono', kh: 'Gomu Gomu no Rifle', s2: 'GOMU GOMU NO STORM'
+          },
+          moTa: {
+            sp: 'Phóng nắm đấm cao su bay thẳng về phía trước.',
+            un: 'Gồng Haki: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
+            su: 'Tung hai nắm đấm khổng lồ, mỗi cái trúng tối đa 3 lần.',
+            ti: 'Kéo dài chân rồi bổ gót từ trên xuống. Phải đứng mới đỡ được.',
+            kh: 'Đang nhảy thì phóng nắm đấm chéo xuống.',
+            s2: 'Bảy nắm đấm trút xuống như bão, nắm cuối đánh ngã.'
+          },
+          anMung: { say: 'Tôi sẽ trở thành Vua Hải Tặc!', k: 'namdam', go: 'orbit', cs: ['#ffe04a', '#ff4a4f', '#ffffff'] }
         }
       })
     ],

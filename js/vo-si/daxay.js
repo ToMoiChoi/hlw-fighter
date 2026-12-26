@@ -2,9 +2,10 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1060, walk: 3.5, jump: 16.5, pow: 1.05,
+      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1045, walk: 3.5, jump: 16.5, pow: 1.05,
       reach: 1.02,
       sp: {
         name: 'Bong bóng chat', s: 14, a: 1, r: 20, pose: 'cast', lv: 3,
@@ -31,6 +32,23 @@
           kd: i === 5 ? 1 : 0,
           big: 1
         }))
+      },
+      ti: {
+        name: 'Tàu Hoả Húc Tường', s: 13, a: 12, r: 21, cd: 60, pose: 'head', lv: 3, vx: 13, box: [0, 60, 120, 130],
+        dmg: 88, stun: 22, bl: 15, push: 15, kd: 1, rng: [120, 260]
+      },
+      kh: {
+        name: 'Thiên Thạch Cối Đá', s: 9, a: 40, r: 20, cd: 60, pose: 'slam', lv: 3, air: 1, high: 1,
+        lao: { at: 9, vx: 4, vy: -20 }, tre: 18, box: [-60, -10, 140, 130], dmg: 74, stun: 22, bl: 15, push: 9,
+        kd: 1, rng: [0, 170],
+        dap: [1, -1].map(h => ({
+          k: 'quake', x: 70 * h, y: 27, vx: 9 * h, w: 80, h: 50, dmg: 40, stun: 20, bl: 13, push: 6, low: 1,
+          kd: 1, life: 22
+        }))
+      },
+      s2: {
+        name: 'CỐI XAY NGÀN CÂN', s: 10, a: 56, r: 26, pose: 'spin', lv: 4, vx: 6, box: [-90, 20, 210, 210], n: 7,
+        gap: 8, dmg: 62, stun: 26, bl: 15, push: 4, kd: 1, fx: 'wind', rng: [0, 330]
       }
     },
 
@@ -60,9 +78,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Đi chậm nhưng đòn nặng. Thả bong bóng chat để ép đối thủ, rồi nhảy dập khi họ đứng đỡ.',
-      gap: { sp: 380, un: 230, su: 380 }, sp: 'Thả một bong bóng chat bay chậm về phía trước.',
+      gap: { sp: 380, un: 230, su: 380, ti: 230, kh: 60, s2: 220 }, sp: 'Thả một bong bóng chat bay chậm về phía trước.',
       un: 'Nhảy lên dập xuống, tạo sóng đất chạy tới. Sóng đất phải ngồi mới đỡ được.',
-      su: 'Bắn liên tiếp 6 thông báo ở nhiều độ cao, phát cuối đánh ngã.'
+      su: 'Bắn liên tiếp 6 thông báo ở nhiều độ cao, phát cuối đánh ngã.',
+      ti: 'Cúi đầu chạy như tàu hoả, húc văng đối thủ ra xa. Bị đỡ thì dễ ăn đòn trả.',
+      kh: 'Từ trên không rơi thẳng xuống như thiên thạch, chạm đất toả sóng đất ra hai bên.',
+      s2: 'Quay cả người như cối xay và lăn tới, đánh 7 lần, lần cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -74,7 +95,33 @@
     },
 
     // Trang phục chọn thêm
-    trangPhuc: [wearing('Hoodie đua xe', '#b9bcc4', '#25232b', { nk: 'hood', nkc: '#a4a7b0' }), noel('#2467c4')],
+    trangPhuc: [
+      wearing('Hoodie đua xe', '#b9bcc4', '#25232b', { nk: 'hood', nkc: '#a4a7b0' }),
+      noel('#2467c4'),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Jinbe', '#d8664a', '#2a2836', {
+        fore: '#4f86c0', skin: '#4f86c0', cang: '#4f86c0', shoe: '#8a5a34', hair: '#15131c', kinh: 0, toc: 'bu',
+        pt: ['plaid', '#d8664a', '#1b1822', '#f4f6fb'], nk: 'collar', nkc: '#1b1822', that: '#6a3fa0', beo: 1.45,
+        nanh: 1, rau: 'jinbe', muiTo: 1, seo: 'set', choang: '#1b1822', coChoang: '#1b1822',
+        mat: { kieu: 'sac', iris: '#1b1020', may: 2.4, xech: 0.35, mauMay: '#ffc83c', meu: 1 },
+        chieu: {
+          col: '#3fa0ff', mau: ['#8fdcff', '#3fa0ff', '#ffffff'], dan: { chat: 'nuoc', noti: 'nuoc' },
+          ten: {
+            sp: 'Yarinami', un: 'Gosenmaigawara Seiken', su: 'MURASAME',
+            ti: 'Samehada Shotei', kh: 'Soshark', s2: 'BURAIKAN'
+          },
+          moTa: {
+            sp: 'Phóng một khối nước bay chậm về phía trước.',
+            un: 'Nhảy lên đấm xuống, tạo sóng đất chạy tới. Sóng đất phải ngồi mới đỡ được.',
+            su: 'Bắn liên tiếp 6 khối nước ở nhiều độ cao, khối cuối đánh ngã.',
+            ti: 'Cúi người lao tới tung chưởng, đẩy văng đối thủ ra xa. Bị đỡ thì dễ ăn đòn trả.',
+            kh: 'Từ trên không lao thẳng xuống như cá mập, chạm đất toả sóng đất ra hai bên.',
+            s2: 'Xoáy như dòng hải lưu và lao tới, đánh 7 lần, lần cuối đánh ngã.'
+          },
+          anMung: { say: 'Biển cả đang gọi tên chúng ta!', k: 'nuoc', go: 'orbit', cs: ['#8fdcff', '#3fa0ff', '#ffffff'] }
+        }
+      })
+    ],
 
     // Ăn mừng khi thắng
     anMung: {

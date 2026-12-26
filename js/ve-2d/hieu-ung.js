@@ -373,6 +373,7 @@
       }
     else if (q.k === 'ghost') {
       c.globalAlpha = 0.8;
+      c.scale((q.w || 50) / 50, (q.w || 50) / 50);
       path(
         c,
         () => {
@@ -395,6 +396,7 @@
         c.fill();
       }
     } else if (q.k === 'paw') {
+      c.scale((q.w || 50) / 50, (q.w || 50) / 50);
       c.fillStyle = '#ff9a3c';
       for (const [x, y, a, b] of [
         [0, 10, 15, 13],
@@ -406,8 +408,177 @@
         path(c, () => ell(c, x, y, a, b), '#ff9a3c', 3);
     } else if (q.k === 'bow') {
       c.rotate(Math.sin(q.age * 0.08) * 0.5);
+      c.scale((q.w || 56) / 56, (q.w || 56) / 56);
       for (const k of [-1, 1]) path(c, () => ell(c, k * 17, 0, 17, 11, k * 0.35), '#b8242f', 4);
       path(c, () => ell(c, 0, 0, 8, 8), '#ffd05c', 4);
+    } else if (q.k === 'trang') {
+      // vầng trăng khuyết xoay tròn
+      c.shadowColor = '#ffd84a';
+      c.shadowBlur = 24;
+      c.rotate(q.age * 0.22 * d);
+      path(
+        c,
+        () => {
+          c.arc(0, 0, 40, 0.75, TAU - 0.75);
+          c.quadraticCurveTo(-72, 0, 40 * Math.cos(0.75), 40 * Math.sin(0.75));
+          c.closePath();
+        },
+        '#ffe27a'
+      );
+    } else if (q.k === 'namdam' || q.k === 'nuoc') {
+      // hướng theo đường bay, to theo cỡ viên đạn
+      const to = Math.max(0.85, q.w / 72);
+      c.scale(d * to, to);
+      c.rotate(Math.atan2(-(q.vy || 0), Math.abs(q.vx || 0)));
+      if (q.k === 'namdam') {
+        path(c, () => c.rect(-88, -14, 72, 28), '#ecba92', 4);
+        path(c, () => c.rect(-96, -20, 14, 40), '#d3222e', 4);
+        path(c, () => c.roundRect(-24, -26, 54, 52, 16), '#ecba92');
+        for (const y of [-19, -7, 5, 17]) path(c, () => c.roundRect(12, y - 6, 22, 12, 6), '#ecba92', 3);
+      } else {
+        for (const k of [-1, 1])
+          path(
+            c,
+            () => {
+              c.moveTo(-32, 0);
+              c.lineTo(-62, k * 24);
+              c.lineTo(-48, 0);
+              c.closePath();
+            },
+            '#3fa0ff',
+            4
+          );
+        path(
+          c,
+          () => {
+            c.moveTo(-14, -18);
+            c.lineTo(-14, -46);
+            c.lineTo(14, -18);
+            c.closePath();
+          },
+          '#3fa0ff',
+          4
+        );
+        path(c, () => ell(c, 0, 0, 40, 24), '#3fa0ff');
+        path(c, () => ell(c, 20, -5, 5, 5), '#fff', 3);
+      }
+    } else if (q.k === 'boro') {
+      for (let i = 6; i >= 0; i--) {
+        c.globalAlpha = i ? 0.6 - i * 0.07 : 1;
+        c.fillStyle = i > 3 ? '#ff4a1e' : i ? '#ff9a2e' : '#ffc24a';
+        c.beginPath();
+        c.arc(-(q.vx || 0) * i * 1.2, (q.vy || 0) * i * 1.2, 36 - i * 4, 0, TAU);
+        c.fill();
+      }
+      c.fillStyle = '#fff6c0';
+      c.beginPath();
+      c.arc(0, 0, 19, 0, TAU);
+      c.fill();
+    } else if (q.k === 'maydien') {
+      for (const [x, y, r] of [
+        [-28, -28, 24],
+        [28, -28, 24],
+        [0, -38, 32]
+      ])
+        path(c, () => ell(c, x, y, r, r * 0.85), '#5a5f7a', 4);
+      tiaSet(c, 0, -16, 6, 62, 14, q.age, 8);
+    } else if (q.k === 'bantay') {
+      c.rotate(d * (0.5 + Math.sin(q.age * 0.3) * 0.35));
+      c.scale(1.2, 1.2);
+      for (let i = 0; i < 4; i++) path(c, () => c.roundRect(-22 + i * 11, -44 + Math.abs(i - 1.5) * 4, 10, 32, 5), '#f3c6a6', 3);
+      path(c, () => ell(c, 24, -6, 7, 13, 0.8), '#f3c6a6', 3);
+      path(c, () => ell(c, 0, -4, 21, 20), '#f3c6a6', 4);
+      for (let i = 0; i < 4; i++) path(c, () => ell(c, -18 + i * 12, 20, 9, 7), i % 2 ? '#ff8fb4' : '#d48bff', 3);
+    } else if (q.k === 'honam') {
+      const to = Math.max(1, (q.h || 60) / 88);
+      c.scale(d * to, to);
+      c.rotate(Math.sin(q.age * 0.25) * 0.2);
+      path(
+        c,
+        () => {
+          c.moveTo(-34, -8);
+          c.bezierCurveTo(-36, -58, 36, -58, 34, -8);
+          c.quadraticCurveTo(30, 28, -20, 58);
+          c.quadraticCurveTo(-8, 34, -22, 26);
+          c.quadraticCurveTo(-34, 14, -34, -8);
+        },
+        '#fff'
+      );
+      c.fillStyle = INK;
+      c.beginPath();
+      c.ellipse(-4, -18, 6, 9, 0, 0, TAU);
+      c.ellipse(20, -18, 6, 9, 0, 0, TAU);
+      c.fill();
+      c.beginPath();
+      c.ellipse(9, 2, 12, 5, 0, 0, TAU);
+      c.fill();
+      path(c, () => ell(c, 12, 10, 6, 11), '#ff6f91', 2);
+    } else if (q.k === 'bot') {
+      for (const [x, y, r] of [[0, 0, 28], [-32, -14, 17], [-26, 20, 14], [22, -26, 12]]) {
+        path(c, () => ell(c, x * d, y, r, r), 'rgba(255,217,238,.65)', 3);
+        c.fillStyle = '#fff';
+        c.beginPath();
+        c.arc(x * d - r * 0.35, y - r * 0.4, r * 0.2, 0, TAU);
+        c.fill();
+      }
+    } else if (q.k === 'locbot') {
+      // lốc bọt xà phòng: vẽ bong bóng phía sau trước, phía trước sau
+      for (let i = 0; i < 8; i++) path(c, () => ell(c, (i - 3.5) * 11, 122 - (i % 2) * 8, 14, 11), '#fff', 3);
+      for (const truoc of [0, 1])
+        for (let i = 0; i < 24; i++) {
+          const u = (i / 24 + q.age * 0.006) % 1,
+            a = i * 2.4 + q.age * 0.28;
+          if (Math.sin(a) > 0 !== !!truoc) continue;
+          const r = (9 + (i % 3) * 3 + u * 9) * Math.min(1, u * 8, (1 - u) * 8),
+            x = Math.cos(a) * (18 + u * 50) + Math.sin(q.age * 0.15 + u * 4) * 9,
+            y = 114 - u * 240;
+          if (r < 1) continue;
+          path(c, () => ell(c, x, y, r, r), ['rgba(255,196,226,.75)', 'rgba(191,233,255,.75)', 'rgba(255,255,255,.8)'][i % 3], 3);
+          c.fillStyle = '#fff';
+          c.beginPath();
+          c.arc(x - r * 0.35, y - r * 0.4, r * 0.22, 0, TAU);
+          c.fill();
+        }
+    } else if (q.k === 'chanto') {
+      c.scale(d || 1, 1);
+      path(c, () => c.rect(-100, -150, 74, 190), '#f3c6a6');
+      path(
+        c,
+        () => {
+          c.moveTo(-104, 30);
+          c.quadraticCurveTo(-116, 112, -60, 112);
+          c.lineTo(96, 112);
+          c.quadraticCurveTo(124, 92, 96, 72);
+          c.quadraticCurveTo(10, 56, -26, 20);
+          c.closePath();
+        },
+        '#f3c6a6'
+      );
+      for (const x of [54, 74, 94]) path(c, () => ell(c, x, 94, 13, 15), '#f3c6a6', 3);
+    } else if (q.k === 'coca') {
+      c.rotate(q.age * 0.3 * d);
+      path(c, () => c.roundRect(-6, -38, 12, 22, 3), '#5a2418', 4);
+      path(c, () => c.roundRect(-14, -20, 28, 44, 7), '#5a2418', 4);
+      c.fillStyle = '#e01f2e';
+      c.fillRect(-12, -6, 24, 15);
+      path(c, () => c.rect(-7, -42, 14, 6), '#ffd23c', 3);
+    } else if (q.k === 'zzz') {
+      // tiếng ngáy: ba chữ Z to dần
+      c.textAlign = 'center';
+      c.lineJoin = 'round';
+      c.strokeStyle = INK;
+      for (const [x, y, sz] of [
+        [-38, 62, 56],
+        [-6, 34, 88],
+        [26, 4, 128]
+      ]) {
+        c.font = `900 ${sz}px "Arial Black",Arial`;
+        c.lineWidth = sz / 6;
+        const nhun = Math.sin(q.age * 0.3 + x) * 7;
+        c.strokeText('Z', x, y + nhun);
+        c.fillStyle = sz > 100 ? '#ffffff' : '#9db4e6';
+        c.fillText('Z', x, y + nhun);
+      }
     } else if (q.k === 'gift') {
       c.rotate(q.age * 0.12 * d);
       gift(c, q.w, q.h);
@@ -518,7 +689,10 @@
       tiaSet(c, 0, -250 * k, 0, 95, 26, q.age, 16);
     } else if (q.k === 'lua' || q.k === 'saochoi') {
       cauLua(c, q, q.k === 'lua' ? 30 : 58);
-    } else if (q.k === 'vitcon') vitCon(c);
+    } else if (q.k === 'vitcon') {
+      c.scale(d || 1, 1);
+      vitCon(c);
+    }
     else if (q.k === 'ball') {
       for (let i = 5; i > 0; i--) {
         c.globalAlpha = 0.5 - i * 0.08;
@@ -573,6 +747,7 @@
       rieng = i >= 0 ? chieuCua(s, i) : null;
     if (t === 'win') tt.texts = [];
     else if (t === 'unique') call[i] = { t: 75, n: tenChieu(s, i, 'un') };
+    else if (t === 'special' && x) call[i] = { t: 65, n: tenChieu(s, i, x) }; // Tiến + Chiêu, Nhảy + Chiêu
     else if (t === 'parry') call[i] = { t: 55, n: 'ĐỠ CHUẨN!' };
     else if (t === 'grab') call[i] = { t: 26, n: 'ĐẤM + ĐÁ ĐỂ GỠ!' };
     else if (t === 'tech') call[i] = { t: 55, n: 'GỠ QUẬT!' };

@@ -20,6 +20,8 @@
   const MOVES = {
     sp: { tag: 'Chiêu', key: 'CHIÊU ({S})' }, un: { tag: 'Độc nhất', key: 'Ngồi + CHIÊU ({D} + {S})' },
     su: { tag: 'Siêu chiêu', key: 'SIÊU ({X}) khi đầy NỘ' },
+    ti: { tag: 'Lao tới', key: 'Tiến + CHIÊU ({R} + {S})' }, kh: { tag: 'Trên không', key: 'Nhảy rồi CHIÊU ({U}, {S})' },
+    s2: { tag: 'Siêu chiêu 2', key: 'Ngồi + SIÊU ({D} + {X}) khi đầy NỘ' },
     punch: { name: 'Đấm', key: 'ĐẤM ({P})', text: 'Đòn nhanh nhất, dùng để mở đầu combo.', gap: 105 },
     kick: {
       name: 'Đá', key: 'ĐÁ ({K})', text: 'Xa và đau hơn đấm nhưng ra chậm hơn. Nối được ngay sau Đấm.', gap: 125
@@ -141,14 +143,17 @@
     const { IN } = G.Sim,
       s = arena(i, move(i, k).gap),
       T0 = 14,
-      jump = k[0] === 'j',
-      down = k === 'un' || k === 'cpunch' || k === 'ckick';
+      jump = k[0] === 'j' || k === 'kh',
+      down = k === 'un' || k === 's2' || k === 'cpunch' || k === 'ckick';
     let f = 0,
       rest = 0;
     const key = {
         sp: IN.S,
         un: IN.S | IN.D,
         su: IN.X,
+        ti: IN.S | IN.R,
+        kh: IN.S,
+        s2: IN.X | IN.D,
         punch: IN.P,
         kick: IN.K,
         cpunch: IN.D | IN.P,

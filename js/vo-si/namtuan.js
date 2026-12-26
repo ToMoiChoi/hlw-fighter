@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1080, walk: 4.1, jump: 16.5, pow: 1.08,
       reach: 1.03,
@@ -29,6 +30,30 @@
           x: 130 + i * 150,
           y: 100, vx: 0, w: 180, h: 200, dmg: 58, stun: 30, bl: 16, push: 9, n: 2, gap: 6, life: 16,
           kd: i === 3 ? 1 : 0,
+          big: 1
+        }))
+      },
+      ti: {
+        name: 'Găng Tay Điện', s: 14, a: 6, r: 24, cd: 90, pose: 'cast', lv: 3, vx: 16, box: [0, 60, 135, 130],
+        dmg: 48, stun: 22, bl: 13, push: 5, lift: 1, rng: [90, 200]
+      },
+      kh: {
+        name: 'Mưa Hoá Chất', s: 10, a: 1, r: 28, cd: 110, pose: 'toss', lv: 3, air: 1, rng: [60, 260],
+        spawn: [
+          {
+            at: 10, k: 'flask', theo: 1, x: 40, y: 70, vx: 5, vy: -2, g: 0.7, w: 50, h: 54, dmg: 40, stun: 21,
+            bl: 13, push: 6
+          }
+        ]
+      },
+      s2: {
+        name: 'TIA HUỶ DIỆT', s: 14, a: 56, r: 24, pose: 'point', lv: 4, rng: [0, 700],
+        spawn: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({
+          at: 15 + i * 7,
+          k: 'beam', x: 110,
+          y: 158 + (i % 3) * 9 - 9,
+          vx: 24, w: 110, h: 40, dmg: 38, stun: 27, bl: 14, push: 3,
+          kd: i === 7 ? 1 : 0,
           big: 1
         }))
       }
@@ -59,9 +84,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Mạnh ở tầm xa. Dùng vũng hoá chất chặn đường rồi bắn tia sáng từ sau vũng.',
-      gap: { sp: 380, un: 600, su: 350 }, sp: 'Bắn tia sáng bay nhanh nhất trong các loại đạn thường.',
+      gap: { sp: 380, un: 600, su: 350, ti: 180, kh: 200, s2: 420 }, sp: 'Bắn tia sáng bay nhanh nhất trong các loại đạn thường.',
       un: 'Ném bình theo đường cong. Rơi xuống đất thì thành vũng hoá chất trong 2 giây.',
-      su: 'Bốn vụ nổ nối nhau từ gần ra xa.'
+      su: 'Bốn vụ nổ nối nhau từ gần ra xa.',
+      ti: 'Lướt tới áp găng tay điện vào đối thủ. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
+      kh: 'Đang nhảy thì thả bình hoá chất xuống, vỡ ra thành vũng trên sàn.',
+      s2: 'Bắn liên tục 8 tia sáng cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -85,13 +113,40 @@
         chieu: {
           col: '#ffd23c', mau: ['#ffe04a', '#ff3b4e', '#ffffff'],
           dan: { beam: 'setdien', flask: 'banhrang', pool: 'machdien', boom: 'nodien' },
-          ten: { sp: 'Tia Sét Bách Khoa', un: 'Bánh Răng Cơ Khí', su: 'BẢO VỆ ĐỒ ÁN' },
+          ten: { sp: 'Tia Sét Bách Khoa', un: 'Bánh Răng Cơ Khí', su: 'BẢO VỆ ĐỒ ÁN',
+            ti: 'Dí Điện Hội Đồng', kh: 'Bánh Răng Rơi', s2: 'DÒNG ĐIỆN CAO THẾ'
+          },
           moTa: {
             sp: 'Phóng tia sét vàng bay rất nhanh.',
             un: 'Ném bánh răng theo đường cong. Rơi xuống đất thì thành bảng mạch rò điện trong 2 giây.',
-            su: 'Bốn cột sét bánh răng nổ nối nhau từ gần ra xa.'
+            su: 'Bốn cột sét bánh răng nổ nối nhau từ gần ra xa.',
+            ti: 'Lướt tới dí điện vào đối thủ. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
+            kh: 'Đang nhảy thì thả bánh răng xuống, chạm đất thành bảng mạch rò điện.',
+            s2: 'Phóng liên tục 8 tia sét cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
           },
           anMung: { say: 'Đồ án 10 điểm!', k: 'banhrang', go: 'orbit', cs: ['#ffd23c', '#c8202f', '#ffffff'] }
+        }
+      }),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Franky', '#d8332e', '#1f2f6a', {
+        sl: '#d8332e', fore: '#e9b78f', cang: '#e9b78f', shoe: '#2b2b34', hair: '#4fc3ea', kinh: 0, nk: 'ko', nkc: '#ffd23c',
+        hoNguc: 1, dayXich: '#ffd23c', mayDo: 0, tayTo: '#d8433a', kinhTran: '#23202c', beo: 1.22,
+        mat: { kieu: 'tron', may: 1.7, xech: 0.3, cuoi: 1, mauMay: '#2f9fcc' },
+        chieu: {
+          col: '#3fb8e8', mau: ['#4fe0ff', '#ffe04a', '#ffffff'], dan: { flask: 'coca' },
+          ten: {
+            sp: 'Franky Laser', un: 'Cola Phản Lực', su: 'COUP DE VENT',
+            ti: 'Strong Right', kh: 'Thả Cola', s2: 'FRANKY RADICAL BEAM'
+          },
+          moTa: {
+            sp: 'Bắn tia laser bay nhanh nhất trong các loại đạn thường.',
+            un: 'Ném chai cola theo đường cong. Rơi xuống đất thì sủi thành vũng trong 2 giây.',
+            su: 'Bốn luồng khí nén nổ nối nhau từ gần ra xa.',
+            ti: 'Phóng nắm đấm thép ở cự ly gần. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
+            kh: 'Đang nhảy thì thả chai cola xuống, vỡ ra thành vũng trên sàn.',
+            s2: 'Bắn liên tục 8 tia cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
+          },
+          anMung: { say: 'Tuần này tôi cũng SUPERRR!', k: 'coca', go: 'orbit', cs: ['#4fe0ff', '#ffe04a', '#ffffff'] }
         }
       })
     ],

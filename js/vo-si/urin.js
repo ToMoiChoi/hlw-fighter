@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'urin', name: 'Urin', tag: 'Ném quà – gài bẫy', hp: 1000, walk: 4.2, jump: 17, pow: 1, reach: 1.02,
       sp: {
@@ -31,6 +32,35 @@
             stun: 30, bl: 16, push: 2, n: 5, gap: 6, life: 75, kd: 1, big: 1
           }
         ]
+      },
+      ti: {
+        name: 'Quà Lăn Sát Đất', s: 14, a: 1, r: 23, cd: 70, pose: 'slam', lv: 3, rng: [200, 560],
+        spawn: [
+          {
+            at: 14, k: 'gift', x: 90, y: 38, vx: 13, w: 66, h: 66, dmg: 72, stun: 21, bl: 14, push: 8, low: 1, kd: 1,
+            life: 60
+          }
+        ]
+      },
+      kh: {
+        name: 'Quà Rơi Trúng Đầu', s: 9, a: 1, r: 25, cd: 65, pose: 'toss', lv: 3, air: 1, rng: [40, 230],
+        spawn: [
+          {
+            at: 10, k: 'gift', theo: 1, x: 40, y: 60, vx: 6, vy: -3, g: 0.6, bn: 1, w: 70, h: 70, dmg: 72,
+            stun: 22, bl: 14, push: 6
+          }
+        ]
+      },
+      s2: {
+        name: 'BÃO QUÀ GIAO GẤP', s: 9, a: 56, r: 20, pose: 'cheer', lv: 4, rng: [0, 650],
+        spawn: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({
+          at: 10 + i * 7,
+          k: 'gift', aim: 1,
+          x: [0, 90, -90, 40, -40, 70, -70, 0][i],
+          y: 550, vx: 0, vy: -17, w: 88, h: 88, dmg: 52, stun: 30, bl: 14, push: 1,
+          kd: i === 7 ? 1 : 0,
+          big: 1
+        }))
       }
     },
 
@@ -59,9 +89,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Đặt hộp quà lò xo giữ đất, rồi ném quà ép đối thủ bước vào bẫy. Bẫy bật lên thì chạy tới đánh tiếp trên không.',
-      gap: { sp: 380, un: 120, su: 380 }, sp: 'Ném hộp quà bay cong, chạm đất thì nảy lên một lần.',
+      gap: { sp: 380, un: 120, su: 380, ti: 360, kh: 130, s2: 360 }, sp: 'Ném hộp quà bay cong, chạm đất thì nảy lên một lần.',
       un: 'Đặt hộp quà lò xo trước mặt trong khoảng 3 giây. Ai chạm vào sẽ bị hất tung.',
-      su: 'Hộp quà khổng lồ rơi xuống đầu đối thủ, đánh 5 lần.'
+      su: 'Hộp quà khổng lồ rơi xuống đầu đối thủ, đánh 5 lần.',
+      ti: 'Đẩy hộp quà lăn sát đất. Phải ngồi mới đỡ được.',
+      kh: 'Đang nhảy thì thả hộp quà xuống, chạm đất còn nảy thêm một lần.',
+      s2: 'Tám hộp quà giao gấp rơi như mưa quanh đối thủ, hộp cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -76,7 +109,29 @@
     // Trang phục chọn thêm
     trangPhuc: [
       wearing('Hoodie oải hương', '#8f7fd0', '#4a4658', { nk: 'hood', nkc: '#7a6abb' }),
-      noel('#d63a64')
+      noel('#d63a64'),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Nico Robin', '#5a4fc0', '#f0c4a4', {
+        skin: '#f0c4a4', sl: '#f0c4a4', fore: '#f0c4a4', cang: '#f0c4a4', shoe: '#4a3a8a', hair: '#1b1826', kinh: 0, bui: 0,
+        nk: 'collar', nkc: '#ffd23c', that: '#ffd23c', vayN: ['#ff9ac0', 0.66], kinhTran: '#ff9a3c',
+        mat: { iris: '#3f7fd0', to: 1, mi: 1, may: 0.7, xech: 0.18 },
+        chieu: {
+          col: '#d48bff', mau: ['#ff8fb4', '#d48bff', '#ffffff'], dan: { gift: 'bantay', trap: 'bantay', bigbox: 'chanto' },
+          ten: {
+            sp: 'Seis Fleur', un: 'Hana Hana: Vườn Tay', su: 'GIGANTESCO MANO: STOMP',
+            ti: 'Ocho Fleur: Quét Chân', kh: 'Veinte Fleur', s2: 'CIEN FLEUR: MƯA TAY'
+          },
+          moTa: {
+            sp: 'Ném bàn tay hoa bay cong, chạm đất thì nảy lên một lần.',
+            un: 'Mọc bàn tay từ mặt sàn, chờ khoảng 3 giây. Ai bước vào sẽ bị hất tung.',
+            su: 'Bàn chân khổng lồ mọc từ trên trời giẫm xuống đầu đối thủ, đánh 5 lần.',
+            ti: 'Cho bàn tay lăn sát đất quét chân. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì thả bàn tay xuống, chạm đất còn nảy thêm một lần.',
+            s2: 'Tám bàn tay rơi như mưa cánh hoa quanh đối thủ, bàn cuối đánh ngã.'
+          },
+          anMung: { say: 'Fufufu. Lịch sử sẽ nhớ trận này.', k: 'bantay', go: 'orbit', cs: ['#ff8fb4', '#d48bff', '#ffffff'] }
+        }
+      })
     ],
 
     // Ăn mừng khi thắng

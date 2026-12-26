@@ -6,14 +6,14 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 
 ## Chế độ chơi
 - 🌐 **Chơi online với bạn**: tạo phòng, chép link mời, hai bên bấm sẵn sàng. Mạng dùng PeerJS với rollback netcode.
-- 🏯 **Đi ải**: leo 10 ải khó dần, 3 ải cuối là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
+- 🏯 **Đi ải**: hai phần cốt truyện, mỗi phần 10 ải khó dần, cuối phần là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
 - 🤖 **Đấu máy**: ba mức Dễ, Vừa, Khó.
 - 🎰 **Gacha bựa**: đánh trận kiếm kẹo, quay dép tổ ong, nồi cơm điện, bồn cầu đội đầu… Không dùng tiền thật, không tăng sức mạnh.
 - 👥 **2 người chung máy**
 - 🥊 **Luyện tập**
 - 📖 **Thông tin võ sĩ**: hồ sơ 3D, diễn thử chiêu và combo.
 - 4 sân: Căn bếp, Sân thượng, Nghĩa địa và Hang rồng lửa.
-- Chơi được trên điện thoại (xoay ngang, có nút cảm ứng).
+- Chơi được trên điện thoại (có nút cảm ứng).
 
 ## Võ sĩ
 | Võ sĩ | Phong cách |
@@ -29,7 +29,7 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Urin | Ném quà, gài bẫy |
 | Dền | Ngái ngủ, phá thế thủ |
 
-Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 3 trang phục để chọn (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
+Mỗi người có 6 chiêu, trong đó 2 chiêu Siêu, và 6 combo riêng (3 ngắn, 3 dài đánh trên không), 4 trang phục để chọn, có một bộ hoá trang nhân vật One Piece (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
 
 ## Phím điều khiển
 | Việc | Người chơi 1 | Người chơi 2 |
@@ -44,7 +44,7 @@ Mỗi người có chiêu thường, chiêu độc nhất, chiêu Siêu và 6 co
 
 Trên điện thoại chơi được cả khi cầm ngang lẫn cầm dọc. Vào **Chỉnh nút bấm** để kéo nút, đổi cỡ và độ rõ.
 
-`Esc` để tạm dừng. Ngồi + Chiêu cho chiêu độc nhất. Đòn nối bằng cách bấm Đấm/Đá khi đòn trước vừa trúng.
+`Esc` để tạm dừng. Ngồi + Chiêu cho chiêu độc nhất, Tiến + Chiêu và Nhảy + Chiêu cho hai chiêu nữa, Ngồi + Siêu cho siêu chiêu thứ hai. Đòn nối bằng cách bấm Đấm/Đá khi đòn trước vừa trúng.
 
 ## Chạy trên máy
 ```
@@ -82,11 +82,11 @@ node .claude/skills/hlw-combo/scripts/check.js
 - `sim.js` chỉ dùng + - * /, không `Math.random`, không đụng DOM.
 
 ## Hiện trạng
-Phòng online `v8`, file `?v=20`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
+Phòng online `v11`, file `?v=26`. Tỉ lệ thắng máy đấu máy lần đo gần nhất (%):
 
 | Đá Xay | Vịt | Nhật Minh | Nam Tuấn | Mon | Tiến Đào | Linh Đậu | Pe | Urin | Dền |
 |---|---|---|---|---|---|---|---|---|---|
-| 52 | 47 | 49 | 49 | 47 | 54 | 49 | 53 | 52 | 47 |
+| 50 | 49 | 52 | 52 | 49 | 50 | 50 | 49 | 48 | 50 |
 
 ## Còn phải làm
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
@@ -95,6 +95,9 @@ Phòng online `v8`, file `?v=20`. Tỉ lệ thắng máy đấu máy lần đo g
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không
 
 ## Nhật ký
+- 2026-12-26: Thêm 10 trang phục nhân vật One Piece (☠️), ghép theo lối đánh, có tóc, mặt, râu, quần áo, tên chiêu, đạn và câu ăn mừng riêng: Mon – Luffy, Vịt – Brook, Nam Tuấn – Franky, Urin – Nico Robin, Đá Xay – Jinbe, Nhật Minh – Carrot, Tiến Đào – Kaido, Linh Đậu – Nami, Pe – Kalifa, Dền – Perona. Chỉ đổi hình, luật đánh không đổi.
+- 2026-12-26: Đi ải có Phần 2 "Bí Kíp Thất Truyền": 10 chương mới, trùm cuối là chính mình lúc mộng du, tiến độ lưu riêng.
+- 2026-12-26: Mỗi võ sĩ thêm 3 chiêu: Tiến + Chiêu, Nhảy + Chiêu, Ngồi + Siêu (siêu thứ hai). Máy cũng biết dùng. Cân bằng lại Pe 970 → 1005, Vịt 910 → 940, Đá Xay 1060 → 1045 máu. Phòng online lên `v11`.
 - 2026-12-25: Cấu trúc lại phần vẽ nhân vật. Kiểu tóc, kiểu áo, nét mặt và các nét riêng của mỗi võ sĩ khai báo trong `hinh` ở `js/vo-si/<tên>.js`, không còn xét theo tên võ sĩ trong file vẽ. Tách đầu, tóc, mặt, mũ, áo gốc, đồ cầm thành file riêng, bản 2D và 3D trùng tên file. Hình và luật đánh không đổi.
 - 2026-12-25: Thêm màn loading khi mở game và khi vào trận; ảnh võ sĩ, sân đấu và thư viện online chỉ tải khi cần nên đỡ khựng.
 - 2026-12-25: Nhân vật 3D sắc nét hơn cho cả 10 võ sĩ: mắt, miệng kiểu anime, tóc từng lọn, viền và ánh sáng viền, độ phân giải cao hơn. Luật đánh không đổi.

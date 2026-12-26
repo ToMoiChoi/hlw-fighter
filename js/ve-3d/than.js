@@ -69,6 +69,56 @@
       );
       add(b, tor(0.22, 0.065), L.coChoang || '#ffffff', [-0.02, 0.82, 0], [PI / 2, 0, 0]);
     }
+    if (L.hoNguc) {
+      // áo mở: ngực trần giữa hai vạt áo
+      add(b, SP, L.skin, [0.065, 0.45, 0], null, [0.195, 0.52, 0.17], false);
+      for (const k of [-1, 1]) add(b, cap(0.022, 0.6), n, [0.2, 0.42, k * 0.165], [k * 0.1, 0, 0], null, false);
+    }
+    if (L.seoX)
+      for (const k of [-1, 1]) add(b, cap(0.017, 0.19), 0xb0604a, [0.262, 0.5, 0], [k * 0.8, 0, 0], null, false);
+    if (L.soMi) {
+      // sơ mi và cà vạt lộ giữa hai ve áo vest
+      add(b, SP, L.soMi[0], [0.06, 0.62, 0], null, [0.19, 0.29, 0.13], false);
+      for (const k of [-1, 1]) {
+        add(b, cap(0.03, 0.34), L.top, [0.225, 0.6, k * 0.115], [k * 0.42, 0, 0.1]);
+        add(b, BX, L.soMi[0], [0.14, 0.86, k * 0.07], [k * 0.6, 0, 0.5], [0.05, 0.07, 0.12]);
+      }
+      add(b, BX, L.soMi[1], [0.24, 0.6, 0], [0, 0, -0.05], [0.03, 0.34, 0.075]);
+      add(b, SP, L.soMi[1], [0.215, 0.8, 0], null, [0.04, 0.045, 0.05]);
+      for (const y of [0.26, 0.12]) add(b, SP, 0x3a3644, [0.2, y, 0.03], null, [0.02, 0.022, 0.022], false);
+    }
+    if (L.vayN) {
+      // váy: màu, độ dài, viền
+      const [mau, dai = 0.42, vien] = L.vayN,
+        r = 0.26 + dai * 0.34;
+      add(b, new T.CylinderGeometry(0.235, r, dai, 28, 1, true), mat(mau, { side: T.DoubleSide }), [0, 0.09 - dai / 2, 0], null, [0.9, 1, 1.05]);
+      if (vien) add(b, tor(r, 0.03), vien, [0, 0.09 - dai, 0], [PI / 2, 0, 0], [0.9, 1.05, 1]);
+    }
+    if (L.aoVai) {
+      // áo choàng ngắn ngang vai, viền và nơ
+      add(b, new T.CylinderGeometry(0.17, 0.4, 0.36, 28, 1, true), mat(L.aoVai[0], { side: T.DoubleSide }), [0, 0.72, 0], null, [0.88, 1, 1.08]);
+      add(b, tor(0.4, 0.022), L.aoVai[1], [0, 0.54, 0], [PI / 2, 0, 0], [0.88, 1.08, 1], false);
+      for (const k of [-1, 1]) add(b, SP, L.aoVai[1], [0.24, 0.82, k * 0.07], [k * 0.5, 0, 0], [0.03, 0.05, 0.075]);
+    }
+    if (L.duoi) for (const [x, y, z, r] of [[-0.33, 0.04, 0, 0.17], [-0.42, 0.12, 0.07, 0.11], [-0.43, 0.0, -0.07, 0.11]]) add(b, SP, L.duoi, [x, y, z], null, [r, r, r]);
+    if (L.dayXich) for (let i = 0; i < 9; i++) {
+      // dây chuyền to bản vòng trước ngực
+      const a = (i / 8 - 0.5) * 2.5;
+      add(b, tor(0.036, 0.015), L.dayXich, [0.2 + Math.cos(a) * 0.045, 0.74 - Math.cos(a) * 0.14, Math.sin(a) * 0.17], [0, PI / 2, i], null, false);
+    }
+    if (L.that) {
+      // khăn thắt lưng, đuôi khăn thả bên hông
+      add(b, tor(0.232, 0.05), L.that, [0, 0.0, 0], [PI / 2, 0, 0], [0.84, 1.12, 1.2]);
+      for (const x of [0, 0.09]) add(b, cap(0.04, 0.24), L.that, [0.06 + x, -0.16, 0.27], [-0.2, 0, x * 3]);
+    }
+    if (L.kiem)
+      {
+        // vỏ kiếm gậy đeo bên hông
+        const g = grp(b, -0.08, -0.02, 0.3);
+        g.rotation.z = 1.05;
+        add(g, cyl(0.03, 0.036, 0.95), 0x5a2a8a, [0, -0.3, 0]);
+        add(g, tor(0.05, 0.016), 0xffd05c, [0, 0.18, 0], [PI / 2, 0, 0], null, false);
+      }
     if (L.canh) canhDoi(b, L.canh);
     if (L.vit) {
       // thân vịt tròn, bụng nhạt, đuôi vểnh
@@ -88,7 +138,7 @@
     } else if (L.nk === 'turtle') add(b, cyl(0.135, 0.15, 0.15), n, [0.01, 0.92, 0]);
     else if (L.nk === 'collar')
       for (const k of [-1, 1]) add(b, BX, n, [0.15, 0.82, k * 0.09], [k * 0.7, 0, 0.5], [0.05, 0.06, 0.18]);
-    else add(b, tor(0.135, 0.032), n, [0, 0.87, 0], [PI / 2, 0, 0], null, false);
+    else if (L.nk !== 'ko') add(b, tor(0.135, 0.032), n, [0, 0.87, 0], [PI / 2, 0, 0], null, false);
     if (L.pr) {
       const t = tex(128, 128, c => {
         c.translate(64, 64);

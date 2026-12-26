@@ -1,9 +1,9 @@
-// Kiểm tra luật đánh, không cần trình duyệt. Chạy: node .claude/skills/hlw-combo/scripts/check.js [combo|timing|do|net|balance]
+// Kiểm tra luật đánh, không cần trình duyệt. Chạy: node .claude/skills/hlw-combo/scripts/check.js [combo|timing|do|chieu|net|balance]
 // Không ghi tên phần nào thì chạy tất cả song song. Mã thoát 1 = có lỗi.
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.resolve(__dirname, '../../../..'), [part, arg] = process.argv.slice(2);
 if (!part) {
-  load('sim'); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing', 'do'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
+  load('sim'); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing', 'do', 'chieu'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
   const run = j => new Promise(done => {
     const c = spawn(process.execPath, [__filename, ...j.split(' ')]); let out = '';
     c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d); c.on('close', code => done({ j, code, out }));
@@ -46,6 +46,13 @@ if (!part) {
     bao('nhảy vào người không bị giật ngang', moi(i => { for (let d = 60; d <= 400; d += 20) { const s = arena(i, (i + 1) % CH.length); s.p[0].x = 1000 - d; s.p[1].x = 1000; for (let f = 0; f < 60; f++) { const x = s.p.map(p => p.x); Sim.step(s, f < 3 ? IN.U | IN.R : 0, 0); if (s.p.some((p, k) => Math.abs(p.x - x[k]) > 24)) return false; } } return true; }));
     bao('nhảy qua đầu rồi đá là đá về phía đối thủ', moi(i => { const s = arena(i, (i + 1) % CH.length), p = s.p[0], o = s.p[1]; Object.assign(p, { st: 'jump', x: o.x + 50, y: 150, vy: 3, vx: 3, dir: 1 }); let t = 0; for (let f = 0; f < 40; f++) { Sim.step(s, f === 2 ? IN.K : 0, 0); if (s.ev.some(e => e[0] === 'heavy' && e[1] === 1)) t = 1; } return t; }));
     bao('chạm nhanh phím nhảy trước khi đấm xong (đấm trúng, kể cả 6 khung đứng hình) vẫn nhảy', moi(i => { const m = CH[i].mv.punch, T = m.s + m.a + m.r + 6; for (let q = T - 6; q < T + 3; q++) if (!ev(i, f => f < 2 ? IN.P : f >= q && f < q + 2 ? IN.U : 0, () => 0).includes('jump0')) return false; return true; }));
+  } else if (part === 'chieu') { // ba chiêu ti, kh, s2: diễn thử phải trúng, đúng đòn và kết thúc gọn
+    CH.forEach((c, i) => { const ra = []; for (const k of ['ti', 'kh', 's2']) { const a = Info.preview(i, k), s = a.s; let q, n = 0, dmg = 0, dung = 0, f = 0; while (q = a.keys()) { f++; Sim.step(s, q[0], q[1]); if (s.p[0].st === 'atk' && s.p[0].mv === k) dung = 1; for (const e of s.ev) if (HIT.includes(e[0]) && e[1] === 1) { n++; dmg += e[4]; } }
+      const ok = n && dung && f < 330; if (!ok) process.exitCode = 1; ra.push(`${k} ${n} hit/${dmg}${ok ? '' : ' LỖI' + (dung ? '' : ' không ra đòn') + (n ? '' : ' hụt')}`); } console.log(c.id.padEnd(9), ra.join(', ')); });
+    const bao = (ten, ok) => { if (!ok) process.exitCode = 1; console.log(ok ? 'đạt' : 'LỖI', ten); }, chay = (i, f1, n = 90) => { const s = arena(i, (i + 1) % CH.length), mv = new Set(); for (let f = 0; f < n; f++) { Sim.step(s, f1(f, s), 0); if (s.p[0].st === 'atk') mv.add(s.p[0].mv); } return mv; };
+    bao('đứng yên bấm Chiêu, Siêu vẫn ra chiêu cũ', CH.every((_, i) => chay(i, f => f === 5 ? IN.S : 0).has('special') && chay(i, f => f === 5 ? IN.X : 0).has('super')));
+    bao('đang nối đòn mà giữ tiến thì Chiêu vẫn là chiêu thường', CH.every((_, i) => { const m = chay(i, (f, s) => IN.R | (f === 5 ? IN.P : f > 5 && s.p[0].hit ? IN.S : 0), 40); return m.has('special') && !m.has('ti'); }));
+    bao('bấm Chiêu ngay lúc vừa nhảy vẫn ra chiêu trên không', CH.every((_, i) => { const m = chay(i, f => f === 5 ? IN.U : f === 8 ? IN.S : 0); return m.has('kh') && !m.has('special'); }));
   } else if (part === 'net') { // hai phiên rollback, độ trễ 3-7 khung hình; võ sĩ lẻ thử mạng xấu: 9-13 khung, mất 5% gói, một máy trễ phím thêm
     for (let r = 0; r < CH.length; r++) { const q = [[], []], xau = r % 2; let t = 0; const S = [0, 1].map(m => new Net.Session(Sim.create(r, (r + 3) % CH.length), m, 1, x => xau && Math.random() < 0.05 || q[1 - m].push([t + (xau ? 9 : 3) + Math.floor(Math.random() * 5), JSON.stringify(x)]), xau && m ? 300 : 0)), ai = [makeAI(0, 2), makeAI(1, 2)];
       for (; t < 5000; t++) for (let m = 0; m < 2; m++) { q[m] = q[m].filter(e => e[0] > t || (S[m].recv(JSON.parse(e[1])), false)); S[m].tick(ai[m](S[m].s)); }
