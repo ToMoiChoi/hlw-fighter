@@ -1,10 +1,11 @@
-// Chế độ Đi ải: leo 10 ải, thắng mới mở ải sau. Tiến độ lưu trên máy, riêng cho từng võ sĩ
+// Chế độ Đi ải: hai phần truyện, mỗi phần 10 ải, thắng mới mở ải sau. Tiến độ lưu trên máy, riêng cho từng võ sĩ
 (function (G) {
   const { tt, CH, ui, picks, worn, show, demo, home, pick } = G.GD;
 
   // do: độ khó của máy (0 Dễ, 1 Vừa, 2 Khó, số lẻ là ở giữa); san: số thứ tự sân trong SAN (chung.js)
   // mac: số thứ tự trang phục (3 = trang phục đặc biệt); no: thanh nộ có sẵn khi vào trận; trum: ải trùm
-  const AI = [
+  // id 'toi': đối thủ là bản mộng du của chính võ sĩ người chơi đang chọn
+  const PHAN1 = [
     { ten: 'Vườn Cà Rốt', id: 'nhatminh', do: 0, san: 1, mac: 1 },
     { ten: 'Hang Mèo Hoang', id: 'linhdau', do: 0.25, san: 0, mac: 1 },
     { ten: 'Kho Quà Bí Ẩn', id: 'urin', do: 0.5, san: 0, mac: 2 },
@@ -15,24 +16,49 @@
     { ten: 'Phòng Thí Nghiệm', id: 'namtuan', do: 1.7, san: 0, mac: 3, no: 50, trum: 1 },
     { ten: 'Ngai Vàng Băng Giá', id: 'moon', do: 1.85, san: 1, mac: 3, no: 50, trum: 1 },
     { ten: 'Hang Rồng Lửa', id: 'tiendao', do: 2, san: 3, mac: 3, no: 100, trum: 1 }
-  ].map(a => ({ ...a, c: CH.findIndex(c => c.id === a.id) }));
+  ];
+  const PHAN2 = [
+    { ten: 'Bưu Cục Nửa Đêm', id: 'urin', do: 0.6, san: 0, mac: 1 },
+    { ten: 'Đường Trượt Cỏ', id: 'nhatminh', do: 0.8, san: 1, mac: 2 },
+    { ten: 'Dạ Tiệc Nơ Hồng', id: 'pe', do: 1, san: 1, mac: 1 },
+    { ten: 'Mái Nhà Mèo Rơi', id: 'linhdau', do: 1.2, san: 2, mac: 2 },
+    { ten: 'Ga Tàu Cối Đá', id: 'daxay', do: 1.35, san: 0, mac: 1 },
+    { ten: 'Lò Điện Cao Thế', id: 'namtuan', do: 1.5, san: 3, mac: 3, no: 30 },
+    { ten: 'Sân Bóng Lửa', id: 'tiendao', do: 1.65, san: 3, mac: 3, no: 30 },
+    { ten: 'Đêm Trăng Vỡ', id: 'moon', do: 1.8, san: 1, mac: 3, no: 50, trum: 1 },
+    { ten: 'Cổng Giấc Mơ', id: 'den', do: 1.9, san: 0, mac: 2, no: 50, trum: 1 },
+    { ten: 'Bên Kia Giấc Ngủ', id: 'toi', do: 2, san: 2, mac: 1, no: 100, trum: 1 }
+  ];
+  // khoa: nơi lưu tiến độ trên máy
+  const PHAN = [
+    { ten: 'Ai trộm Hũ Kẹo?', khoa: 'hlw-di-ai', ai: PHAN1 },
+    { ten: 'Bí Kíp Thất Truyền', khoa: 'hlw-di-ai-2', ai: PHAN2 }
+  ];
+  for (const x of PHAN)
+    for (const a of x.ai) {
+      if (a.id === 'toi') Object.defineProperty(a, 'c', { get: () => picks[0] });
+      else a.c = CH.findIndex(c => c.id === a.id);
+    }
+  const dsAi = () => PHAN[tt.phan].ai;
 
   // ---- tiến độ: { mã võ sĩ: [số sao từng ải đã qua] } ----
-  const KHOA = 'hlw-di-ai';
-  let luu = {};
-  try {
-    luu = JSON.parse(localStorage.getItem(KHOA)) || {};
-  } catch (e) {}
-  const daQua = c => {
-    const v = luu[CH[c].id];
-    return Array.isArray(v) ? v.slice(0, AI.length) : [];
+  const luu = PHAN.map(x => {
+    try {
+      return JSON.parse(localStorage.getItem(x.khoa)) || {};
+    } catch (e) {
+      return {};
+    }
+  });
+  const daQua = (c, phan = tt.phan) => {
+    const v = luu[phan][CH[c].id];
+    return Array.isArray(v) ? v.slice(0, PHAN[phan].ai.length) : [];
   };
   function ghi(c, n, sao) {
     const v = daQua(c);
     v[n] = Math.max(v[n] || 0, sao);
-    luu[CH[c].id] = v;
+    luu[tt.phan][CH[c].id] = v;
     try {
-      localStorage.setItem(KHOA, JSON.stringify(luu));
+      localStorage.setItem(PHAN[tt.phan].khoa, JSON.stringify(luu[tt.phan]));
     } catch (e) {} // trình duyệt chặn lưu thì vẫn chơi được tới khi đóng trang
   }
   const veSao = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -42,30 +68,40 @@
 
   function banDo(n) {
     const c = picks[0],
+      AI = dsAi(),
       sao = daQua(c),
       moi = Math.min(sao.length, AI.length - 1); // ải xa nhất đang mở
     tt.man = n = Math.min(n === undefined ? moi : n, moi);
-    const a = AI[n];
+    const a = AI[n],
+      kia = 1 - tt.phan,
+      loTruyen = kia && daQua(c, 0).length < PHAN[0].ai.length; // chưa xong Phần 1 thì nhắc trước
     show(
       'ban-do',
-      `<h2>Đi ải · ${CH[c].name}</h2><div class="grid">${AI.map(
+      `<h2>Phần ${tt.phan + 1}: ${PHAN[tt.phan].ten} · ${CH[c].name}</h2><div class="grid">${AI.map(
         (x, i) =>
           `<button class="card ai ${i === n ? 'a' : ''} ${x.trum ? 'trum' : ''}" data-a="c" data-i="${i}" ${i > moi ? 'disabled' : ''}><canvas width="240" height="200"></canvas><em>${i > moi ? '🔒' : sao[i] ? veSao(sao[i]) : 'MỚI'}</em><span>${x.trum ? '👑 ' : ''}Ải ${i + 1}</span></button>`
       ).join(
         ''
-      )}</div><p class="info"><b>Ải ${n + 1}: ${a.ten}</b> · ${a.trum ? 'Trùm' : 'Đối thủ'}: ${CH[a.c].name} (${CH[a.c].tag})${a.no ? `<br>Trùm vào trận với ${a.no}% thanh nộ` : ''}<br>Tổng ${sao.reduce((t, x) => t + x, 0)}/${AI.length * 3} ★ · Thắng 1★ · không thua hiệp nào 2★ · hiệp cuối còn từ nửa máu 3★</p><div class="row"><button class="sm off" data-a="b">◀ Trang chính</button><button class="sm alt" data-a="p">Đổi võ sĩ</button><button class="sm alt" data-a="t">📖 Cốt truyện</button><button data-a="ok">VÀO ẢI ${n + 1} ▶</button></div>`,
+      )}</div><p class="info"><b>Ải ${n + 1}: ${a.ten}</b> · ${a.trum ? 'Trùm' : 'Đối thủ'}: ${tenNo(a)} (${CH[a.c].tag})${a.no ? `<br>Trùm vào trận với ${a.no}% thanh nộ` : ''}<br>Tổng ${sao.reduce((t, x) => t + x, 0)}/${AI.length * 3} ★ · Thắng 1★ · không thua hiệp nào 2★ · hiệp cuối còn từ nửa máu 3★</p><div class="row"><button class="sm off" data-a="b">◀ Trang chính</button><button class="sm alt" data-a="p">Đổi võ sĩ</button><button class="sm alt" data-a="t">📖 Cốt truyện</button><button class="sm ${kia ? '' : 'alt'}" data-a="f">${kia ? '📜 Phần 2' + (loTruyen ? ' (lộ kết Phần 1)' : '') : '🎃 Phần 1'}</button><button data-a="ok">VÀO ẢI ${n + 1} ▶</button></div>`,
       {
         c: b => banDo(+b.dataset.i),
         b: () => home(),
         p: () => pick('leo'),
         t: () => G.GD.soTay(() => banDo(n)),
+        f: () => doiPhan(kia),
         ok: () => vaoAi(n)
       }
     );
     ui.querySelectorAll('.card canvas').forEach((cv, i) => Render.portrait(cv, AI[i].c, macCua(AI[i])));
   }
+  // Tên đối thủ của một ải
+  const tenNo = a => CH[a.c].name + (a.id === 'toi' ? ' Mộng Du' : '');
+  function doiPhan(k) {
+    tt.phan = k;
+    banDo();
+  }
   function vaoAi(n) {
-    const a = AI[n],
+    const a = dsAi()[n],
       c = picks[0];
     tt.man = n;
     tt.mode = 'leo';
@@ -91,6 +127,7 @@
   }
   function ketQuaAi() {
     const n = tt.man,
+      AI = dsAi(),
       s = tt.st,
       p = s.p[0],
       thang = s.win === 0,
@@ -99,10 +136,14 @@
     // kẹo: lần đầu qua ải hoặc được nhiều sao hơn thì thưởng thêm
     const keo = !thang ? 5 : 10 + sao * 5 + (sao > (daQua(p.c)[n] || 0) ? (AI[n].trum ? 60 : 30) : 0);
     if (thang) ghi(p.c, n, sao);
-    const html = `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p>${G.GD.thuongKeo(keo)}<div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
+    const html = `<h1>${!thang ? (s.win < 0 ? 'HOÀ!' : 'THUA ẢI ' + (n + 1)) : cuoi ? 'PHÁ ĐẢO! 🏆' : `QUA ẢI ${n + 1}!`}</h1>${thang ? `<p class="sao">${veSao(sao)}</p>` : ''}<p>${!thang ? 'Phải thắng mới được qua ải. Thử lại nhé!' : cuoi ? `${CH[p.c].name} đã vượt qua cả ${AI.length} ải của Phần ${tt.phan + 1}!` : `Ải tiếp theo: ${AI[n + 1].ten}`}</p>${G.GD.thuongKeo(keo)}<div class="row">${thang && !cuoi ? '<button data-a="n">Ải tiếp ▶</button>' : ''}${thang && cuoi && !tt.phan ? '<button data-a="f">Sang Phần 2 ▶</button>' : ''}<button class="${thang ? 'alt' : ''}" data-a="re">Đánh lại</button><button class="off" data-a="m">Bản đồ</button></div>`,
       hien = () =>
         show('result', html, {
           n: () => vaoAi(n + 1),
+          f: () => {
+            tt.phan = 1;
+            veBanDo();
+          },
           re: () => vaoAi(n),
           m: () => veBanDo(thang ? undefined : n)
         });
@@ -110,7 +151,7 @@
     if (thang) G.GD.keChuyen(n, 's', hien);
     else hien();
   }
-  const tenAi = () => `ẢI ${tt.man + 1}: ${AI[tt.man].ten.toUpperCase()}`;
+  const tenAi = () => `ẢI ${tt.man + 1}: ${dsAi()[tt.man].ten.toUpperCase()}`;
 
-  Object.assign(G.GD, { AI, daQua, macCua, banDo, vaoAi, veBanDo, ketQuaAi, tenAi });
+  Object.assign(G.GD, { PHAN, dsAi, tenNo, daQua, macCua, banDo, vaoAi, veBanDo, ketQuaAi, tenAi });
 })(window);

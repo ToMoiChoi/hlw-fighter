@@ -1,6 +1,6 @@
 // Vẽ 2D: tóc. Mỗi kiểu tóc (toc trong `hinh` của võ sĩ) có phần sau đầu và phần mái trước mặt
 (function (G) {
-  const { TAM, path, ell } = G.Ve2;
+  const { TAU, TAM, path, ell } = G.Ve2;
   const [X, Y] = TAM,
     mang = (c, L, f) => path(c, f, L.hair);
 
@@ -79,6 +79,37 @@
         L.hair
       );
     }
+  };
+  // --- kiểu của nhân vật One Piece ---
+  const cum = (c, L, ds) => {
+    for (const [x, y, r] of ds) path(c, () => ell(c, X + x, Y + y, r, r), L.hair, 4);
+  };
+  SAU.afro = (c, L) => {
+    path(c, () => ell(c, X - 5, Y - 14, 56, 54), L.hair);
+    cum(c, L, [[-52, 4, 18], [-44, 30, 17], [44, 2, 15], [-52, -28, 18], [40, -40, 18]]);
+  };
+  SAU.bom = (c, L) =>
+    path(
+      c,
+      () => {
+        c.moveTo(X - 30, Y - 30);
+        c.quadraticCurveTo(X - 66, Y + 10, X - 66, Y + 92);
+        c.lineTo(X - 50, Y + 74);
+        c.lineTo(X - 42, Y + 100);
+        c.lineTo(X - 28, Y + 76);
+        c.lineTo(X - 16, Y + 92);
+        c.quadraticCurveTo(X + 6, Y + 50, X + 10, Y + 10);
+        c.closePath();
+      },
+      L.hair
+    );
+  SAU.bu = (c, L) => {
+    path(c, () => ell(c, X - 8, Y - 62, 21, 16), L.hair);
+    path(c, () => c.roundRect(X - 20, Y - 53, 24, 9, 4), '#ffc83c', 3);
+    SAU.ngang(c, L);
+  };
+  SAU.haiDuoi = (c, L) => {
+    for (const k of [-1, 1]) for (let i = 7; i >= 0; i--) path(c, () => ell(c, X + k * (42 + Math.sin(i * 0.6) * 4), Y - 16 + i * 14, 16 - Math.abs(i - 2) * 1.4, 10, k * 0.35), L.hair, 4);
   };
   SAU.gai = SAU.ngang;
 
@@ -165,6 +196,7 @@
       });
     },
     song(c, L) {
+      if (L.hat === 'chop') return MAI.re(c, L); // đội mũ chóp: tóc rẽ, hở trán
       mang(c, L, () => {
         c.moveTo(X - 38, Y + 26);
         c.quadraticCurveTo(X - 50, Y - 44, X, Y - 48);
@@ -188,6 +220,23 @@
         path(c, () => ell(c, X + x, Y + y, r, r), k ? '#8a5230' : L.hair, 4);
     }
   };
+  MAI.afro = (c, L) => {
+    c.fillStyle = L.hair;
+    c.beginPath();
+    c.ellipse(X, Y - 36, 38, 17, 0, 0, TAU);
+    c.fill();
+  };
+  MAI.haiDuoi = MAI.ngang;
+  MAI.bu = MAI.vuotSau;
+  MAI.bom = (c, L) =>
+    mang(c, L, () => {
+      c.moveTo(X - 38, Y + 34);
+      c.quadraticCurveTo(X - 50, Y - 46, X, Y - 50);
+      c.quadraticCurveTo(X + 48, Y - 44, X + 41, Y + 26);
+      c.quadraticCurveTo(X + 34, Y - 26, X + 10, Y - 30);
+      c.quadraticCurveTo(X - 24, Y - 22, X - 24, Y + 28);
+      c.closePath();
+    });
   MAI.reDai = MAI.re;
 
   function tocSau(c, L) {

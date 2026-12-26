@@ -122,8 +122,8 @@
     const pr = [],
       them = (o, k) => pr.push({ o, k, x: 850, y: 100, vx: 1, vy: 0, d: 1, age: 9, life: 60 });
     s.p.forEach((p, i) => {
-      for (const m of [CH[p.c].sp, CH[p.c].un, CH[p.c].su])
-        for (const q of m.spawn || []) {
+      for (const m of ['sp', 'un', 'su', 'ti', 'kh', 's2'].map(k => CH[p.c][k]))
+        for (const q of [...(m.spawn || []), ...(m.dap || [])]) {
           them(i, q.k);
           if (q.k === 'flask') them(i, 'pool'); // bình vỡ ra thành vũng
         }
@@ -305,7 +305,7 @@
   function veMat(cv, ci, sk, key) {
     if (!faces[key]) {
       const L = lookOf(ci, sk),
-          tall = L.toc === 'gai' || ['taiTho', 'hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit'].some(k => L[k]),
+          tall = L.toc === 'gai' || ['taiTho', 'hat', 'tai', 'bui', 'mien', 'sungrong', 'chum', 'vit', 'sungTo', 'vuongNho'].some(k => L[k]),
         sc = new T.Scene(),
         f = build(ci, sk),
         k = new T.PerspectiveCamera(24, 1.2, 0.1, 20),

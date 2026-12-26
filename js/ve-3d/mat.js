@@ -79,6 +79,43 @@
     c.quadraticCurveTo(w * 0.2, h * 1.08, -w * 0.5, h * 0.92);
     c.stroke();
   }
+  // mắt kiểu One Piece: tròng trắng to, con ngươi nhỏ. tron = tròn xoe, sac = mí trên cắt ngang, lạnh lùng
+  function matOP(c, n) {
+    const sac = n.kieu === 'sac';
+    c.save();
+    c.beginPath();
+    if (sac) {
+      c.moveTo(-6, -1.6);
+      c.lineTo(6.4, -3.8);
+      c.quadraticCurveTo(6, 3.6, 0.4, 3.8);
+      c.quadraticCurveTo(-4.8, 3.4, -6, -1.6);
+    } else c.ellipse(0, 0, 5, 6.4, 0, 0, PI * 2);
+    c.fillStyle = '#fff';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 1.2;
+    c.stroke();
+    c.clip();
+    c.fillStyle = sac ? n.iris : INK;
+    c.beginPath();
+    c.ellipse(-0.7, sac ? -0.4 : 0, sac ? 2.4 : 1.9, sac ? 2.6 : 2.3, 0, 0, PI * 2);
+    c.fill();
+    if (sac) {
+      c.fillStyle = INK;
+      c.beginPath();
+      c.arc(-0.7, -0.4, 1, 0, PI * 2);
+      c.fill();
+    }
+    c.restore();
+    if (sac) net(c, 1.9, () => (c.moveTo(-6.4, -1.8), c.lineTo(6.8, -4.1)));
+    if (n.mi) // lông mi cong ở đuôi mắt
+      net(c, 1.1, () => {
+        for (const [x, y, u, v] of [[3.4, -4.8, 6.4, -7.4], [4.6, -2.8, 8, -4.4], [0.6, -6.4, 2, -9.2]]) {
+          c.moveTo(x, y);
+          c.lineTo(u, v);
+        }
+      });
+  }
   const net = (c, w, ve, mau = INK) => {
     c.strokeStyle = mau;
     c.lineWidth = w;
@@ -94,7 +131,7 @@
       c.translate(k * 13.5, -12.2 + (dau ? 1.5 : 0));
       c.scale(k, 1);
       c.rotate(dau ? 0.22 : -n.xech);
-      c.fillStyle = INK;
+      c.fillStyle = n.mauMay || INK;
       c.beginPath();
       c.moveTo(-6.5, 0.9 * n.may);
       c.quadraticCurveTo(0, -2.4 * n.may, 7.5, -0.4);
@@ -120,7 +157,8 @@
         c.save();
         c.translate(k * 13.5, 0.4);
         c.scale(k * n.to, n.to);
-        matMo(c, n, k);
+        if (n.kieu) matOP(c, n);
+        else matMo(c, n, k);
         c.restore();
       }
     },
@@ -130,6 +168,28 @@
         net(c, 2, () => (c.moveTo(k * 18.5, -4), c.lineTo(k * 9, 0.6), c.lineTo(k * 18.5, 5)));
     },
     calm(c, n) {
+      if (n.cuoi) {
+        // cười nhe hai hàm răng
+        c.beginPath();
+        c.moveTo(-10, 12.4);
+        c.quadraticCurveTo(0, 16.6, 10, 12.4);
+        c.quadraticCurveTo(7.5, 22, 0, 22.4);
+        c.quadraticCurveTo(-7.5, 22, -10, 12.4);
+        c.fillStyle = '#fff';
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 1.1;
+        c.stroke();
+        net(c, 0.6, () => {
+          c.moveTo(-8, 17);
+          c.quadraticCurveTo(0, 20, 8, 17);
+          for (const x of [-4.5, 0, 4.5]) {
+            c.moveTo(x, 14.2);
+            c.lineTo(x, 21.4);
+          }
+        });
+        return;
+      }
       if (n.meu) net(c, 1.5, () => (c.moveTo(-5, 19.6), c.quadraticCurveTo(0, 14.2, 5, 19.6)), '#4a1622');
       else {
         // cười nhếch một bên
@@ -232,6 +292,7 @@
   const tam = {},
     vai = {};
   function chatMat(id, net) {
+    id += JSON.stringify(net || 0); // trang phục có thể đổi nét mặt
     if (vai[id]) return vai[id];
     const n = Object.assign({}, CHUNG, net),
       map = tex(O * 2, O * 2, c => {

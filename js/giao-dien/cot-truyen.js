@@ -1,9 +1,9 @@
-// Cốt truyện Đi ải: vụ án "Ai trộm Hũ Kẹo?". Lời thoại ở đây, chương thứ n đi với ải thứ n trong di-ai.js
+// Cốt truyện Đi ải. Phần 1: vụ án "Ai trộm Hũ Kẹo?", Phần 2: "Bí Kíp Thất Truyền". Lời thoại ở đây, chương thứ n đi với ải thứ n trong di-ai.js
 (function (G) {
   const { tt, CH, ui, picks, worn, show } = G.GD;
 
   // Mỗi câu: [ai nói, lời, hình]. Ai nói: 'ke' người kể, 'ta' võ sĩ của người chơi, 'no' đối thủ. hình: biểu tượng kèm lời kể
-  // {ten} tên võ sĩ của người chơi; {mo} {ket} câu riêng của từng võ sĩ, lấy ở GIONG
+  // {ten} tên võ sĩ của người chơi; {mo} {ket} {mo2} {ket2} {mong} câu riêng của từng võ sĩ, lấy ở GIONG
   const MO_DAU = [
     ['ke', 'Xóm HLW, đêm Halloween. Cả xóm nhịn ăn vặt suốt một năm để gom đầy Hũ Kẹo Vĩnh Cửu.', '🎃'],
     ['ke', 'Đúng nửa đêm, đèn tắt phụt. Đèn sáng lại thì… hũ trống trơn!', '😱'],
@@ -159,21 +159,252 @@
       moi: 'Thủ phạm chính là {ten}!!!'
     }
   ];
-  // mo: câu nói lúc phát hiện mất kẹo; ket: lúc biết mình là thủ phạm
+  // ---- Phần 2: Bí Kíp Thất Truyền ----
+  // Chín trang đầu mỗi trang một chữ, ghép lại: "Kẻ giữ khoá là người đang đọc trang này"
+  const MO_DAU2 = [
+    ['ke', 'Sáng hôm sau. Hũ kẹo đã đầy lại, nhưng cái ổ khoá mới tinh thì không cánh mà bay.', '🔓'],
+    ['ke', 'Dưới đáy hũ lộ ra một ngăn bí mật. Bên trong là bìa của một quyển sách cổ: "BÍ KÍP XÓM HLW".', '📜'],
+    ['ke', 'Chỉ còn mỗi cái bìa. Đêm qua gió đã thổi mười trang giấy bay khắp xóm.', '🍃'],
+    ['ke', 'Và từ sáng nay, ai nhặt được một trang cũng tự nhiên biết thêm chiêu lạ…', '✨'],
+    ['ta', '{mo2}'],
+    ['ke', 'Chính bạn cũng thấy tay chân ngứa ngáy: thử vừa tiến vừa ra Chiêu, đang nhảy ra Chiêu, hay ngồi xuống tung Siêu xem!', '🥋'],
+    ['ke', 'Trang đầu tiên nằm trong một gói hàng gửi nhầm địa chỉ…', '📦']
+  ];
+  const CHUONG2 = [
+    {
+      truoc: [
+        ['no', 'Bưu cục đóng cửa rồi! À, mà mở cửa cho người chịu ăn quà vào đầu.'],
+        ['ta', 'Cậu đang giữ một trang bí kíp. Trả đây!'],
+        ['no', 'Trang đó dạy lăn quà sát đất. Ngồi xuống mà đỡ, đứng là té đó nha!']
+      ],
+      sau: [
+        ['no', 'Ký nhận giùm: một trang giấy cổ, tình trạng hơi nhàu.'],
+        ['ta', 'Trên này chỉ có đúng một chữ "KẺ". Hết rồi hả?'],
+        ['no', 'Mỗi trang một chữ thôi. Có con thỏ vừa ngậm trang thứ hai, trượt cỏ chạy mất rồi.'],
+        ['ke', 'Trên bãi cỏ có một vệt trượt dài mười mét, thẳng băng.', '🌱']
+      ],
+      moi: 'Trang 1: chữ "KẺ"'
+    },
+    {
+      truoc: [
+        ['no', 'Tới trễ! Thỏ trượt đi trượt lại bãi này bốn chục vòng rồi.'],
+        ['ta', 'Cho mượn trang giấy một chút thôi.'],
+        ['no', 'Bắt được thỏ thì cho. Thỏ mới học đạp mây, coi chừng trên đầu!']
+      ],
+      sau: [
+        ['no', 'Phù… mòn cả mông quần. Đây, chữ "GIỮ".'],
+        ['no', 'Đêm qua thỏ thấy ổ khoá đi ngang vườn. Nó lủng lẳng trên cổ ai đó.'],
+        ['ta', 'Đeo ổ khoá làm dây chuyền? Gu gì lạ vậy!'],
+        ['ke', 'Tiếng nhạc dạ tiệc vọng lại. Nghe nói khách mời hôm nay toàn là nơ.', '🎀']
+      ],
+      moi: 'Trang 2: chữ "GIỮ". Kẻ trộm đeo ổ khoá trên cổ'
+    },
+    {
+      truoc: [
+        ['no', 'Chào mừng tới dạ tiệc! Quy định trang phục: phải bị nơ quấn quanh người.'],
+        ['ta', 'Mình tới lấy trang bí kíp, không khiêu vũ đâu.'],
+        ['no', 'Ai tới cũng nói vậy. Nhạc lên! Xoay nào!']
+      ],
+      sau: [
+        ['no', 'Bước cuối của cậu đẹp lắm. Tặng cậu chữ "KHOÁ".'],
+        ['ta', '"Kẻ giữ khoá"… Trang giấy này đang chỉ mặt kẻ trộm!'],
+        ['no', 'Ồ, kịch hay! Đêm qua cũng có một vị khách nhảy ở đây. Mắt nhắm tịt, mà nhảy đẹp hơn cậu nhiều.'],
+        ['ke', 'Trên mái nhà có tiếng "bịch", rồi tiếng "meo", rồi lại "bịch".', '🐈']
+      ],
+      moi: 'Trang 3: chữ "KHOÁ". Có vị khách nhắm mắt mà nhảy rất đẹp'
+    },
+    {
+      truoc: [
+        ['no', 'Meo! Tránh ra, mèo đang tập rơi. Lần thứ chín mươi chín!'],
+        ['ta', 'Mèo rơi kiểu gì chẳng tiếp đất bằng bốn chân?'],
+        ['no', 'Đúng. Nhưng bây giờ mèo tiếp đất bằng mặt của cậu.']
+      ],
+      sau: [
+        ['no', 'Meo… thua rồi. Trang của mèo ghi chữ "LÀ". Mèo tưởng thực đơn cá.'],
+        ['no', 'Người đeo ổ khoá có ghé đây xoa đầu mèo. Mùi quen lắm. Mùi kẹo dâu.'],
+        ['ta', 'Sao ai cũng "quen lắm" mà không ai chịu nói tên?'],
+        ['ke', 'Xa xa có tiếng còi tàu. Mà xóm này làm gì có đường ray.', '🚂']
+      ],
+      moi: 'Trang 4: chữ "LÀ". Kẻ trộm có mùi kẹo dâu'
+    },
+    {
+      truoc: [
+        ['no', 'Tu tu! Tàu Cối Đá sắp chạy, mời hành khách đứng yên giữa đường ray.'],
+        ['ta', 'Đứng giữa đường ray thì bị húc à?'],
+        ['no', 'Vé một chiều mà. Hành lý xách tay: một cái đầu cứng.']
+      ],
+      sau: [
+        ['no', 'Trật đường ray rồi… Trang của tàu đây: chữ "NGƯỜI".'],
+        ['no', 'Đêm qua có khách lên chuyến cuối, đeo ổ khoá, ngủ gật suốt. Xuống ga "Nhà Mình".'],
+        ['ta', 'Nhà mình? Nhà ai?'],
+        ['no', 'Khách nói y như cậu vừa nói đó.'],
+        ['ke', 'Cả xóm bỗng chập chờn điện. Có ai đang dùng điện nhiều bất thường.', '⚡']
+      ],
+      moi: 'Trang 5: chữ "NGƯỜI". Kẻ trộm xuống ga "Nhà Mình"'
+    },
+    {
+      truoc: [
+        ['no', 'Đừng chạm vào gì hết. Nhất là găng tay này. Nó đang có hai mươi nghìn vôn.'],
+        ['ta', 'Cậu làm gì với trang bí kíp vậy?'],
+        ['no', 'Soi tia cực tím, tia hồng ngoại, tia huỷ diệt. Tia cuối cùng cần vật thí nghiệm.']
+      ],
+      sau: [
+        ['no', 'Số liệu tuyệt vời. Trả cậu chữ "ĐANG".'],
+        ['no', 'Còn một phát hiện: mực trên bí kíp chỉ hiện ra khi người cầm nó… đang buồn ngủ.'],
+        ['ta', 'Hèn gì từ nãy tới giờ mình cứ ngáp.'],
+        ['ke', 'Một quả bóng bốc cháy bay sượt qua cửa sổ, cắm thẳng xuống hang rồng.', '☄️']
+      ],
+      moi: 'Trang 6: chữ "ĐANG". Mực chỉ hiện khi người cầm buồn ngủ'
+    },
+    {
+      truoc: [
+        ['no', 'Rồng gọi mưa. Mưa bóng. Bóng thì đang cháy. Có mang ô không?'],
+        ['ta', 'Có mỗi cái bìa sách che đầu.'],
+        ['no', 'Vậy thì chạy về gôn cho lẹ. Hiệp này rồng giao bóng!']
+      ],
+      sau: [
+        ['no', 'Ra ngoài sân rồi… Chữ của rồng là "ĐỌC".'],
+        ['ta', 'Còn camera thì sao? Lần trước nó quay được hết mà!'],
+        ['no', 'Có chứ. Nhưng lần này người trong hình vẫy tay chào camera, rồi lấy tay che lại. Lễ phép lắm.'],
+        ['ke', 'Trên cao, mặt trăng bỗng nứt một đường dài.', '🌙']
+      ],
+      moi: 'Trang 7: chữ "ĐỌC". Kẻ trộm biết chào camera'
+    },
+    {
+      truoc: [
+        ['no', 'Hoà bình nhé. Mình lỡ tay làm nứt mặt trăng rồi, đừng mách ai.'],
+        ['ta', 'Mặt trăng mà cũng lỡ tay được hả?!'],
+        ['no', 'Chiêu mới mạnh quá mà. Muốn lấy trang giấy thì đứng dưới trăng hứng thử vài mảnh.']
+      ],
+      sau: [
+        ['no', 'Hoà bình thật rồi. Chữ "TRANG" đây.'],
+        ['no', 'Ghép lại thử đi: "Kẻ giữ khoá là người đang đọc trang…"'],
+        ['ta', 'Trang nào? Người đang đọc trang nào?!'],
+        ['no', 'Chữ cuối cùng nằm trong một giấc mơ. Đi tìm người ngủ giỏi nhất xóm ấy.'],
+        ['ke', 'Từ căn bếp vọng ra tiếng ngáy làm rung cả chén đĩa.', '😴']
+      ],
+      moi: 'Trang 8: chữ "TRANG". Chữ cuối nằm trong giấc mơ'
+    },
+    {
+      truoc: [
+        ['no', 'Zzz… Cổng giấc mơ… giờ mở cửa… là lúc nhắm mắt…'],
+        ['ta', 'Mình cần vào trong mơ để lấy trang cuối!'],
+        ['no', 'Vé vào cổng: một cú gối vào mặt. Yên tâm, êm lắm… Zzz.']
+      ],
+      sau: [
+        ['no', 'Oáp… Chữ cuối đây: "NÀY". Ghép xong thì nhớ nằm xuống ngay, kẻo té.'],
+        ['ta', '"Kẻ giữ khoá là người đang đọc trang này."'],
+        ['ta', 'Người đang đọc trang này… là… mình?! Lại là mình nữa hả?!'],
+        ['ke', 'Mắt {ten} díp lại. Cái gối êm quá. Thế giới tối dần, tối dần…', '🌀'],
+        ['ke', 'Khi mở mắt ra, có một người đang đứng chờ sẵn. Trên cổ lủng lẳng cái ổ khoá.', '🔒']
+      ],
+      moi: 'Trang 9: chữ "NÀY". Kẻ giữ khoá là người đang đọc trang này!'
+    },
+    {
+      truoc: [
+        ['no', 'Chào {ten} ban ngày. Tôi là {ten} ban đêm.'],
+        ['ta', 'Cậu ăn sạch hũ kẹo, để mình bị phạt! Giờ còn lấy luôn ổ khoá!'],
+        ['no', 'Cậu thức khuya cả năm trời. Đêm nào tôi cũng phải tự đi kiếm đồ ăn. Cậu có biết tôi đói cỡ nào không?'],
+        ['no', '{mong}'],
+        ['ta', 'Cả bộ bí kíp mình học cũng gần đủ rồi. Lại đây!'],
+        ['no', 'Khéo ghê. Cậu học chiêu nào, tôi mơ thấy chiêu đó.']
+      ],
+      sau: [
+        ['no', 'Được rồi, được rồi! Đánh mình mà không thấy đau hả? Tôi thì đau gấp đôi đây này.'],
+        ['ta', 'Sao cậu lấy ổ khoá?'],
+        ['no', 'Để khoá cửa phòng cậu lại. Khoá rồi thì tôi hết đi lang thang, cậu cũng hết bị cả xóm réo tên.'],
+        ['ta', '… Cậu làm vậy là vì mình hả?'],
+        ['no', 'Vì hai đứa mình xài chung một cái bụng.'],
+        ['ta', '{ket2}'],
+        ['ke', 'Người trong mơ tháo ổ khoá, đặt vào tay {ten}. Mặt sau có dán trang bí kíp thứ mười.', '🗝️'],
+        ['ke', 'Trang mười viết: "Tuyệt chiêu cuối cùng, mạnh hơn mọi chiêu: ĐI NGỦ SỚM."', '🛌'],
+        ['ke', 'Sáng ra, {ten} tỉnh dậy, khoẻ như chưa bao giờ thức khuya. Hũ kẹo còn nguyên. Cả xóm đứng quanh giường vỗ tay.', '👏'],
+        ['ke', 'HẾT PHẦN 2. Tối hôm đó, mọi người ngủ rất ngon.', '🌙'],
+        ['ke', 'Chỉ có hũ kẹo là không ngủ. Cốc, cốc, cốc… Có tiếng gõ cửa. Từ bên TRONG hũ.', '👀']
+      ],
+      moi: 'Trang 10: ĐI NGỦ SỚM. Kẻ giữ khoá là {ten} trong mơ'
+    }
+  ];
+  const TRUYEN = [
+    { mo: MO_DAU, ch: CHUONG, sao: 'Manh mối' },
+    { mo: MO_DAU2, ch: CHUONG2, sao: 'Trang bí kíp' }
+  ];
+  // mo, ket: câu mở đầu và câu kết của Phần 1 (lúc phát hiện mất kẹo, lúc biết mình là thủ phạm)
+  // mo2, ket2: như trên cho Phần 2 (lúc mất ổ khoá, lúc làm hoà với mình); mong: câu của bản mộng du
   const GIONG = {
-    daxay: { mo: 'Kẻ nào làm thì ra đây, cối này nghiền hết!', ket: 'Hèn gì sáng nay cối toàn mùi dâu… Tin này xin phép đã xem, không trả lời.' },
-    vit: { mo: '… … … (nhưng ánh mắt nói lên tất cả)', ket: '… … … Cạc.' },
-    nhatminh: { mo: 'Thỏ sẽ bắt được nó trước khi nó kịp nuốt!', ket: 'Vậy ra bữa giờ thỏ tự rượt đuôi mình à?!' },
-    namtuan: { mo: 'Xác suất phá án là 100%. Sai số không đáng kể.', ket: 'Sai số… hoá ra đáng kể.' },
-    moon: { mo: 'Hoà bình nhé! Nhưng kẹo thì phải trả.', ket: 'Hoà bình nhé… mọi người… bỏ cái dép xuống đã…' },
-    tiendao: { mo: 'Kẻ trộm sẽ bay ra khỏi sân. Theo nghĩa đen.', ket: 'Cú này tự đánh bay mình ra khỏi sân luôn rồi.' },
-    linhdau: { mo: 'Meo! Dám trộm kẹo trước mặt mèo à?', ket: 'Meo… mèo mà mộng du thì tính là mèo vô tội nha!' },
-    pe: { mo: 'Một vở kịch trinh thám! Vai chính là của mình!', ket: 'Một cú bẻ lái! Diễn cả hai vai mà mình không hay!' },
-    urin: { mo: 'Mình sẽ tặng kẻ trộm một món quà. Loại có lò xo.', ket: 'Bất ngờ chưa! Mình tự gài bẫy mình luôn…' },
-    den: { mo: 'Oáp… phá án nhanh rồi còn về ngủ.', ket: 'Biết ngay mà… ngủ nhiều quá cũng có tội… Zzz.' }
+    daxay: {
+      mo: 'Kẻ nào làm thì ra đây, cối này nghiền hết!',
+      ket: 'Hèn gì sáng nay cối toàn mùi dâu… Tin này xin phép đã xem, không trả lời.',
+      mo2: 'Ổ khoá mà cũng trộm? Để cối này nghiền cho ra lẽ!',
+      ket2: 'Cối nghiền được đá, mà nghiền không nổi cơn đói của chính mình.',
+      mong: 'Cậu cứ "đã xem" tin nhắn của cái bụng mà không chịu trả lời.'
+    },
+    vit: {
+      mo: '… … … (nhưng ánh mắt nói lên tất cả)',
+      ket: '… … … Cạc.',
+      mo2: '… … … (rút sổ ra, gạch chân chữ "khoá")',
+      ket2: '… … … (chia đôi viên kẹo) Cạc.',
+      mong: 'Cạc. Cạc cạc. Cạc cạc cạc. (Ban đêm nói nhiều hơn hẳn.)'
+    },
+    nhatminh: {
+      mo: 'Thỏ sẽ bắt được nó trước khi nó kịp nuốt!',
+      ket: 'Vậy ra bữa giờ thỏ tự rượt đuôi mình à?!',
+      mo2: 'Ổ khoá không có chân mà cũng chạy được? Thỏ phải đua với nó!',
+      ket2: 'Hoá ra thỏ chạy nhanh cỡ nào cũng không chạy khỏi giờ đi ngủ.',
+      mong: 'Ban ngày cậu chạy bốn chục vòng, ban đêm chân tôi vẫn còn chạy đây này.'
+    },
+    namtuan: {
+      mo: 'Xác suất phá án là 100%. Sai số không đáng kể.',
+      ket: 'Sai số… hoá ra đáng kể.',
+      mo2: 'Mất khoá, thừa bí kíp. Phương trình này có nghiệm.',
+      ket2: 'Kết luận: thiếu ngủ là biến số mình quên tính.',
+      mong: 'Cậu làm đồ án tới bốn giờ sáng. Tôi chỉ được ngủ có hai trang rưỡi.'
+    },
+    moon: {
+      mo: 'Hoà bình nhé! Nhưng kẹo thì phải trả.',
+      ket: 'Hoà bình nhé… mọi người… bỏ cái dép xuống đã…',
+      mo2: 'Hoà bình nhé! Nhưng ổ khoá đó mua hết ba mươi nghìn lận.',
+      ket2: 'Hoà bình nhé. Lần này là hoà bình với chính mình.',
+      mong: 'Cậu làm hoà với cả thế giới, mà quên làm hoà với cái giường.'
+    },
+    tiendao: {
+      mo: 'Kẻ trộm sẽ bay ra khỏi sân. Theo nghĩa đen.',
+      ket: 'Cú này tự đánh bay mình ra khỏi sân luôn rồi.',
+      mo2: 'Lần này kẻ trộm sẽ bay xa hơn lần trước. Mình có tập rồi.',
+      ket2: 'Gậy hay nhất là gậy chịu buông xuống, để tay còn ôm gối.',
+      mong: 'Cậu vung gậy cả ngày, đêm nào tôi cũng mỏi vai.'
+    },
+    linhdau: {
+      mo: 'Meo! Dám trộm kẹo trước mặt mèo à?',
+      ket: 'Meo… mèo mà mộng du thì tính là mèo vô tội nha!',
+      mo2: 'Meo! Khoá mất thì hũ mở. Hũ mở thì… không, mèo không nghĩ gì hết!',
+      ket2: 'Meo… từ nay mèo ngủ mười sáu tiếng một ngày, đúng chuẩn mèo.',
+      mong: 'Mèo người ta ngủ cả ngày. Có mỗi cậu là đi đánh nhau!'
+    },
+    pe: {
+      mo: 'Một vở kịch trinh thám! Vai chính là của mình!',
+      ket: 'Một cú bẻ lái! Diễn cả hai vai mà mình không hay!',
+      mo2: 'Phần tiếp theo! Mà phần tiếp theo thì lúc nào cũng kịch tính hơn!',
+      ket2: 'Hạ màn thôi. Diễn viên chính cũng cần đi ngủ.',
+      mong: 'Cậu nhận hết tràng pháo tay ban ngày. Còn tôi diễn ban đêm, chẳng ai xem.'
+    },
+    urin: {
+      mo: 'Mình sẽ tặng kẻ trộm một món quà. Loại có lò xo.',
+      ket: 'Bất ngờ chưa! Mình tự gài bẫy mình luôn…',
+      mo2: 'Ai lấy ổ khoá mà không để lại hộp quà nào vậy? Bất lịch sự!',
+      ket2: 'Món quà hay nhất năm nay: một giấc ngủ, không gài lò xo.',
+      mong: 'Cậu gói quà cho cả xóm. Còn phần của tôi đâu?'
+    },
+    den: {
+      mo: 'Oáp… phá án nhanh rồi còn về ngủ.',
+      ket: 'Biết ngay mà… ngủ nhiều quá cũng có tội… Zzz.',
+      mo2: 'Oáp… mất khoá thôi mà… Khoan, mất luôn giấc ngủ trưa hả? Phải điều tra!',
+      ket2: 'Vậy là ngủ nhiều như mình… mà vẫn chưa đủ hả? Tuyệt vời. Zzz.',
+      mong: 'Cậu ngủ giỏi nhất xóm, mà toàn ngủ ban ngày. Ca đêm là một mình tôi gánh!'
+    }
   };
 
-  // ---- đã xem tới đâu: { mã võ sĩ: [mã cảnh] }, cảnh 't3' là trước ải 3, 's3' là sau ải 3 (đếm từ 0) ----
+  // ---- đã xem tới đâu: { mã võ sĩ: [mã cảnh] }, cảnh 't3' là trước ải 3, 's3' là sau ải 3 (đếm từ 0), Phần 2 thêm '2' ở đầu ----
   const KHOA = 'hlw-truyen';
   let xem = {};
   try {
@@ -192,12 +423,12 @@
     t.replace(/\{(\w+)\}/g, (_, k) => (k === 'ten' ? CH[c].name : GIONG[CH[c].id][k]));
   // Lời thoại của một cảnh, thêm câu dẫn khi võ sĩ gặp đúng bản sao của mình
   function canh(n, luc) {
-    const a = G.GD.AI[n],
-      K = CHUONG[n];
+    const a = G.GD.dsAi()[n],
+      K = TRUYEN[tt.phan].ch[n];
     if (luc === 's') return K.sau;
     return [
-      ...(n ? [] : MO_DAU),
-      ...(a.c === picks[0] ? [['ke', 'Khoan đã… sao kẻ này giống hệt {ten}?!', '👯']] : []),
+      ...(n ? [] : TRUYEN[tt.phan].mo),
+      ...(a.c === picks[0] && a.id !== 'toi' ? [['ke', 'Khoan đã… sao kẻ này giống hệt {ten}?!', '👯']] : []),
       ...K.truoc
     ];
   }
@@ -207,14 +438,14 @@
   let tiep = null, // bấm để sang câu kế
     bo = null; // bỏ qua cả cảnh
   function thoai(n, ds, xong) {
-    const a = G.GD.AI[n],
+    const a = G.GD.dsAi()[n],
       c = picks[0],
-      sao = a.c === c;
+      sao = a.c === c && a.id !== 'toi';
     let i = -1,
       dem = 0; // đồng hồ gõ chữ
     show(
       'truyen',
-      `<p class="tua">Chương ${n + 1} · ${a.ten}</p><button class="sm off bo" data-a="bo">Bỏ qua ▶▶</button><div class="khung" data-a="tiep"><canvas class="ta" width="240" height="200"></canvas><div class="noi"><b></b><p aria-live="polite"></p></div><canvas class="no" width="240" height="200"></canvas><em></em><i>▼</i></div>`,
+      `<p class="tua">Phần ${tt.phan + 1} · Chương ${n + 1} · ${a.ten}</p><button class="sm off bo" data-a="bo">Bỏ qua ▶▶</button><div class="khung" data-a="tiep"><canvas class="ta" width="240" height="200"></canvas><div class="noi"><b></b><p aria-live="polite"></p></div><canvas class="no" width="240" height="200"></canvas><em></em><i>▼</i></div>`,
       { bo: () => bo(), tiep: () => tiep() }
     );
     const scr = ui.firstChild,
@@ -241,7 +472,7 @@
       if (++i >= ds.length) return bo();
       const [ai, chu, bt] = ds[i];
       hop.className = 'khung ' + ai;
-      ten.textContent = ai === 'ta' ? CH[c].name : ai === 'no' ? (sao ? 'Bản sao ' : '') + CH[a.c].name : '';
+      ten.textContent = ai === 'ta' ? CH[c].name : ai === 'no' ? (sao ? 'Bản sao ' : '') + G.GD.tenNo(a) : '';
       hinh.textContent = bt || '';
       // chữ có sẵn trong trang (khung không giật, máy đọc màn hình đọc được cả câu), chỉ hiện dần từng chữ
       loi.replaceChildren(
@@ -271,7 +502,7 @@
   // Diễn cảnh 't' (trước) hoặc 's' (sau) của ải n nếu võ sĩ này chưa xem, rồi gọi xong
   function keChuyen(n, luc, xong) {
     const c = picks[0],
-      ma = luc + n;
+      ma = (tt.phan ? '2' : '') + luc + n;
     if (daXem(c).includes(ma)) return xong();
     thoai(n, canh(n, luc), () => {
       ghi(c, ma);
@@ -282,16 +513,17 @@
   // ---- sổ tay phá án: manh mối đã có, bấm để xem lại chương ----
   function soTay(back) {
     const c = picks[0],
+      T = TRUYEN[tt.phan],
       qua = G.GD.daQua(c).length;
     show(
       'so-tay',
-      `<h2>📖 Ai trộm Hũ Kẹo?</h2><div class="sotay">${G.GD.AI.map((a, i) =>
+      `<h2>📖 ${G.GD.PHAN[tt.phan].ten}</h2><div class="sotay">${G.GD.dsAi().map((a, i) =>
         i < qua
-          ? `<button class="sm alt" data-a="x" data-i="${i}"><b>${i + 1}. ${a.ten}</b><small>🔎 ${dien(CHUONG[i].moi, c)}</small></button>`
-          : `<button class="sm off" disabled><b>${i + 1}. ${i === qua ? a.ten : '???'}</b><small>${i === qua ? 'Thắng ải này để có manh mối' : 'Chưa mở'}</small></button>`
+          ? `<button class="sm alt" data-a="x" data-i="${i}"><b>${i + 1}. ${a.ten}</b><small>🔎 ${dien(T.ch[i].moi, c)}</small></button>`
+          : `<button class="sm off" disabled><b>${i + 1}. ${i === qua ? a.ten : '???'}</b><small>${i === qua ? 'Thắng ải này để mở' : 'Chưa mở'}</small></button>`
       ).join(
         ''
-      )}</div><p>Bấm vào chương đã qua để xem lại. Manh mối của ${CH[c].name}: ${qua}/${CHUONG.length}</p><button class="sm off" data-a="b">◀ Bản đồ</button>`,
+      )}</div><p>Bấm vào chương đã qua để xem lại. ${T.sao} của ${CH[c].name}: ${qua}/${T.ch.length}</p><button class="sm off" data-a="b">◀ Bản đồ</button>`,
       {
         x: b => {
           const n = +b.dataset.i;
@@ -302,5 +534,5 @@
     );
   }
 
-  Object.assign(G.GD, { keChuyen, soTay, CHUONG, GIONG });
+  Object.assign(G.GD, { keChuyen, soTay, TRUYEN, GIONG });
 })(window);

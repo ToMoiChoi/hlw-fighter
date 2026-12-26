@@ -27,10 +27,62 @@
     c.lineTo(X - 33, Y - 5);
     c.stroke();
   }
+  // mắt kiểu One Piece: tròng trắng to, con ngươi nhỏ
+  function matOP(c, x, y, sac, iris, mi) {
+    c.beginPath();
+    if (sac) {
+      c.moveTo(x - 9, y - 2);
+      c.lineTo(x + 9, y - 5);
+      c.quadraticCurveTo(x + 8, y + 6, x, y + 6);
+      c.quadraticCurveTo(x - 7, y + 5, x - 9, y - 2);
+    } else c.ellipse(x, y, 7.5, 9, 0, 0, TAU);
+    c.fillStyle = '#fff';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 2.5;
+    c.stroke();
+    c.fillStyle = sac ? iris : INK;
+    c.beginPath();
+    c.arc(x + 1.5, y + (sac ? 0.5 : 0), sac ? 3.4 : 2.8, 0, TAU);
+    c.fill();
+    if (mi) {
+      c.lineWidth = 2;
+      c.beginPath();
+      for (const k of [-1, 1]) {
+        c.moveTo(x + k * 5, y - 7);
+        c.lineTo(x + k * 9, y - 11);
+      }
+      c.stroke();
+    }
+  }
+  // đầu lâu: hốc mắt to, lỗ mũi, hàm răng
+  function dauLau(c, mood) {
+    c.fillStyle = c.strokeStyle = INK;
+    c.beginPath();
+    for (const x of [-5, 22]) {
+      c.moveTo(X + x + 10, Y);
+      c.ellipse(X + x, Y, 10, mood === 'hurt' ? 4 : 11, 0, 0, TAU);
+    }
+    c.moveTo(X + 9, Y + 9);
+    c.lineTo(X + 13, Y + 16);
+    c.lineTo(X + 5, Y + 16);
+    c.fill();
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(X - 7, Y + 25);
+    c.lineTo(X + 25, Y + 25);
+    for (const x of [-3, 3, 9, 15, 21]) {
+      c.moveTo(X + x, Y + 20);
+      c.lineTo(X + x, Y + 30);
+    }
+    c.stroke();
+  }
   // mood: ok | hurt | yell
   function mat(c, L, mood) {
     const net = L.mat || {};
+    if (L.soNguoi) return dauLau(c, mood);
     const eye = (x, y) => {
+      if (net.kieu && mood !== 'hurt') return matOP(c, x, y, net.kieu === 'sac', net.iris, net.mi);
       c.fillStyle = INK;
       if (mood === 'hurt') {
         c.strokeStyle = INK;
@@ -52,14 +104,15 @@
     };
     eye(X - 6, Y + 2);
     eye(X + 22, Y + 2);
-    c.strokeStyle = INK;
-    c.lineWidth = 4;
+    c.strokeStyle = net.mauMay || INK;
+    c.lineWidth = net.may > 1.6 ? 6 : 4;
     c.beginPath();
     c.moveTo(X - 14, Y - 13);
     c.lineTo(X + 1, Y - 10);
     c.moveTo(X + 15, Y - 10);
     c.lineTo(X + 29, Y - 13);
     c.stroke();
+    c.strokeStyle = INK;
     c.lineWidth = 3.5;
     c.beginPath();
     if (mood === 'hurt') c.ellipse(X + 9, Y + 22, 6, 5, 0, 0, TAU);
@@ -67,6 +120,16 @@
       c.fillStyle = '#7a1c2a';
       c.ellipse(X + 9, Y + 21, 9, 8, 0, 0, TAU);
       c.fill();
+    } else if (net.cuoi) {
+      // cười nhe răng
+      c.fillStyle = '#fff';
+      c.moveTo(X - 6, Y + 17);
+      c.quadraticCurveTo(X + 9, Y + 23, X + 25, Y + 16);
+      c.quadraticCurveTo(X + 20, Y + 31, X + 9, Y + 31);
+      c.quadraticCurveTo(X - 2, Y + 30, X - 6, Y + 17);
+      c.fill();
+      c.moveTo(X - 2, Y + 25);
+      c.quadraticCurveTo(X + 9, Y + 28, X + 21, Y + 24);
     } else if (net.meu) {
       c.moveTo(X + 1, Y + 23);
       c.quadraticCurveTo(X + 9, Y + 18, X + 17, Y + 23);

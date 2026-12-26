@@ -95,6 +95,41 @@
       );
       c.restore();
     }
+    if (L.kiem || L.chuy || L.gay || L.du) {
+      // kiếm Nhật, chuỳ gai, gậy thời tiết hoặc dù
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(-f + Math.PI / 2 - 0.1);
+      if (L.kiem) {
+        path(
+          c,
+          () => {
+            c.moveTo(12, -5);
+            c.lineTo(110, -6);
+            c.lineTo(122, 4);
+            c.lineTo(12, 5);
+            c.closePath();
+          },
+          '#e8eef6',
+          4
+        );
+        path(c, () => c.roundRect(-20, -5, 30, 10, 4), '#5a2a8a', 3);
+        path(c, () => c.roundRect(8, -12, 7, 24, 3), '#ffd05c', 3);
+      } else if (L.gay) {
+        path(c, () => c.roundRect(-46, -5, 144, 10, 5), L.gay, 4);
+        for (const x of [-46, 98]) path(c, () => ell(c, x, 0, 9, 9), '#ffe9a8', 3);
+      } else if (L.du) {
+        path(c, () => c.roundRect(-34, -3, 146, 6, 3), '#1b1822', 3);
+        path(c, () => (c.moveTo(108, 0), c.quadraticCurveTo(84, -20, 66, -46), c.quadraticCurveTo(76, 0, 66, 46), c.quadraticCurveTo(84, 20, 108, 0)), L.du[0], 4);
+        for (const y of [-40, -20, 0, 20, 40]) path(c, () => ell(c, 69 + (y ? 0 : 3), y, 6, 9), L.du[1], 2);
+      } else {
+        path(c, () => c.roundRect(-26, -5, 50, 10, 4), '#6a4fa0', 4);
+        path(c, () => (c.moveTo(18, -8), c.lineTo(116, -18), c.quadraticCurveTo(126, 0, 116, 18), c.lineTo(18, 8), c.closePath()), L.chuy, 4);
+        c.fillStyle = '#d9d3c4';
+        for (const x of [40, 64, 88, 108]) for (const y of [-7, 7]) c.fillRect(x, y - 3, 6, 6);
+      }
+      c.restore();
+    }
     if (L.mayDo) {
       c.save();
       c.translate(h[0], h[1]);

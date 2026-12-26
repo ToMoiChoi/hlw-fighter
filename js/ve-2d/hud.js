@@ -128,7 +128,7 @@
       c.fillStyle = INK;
       c.fillRect(0, 142, W, 6);
       c.fillRect(0, 222, W, 6);
-      txt(c, tenChieu(s, s.flash, 'su'), W / 2, 204, 54, '#fff');
+      txt(c, tenChieu(s, s.flash, s.p[s.flash].mv === 's2' ? 's2' : 'su'), W / 2, 204, 54, '#fff');
     }
   }
 

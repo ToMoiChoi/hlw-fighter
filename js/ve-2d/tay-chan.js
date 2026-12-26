@@ -32,7 +32,8 @@
     const e = pt(x, y, u, 42),
       h = pt(e[0], e[1], f, 40),
       short = !L.fit && L.tayNgan;
-    limb(c, [x, y], e, h, 21, 17, L.sl, L.fore);
+    const trai = !front && L.xamTrai; // tay trái xăm vảy
+    limb(c, [x, y], e, h, 21, 17, trai || L.sl, trai || L.fore);
     if (short) {
       const m = [(x + e[0] * 3) / 4, (y + e[1] * 3) / 4];
       c.strokeStyle = INK;
@@ -52,6 +53,9 @@
       path(c, () => ell(c, w[0], w[1], 13, 7, -f), L.coTay, 3);
     }
     path(c, () => ell(c, h[0], h[1], 14, 14), L.skin);
+    if (!front && L.logPose) path(c, () => ell(c, ...pt(e[0], e[1], f, 26), 8, 8), '#bfeaff', 3);
+    if (L.gangThu) path(c, () => ell(c, h[0], h[1], 19, 19), L.gangThu);
+    if (L.tayTo) path(c, () => ell(c, ...pt(e[0], e[1], f, 18), 17, 26, -f), L.tayTo, 4);
     if (front) doCam(c, L, h, f);
     if (L.vit) path(c, () => ell(c, ...pt(e[0], e[1], f, 16), 14, 27, -f), L.vit[0], 4);
     if (L.tayV && f > 2.2 && !L.chieu)
@@ -74,7 +78,8 @@
   function leg(c, x, y, t, s, L) {
     const k = pt(x, y, t, 54),
       a = pt(k[0], k[1], s, 54);
-    limb(c, [x, y], k, a, 27, 21, L.leg, L.leg);
+    limb(c, [x, y], k, a, 27, 21, L.leg, L.cang || L.leg);
+    if (L.longQuan) path(c, () => ell(c, k[0], k[1] - 3, 16, 7), L.longQuan, 3);
     c.save();
     c.translate(...a);
     c.rotate(-s * 0.75);

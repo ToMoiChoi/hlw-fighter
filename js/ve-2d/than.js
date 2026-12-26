@@ -73,7 +73,70 @@
         },
         L.choang
       );
+    if (L.duoi) path(c, () => ell(c, -38, -8, 17, 16), L.duoi, 4);
     body(L.top);
+    if (L.hoNguc) {
+      // áo mở: ngực trần giữa hai vạt áo
+      c.fillStyle = L.skin;
+      c.beginPath();
+      c.moveTo(-6, -92);
+      c.lineTo(20, -92);
+      c.quadraticCurveTo(22, -40, 18, 4);
+      c.lineTo(-2, 4);
+      c.quadraticCurveTo(-8, -40, -6, -92);
+      c.fill();
+    }
+    if (L.seoX) {
+      c.strokeStyle = '#b0604a';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-1, -66);
+      c.lineTo(15, -44);
+      c.moveTo(15, -66);
+      c.lineTo(-1, -44);
+      c.stroke();
+    }
+    if (L.soMi) {
+      // sơ mi và cà vạt lộ giữa hai ve áo vest
+      path(c, () => (c.moveTo(-10, -93), c.lineTo(22, -93), c.lineTo(8, -34), c.closePath()), L.soMi[0], 3);
+      path(c, () => (c.moveTo(3, -90), c.lineTo(12, -90), c.lineTo(14, -50), c.lineTo(8, -40), c.lineTo(2, -50), c.closePath()), L.soMi[1], 3);
+    }
+    if (L.vayN) {
+      const [mau, dai = 0.42, vien] = L.vayN,
+        y = -10 + dai * 104,
+        r = 26 + dai * 34;
+      path(c, () => (c.moveTo(-26, -10), c.lineTo(26, -10), c.lineTo(r, y), c.quadraticCurveTo(0, y + 9, -r, y), c.closePath()), mau);
+      if (vien) {
+        c.strokeStyle = vien;
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(-r + 3, y - 5);
+        c.quadraticCurveTo(0, y + 3, r - 3, y - 5);
+        c.stroke();
+      }
+    }
+    if (L.aoVai) {
+      path(c, () => (c.moveTo(-14, -95), c.lineTo(16, -95), c.quadraticCurveTo(38, -84, 38, -56), c.quadraticCurveTo(0, -46, -38, -56), c.quadraticCurveTo(-36, -84, -14, -95)), L.aoVai[0], 4);
+      for (const k of [-1, 1]) path(c, () => ell(c, 7 + k * 8, -88, 9, 5, k * 0.5), L.aoVai[1], 3);
+    }
+    if (L.dayXich) {
+      c.strokeStyle = L.dayXich;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.arc(6, -84, 15, 0.1, 3);
+      c.stroke();
+    }
+    if (L.that) {
+      path(c, () => c.roundRect(-29, -8, 58, 13, 5), L.that, 4);
+      path(c, () => c.roundRect(12, 2, 11, 30, 5), L.that, 4);
+    }
+    if (L.kiem) {
+      c.save();
+      c.translate(4, -4);
+      c.rotate(-0.45);
+      path(c, () => c.roundRect(-86, -4, 98, 9, 4), '#5a2a8a', 4);
+      c.restore();
+    }
     if (L.vit) {
       path(c, () => ell(c, 0, -34, 35, 42), L.vit[0]);
       c.fillStyle = L.vit[2];
@@ -86,14 +149,15 @@
     c.rect(-31, -90, 62, 94);
     c.clip();
     if (L.pt) {
-      const [kind, , band, thin] = L.pt;
+      const [kind, , band, thin] = L.pt,
+        duoi = L.vayN ? -20 : 4; // có váy thì sọc dừng ở thắt lưng
       c.globalAlpha = 0.75;
       c.fillStyle = band;
-      for (let y = -84; y < 4; y += 26) c.fillRect(-26, y, 52, 11);
+      for (let y = -84; y < duoi; y += 26) c.fillRect(-26, y, 52, 11);
       if (kind === 'plaid') for (const x of [-20, 6]) c.fillRect(x, -90, 11, 94);
       c.globalAlpha = 0.9;
       c.fillStyle = thin;
-      for (let y = -66; y < 4; y += 26) c.fillRect(-26, y, 52, 2.5);
+      for (let y = -66; y < duoi; y += 26) c.fillRect(-26, y, 52, 2.5);
       if (kind === 'plaid') for (const x of [-3, 22]) c.fillRect(x, -90, 2.5, 94);
     }
     c.restore();
@@ -178,7 +242,7 @@
           n,
           3
         );
-    else {
+    else if (L.nk !== 'ko') {
       c.strokeStyle = n;
       c.lineWidth = 6;
       c.beginPath();
@@ -227,7 +291,12 @@
       }
       c.stroke();
     };
-    if (L.fit) fitted(c, L, body, dir);
+    if (L.fit) {
+      c.save();
+      c.scale(L.beo || 1, 1);
+      fitted(c, L, body, dir);
+      c.restore();
+    }
     else AO_GOC[L.ao](c, L, body, skirt, dir);
   }
 

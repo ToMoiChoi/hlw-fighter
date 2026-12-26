@@ -215,7 +215,48 @@
       return g;
     }
   };
+  // roi gai trói: như ruy băng trói nhưng là dây gai
+  MK.troigai = () => {
+    const g = new T.Group();
+    for (let i = 0; i < 5; i++) {
+      add(g, tor(0.42, 0.035, 5.9), 0x5a3a28, [0, 0.5 + i * 0.28, 0], [PI / 2 + (i % 2 ? 0.2 : -0.2), 0, i], null, false);
+      for (let j = 0; j < 6; j++) {
+        const a = j * 1.05 + i;
+        add(g, new T.ConeGeometry(0.03, 0.11, 6), 0xd9c8a8, [Math.cos(a) * 0.46, 0.5 + i * 0.28, Math.sin(a) * 0.46], [0, -a, -PI / 2], null, false);
+      }
+    }
+    return g;
+  };
+  // ba hồn ma trắng bay vòng quanh người bị ám
+  MK.hontrum = () => {
+    const g = new T.Group();
+    for (let i = 0; i < 3; i++) {
+      const m = new T.Group(),
+        a = i * 2.094;
+      add(m, SP, glow(0xffffff, 0.92), [0, 0, 0], null, [0.2, 0.22, 0.18], false);
+      add(m, new T.ConeGeometry(0.16, 0.36, 12), glow(0xffffff, 0.92), [0, -0.22, 0], [PI, 0, 0], null, false);
+      for (const q of [-1, 1]) add(m, SP, glow(0x1b1020), [q * 0.07, 0.05, 0.16], null, [0.035, 0.05, 0.03], false);
+      m.position.set(Math.cos(a) * 0.75, 0.9 + i * 0.35, Math.sin(a) * 0.75);
+      g.add(m);
+    }
+    return g;
+  };
   const UP = {
+    troigai: (g, u, s) => {
+      const p = s.p[g.o.i],
+        k = 1.5 - Math.min(1, u * 4) * 0.5;
+      g.position.set(wx(p.x), p.y / 100, 0);
+      g.rotation.y = tt.now * 0.2;
+      g.scale.set(k, 1, k);
+    },
+    hontrum: (g, u, s) => {
+      const p = s.p[g.o.i];
+      g.position.set(wx(p.x), p.y / 100 + u * 0.3, 0.1);
+      g.children.forEach((m, i) => {
+        const a = tt.now * 0.08 + i * 2.094;
+        m.position.set(Math.cos(a) * 0.75, 0.9 + i * 0.35, Math.sin(a) * 0.75);
+      });
+    },
     crack: (g, u) => g.children[0].scale.setScalar(Math.min(1, 0.35 + u * 9)),
     cresc: (g, u) => {
       g.scale.set(g.o.d * g.o.k * (0.7 + u * 0.5), g.o.k * (0.7 + u * 0.5), 1);
@@ -289,7 +330,7 @@
         if (s.flash < 0) g.l--;
       }
   }
-  function uniqueFx(t, i, x, y, e, rieng) {
+  function uniqueFx(t, i, x, y, e, rieng, s) {
     // sự kiện: [loại, người, x, hướng hoặc độ cao]
     const X = wx(x),
       d = y;
@@ -329,16 +370,19 @@
       burst(X, 0.15, 34, [0xd3222e, 0xffd84a, 0xffffff], 12);
       tt.shake = 0.2;
     } else if (t === 'blanket') {
-      pop('blanket', X, 1, 0.1, 42, { i });
+      const kia = chieuCua(s, 1 - i);
+      pop((kia && kia.trum) || 'blanket', X, 1, 0.1, 42, { i });
       burst(X, y / 100, 18, [0xd8c4a0, 0xf1e6cc, 0xffffff], 6);
     } else if (t === 'bind') {
-      pop('wrap', X, 0, 0, 30, { i });
-      pop('petal', X, y / 100, 0.3, 60);
+      const day = (chieuCua(s, 1 - i) || {}).day;
+      pop(day ? 'troigai' : 'wrap', X, 0, 0, 30, { i });
+      if (day) burst(X, y / 100, 20, day, 7);
+      else pop('petal', X, y / 100, 0.3, 60);
     } else if (t === 'shield') {
       ring(X, y / 100, rieng ? rieng.col : 0xff4a4f);
       burst(X, y / 100, 14, rieng ? rieng.mau : [0xff4a4f, 0xffe2c8], 7);
     } else if (t === 'counter') {
-      pop(rieng ? 'bangvo' : 'glass', X, 1.4, 0.3, 55);
+      pop((rieng && rieng.manh) || 'glass', X, 1.4, 0.3, 55);
       ring(X, 1.4, rieng ? 0xffffff : 0xffe2c8);
       star(X, 1.4, 2.4, rieng ? rieng.col : 0xff5a5f, 14);
       tt.shake = 0.16;
@@ -350,7 +394,7 @@
     const [t, i, x, y] = e,
       X = wx(x),
       Y = y / 100;
-    uniqueFx(t, i, x, y, e, i >= 0 ? chieuCua(s, i) : null);
+    uniqueFx(t, i, x, y, e, i >= 0 ? chieuCua(s, i) : null, s);
     if (t === 'light' || t === 'heavy' || t === 'throw') {
       const b = t !== 'light',
         danh = chieuCua(s, 1 - i); // i là người trúng đòn

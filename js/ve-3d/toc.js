@@ -149,7 +149,8 @@
         vo(0.55, 1.62);
         if (L.ngan) xoa(-0.02, 0.07, 0.16);
         else xoa(-0.42, 0.07, 0.05);
-        mai(7, 0.27);
+        if (L.hat === 'chop') maiRe();
+        else mai(7, 0.27);
       },
       vuotCao() {
         vo(0.5, 1.45);
@@ -222,6 +223,50 @@
           );
         }
       }
+    };
+    // --- kiểu của nhân vật One Piece ---
+    KIEU.afro = () => {
+      // tóc xù khổng lồ, chừa mặt
+      for (let i = 0; i < 90; i++) {
+        const y = 1 - (i / 90) * 1.45,
+          r = Math.sqrt(1 - y * y),
+          a = i * 2.4,
+          x = Math.cos(a) * r,
+          z = Math.sin(a) * r;
+        if (x > 0.3 && y < 0.55) continue;
+        cuc([C[0] - 0.1 + x * 0.5, C[1] + 0.09 + y * 0.5, z * 0.56], [0.15, 0.15, 0.15]);
+      }
+    };
+    KIEU.bom = () => {
+      // bờm dài hoang dã, hở trán
+      vo(0.35, 1.5);
+      xoa(-0.62, 0.1, 0.14);
+      xoa(-0.3, 0.14, 0.2);
+      hai(k => {
+        lon([o(k * 0.1, 1.2, 1.1), o(k * 0.5, 1, 1.35), o(k * 1.2, 0.5, 1.35), o(k * 1.35, -0.5, 1.35)], 0.12, 0.06);
+        lon([o(k * 0.3, 1.2, 1.1), o(k * 0.8, 1, 1.4), o(k * 1.5, 0.4, 1.5), [C[0] - 0.02, -0.12, k * 0.46]], 0.12, 0.06);
+      });
+    };
+    KIEU.haiDuoi = () => {
+      // mái ngang, hai đuôi tóc xoắn lò xo thả dài
+      vo(0.55, 1.62);
+      mai(7, 0.3);
+      gay(-0.6, 1.15);
+      hai(k => {
+        cuc([C[0] - 0.12, C[1] + 0.2, k * 0.4], [0.13, 0.13, 0.12]);
+        for (let i = 0; i < 9; i++) {
+          const r = 0.145 - Math.abs(i - 3) * 0.011;
+          cuc([C[0] - 0.14 - i * 0.012, C[1] + 0.06 - i * 0.125, k * (0.49 + Math.sin(i * 0.5) * 0.05)], [r, 0.085, r], L.hair, [k * 0.3, 0, 0.35]);
+        }
+      });
+    };
+    KIEU.bu = () => {
+      // chải ngược, búi to trên đỉnh, hai vệt màu
+      vo(0.42, 1.5);
+      cuc([C[0] - 0.12, C[1] + 0.45, 0], [0.14, 0.13, 0.14]);
+      cuc([C[0] - 0.16, C[1] + 0.62, 0], [0.2, 0.15, 0.2]);
+      add(h, tor(0.11, 0.035), 0xffc83c, [C[0] - 0.12, C[1] + 0.5, 0], [PI / 2, 0, 0], null, false);
+      gay(-0.7, 1.2);
     };
     KIEU.reDai = KIEU.re;
     if (KIEU[L.toc]) KIEU[L.toc]();

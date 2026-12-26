@@ -27,6 +27,9 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Đổi luật trong `sim.js`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/net.js`.
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
+- `js/vendor/three.min.js` là bản cắt gọn: thiếu Dodecahedron, Octahedron, Shape… Khối nào chưa thấy dùng thì tìm tên trong file đó trước.
+- Trang phục mới thêm vào cuối `trangPhuc`: đi ải chọn đồ của đối thủ theo số thứ tự (`mac` trong `di-ai.js`).
+- Chiêu `ti`, `kh`, `s2` dùng thêm các trường `lao` (lao tới), `dap` (đạn lúc chạm đất), `tre` (khựng khi đáp đất), `theo`; chú giải ở đầu `sim.js`. Hai phần đi ải khai báo trong `PHAN` ở `di-ai.js`.
 - Thêm sân: thêm tên vào `SAN` trong `js/giao-dien/chung.js`, hàm vẽ vào `js/ve-3d/san.js` (`DUNG`) và `js/ve-2d/san.js` (`stage`).
 - Thêm võ sĩ: thêm câu thoại vào `GIONG` trong `js/giao-dien/cot-truyen.js`, chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Hình khai báo hết trong `hinh` (chú giải ở `_chung.js`): dùng lại kiểu tóc `toc`, kiểu áo `ao` có sẵn thì không phải sửa file vẽ; muốn kiểu mới thì thêm một mục vào bảng trong `toc.js` hoặc `ao-goc.js` ở cả `ve-2d` và `ve-3d`. Đừng xét `id` võ sĩ trong file vẽ.
 - Hiệu ứng, đạn mới: `lamNong` trong `js/render3d.js` vẽ thử sẵn sau màn loading (lấy từ `MK` và `spawn`); hiệu ứng dựng ở chỗ khác thì thêm vào đó, kẻo lần hiện đầu tiên bị khựng.
@@ -36,10 +39,10 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không). Phòng online `v10`, file `?v=25`.
+- 10 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v11`, file `?v=27`.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
-- Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
-- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 47, Vịt 42, Nhật Minh 49, Nam Tuấn 49, Mon 47, Tiến Đào 56, Linh Đậu 52, Pe 55, Urin 52, Dền 49 (%).
+- Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
+- Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 49, Nhật Minh 52, Nam Tuấn 52, Mon 49, Tiến Đào 50, Linh Đậu 50, Pe 49, Urin 48, Dền 50 (%).
 
 ## Còn phải làm
 - [ ] Thử trên điện thoại thật (mới thử bằng chế độ giả lập của Chrome), nhất là iPhone
@@ -49,6 +52,9 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
 
 ## Nhật ký
+- 2026-12-26: Thêm 10 trang phục nhân vật One Piece (☠️), ghép theo lối đánh, có tóc, mặt, râu, quần áo, tên chiêu, đạn và câu ăn mừng riêng: Mon – Luffy, Vịt – Brook, Nam Tuấn – Franky, Urin – Nico Robin, Đá Xay – Jinbe, Nhật Minh – Carrot, Tiến Đào – Kaido, Linh Đậu – Nami, Pe – Kalifa, Dền – Perona. Chỉ đổi hình, luật đánh không đổi.
+- 2026-12-26: Đi ải có Phần 2 "Bí Kíp Thất Truyền": 10 chương mới, trùm cuối là chính mình lúc mộng du, tiến độ lưu riêng.
+- 2026-12-26: Mỗi võ sĩ thêm 3 chiêu: Tiến + Chiêu, Nhảy + Chiêu, Ngồi + Siêu (siêu thứ hai). Máy cũng biết dùng. Cân bằng lại Pe 970 → 1005, Vịt 910 → 940, Đá Xay 1060 → 1045 máu. Phòng online lên `v11`.
 - 2026-12-26: Chơi online mượt hơn khi ping cao: đoán trước 12 khung (trước là 9), không gửi lại gói mất (sửa một dòng trong `js/vendor/peerjs.min.js`), ping từ 150 ms thì phím trễ thêm 1 khung, từ 250 ms thêm 2 khung. Luật đánh không đổi. Phòng online lên `v10`.
 - 2026-12-25: Thêm nút QUẬT cho điện thoại (bằng đấm + đá cùng lúc, dùng cả để gỡ quật), dời và chỉnh được như các nút khác. Luật đánh không đổi.
 - 2026-12-25: Tối ưu cho điện thoại. Cầm dọc chơi được luôn: sân đấu ở trên, võ sĩ to hơn, nút ở dưới, menu dùng cả màn hình. Cầm ngang sân đấu tràn hai bên. Thêm màn Chỉnh nút bấm: kéo thả từng nút, đổi cỡ, độ rõ, đổi tay, nhớ riêng cho dọc và ngang. Luật đánh không đổi.

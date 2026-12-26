@@ -4,7 +4,7 @@
 
   // ---- hồ sơ võ sĩ: xoay 3D và diễn thử từng đòn ----
   const TABS = [
-      ['Chiêu thức', ['sp', 'un', 'su']],
+      ['Chiêu thức', ['sp', 'un', 'su', 'ti', 'kh', 's2']],
       ['Combo', ['c0', 'c1', 'c2', 'c3', 'c4', 'c5']],
       ['Đòn cơ bản', ['punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'throw', 'win']]
     ],

@@ -22,7 +22,7 @@
       co = Math.cos(t);
     const B = [sh[0] - 18 * co, sh[1] - 18 * s],
       F = [sh[0] + 20 * co, sh[1] + 20 * s],
-      wide = L.vaiRong && !L.fit ? 1.9 : 1;
+      wide = L.vaiRong && !L.fit ? 1.9 : (L.fit && L.beo) || 1;
     B[0] -= (wide - 1) * 20;
     F[0] += (wide - 1) * 20;
     leg(c, -9, 0, a[7], a[8], L);

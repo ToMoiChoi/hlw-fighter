@@ -2,9 +2,10 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 970, walk: 4.4, jump: 17, pow: 0.94,
+      id: 'pe', name: 'Pe', tag: 'Kiểm soát khoảng cách', hp: 1005, walk: 4.4, jump: 17, pow: 0.94,
       reach: 1.03,
       sp: {
         name: 'Quất nơ lụa', s: 11, a: 8, r: 17, pose: 'whip', lv: 3, box: [0, 90, 330, 70], dmg: 92,
@@ -22,6 +23,25 @@
             n: 6, gap: 8, life: 130, kd: 1, big: 1
           }
         ]
+      },
+      ti: {
+        name: 'Xoay Váy Dạ Hội', s: 11, a: 21, r: 18, cd: 60, pose: 'spin', lv: 3, vx: 9, box: [-60, 40, 170, 160], n: 3,
+        gap: 7, dmg: 37, stun: 21, bl: 14, push: 5, kd: 1, fx: 'wind', rng: [80, 260]
+      },
+      kh: {
+        name: 'Lụa Trời Buông', s: 9, a: 9, r: 20, cd: 60, pose: 'whip', lv: 3, air: 1, box: [0, -30, 290, 190],
+        dmg: 84, stun: 22, bl: 13, push: 8, kd: 1, fx: 'ribbon', rng: [100, 290]
+      },
+      s2: {
+        name: 'DẠ TIỆC NƠ HỒNG', s: 10, a: 58, r: 22, pose: 'vsign', lv: 4, rng: [0, 600],
+        spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({
+          at: 11 + i * 8,
+          k: 'bow', x: 70,
+          y: [140, 80, 185, 110, 165, 95, 135][i],
+          vx: 13, w: 84, h: 60, dmg: 58, stun: 27, bl: 15, push: 3,
+          kd: i === 6 ? 1 : 0,
+          big: 1
+        }))
       }
     },
 
@@ -50,9 +70,12 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Giữ đối thủ ở tầm ruy băng. Muốn áp sát thì kéo họ lại rồi đánh Đấm → Đá → Chiêu.',
-      gap: { sp: 260, un: 380, su: 350 }, sp: 'Quất dải lụa thật xa về phía trước.',
+      gap: { sp: 260, un: 380, su: 350, ti: 180, kh: 200, s2: 380 }, sp: 'Quất dải lụa thật xa về phía trước.',
       un: 'Phóng ruy băng trói và kéo đối thủ lại sát mình để đánh tiếp.',
-      su: 'Thả lốc xoáy ruy băng chạy tới, đánh 6 lần.'
+      su: 'Thả lốc xoáy ruy băng chạy tới, đánh 6 lần.',
+      ti: 'Xoay tròn lướt tới, tà váy đánh 3 lần, lần cuối đánh ngã.',
+      kh: 'Đang nhảy thì quất dải lụa thật dài ra trước mặt.',
+      s2: 'Tung 7 chiếc nơ khổng lồ bay ra ở nhiều độ cao, chiếc cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -64,7 +87,32 @@
     },
 
     // Trang phục chọn thêm
-    trangPhuc: [wearing('Áo len xanh lá', '#24503c', '#4a4a56', { nk: 'crew', nkc: '#1a3c2d' }), noel('#c9971f')],
+    trangPhuc: [
+      wearing('Áo len xanh lá', '#24503c', '#4a4a56', { nk: 'crew', nkc: '#1a3c2d' }),
+      noel('#c9971f'),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Kalifa', '#1d1b24', '#3a3446', {
+        skin: '#f7d6bc', sl: '#1d1b24', fore: '#1d1b24', shoe: '#0f0d14', hair: '#f5d878', kinh: ['vuong', '#2a2430'],
+        toc: 're', nk: 'turtle', nkc: '#f4f4f8', vayN: ['#1d1b24', 0.4], btn: 1,
+        mat: { iris: '#3f8fdc', to: 0.96, mi: 1, may: 0.7, xech: 0.2 },
+        chieu: {
+          col: '#ff9ac8', mau: ['#ffd9ee', '#ffffff', '#bfe9ff'], day: ['#5a3a28', '#7a4a30'], dan: { bow: 'bot', tornado: 'locbot' },
+          ten: {
+            sp: 'Roi Gai Quất', un: 'Roi Gai Trói', su: 'LỐC BỌT XÀ PHÒNG',
+            ti: 'Rankyaku Xoay', kh: 'Roi Gai Từ Trời', s2: 'SOAP HOUR: BÃO BỌT'
+          },
+          moTa: {
+            sp: 'Quất roi gai thật xa về phía trước.',
+            un: 'Roi gai quấn lấy đối thủ rồi giật lại sát mình để đánh tiếp.',
+            su: 'Thả lốc bọt xà phòng chạy tới, đánh 6 lần.',
+            ti: 'Xoay người tung cước, lướt tới đánh 3 lần, lần cuối đánh ngã.',
+            kh: 'Đang nhảy thì quất roi thật dài ra trước mặt.',
+            s2: 'Bảy chùm bọt xà phòng bay ra ở nhiều độ cao, chùm cuối đánh ngã.'
+          },
+          anMung: { say: 'Thế này là quấy rối đấy nhé!', k: 'bot', go: 'orbit', cs: ['#ffd9ee', '#ffffff', '#bfe9ff'] }
+        }
+      })
+    ],
 
     // Ăn mừng khi thắng
     anMung: {

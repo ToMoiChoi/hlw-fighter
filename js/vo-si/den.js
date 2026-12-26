@@ -2,7 +2,8 @@
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
-    // Chỉ số và ba chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu
+    // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
+    // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
       id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 1040, walk: 4.5, jump: 17.2, pow: 1,
       reach: 1.03,
@@ -27,6 +28,24 @@
           y: [130, 170, 90, 150, 110, 185, 125][i],
           vx: 14, w: 84, h: 66, dmg: 54, stun: 27, bl: 15, push: 3,
           kd: i === 6 ? 1 : 0,
+          big: 1
+        }))
+      },
+      ti: {
+        name: 'Đập Gối Gọi Dậy', s: 18, a: 7, r: 22, cd: 60, pose: 'swing', lv: 3, high: 1, vx: 13,
+        box: [0, 30, 150, 200], dmg: 92, stun: 23, bl: 15, push: 10, kd: 1, rng: [110, 230]
+      },
+      kh: {
+        name: 'Rơi Bịch Xuống Giường', s: 10, a: 40, r: 19, cd: 60, pose: 'pounce', lv: 3, air: 1, high: 1,
+        lao: { at: 10, vx: 5, vy: -18 }, tre: 17, box: [-50, -10, 150, 120], dmg: 86, stun: 23, bl: 15, push: 8, kd: 1,
+        rng: [0, 190]
+      },
+      s2: {
+        name: 'NGÁY LONG TRỜI', s: 12, a: 54, r: 24, pose: 'cast', lv: 4, rng: [0, 550],
+        spawn: [0, 1, 2, 3].map(i => ({
+          at: 13 + i * 14,
+          k: 'zzz', x: 90, y: 130, vx: 10, w: 110, h: 170, dmg: 50, stun: 28, bl: 15, push: 4, n: 2, gap: 6,
+          kd: i === 3 ? 1 : 0,
           big: 1
         }))
       }
@@ -57,10 +76,13 @@
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
       how: 'Ném gối giữ khoảng cách. Đối thủ cứ đứng đỡ thì bước tới trùm chăn, vì chăn không đỡ được.',
-      gap: { sp: 330, un: 130, su: 380 },
+      gap: { sp: 330, un: 130, su: 380, ti: 190, kh: 90, s2: 380 },
       sp: 'Ném gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
       un: 'Bước tới trùm chăn quật ngã. Không đỡ được, nhưng ra chậm và nhảy lên là né được.',
-      su: 'Ném liền 7 chiếc gối ở nhiều độ cao, chiếc cuối đánh ngã.'
+      su: 'Ném liền 7 chiếc gối ở nhiều độ cao, chiếc cuối đánh ngã.',
+      ti: 'Bước tới bổ gối từ trên xuống. Ra chậm nhưng phải đứng mới đỡ được.',
+      kh: 'Đang nhảy thì buồn ngủ quá, rơi cả người xuống đè đối thủ. Phải đứng mới đỡ được.',
+      s2: 'Ngáy ra 4 tiếng Z khổng lồ, mỗi tiếng trúng tối đa 2 lần.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -77,7 +99,31 @@
       wearing('Đồ ngủ sao đêm', '#33407a', '#33407a', {
         nk: 'collar', nkc: '#f0c65a', btn: 1, pt: null, ps: 0, pl: 0, pr: '#ffd84a'
       }),
-      noel('#2f8a4c', { pt: null, ps: 0, pl: 0, btn: 0 })
+      noel('#2f8a4c', { pt: null, ps: 0, pl: 0, btn: 0 }),
+      // Nhân vật One Piece: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
+      wearing('☠️ Perona', '#1b1822', '#1b1822', {
+        skin: '#fbe3dc', sl: '#fbe3dc', fore: '#1b1822', shoe: '#c9202f', hair: '#ff9ac8', toc: 'haiDuoi', ngan: 0,
+        nk: 'ko', btn: 0, pt: null, ps: 0, pl: ['stripe', '#1b1822', '#e9dff5', '#1b1822'], pillow: 0,
+        vuongNho: '#e0303c', aoVai: ['#f7f3fa', '#1b1822'], vayN: ['#1b1822', 0.44, '#c9b0e8'], du: ['#c9202f', '#1b1822'],
+        mat: { kieu: 'tron', to: 1.22, mi: 1, may: 0.6, xech: 0, ma: 1 },
+        chieu: {
+          col: '#ff9ac8', mau: ['#ffffff', '#ff9ac8', '#c9b0e8'], trum: 'hontrum',
+          dan: { pillow: 'honam', pil: 'honam', zzz: 'honam' },
+          ten: {
+            sp: 'Negative Hollow', un: 'Ám Hồn Rũ Rượi', su: 'ĐẠI TIỆC HỒN MA',
+            ti: 'Dù Gõ Đầu', kh: 'Công Chúa Ma Hạ Cánh', s2: 'TOKUHOLLOW'
+          },
+          moTa: {
+            sp: 'Thả hồn ma bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
+            un: 'Bước tới cho ba hồn ma ám lấy đối thủ. Không đỡ được, nhưng ra chậm và nhảy lên là né được.',
+            su: 'Thả liền 7 hồn ma ở nhiều độ cao, hồn cuối đánh ngã.',
+            ti: 'Bước tới gõ dù từ trên xuống. Ra chậm nhưng phải đứng mới đỡ được.',
+            kh: 'Đang nhảy thì buông mình rơi xuống. Phải đứng mới đỡ được.',
+            s2: 'Bốn hồn ma khổng lồ lướt tới, mỗi hồn trúng tối đa 2 lần.'
+          },
+          anMung: { say: 'Horo horo horo! Chán đời chưa?', k: 'honam', go: 'orbit', cs: ['#ffffff', '#ff9ac8', '#c9b0e8'] }
+        }
+      })
     ],
 
     // Ăn mừng khi thắng

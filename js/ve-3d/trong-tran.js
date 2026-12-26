@@ -89,24 +89,28 @@
     if (f.muG && f.muG.quay) f.muG.quay.rotation.y = tt.now * 0.35;
     bayQuanh(v, (doBua(i, 'bay') || {}).icon, X, Y);
     const rieng = chieuCua(s, i),
-      khien = rieng ? v.tuyet : v.moon;
+      bang = rieng && rieng.manh === 'bangvo', // khiên hoa tuyết chỉ của Băng Thần
+      khien = bang ? v.tuyet : v.moon;
     v.moon.visible = v.tuyet.visible = false;
     if (m && m.ctr && on) {
       khien.visible = true;
       const k = Math.min(1, (p.sf - m.s + 2) / 6);
       khien.scale.setScalar(k * (1 + Math.sin(tt.now * 0.3) * 0.03));
-      khien.position.set(X, 1.45, rieng ? 0.7 : -0.75);
+      khien.position.set(X, 1.45, bang ? 0.7 : -0.75);
       khien.rotation.z = tt.now * 0.01;
     }
     if (m && on && !s.stop && m.pose === 'moonkick')
       burst(X + p.dir * 0.5, Y + 1.7, 3, [0xff8fb4, 0xffffff, 0xffd6e6], 3);
-    const cut = !!(m && on && (m.pose === 'slash' || m.fx === 'riposte' || (m.str && !m.fx))),
+    const moi = m && m.box && (p.mv === 'ti' || p.mv === 'kh'), // Tiến + Chiêu, Nhảy + Chiêu đánh gần
+      mau = rieng ? rieng.mau : [mauCua(s, i), 0xffffff];
+    if (moi && on && !s.stop) burst(X - p.dir * 0.3, Y + 1, 3, mau, 3.5); // vệt sáng theo người
+    const cut = !!(m && on && ((moi && !m.fx && m.pose !== 'swing') || m.pose === 'slash' || m.fx === 'riposte' || (m.str && !m.fx))),
       up2 = m && (m.lift || m.pose === 'high');
     if (cut && v.cut !== p.mv)
       pop('cresc', X + p.dir * 0.45, m.str ? 1.4 : 1.35, 0.5, m.str && !m.end ? 12 : 18, {
         d: p.dir,
         k: m.str ? (m.end ? 0.95 : 0.7) : 1,
-        c: m.str || rieng ? mauCua(s, i) : m.fx ? 0xff5a5f : 0xa08bff,
+        c: m.str || moi || rieng ? mauCua(s, i) : m.fx ? 0xff5a5f : 0xa08bff,
         r: up2 ? -0.5 : 0.5,
         w: up2 ? -1.1 : 1,
         vx: 0.02
@@ -123,7 +127,8 @@
       const o = s.p[1 - i],
         len = m.len ? Math.min(m.len * rk, o.st === 'hit' ? Math.abs(wx(o.x) - hx) : 9) : 2.5 * rk;
       v.rib.forEach((b, n) => {
-        b.material = mat(!m.len ? 0xffffff : n % 6 < 3 ? 0xb8242f : 0xffd05c);
+        const day = (rieng && rieng.day) || [0xb8242f, 0xffd05c];
+        b.material = mat(!m.len && !(rieng && rieng.day) ? 0xffffff : day[n % 6 < 3 ? 0 : 1]);
       });
       v.rib.forEach((b, n) =>
         b.position.set(
