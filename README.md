@@ -1,4 +1,4 @@
-# 🎃 HLW Fighter
+# 🎃 Kẹo Hay Đòn
 
 Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt hay build. Gửi link là đánh nhau được liền.
 

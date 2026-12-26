@@ -73,7 +73,7 @@
               }
             },
             sh: () =>
-              navigator.share({ title: 'HLW Fighter', text: 'Vào đánh nhau với tôi!', url }).catch(() => {}),
+              navigator.share({ title: 'Kẹo Hay Đòn', text: 'Vào đánh nhau với tôi!', url }).catch(() => {}),
             b: () => home()
           }
         );
