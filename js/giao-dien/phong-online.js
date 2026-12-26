@@ -28,7 +28,7 @@
     (peerjs = new Promise((xong, hong) => {
       const s = document.createElement('script');
       s.dataset.sau = 1;
-      s.src = 'js/vendor/peerjs.min.js';
+      s.src = 'js/vendor/peerjs.min.js?v=2';
       s.onload = xong;
       s.onerror = () => {
         peerjs = null; // lần bấm sau thử tải lại
@@ -159,8 +159,7 @@
     tt.over = 0;
     tt.press = [0, 0];
     const r = tt.room;
-    tt.sess = new Net.Session(Sim.create(m.a, m.b), tt.me, m.n, x => r.send(x));
-    tt.sess.rtt = r.rtt;
+    tt.sess = new Net.Session(Sim.create(m.a, m.b), tt.me, m.n, x => r.send(x), r.rtt);
     tt.st = tt.sess.s;
     Render.dress(m.x, m.y, m.p, m.q);
     Render.reset();

@@ -1,18 +1,20 @@
 // Online: phiên rollback (chỉ gửi phím) + phòng PeerJS (WebRTC, có nối lại).
 (function (G) {
   const { Sim } = G,
-    DELAY = 2,
-    MAXPRED = 9;
+    DELAY = 2, // độ trễ phím gốc (khung hình), hai máy phải giống nhau
+    MAXPRED = 12; // đoán trước tối đa bấy nhiêu khung rồi mới dừng chờ; phải nhỏ hơn 16 (số trạng thái lưu trong save)
+  // Ping cao thì phím của mình trễ thêm 1-2 khung để đối thủ ít bị quay lui. Chốt lúc vào trận, mỗi máy tự tính được
+  const treThem = rtt => (rtt >= 250 ? 2 : rtt >= 150 ? 1 : 0);
   // Một trận online. Mỗi máy đoán trước phím của đối thủ để chơi mượt; đoán sai thì quay lui (rollback) và tính lại.
   // f = khung hình hiện tại, loc / rem = phím của mình / đối thủ, save = các trạng thái đã lưu, back = khung hình cần quay lui
   class Session {
-    constructor(state, me, id, send) {
+    constructor(state, me, id, send, rtt = 0) {
       this.s = state;
       this.me = me;
       this.id = id;
       this.send = send;
       this.f = 0;
-      this.loc = Array(DELAY).fill(0);
+      this.loc = Array(DELAY + treThem(rtt)).fill(0); // phần trễ thêm được gửi đi như phím trống
       this.rem = Array(DELAY).fill(0);
       this.used = [];
       this.save = [];
@@ -29,7 +31,7 @@
       this.hashes = {};
       this.rh = {};
       this.skip = 0;
-      this.rtt = 0;
+      this.rtt = rtt;
     }
     recv(m) {
       if (m.m !== this.id) return;
@@ -120,7 +122,7 @@
     }
   }
 
-  const PRE = 'hlw-fighter-v9-',
+  const PRE = 'hlw-fighter-v10-',
     AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   // Phòng chờ và đường truyền PeerJS: tạo phòng, vào phòng, đo độ trễ, tự nối lại
   class Room {
@@ -149,7 +151,7 @@
         const k = c.metadata && c.metadata.key;
         if (this.guest && this.guest !== k) {
           c.on('open', () => {
-            c.send('{"t":"full"}');
+            for (const t of [0, 100, 200]) setTimeout(() => c.open && c.send('{"t":"full"}'), t); // gói mất không được gửi lại
             setTimeout(() => c.close(), 500);
           });
           return;
@@ -178,6 +180,7 @@
       this.tryAt = performance.now();
       this.use(
         this.peer.connect(PRE + this.code, {
+          // peerjs.min.js đã sửa: reliable false thì thêm maxRetransmits 0 (không gửi lại gói mất). Đổi bản PeerJS phải sửa lại
           serialization: 'raw', reliable: false,
           metadata: { key: this.key }
         })
@@ -246,7 +249,7 @@
     }
     close(silent) {
       if (this.dead) return;
-      if (!silent) this.send({ t: 'bye' });
+      if (!silent) for (const t of [0, 100, 200]) setTimeout(() => this.send({ t: 'bye' }), t); // gửi lặp phòng khi mất gói
       this.dead = true;
       clearInterval(this.iv);
       const p = this.peer;
