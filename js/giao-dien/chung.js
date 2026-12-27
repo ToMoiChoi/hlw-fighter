@@ -9,7 +9,7 @@
   // Trạng thái chung của trò chơi, mọi file giao-dien và main.js cùng đọc và sửa
   const tt = {
     mode: 'demo', // demo | cpu | leo (đi ải) | two | train | net
-    st: null, // trận đang chạy, xem create() trong sim.js
+    st: null, // trận đang chạy, xem create() trong luat/trang-thai.js
     screen: '', // tên màn hình đang mở, rỗng là đang đánh
     paused: false,
     over: 0, // đã hiện màn kết quả chưa
@@ -53,7 +53,7 @@
           acts[b.dataset.a](b);
         })
     );
-    document.body.dataset.man = name; // style.css xếp sân đấu theo màn đang mở
+    document.body.dataset.man = name; // css/ xếp sân đấu theo màn đang mở
     G.GD.hienNut();
     $('#bPause').hidden = !!html || tt.mode === 'demo';
     if (!html) document.activeElement.blur();

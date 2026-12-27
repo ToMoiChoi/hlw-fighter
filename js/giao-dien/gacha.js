@@ -1,45 +1,12 @@
-// Gacha bựa: kẹo kiếm từ đánh trận (không có tiền thật), một máy quay, màn mở quà, kho đồ. Danh sách đồ ở js/do-bua.js
+// Gacha bựa: một máy quay, màn mở quà, kho đồ (không có tiền thật). Tải sau (xem tai-sau.js); kẹo và phần lưu ở keo.js
+// Danh sách đồ ở js/du-lieu/do-bua.js
 (function (G) {
-  const { tt, ui, show, home } = G.GD;
+  const { tt, ui, show, home, luuKeo: luu, ghiKeo: ghi, so, MA_QUA, deoToi, dangMoQua } = G.GD;
   const { BAC, MAY, TAT, tim, loc } = G.Bua;
 
   const GIA = 20, // kẹo cho một lượt
     GIA10 = 180,
     BAO_HIEM = 40; // quay ngần này lượt chưa ra huyền thoại thì lượt sau chắc chắn ra
-  // Mã quà: { MÃ: số kẹo }, viết hoa không dấu không cách. Mỗi mã dùng một lần trên mỗi máy
-  const MA_QUA = { VITVANG: 9999999 };
-  const KHOA = 'hlw-gacha';
-  // keo: số kẹo, co: { máy: [mã đã có] }, deo: đồ đang đeo, xui: số lượt chưa ra huyền thoại, ngay: ngày bới rác gần nhất, ma: các mã quà đã dùng
-  const luu = { keo: 200, co: {}, deo: {}, xui: 0, ngay: '', ma: [] };
-  try {
-    const d = JSON.parse(localStorage.getItem(KHOA)) || {};
-    if (Number.isFinite(d.keo) && d.keo >= 0) luu.keo = Math.floor(d.keo);
-    if (typeof d.ngay === 'string') luu.ngay = d.ngay;
-    for (const m in MAY) {
-      const co = (d.co || {})[m];
-      luu.co[m] = Array.isArray(co) ? co.filter(id => tim(m, id)) : [];
-    }
-    luu.deo = loc(d.deo);
-    if (Array.isArray(d.ma)) luu.ma = d.ma.filter(m => Object.hasOwn(MA_QUA, m));
-    // bản cũ đếm riêng cho bốn máy: giữ số lớn nhất để không ai bị thiệt
-    const x = d.xui && typeof d.xui === 'object' ? Math.max(0, ...Object.values(d.xui)) : d.xui;
-    if (Number.isFinite(x)) luu.xui = x;
-  } catch (e) {}
-  for (const m in MAY) luu.co[m] = luu.co[m] || [];
-  const ghi = () => {
-    try {
-      localStorage.setItem(KHOA, JSON.stringify(luu));
-    } catch (e) {} // trình duyệt chặn lưu thì vẫn chơi được tới khi đóng trang
-  };
-  const so = n => n.toLocaleString('vi-VN'); // 9999999 → 9.999.999
-  const deoToi = () => ({ ...luu.deo });
-  // Cộng kẹo sau trận, trả về dòng chữ cho màn kết quả
-  function thuongKeo(n) {
-    luu.keo += n;
-    ghi();
-    return `<p>+${n} 🍬 kẹo ${n <= 8 ? 'an ủi' : ''} (đang có ${so(luu.keo)})</p>`;
-  }
-
   // ---- quay ----
   const rnd = n => Math.floor(Math.random() * n),
     boc = a => a[rnd(a.length)];
@@ -107,7 +74,7 @@
 
   // ---- mở quà ----
   // Mỗi kịch bản: chuỗi [hình, lời, tiếng, kiểu động] theo từng cú bấm; no: đồ văng ra lúc nổ; ra: tiếng hét lúc nổ
-  // Kiểu động là lớp css k-<tên> trong style.css
+  // Kiểu động là lớp css k-<tên> trong css/gacha.css
   const KICH = [
     {
       buoc: [
@@ -170,8 +137,7 @@
     ['👋', 'Quà đi du lịch rồi, tháng sau quay lại.']
   ];
   // Có WebGL thì diễn 3D (ve-3d/mo-qua.js), không thì diễn bằng biểu tượng và css
-  const Q = Render.qua,
-    dangMoQua = () => tt.screen === 'quay' || tt.screen === 'ket-qua-gacha';
+  const Q = Render.qua;
   let phien = 0; // đổi số là mọi hẹn giờ của lần mở trước tự huỷ
   // Bắn n biểu tượng văng tứ tung từ giữa khung
   function vang(ds, n, xa) {
@@ -365,5 +331,5 @@
     );
   }
 
-  Object.assign(G.GD, { gacha: () => may(), dangMoQua, deoToi, thuongKeo, soKeo: () => luu.keo });
+  Object.assign(G.GD, { gacha: () => may() });
 })(window);

@@ -1,0 +1,150 @@
+// Luật đánh (3/6): hàng đợi phím, chọn đòn, ra đòn, tạo đạn
+(function (G) {
+  const {
+    IN, CH, still, BUF, CAO_KH
+  } = G.Luat;
+
+  // hàng đợi phím: mỗi nút 5 bit trong b2, nhớ tối đa 5 nút để bấm nhanh chuỗi dài không bị rơi
+  const queue = (p, e) => {
+    let n = 0;
+    while (p.b2 >> n) n += 5;
+    if (n < 25) p.b2 |= ((e >> 4) | (e & IN.D ? 16 : 0)) << n;
+  };
+  const next = p => {
+    const q = p.b2 & 31;
+    p.b2 >>= 5;
+    return ((q & 15) << 4) | (q & 16 ? IN.D : 0);
+  };
+  // Bắt đầu ra đòn mv
+  function start(s, i, mv, ch) {
+    // ch = nối từ đòn trước
+    const p = s.p[i],
+      m = CH[p.c].mv[mv];
+    p.st = 'atk';
+    p.sf = 0;
+    p.mv = mv;
+    p.nh = 0;
+    p.hit = 0;
+    p.b = next(p);
+    p.bt = p.b ? BUF : 0;
+    p.ch = ch ? 1 : 0;
+    if (m.name && m.str) s.ev.push(['chain', i, mv]);
+    if (!m.air) p.vx = 0;
+    if (m.lao) {
+      // khựng lại một nhịp trên không trước khi lao xuống
+      p.vx *= 0.3;
+      p.vy = 3;
+    }
+    if (m.lv === 4) {
+      p.meter = 0;
+      s.stop = 42;
+      s.flash = i;
+      s.ev.push(['super', i]);
+    } else if (mv === 'ti' || mv === 'kh') s.ev.push(['special', i, mv]);
+    else s.ev.push([mv === 'special' || mv === 'unique' ? mv : 'whoosh', i]);
+  }
+  // Tạo các viên đạn trong ds ngay lúc này. im: chỉ báo sự kiện một lần (sóng đất toả hai bên)
+  function tha(s, i, ds, im) {
+    const p = s.p[i],
+      o = s.p[1 - i];
+    ds.forEach((q, n) => {
+      s.pr.push({
+        o: i,
+        x: q.aim ? o.x + (q.kep ? p.dir : 1) * q.x : p.x + p.dir * q.x,
+        y: (q.theo ? p.y : 0) + q.y,
+        vx: q.vx * p.dir,
+        vy: q.vy || 0,
+        w: q.w,
+        h: q.h,
+        k: q.k,
+        dmg: q.dmg,
+        stun: q.stun,
+        bl: q.bl,
+        push: q.push,
+        kd: q.kd || 0,
+        n: q.n || 1,
+        gap: q.gap || 1,
+        wait: q.wait || 0,
+        life: q.life || 170,
+        big: q.big || 0,
+        d: p.dir,
+        age: 0,
+        low: q.low || 0,
+        g: q.g || 0,
+        bn: q.bn || 0,
+        ret: q.ret || 0,
+        lift: q.lift || 0,
+        truot: q.truot || 0,
+        land: q.land || 0
+      });
+      if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
+    });
+  }
+  // Chọn đòn theo phím đang chờ, xét theo thứ tự: siêu, độc nhất, chiêu, đòn nối, quật, đá, đấm
+  function pick(s, i, lv) {
+    // lv = cấp chiêu hiện tại; chỉ được huỷ sang cấp cao hơn
+    const p = s.p[i],
+      b = p.b,
+      air = p.y > 0,
+      cr = p.pi & IN.D,
+      m = p.st === 'atk' ? CH[p.c].mv[p.mv] : 0;
+    if (!b || (m && m.end)) return false;
+    if (!air && b & IN.X && p.meter >= 100 && lv < 4) {
+      start(s, i, cr || b & IN.D ? 's2' : 'super');
+      return true;
+    }
+    // Tiến + Chiêu: chỉ khi không đang ra đòn, để combo kết bằng Chiêu không bị đổi khi lỡ giữ phím tiến
+    // Nhảy + Chiêu: đang bay lên, hoặc đòn nhảy vừa trúng
+    const k = air ? 'kh' : lv === 0 && !cr && !(b & IN.D) && p.pi & (p.dir > 0 ? IN.R : IN.L) ? 'ti' : '';
+    if (k && b & IN.S && lv < 3 && p.cd === 0 && (!air || p.y > CAO_KH)) {
+      const v = CH[p.c][k];
+      if (!(v.spawn && s.pr.some(q => q.o === i && !still(q)))) {
+        start(s, i, k);
+        p.cd = v.cd;
+        return true;
+      }
+    }
+    if (!air && (cr || b & IN.D) && b & IN.S && lv < 3) {
+      if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) {
+        start(s, i, 'unique');
+        p.uc = CH[p.c].un.cd;
+        return true;
+      }
+    } else if (
+      !air &&
+      b & IN.S &&
+      lv < 3 &&
+      p.cd === 0 &&
+      k !== 'ti' &&
+      !(CH[p.c].sp.spawn && s.pr.some(q => q.o === i && !still(q)))
+    ) {
+      start(s, i, 'special');
+      p.cd = 50;
+      return true;
+    }
+    if (m && m.nx && !air) {
+      const n = b & IN.K ? !cr && m.nx.K : b & IN.P && m.nx.P;
+      if (n) {
+        start(s, i, n, 1);
+        return true;
+      }
+    }
+    if (!air && lv === 0 && b & IN.P && b & IN.K) {
+      start(s, i, 'throw');
+      return true;
+    }
+    if (b & IN.K && lv < 2) {
+      start(s, i, air ? 'jkick' : cr ? 'ckick' : 'kick', lv);
+      return true;
+    }
+    if (b & IN.P && lv < 1) {
+      start(s, i, air ? 'jpunch' : cr ? 'cpunch' : 'punch', lv);
+      return true;
+    }
+    return false;
+  }
+
+  Object.assign(G.Luat, {
+    queue, start, tha, pick
+  });
+})(typeof window === 'undefined' ? globalThis : window);

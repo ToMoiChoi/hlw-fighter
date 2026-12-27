@@ -1,4 +1,4 @@
-// Mon: Cân bằng – dễ chơi. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/sim.js.
+// Mon: Cân bằng – dễ chơi. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/luat/so-lieu.js.
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({

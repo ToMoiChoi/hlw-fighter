@@ -1,0 +1,144 @@
+.scr.pfs {
+    flex-direction: row;
+    padding: 0;
+    gap: 0;
+    background: linear-gradient(90deg, transparent 46%, rgba(18, 6, 32, .86) 54%)
+}
+
+.pfv {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(3*var(--h)) 1cqw calc(4*var(--h));
+    cursor: grab;
+    touch-action: none
+}
+
+.pfv:active {
+    cursor: grabbing
+}
+
+.pfv span {
+    margin-bottom: auto;
+    font-size: max(11px, calc(2.3*var(--h)));
+    color: #cbb8e6
+}
+
+.pfr {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(1.7*var(--h));
+    padding: calc(2*var(--h)) 3cqw calc(2*var(--h)) 2cqw;
+    text-align: left
+}
+
+.pfr p {
+    max-width: none
+}
+
+.pfr .row {
+    justify-content: flex-start
+}
+
+.sts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(.9*var(--h)) 2cqw
+}
+
+.st {
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    font-size: max(11px, calc(2.4*var(--h)))
+}
+
+.st span {
+    width: 8cqw;
+    min-width: 54px
+}
+
+.st u {
+    flex: 1;
+    height: calc(1.9*var(--h));
+    background: #3a1626;
+    border-radius: calc(1*var(--h));
+    overflow: hidden;
+    text-decoration: none
+}
+
+.st s {
+    display: block;
+    height: 100%;
+    background: #ffb52e
+}
+
+.tabs {
+    display: flex;
+    gap: 1cqw
+}
+
+.mvs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(1.4*var(--h)) .8cqw
+}
+
+.mvs.n2 {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.mvs button {
+    padding-left: .5cqw;
+    padding-right: .5cqw
+}
+
+.mvs .on {
+    background: #ff5a4f;
+    color: #fff
+}
+
+.desc {
+    min-height: calc(13.5*var(--h));
+    background: rgba(27, 16, 32, .75);
+    border-left: .5cqw solid #ff5fc8;
+    border-radius: calc(1*var(--h));
+    padding: calc(1.2*var(--h)) 1.3cqw
+}
+
+.desc b {
+    color: #ffd83d
+}
+
+.desc i {
+    font-style: normal;
+    color: #cbb8e6
+}
+
+.cbs {
+    align-items: flex-start;
+    flex-wrap: nowrap
+}
+
+.cbs td,
+.cbs th {
+    padding: calc(.7*var(--h)) .9cqw;
+    font-size: max(10px, calc(2.3*var(--h)))
+}
+#thieu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    border: 0;
+    background: #0f0818;
+    color: #ffd84a;
+    font: 700 22px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}
+

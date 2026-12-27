@@ -8,38 +8,44 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - Làm việc với combo, đòn đánh, cân bằng: dùng skill `hlw-combo`
 
 ## Các file
+Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trận) → `ve-2d`/`ve-3d` (vẽ); `giao-dien` và `main.js` điều khiển.
+
 | File | Việc |
 |---|---|
 | `js/vo-si/<tên>.js` | Mọi dữ liệu của một võ sĩ: chỉ số, chiêu, đòn nối, combo, mô tả, trang phục, ăn mừng |
 | `js/vo-si/_chung.js` | Hàm dùng chung cho các file võ sĩ |
-| `js/sim.js` | Luật đánh, đòn cơ bản, bảng chú giải tên viết tắt. Phải tất định vì online chạy rollback |
-| `js/ai.js` | Máy chơi |
-| `js/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; cảnh mở quà 3D ở `js/ve-3d/mo-qua.js` (`CANH`, cùng thứ tự với `KICH`); máy quay, lời thoại mở quà (`KICH`), kẹo, kho đồ ở `js/giao-dien/gacha.js` |
-| `js/net.js` | Online: rollback và phòng PeerJS |
-| `js/ve-2d/`, `js/render.js` | Bộ vẽ 2D dự phòng, các file vẽ người trùng tên với bản 3D. `dang.js` (dáng đánh) và `hud.js` dùng chung cho cả bản 3D |
-| `js/ve-3d/`, `js/render3d.js` | Bộ vẽ 3D (Three.js): người (`nguoi.js` ghép từ `dau.js`, `mat.js` mắt miệng, `toc.js` kiểu tóc, `mu.js` mũ/tai/sừng, `than.js` áo theo thông số, `ao-goc.js` áo gốc riêng, `do-cam.js` đồ cầm), sân, đạn, hiệu ứng; chất liệu và ánh sáng viền của người ở `chatNguoi` trong `nguoi.js`; `render3d.js` ghép thành khung hình |
-| `js/info.js` | Hồ sơ võ sĩ, diễn thử chiêu và combo |
-| `js/giao-dien/` | Phím bấm (`phim.js`: phím gốc `GOC`, bộ phím người chơi tự đổi, tên phím `tenPhim`; `cai-dat.js`: màn đổi phím; `cam-ung.js`: nút cảm ứng và màn chỉnh nút), menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ, phòng online |
+| `js/luat/` | Luật đánh, phải tất định vì online chạy rollback: `so-lieu.js` (số chỉnh, đòn cơ bản, **bảng chú giải tên viết tắt**), `trang-thai.js`, `ra-don.js`, `va-cham.js`, `di-chuyen.js`, `sim.js` (một khung hình, xuất `G.Sim`). Dùng chung `G.Luat` |
+| `js/luat/ai.js` | Máy chơi |
+| `js/luat/net.js` | Online: rollback và phòng PeerJS |
+| `js/giao-dien/tai-sau.js` | Tải sau cốt truyện (`cot-truyen.js`), máy gacha (`gacha.js`) và cảnh mở quà (`ve-3d/mo-qua.js`) khi người chơi mở tới. `keo.js` giữ kẹo và đồ đang đeo, có ngay từ đầu |
+| `css/` | Giao diện, chia theo màn. Thứ tự `<link>` trong `index.html` quyết định đè nhau; `dien-thoai.css` luôn cuối |
+| `js/du-lieu/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; cảnh mở quà 3D ở `js/ve-3d/mo-qua.js` (`CANH`, cùng thứ tự với `KICH`); máy quay, lời thoại mở quà (`KICH`), kẹo, kho đồ ở `js/giao-dien/gacha.js` |
+| `js/ve-chung/` | `dang.js` (dáng đánh, ăn mừng) và `hud.js` (thanh máu, đồng hồ), cả 2D lẫn 3D cùng dùng. Gắn vào `G.Ve2` |
+| `js/ve-2d/` | Bộ vẽ 2D dự phòng, các file vẽ người trùng tên với bản 3D; `khung-hinh.js` ghép thành khung hình |
+| `js/ve-3d/` | Bộ vẽ 3D (Three.js): người (`nguoi.js` ghép từ `dau.js`, `mat.js` mắt miệng, `toc.js` kiểu tóc, `mu.js` mũ/tai/sừng, `than.js` áo theo thông số, `ao-goc.js` áo gốc riêng, `do-cam.js` đồ cầm), sân, đạn (`dan.js` cho đạn bay, khối ở `dan-*.js`), hiệu ứng (`hieu-ung*.js`, `su-kien.js`); chất liệu và ánh sáng viền của người ở `chatNguoi` trong `nguoi.js`; `khung-hinh.js` ghép thành khung hình |
+| `js/giao-dien/` | Phím bấm (`phim.js`: phím gốc `GOC`, bộ phím người chơi tự đổi, tên phím `tenPhim`; `cai-dat.js`: màn đổi phím; `cam-ung.js`: nút cảm ứng và màn chỉnh nút), menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ (`ho-so.js`; `dien-thu.js`: lời mô tả và diễn thử chiêu, combo), phòng online, `am-thanh.js` |
 | `js/main.js` | Vòng lặp 60Hz và khởi động. Vào trận thì gọi `Render.chuanBi` để dựng dần sân, võ sĩ sau màn loading (`taiMan` trong `index.html`) |
+| `js/vendor/` | Three.js, PeerJS |
 
 ## Nhớ khi sửa
-- Mỗi nhóm file dùng chung một object: `G.Ve2`, `G.Ve3`, `G.GD` (giao diện). Biến bị gán lại và dùng ở nhiều file nằm trong `tt` của nhóm, khai báo ở `chung.js`. Thứ tự thẻ `<script>` trong `index.html` là thứ tự phụ thuộc.
-- Đổi luật trong `sim.js`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/net.js`.
+- Mỗi nhóm file dùng chung một object: `G.Luat`, `G.Ve2`, `G.Ve3`, `G.GD` (giao diện). Biến bị gán lại và dùng ở nhiều file nằm trong `tt` của nhóm, khai báo ở `chung.js`. Thứ tự thẻ `<script>` trong `index.html` là thứ tự phụ thuộc.
+- Đổi luật trong `js/luat/`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/luat/net.js`.
 - Đổi js/css → tăng `?v=` trong `index.html`.
 
 - `js/vendor/three.min.js` là bản cắt gọn: thiếu Dodecahedron, Octahedron, Shape… Khối nào chưa thấy dùng thì tìm tên trong file đó trước.
 - Trang phục mới thêm vào cuối `trangPhuc`: đi ải chọn đồ của đối thủ theo số thứ tự (`mac` trong `di-ai.js`).
-- Chiêu `ti`, `kh`, `s2` dùng thêm các trường `lao` (lao tới), `dap` (đạn lúc chạm đất), `tre` (khựng khi đáp đất), `theo`; chú giải ở đầu `sim.js`. Hai phần đi ải khai báo trong `PHAN` ở `di-ai.js`.
+- Chiêu `ti`, `kh`, `s2` dùng thêm các trường `lao` (lao tới), `dap` (đạn lúc chạm đất), `tre` (khựng khi đáp đất), `theo`; chú giải ở đầu `luat/so-lieu.js`. Hai phần đi ải khai báo trong `PHAN` ở `di-ai.js`.
 - Thêm sân: thêm tên vào `SAN` trong `js/giao-dien/chung.js`, hàm vẽ vào `js/ve-3d/san.js` (`DUNG`) và `js/ve-2d/san.js` (`stage`).
 - Thêm võ sĩ: thêm câu thoại vào `GIONG` trong `js/giao-dien/cot-truyen.js`, chép một file trong `js/vo-si/`, thêm `<script>` vào cuối nhóm vo-si trong `index.html` (thứ tự ở đó là số thứ tự võ sĩ). Hình khai báo hết trong `hinh` (chú giải ở `_chung.js`): dùng lại kiểu tóc `toc`, kiểu áo `ao` có sẵn thì không phải sửa file vẽ; muốn kiểu mới thì thêm một mục vào bảng trong `toc.js` hoặc `ao-goc.js` ở cả `ve-2d` và `ve-3d`. Đừng xét `id` võ sĩ trong file vẽ.
-- Hiệu ứng, đạn mới: `lamNong` trong `js/render3d.js` vẽ thử sẵn sau màn loading (lấy từ `MK` và `spawn`); hiệu ứng dựng ở chỗ khác thì thêm vào đó, kẻo lần hiện đầu tiên bị khựng.
-- Chữ có nhắc tới phím thì lấy tên từ `G.GD.tenPhim` (trong `info.js` viết `{P}`, `{K}`…), đừng ghi cứng vì người chơi đổi phím được.
-- Màn mới phải xem ở cả ba kiểu: máy tính, điện thoại ngang (844×390) và dọc (390×844). CSS dùng `calc(N*var(--h))` thay cho `cqh` vì cầm dọc đổi đơn vị; phần cho điện thoại ở cuối `style.css`, xếp theo `body[data-man]` (tên màn trong `show`).
-- Khung hình 3D không cố định 16:9: cầm dọc cao hơn (`Ve2.tt.cao`, chữ to lên `Ve2.tt.chu` lần), cầm ngang tràn hai bên (`size()` trong `render3d.js`).
+- Hiệu ứng, đạn mới: `lamNong` trong `js/ve-3d/khung-hinh.js` vẽ thử sẵn sau màn loading (lấy từ `MK` và `spawn`); hiệu ứng dựng ở chỗ khác thì thêm vào đó, kẻo lần hiện đầu tiên bị khựng.
+- Chữ có nhắc tới phím thì lấy tên từ `G.GD.tenPhim` (trong `giao-dien/dien-thu.js` viết `{P}`, `{K}`…), đừng ghi cứng vì người chơi đổi phím được.
+- Màn mới phải xem ở cả ba kiểu: máy tính, điện thoại ngang (844×390) và dọc (390×844). CSS dùng `calc(N*var(--h))` thay cho `cqh` vì cầm dọc đổi đơn vị; phần cho điện thoại ở `css/dien-thoai.css`, xếp theo `body[data-man]` (tên màn trong `show`).
+- Khung hình 3D không cố định 16:9: cầm dọc cao hơn (`Ve2.tt.cao`, chữ to lên `Ve2.tt.chu` lần), cầm ngang tràn hai bên (`size()` trong `ve-3d/khung-hinh.js`).
+- File tải sau thì khai báo ở `tai-sau.js`, không thêm thẻ `<script>`; hàm gọi từ ngoài phải có hàm giữ chỗ (`giuCho`).
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 12 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v12`, file `?v=36`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, chưa xuất hiện trong đi ải.
+- 12 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v12`, file `?v=38`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, chưa xuất hiện trong đi ải.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 49, Nhật Minh 52, Nam Tuấn 52, Mon 49, Tiến Đào 50, Linh Đậu 50, Pe 49, Urin 48, Dền 50, Cô Bảy 51, Tèo 49 (%, ba số cuối đo lại ngày 2026-12-27; lần đo đó 10 người cũ từ 46 đến 54).
@@ -49,9 +55,11 @@ Game đối kháng 3D chạy trên trình duyệt, không cần build. Chủ d�
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
 - [ ] Nhật Minh kỵ Mon (thắng khoảng 22%) nhưng khắc Tiến Đào (khoảng 67%) sau khi đổi luật đỡ, mới đo 40 trận mỗi kèo, theo dõi thêm
-- [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/sim.js`)
+- [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/luat/so-lieu.js`)
 
 ## Nhật ký
+- 2026-12-27: Tách `sim.js`, `dan.js`, `hieu-ung-chieu.js` và `style.css` (thành `css/`); cốt truyện, gacha, cảnh mở quà chuyển sang tải sau. Đã đối chiếu: 132 trận máy đấu máy cho kết quả y hệt từng khung hình, khối đạn và hiệu ứng không đổi.
+- 2026-12-27: Sắp xếp lại thư mục `js/`: `luat/` (sim, ai, net), `du-lieu/`, `ve-chung/`, mỗi bộ vẽ gom `khung-hinh.js` vào thư mục của nó, âm thanh và diễn thử vào `giao-dien/`. Luật đánh và hình không đổi. Nhật ký cũ bên dưới dùng đường dẫn cũ.
 - 2026-12-27: Skin Noel không còn trùng mũ, phụ kiện, đạn, đồ ăn mừng. 7 skin đặc biệt (Tử Thần, Vịt Vàng, Băng Thần, Long Thần, Bách Khoa, Trà Sữa, Hoả Tốc) có dáng thắng và cảnh ăn mừng riêng (`p`, `hop`, `bay`, `fx` trong `anMung`; cảnh ở `CANH` trong `js/ve-2d/dang.js`). Chỉ đổi hình.
 - 2026-12-27: Làm lại skin Noel cho cả 12 võ sĩ (mỗi người một chủ đề, phụ kiện, tên chiêu, đạn và câu ăn mừng riêng), thêm skin đặc biệt cho Cô Bảy và Tèo. Chỉ đổi hình và tên chiêu.
 - 2026-12-27: Thêm hai võ sĩ Cô Bảy (bán trà đá, giữ khoảng cách) và Tèo (shipper, áp sát, có xe máy), mỗi người 3 trang phục. Bãi đá của Cô Bảy là loại vật nằm sàn mới `da` trong `sim.js`; đạn có thêm `truot` (ngã trượt dài) và `kep` (kẹp hai bên), chú giải ở đầu `sim.js`. Màn chọn võ sĩ thành 6 cột. Phòng online lên `v12`.

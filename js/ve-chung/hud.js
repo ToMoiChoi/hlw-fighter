@@ -15,7 +15,7 @@
   // Thanh máu, đồng hồ, thanh siêu, số đòn combo
   function hud(c, s, o) {
     if (o && o.an) return; // đang kể chuyện
-    // Điện thoại cầm dọc: khung hình cao hơn 720 và chữ to hơn (render3d.js đặt cao, chu)
+    // Điện thoại cầm dọc: khung hình cao hơn 720 và chữ to hơn (ve-3d/khung-hinh.js đặt cao, chu)
     const them = (tt.cao || 720) - 720,
       z = tt.chu || 1,
       dong = y => 62 + (y - 62) * z; // dòng chữ dưới thanh máu

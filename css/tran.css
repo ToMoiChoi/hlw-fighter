@@ -1,0 +1,145 @@
+#bar {
+    position: absolute;
+    bottom: 1.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: .6cqw;
+    z-index: 5
+}
+
+#bar button {
+    padding: calc(.8*var(--h)) .8cqw;
+    font-size: max(11px, calc(2.2*var(--h)));
+    background: rgba(255, 255, 255, .75);
+    box-shadow: none
+}
+
+#net {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    background: #1b1020;
+    border: calc(.4*var(--h)) solid #ffd83d;
+    border-radius: calc(1.5*var(--h));
+    padding: calc(2.4*var(--h)) 2.4cqw;
+    font-weight: 800;
+    font-size: max(13px, calc(3*var(--h)));
+    z-index: 4
+}
+
+#touch i,
+#touch b {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-weight: 900;
+    background: rgba(255, 255, 255, .25);
+    border: 2px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    text-shadow: 0 1px 3px #000
+}
+
+#touch .on {
+    background: rgba(255, 216, 61, .75)
+}
+
+/* chỗ, cỡ và độ rõ của nút do giao-dien/cam-ung.js đặt */
+#pad,
+#touch b {
+    position: fixed;
+    z-index: 6;
+    touch-action: none
+}
+
+#pad i {
+    width: 33.4%;
+    height: 33.4%;
+    border-radius: 24%;
+    pointer-events: none
+}
+
+#pad i[data-d=U] {
+    left: 33.3%;
+    top: 0
+}
+
+#pad i[data-d=L] {
+    left: 0;
+    top: 33.3%
+}
+
+#pad i[data-d=R] {
+    right: 0;
+    top: 33.3%
+}
+
+#pad i[data-d=D] {
+    left: 33.3%;
+    bottom: 0
+}
+
+#btns b[data-k=X] {
+    background: rgba(255, 95, 200, .45)
+}
+
+#btns b[data-k=S] {
+    background: rgba(70, 180, 255, .45)
+}
+
+#btns b[data-k=Q] {
+    background: rgba(255, 150, 50, .45)
+}
+
+#touch.sua #pad,
+#touch.sua b {
+    outline: 2px dashed #ffd83d;
+    outline-offset: 3px
+}
+
+#touch.sua #pad {
+    border-radius: 12%
+}
+
+/* phần màn hình không bị tai thỏ hay thanh vuốt che, để cam-ung.js đo */
+#antoan {
+    position: fixed;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    visibility: hidden;
+    pointer-events: none
+}
+
+.keo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px
+}
+
+.keo label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px
+}
+
+.keo input {
+    width: 130px;
+    height: 32px;
+    padding: 0;
+    accent-color: #ffd83d;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    touch-action: none
+}
+
+.keo b {
+    width: 44px;
+    text-align: left
+}
+
+

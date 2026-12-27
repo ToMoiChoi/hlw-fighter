@@ -1,4 +1,4 @@
-// Vẽ 3D: đồ bựa quay từ gacha (đồ đội đầu và vật bay quanh). Danh sách ở js/do-bua.js
+// Vẽ 3D: đồ bựa quay từ gacha (đồ đội đầu và vật bay quanh). Danh sách ở js/du-lieu/do-bua.js
 (function (G) {
   if (!G.Ve3) return; // không có WebGL
   const { tt, T, PI, mat, glow, SP, BX, cyl, cap, tor, add, grp, tex, bakeNode } = G.Ve3;
