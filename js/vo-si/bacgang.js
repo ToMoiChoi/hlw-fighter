@@ -5,45 +5,51 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'bacgang', name: 'Bác Gang', tag: 'Đầu bếp – chậm mà chắc', hp: 1040, walk: 3.4, jump: 16, pow: 1.02,
+      id: 'bacgang', name: 'Bác Gang', tag: 'Đầu bếp – chậm mà chắc', hp: 1095, walk: 3.6, jump: 16, pow: 1.02,
       reach: 1.02,
       sp: {
-        name: 'Đảo Chảo', s: 14, a: 6, r: 22, pose: 'swing', lv: 3, vx: 2, box: [0, 50, 175, 165], dmg: 92,
-        stun: 23, bl: 16, push: 14, kd: 1, reflect: 1
+        name: 'Xóc Chảo Hất Tung', dien: 'bacgang-sp', s: 13, a: 5, r: 20, pose: 'upper', lv: 3, vx: 3,
+        box: [0, 50, 170, 230], dmg: 80, stun: 24, bl: 16, push: 5, lift: 1
       },
       un: {
-        name: 'Hất Dầu Sôi', s: 16, a: 1, r: 22, cd: 150, pose: 'toss', lv: 3, rng: [250, 580],
+        name: 'Đổ Dầu Ra Sàn', dien: 'bacgang-un', s: 11, a: 5, r: 17, cd: 110, pose: 'toss', lv: 3,
+        box: [0, 0, 185, 200], dmg: 42, stun: 24, bl: 14, push: 2, rng: [0, 400],
         spawn: [
-          { at: 16, k: 'flask', x: 60, y: 185, vx: 8, vy: 10, g: 0.6, w: 44, h: 50, dmg: 48, stun: 20, bl: 13, push: 6 }
+          {
+            at: 11, k: 'dau', x: 205, y: 22, vx: 0, w: 180, h: 40, dmg: 0, stun: 0, bl: 0, push: 0, vo: 1, tron: 1,
+            toiDa: 2, life: 420,
+            // viên con khi bị châm lửa
+            con: {
+              k: 'luadau', y: 70, w: 190, h: 140, dmg: 36, n: 3, gap: 20, life: 70, stun: 24, bl: 14, push: 3, kd: 1,
+              big: 1
+            }
+          }
         ]
       },
       su: {
-        name: 'ĐẠI TIỆC BAY', s: 10, a: 46, r: 24, pose: 'cast', lv: 4,
-        spawn: [0, 1, 2, 3, 4].map(i => ({
-          at: 12 + i * 10,
-          k: 'banhrang', x: 75,
-          y: [140, 90, 170, 75, 130][i],
-          vx: 12, w: 70, h: 60, dmg: 66, stun: 26, bl: 16, push: 4,
-          kd: i === 4 ? 1 : 0,
-          big: 1
+        name: 'NỒI ÁP SUẤT NỔ TUNG', dien: 'bacgang-su', s: 9, a: 16, r: 34, pose: 'slam', lv: 4, kich: 'dau',
+        box: [-160, 0, 420, 300], n: 3, gap: 5, dmg: 74, stun: 28, bl: 18, push: 10, kd: 1,
+        spawn: [1, -1].map(h => ({
+          at: 14, k: 'hoinong', x: 150 * h, y: 90, vx: 14 * h, w: 110, h: 150, dmg: 70, stun: 26, bl: 16, push: 9,
+          kd: 1, big: 1, life: 26
         }))
       },
       ti: {
-        name: 'Bưng Nồi Xông Tới', s: 14, a: 12, r: 21, cd: 60, pose: 'head', lv: 3, vx: 12, box: [0, 60, 120, 135],
-        dmg: 88, stun: 22, bl: 15, push: 15, kd: 1, rng: [120, 250]
+        name: 'Khò Lửa Xông Bếp', dien: 'bacgang-ti', s: 13, a: 15, r: 20, cd: 70, pose: 'point', lv: 3, vx: 4,
+        box: [30, 50, 220, 110], n: 3, gap: 5, dmg: 34, stun: 22, bl: 14, push: 5, kd: 1, kich: 'dau', rng: [110, 300]
       },
       kh: {
-        name: 'Úp Chảo', s: 10, a: 40, r: 21, cd: 60, pose: 'slam', lv: 3, air: 1, high: 1,
-        lao: { at: 10, vx: 4, vy: -19 }, tre: 19, box: [-60, -10, 140, 130], dmg: 76, stun: 22, bl: 15, push: 9,
-        kd: 1, rng: [0, 170],
-        dap: [1, -1].map(h => ({
-          k: 'quake', x: 70 * h, y: 27, vx: 9 * h, w: 80, h: 50, dmg: 38, stun: 20, bl: 13, push: 6, low: 1,
-          kd: 1, life: 22
+        name: 'Rắc Tiêu Mù Trời', dien: 'bacgang-kh', s: 9, a: 14, r: 18, cd: 60, pose: 'toss', lv: 3, air: 1, high: 1,
+        lao: { at: 8, vx: 2, vy: 5 }, box: [-30, -40, 190, 190], n: 2, gap: 7, dmg: 40, stun: 24, bl: 14, push: 4,
+        cham: 80, rng: [0, 190],
+        spawn: [3, 7].map(vx => ({
+          at: 10, k: 'tieu', theo: 1, x: 50, y: 70, vx, vy: -6, g: 0.25, w: 70, h: 60, dmg: 24, stun: 20, bl: 12,
+          push: 3, cham: 80, life: 45
         }))
       },
       s2: {
-        name: 'LỬA LỚN ĐẢO ĐỀU', s: 11, a: 56, r: 26, pose: 'spin', lv: 4, vx: 6, box: [-90, 20, 215, 215], n: 7,
-        gap: 8, dmg: 60, stun: 26, bl: 15, push: 4, kd: 1, fx: 'wind', rng: [0, 330]
+        name: 'BĂM THỚT NGÀN NHÁT', dien: 'bacgang-s2', s: 12, a: 50, r: 26, pose: 'slash', lv: 4, vx: 3.5,
+        box: [0, 0, 220, 230], n: 10, gap: 5, dmg: 36, stun: 26, bl: 15, push: 2, kd: 1, rng: [0, 290]
       }
     },
 
@@ -71,14 +77,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đi chậm, đòn chắc. Gặp đạn thì đảo chảo đánh bật lại, rồi hất dầu chặn đường đối thủ.',
-      gap: { sp: 150, un: 380, su: 380, ti: 230, kh: 60, s2: 220 },
-      sp: 'Đảo chảo quét rộng, đánh ngã và đánh bật đạn về phía đối thủ.',
-      un: 'Hất chai dầu sôi, rơi xuống đọng thành vũng làm đau người đứng trong.',
-      su: 'Tung liên tiếp 5 cái vung nồi ở nhiều độ cao, cái cuối đánh ngã.',
-      ti: 'Ôm nồi cúi đầu xông tới, húc văng đối thủ. Bị đỡ thì dễ ăn đòn trả.',
-      kh: 'Từ trên không úp chảo xuống, chạm đất toả sóng ra hai bên.',
-      s2: 'Quay tít như đảo thức ăn lửa lớn và lấn tới, đánh 7 lần, lần cuối đánh ngã.'
+      how: 'Đi chậm, đòn chắc. Đổ dầu ra sàn cho đối thủ đi chậm, rồi khò lửa hoặc cho nổ nồi để vũng dầu bùng cháy.',
+      gap: { sp: 140, un: 200, su: 230, ti: 230, kh: 60, s2: 200 },
+      sp: 'Xóc chảo từ dưới lên, hất đối thủ lên không để đánh tiếp.',
+      un: 'Tạt dầu nóng ra trước mặt, đọng thành vũng làm đối thủ đứng trong đó đi chậm. Tối đa 2 vũng.',
+      su: 'Nồi áp suất rít lên rồi nổ quanh người, toả hơi nóng ra hai bên. Châm lửa mọi vũng dầu.',
+      ti: 'Xách đèn khò xông tới phun lửa 3 nhịp. Lửa châm mọi vũng dầu trên sân, dù ở xa.',
+      kh: 'Trên không lắc hũ tiêu, đám tiêu rơi xuống làm đối thủ cay mắt đi chậm. Phải đứng mới đỡ được.',
+      s2: 'Kê thớt, vung hai dao phay băm 10 nhát vừa băm vừa lấn tới, nhát cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -96,10 +102,9 @@
       noel('#8a4b2a', {
         nk: 'collar', nkc: '#ffffff', that: '#d3222e', santa: 1,
         chieu: {
-          col: '#e08a3c', mau: ['#e08a3c', '#ffffff', '#d3222e'], dan: { flask: 'flask', banhrang: 'banhgung', quake: 'quake' },
-          ten: {
-            sp: 'Đảo Mẻ Bánh Gừng', un: 'Hất Si-rô Nóng', su: 'MƯA BÁNH GỪNG',
-            ti: 'Bưng Gà Quay Xông Tới', kh: 'Úp Khay Bánh', s2: 'LÒ NƯỚNG ĐÊM GIÁNG SINH'
+          col: '#e08a3c', mau: ['#e08a3c', '#ffffff', '#d3222e'], ten: {
+            sp: 'Xóc Khay Bánh Gừng', un: 'Đổ Si-rô Ra Sàn', su: 'NỒI PUDDING NỔ TUNG',
+            ti: 'Khò Đường Giáng Sinh', kh: 'Rắc Bột Quế', s2: 'BĂM GÀ QUAY NGÀN NHÁT'
           },
           anMung: { say: 'Bánh chín rồi, ai thua thì rửa khay!', k: 'banhgung', go: 'rain', cs: ['#e08a3c', '#ffffff', '#d3222e'] }
         }
@@ -109,10 +114,9 @@
         sl: '#1d1a22', fore: '#e9b48a', nk: 'turtle', nkc: '#ff7a1e', shoe: '#ff7a1e', bang: '#ff3b1e',
         choang: '#a81c14', that: '#ffc02e', ngon: '#ff7a1e', haoQuang: '#ffb020',
         chieu: {
-          col: '#ff7a1e', mau: ['#ffe04a', '#ff7a1e', '#e0261f'], dan: { banhrang: 'saochoi', flask: 'flask' },
-          ten: {
-            sp: 'Chảo Lửa Phản Đòn', un: 'Biển Dầu Sôi', su: 'YẾN TIỆC HOẢ DIỆM',
-            ti: 'Nồi Lẩu Phi Thân', kh: 'Chảo Trời Giáng Lửa', s2: 'VŨ ĐIỆU LỬA LỚN'
+          col: '#ff7a1e', mau: ['#ffe04a', '#ff7a1e', '#e0261f'], ten: {
+            sp: 'Chảo Lửa Thăng Thiên', un: 'Biển Dầu Sôi', su: 'HOẢ DIỆM SƠN PHÁT NỔ',
+            ti: 'Hơi Thở Vua Bếp', kh: 'Mưa Ớt Hiểm', s2: 'SONG ĐAO NGỰ TRÙ'
           },
           anMung: { say: 'Lửa lớn mới ra món ngon!', k: 'lua', go: 'orbit', cs: ['#ffe04a', '#ff7a1e', '#e0261f'] }
         }

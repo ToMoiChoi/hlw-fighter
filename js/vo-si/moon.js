@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'moon', name: 'Mon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
+      id: 'moon', name: 'Mon', tag: 'Cân bằng – dễ chơi', hp: 1055, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
       sp: {
         name: 'Khiên Xích Nguyệt', dien: 'moon-sp', s: 14, a: 8, r: 19, pose: 'whip', lv: 3,
         box: [-150, 60, 380, 190], dmg: 80, stun: 22, bl: 15, push: 12

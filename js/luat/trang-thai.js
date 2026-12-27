@@ -28,6 +28,7 @@
     inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0, nu: 0,
     // cơ chế riêng: đã nhảy lần hai; vị trí và thời gian của bóng; thời gian đi xe, hồi húc; bị chậm, bị lag
     nj: 0, bx: 0, bg: 0, xe: 0, xcd: 0, cham: 0, lag: 0,
+    khi: 0, so: 0, // khí đã nạp; tiền đang nợ Cô Bảy
     ha: 0, hb: 0, hc: 0 // 12 khung phím gần nhất, mỗi khung 8 bit
   });
   // Trạng thái cả trận
@@ -97,6 +98,8 @@
       a(p.xe);
       a(p.cham);
       a(p.lag);
+      a(p.khi);
+      a(p.so);
       a(p.ha % 65536);
     }
     for (const q of s.pr) {

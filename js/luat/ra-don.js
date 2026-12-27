@@ -44,11 +44,34 @@
     } else if (mv === 'ti' || mv === 'kh') s.ev.push(['special', i, mv]);
     else s.ev.push([mv === 'special' || mv === 'unique' ? mv : 'whoosh', i]);
   }
+  // Một viên đạn đứng tại x theo thông số v, hướng d (dùng cho viên con của trụ điện, hộp quà, vũng dầu)
+  const vien = (o, x, d, v) => ({
+    o, x: x + d * (v.x || 0), y: v.y, vx: (v.vx || 0) * d, vy: 0, w: v.w, h: v.h, k: v.k, dmg: v.dmg, stun: v.stun,
+    bl: v.bl, push: v.push, kd: v.kd || 0, n: v.n || 1, gap: v.gap || 1, wait: 0, life: v.life || 60, big: v.big || 0,
+    d, age: 0, low: v.low || 0, g: 0, bn: 0, ret: 0, lift: v.lift || 0, truot: 0, cham: v.cham || 0,
+    lag: v.lag || 0, land: 0, vo: 0, nhip: 0, con: 0, tuong: 0, ghi: v.ghi || 0, doiNo: v.doiNo || 0, tron: 0
+  });
+  // Kích mọi đạn loại k của người chơi i thành viên con
+  function kich(s, i, k) {
+    const o = s.p[1 - i],
+      ds = s.pr.filter(q => q.o === i && q.k === k && q.con);
+    if (!ds.length) return;
+    s.pr = s.pr.filter(q => !ds.includes(q));
+    for (const q of ds) {
+      const d = o.x > q.x ? 1 : -1;
+      s.pr.push(vien(i, q.x, d, q.con));
+      s.ev.push(['boom', i, q.x, d]);
+    }
+  }
   // Tạo các viên đạn trong ds ngay lúc này. im: chỉ báo sự kiện một lần (sóng đất toả hai bên)
   function tha(s, i, ds, im) {
     const p = s.p[i],
       o = s.p[1 - i];
     ds.forEach((q, n) => {
+      if (q.toiDa) {
+        const cu = s.pr.filter(v => v.o === i && v.k === q.k);
+        if (cu.length >= q.toiDa) s.pr.splice(s.pr.indexOf(cu[0]), 1);
+      }
       s.pr.push({
         o: i,
         x: q.aim ? o.x + (q.kep ? p.dir : 1) * q.x : p.x + p.dir * q.x,
@@ -82,7 +105,10 @@
         vo: q.vo || 0,
         nhip: q.nhip || 0,
         con: q.con || 0,
-        tuong: q.tuong || 0
+        tuong: q.tuong || 0,
+        ghi: q.ghi || 0,
+        doiNo: q.doiNo || 0,
+        tron: q.tron || 0
       });
       if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
     });
@@ -117,7 +143,8 @@
         start(s, i, 'doi');
         return true;
       }
-      if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) {
+      const un = CH[p.c].un;
+      if (p.uc === 0 && !(un.spawn && !un.spawn[0].toiDa && s.pr.some(q => q.o === i))) {
         start(s, i, 'unique');
         p.uc = CH[p.c].un.cd;
         return true;
@@ -157,6 +184,6 @@
   }
 
   Object.assign(G.Luat, {
-    queue, start, tha, pick
+    queue, start, tha, pick, vien, kich
   });
 })(typeof window === 'undefined' ? globalThis : window);

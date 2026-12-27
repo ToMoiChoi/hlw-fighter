@@ -70,6 +70,22 @@
         const x = p.meter >= 100 && r() < L.sup * 0.5 ? IN.X : way[Math.floor(r() * way.length)];
         return (tap = !tap) ? x : 0;
       }
+      // đang nạp khí mà đối thủ còn xa thì giữ tiếp
+      const mv = p.st === 'atk' && c.mv[p.mv];
+      if (mv && mv.giu && p.khi < 100 && d > 260) return IN.D | IN.S;
+      // có hộp quà / vũng dầu ngay chỗ đối thủ, hoặc sổ nợ đã dày: ra đòn kích, đòn đòi nợ
+      if ((p.st === 'idle' || p.st === 'crouch') && r() < L.atk * 0.3) {
+        const PHIM = [['sp', IN.S], ['un', IN.D | IN.S], ['ti', fw | IN.S], ['su', IN.X], ['s2', IN.D | IN.X]];
+        for (const [k, phim] of PHIM) {
+          const m = c[k];
+          if ((m.lv === 4 && p.meter < 100) || (k === 'un' && p.uc > 0) || ((k === 'sp' || k === 'ti') && p.cd > 0)) continue;
+          if (
+            (m.kich && s.pr.some(q => q.o === me && q.k === m.kich && Math.abs(q.x - o.x) < 150)) ||
+            (m.doiNo && o.so >= 90 && d >= (m.rng ? m.rng[0] : 0) && d <= (m.rng ? m.rng[1] : 400))
+          )
+            return (tap = !tap) ? phim : 0;
+        }
+      }
       if (s.f < until) {
         const h = hold;
         hold &= 15;

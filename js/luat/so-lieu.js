@@ -34,6 +34,12 @@
   //   tung          từ khung này bấm đấm / đá là ra đòn nx dù chưa trúng ai; đòn nx có an: '<loại đạn>' thì xoá đạn đó
   //   nay           {vx, vy}: chạm người (kể cả bị đỡ) thì bật ngược lên không, hồi lại chiêu trên không
   //   batTuong      (chỉ số võ sĩ) đang trên không mà sát tường, bấm nhảy là đạp tường bật ra
+  //   du            [từ, tới, cách]: trong khoảng khung đó bay theo đối thủ, dừng cách họ ngần này (đu lụa)
+  //   kich          '<loại đạn>': tới khung s thì mọi đạn loại đó của mình biến thành viên con (con) - kích nổ, châm lửa
+  //   nap, giu      mỗi khung hiệu lực cộng nap vào khí; giu: 1 thì giữ phím Chiêu là nạp tiếp. Khí đầy 100, cú trúng
+  //                 kế tiếp của mình mạnh thêm khí/150 rồi mất khí
+  //   ghi, doiNo    trúng (không đỡ) thì ghi ngần này vào sổ nợ của đối thủ (tối đa 300); doiNo: cộng cả sổ vào sát thương
+  // Đạn thêm:     toiDa: số viên cùng loại được có trên sân (quá thì bỏ viên cũ nhất); tron: 1 đối thủ đứng lên thì đi chậm
   // Đạn riêng:    vo: 1 vật dựng tại chỗ, không đụng ai; nhip + con: cứ nhip khung bắn một viên con về phía đối thủ;
   //               tuong: số lần dội lại khi chạm tường
   //   dien          tên dáng và hiệu ứng riêng của chiêu (chỉ là hình, không đụng luật)

@@ -145,6 +145,11 @@
       T0 = 14,
       jump = k[0] === 'j' || k === 'kh',
       down = k === 'un' || k === 's2' || k === 'cpunch' || k === 'ckick';
+    const mm = CH[i][k],
+      KEY = { sp: IN.S, ti: IN.S | IN.R, su: IN.X, s2: IN.X | IN.D },
+      // chiêu đặt hộp / đổ dầu: diễn luôn cú kích sau đó
+      kichK = k === 'un' && ['sp', 'ti', 'su', 's2'].find(x => CH[i][x].kich);
+    if (mm && mm.doiNo) s.p[1].so = 150; // cho sẵn sổ nợ để thấy cú đòi
     let f = 0,
       rest = 0;
     const key = {
@@ -181,6 +186,14 @@
           G.Luat.tha(s, 1, [{ k: 'chat', x: 80, y: 130, vx: 9, w: 70, h: 60, dmg: 50, stun: 20, bl: 12, push: 6 }]);
         const tung = k === 'sp' && CH[i].sp.tung; // chiêu tung: diễn luôn cú vụt theo sau
         if (tung && f >= at + tung + 3 && f < at + tung + 6) return [IN.P, 0];
+        // chiêu kích: đặt sẵn hộp / dầu dưới chân đối thủ
+        if (mm && mm.kich && f === 2 && CH[i].un.spawn)
+          G.Luat.tha(s, 0, CH[i].un.spawn.map(q => Object.assign({}, q, { x: s.p[1].x - s.p[0].x, aim: 0, vx: 0 })));
+        if (kichK) {
+          if (f > at + 45 && f < at + 49) return [KEY[kichK], 0];
+          if (f <= at + 50) rest = 0;
+        }
+        if (k === 'un' && CH[i].un.giu && f >= at + 3 && f < at + 60) return [key, 0];
         const doi = k === 'un' && CH[i].doi; // chiêu cắm bóng: diễn luôn lần bấm thứ hai
         if (rest > 25 && (!doi || f > at + 110)) return null;
         if (f > 330) return null;

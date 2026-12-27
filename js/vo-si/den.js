@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 980, walk: 4.5, jump: 17.2, pow: 1,
+      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 950, walk: 4.5, jump: 17.2, pow: 1,
       reach: 1.03,
       sp: {
         name: 'Gối Bay Vòng', s: 12, a: 1, r: 20, pose: 'toss', lv: 3, rng: 470, dien: 'den-sp',

@@ -1,48 +1,42 @@
-// Bà Tư: Dưỡng sinh – quạt giấy, phản đòn. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/luat/so-lieu.js.
+// Bà Tư: Dưỡng sinh – hít thở nạp khí, thái cực. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/luat/so-lieu.js.
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'batu', name: 'Bà Tư', tag: 'Dưỡng sinh – phản đòn', hp: 1000, walk: 3.7, jump: 16.6, pow: 1, reach: 1.04,
+      id: 'batu', name: 'Bà Tư', tag: 'Dưỡng sinh – nạp khí', hp: 1050, walk: 3.7, jump: 16.6, pow: 1.05, reach: 1.04,
       sp: {
-        name: 'Quạt Gió Đẩy Mây', s: 14, a: 1, r: 22, pose: 'toss', lv: 3,
-        spawn: [{ at: 13, k: 'tornado', x: 90, y: 115, vx: 9, w: 70, h: 190, dmg: 66, stun: 21, bl: 15, push: 13 }]
-      },
-      un: { name: 'Lấy Nhu Thắng Cương', s: 3, a: 24, r: 24, cd: 135, pose: 'guard', lv: 3, ctr: 1, rng: [0, 0] },
-      su: {
-        name: 'BÀI QUYỀN BUỔI SÁNG', s: 9, a: 48, r: 22, pose: 'spin', lv: 4,
-        spawn: [0, 1, 2].map(i => ({
-          at: 11 + i * 13,
-          k: 'tornado', x: 80, y: 115, vx: 11, w: 100, h: 210, dmg: 40, stun: 28, bl: 16, push: 3, n: 2,
-          gap: 6, kd: i === 2 ? 1 : 0, big: 1
-        }))
-      },
-      ti: {
-        name: 'Bước Mây Xoè Quạt', s: 10, a: 16, r: 21, cd: 65, pose: 'whip', lv: 3, vx: 8, n: 2, gap: 8,
-        box: [0, 60, 135, 130], dmg: 46, stun: 23, bl: 14, push: 5, kd: 1, rng: [110, 240]
-      },
-      kh: {
-        name: 'Hạc Trắng Buông Quạt', s: 9, a: 1, r: 24, cd: 65, pose: 'slash', lv: 3, air: 1, rng: [130, 360],
+        name: 'Cầu Khí Lững Lờ', s: 13, a: 1, r: 20, pose: 'toss', lv: 3, dien: 'batu-sp',
         spawn: [
-          {
-            at: 10, k: 'trang', theo: 1, x: 60, y: 110, vx: 10, vy: -7, w: 80, h: 80, dmg: 70, stun: 21, bl: 14,
-            push: 8
-          }
+          { at: 13, k: 'khicau', x: 85, y: 130, vx: 6, w: 84, h: 110, dmg: 46, stun: 22, bl: 16, push: 5, n: 2, gap: 14, life: 100 }
         ]
       },
+      // giữ Chiêu thì nạp tiếp; khí làm cú trúng kế tiếp mạnh thêm
+      un: {
+        name: 'Hít Vào Thở Ra', s: 10, a: 28, r: 12, cd: 70, pose: 'guard', lv: 3, nap: 2, giu: 1, rng: [330, 900],
+        dien: 'batu-un'
+      },
+      su: {
+        name: 'BÀI QUYỀN BUỔI SÁNG', s: 9, a: 48, r: 22, pose: 'spin', lv: 4, dien: 'batu-su', vx: 3.5,
+        box: [-70, 0, 250, 230], n: 6, gap: 8, dmg: 56, stun: 24, bl: 15, push: 3, kd: 1
+      },
+      // điểm huyệt: đau ít nhưng đối thủ đứng cứng rất lâu
+      ti: {
+        name: 'Điểm Huyệt', s: 11, a: 8, r: 24, cd: 170, pose: 'whip', lv: 3, dien: 'batu-ti', vx: 12,
+        box: [0, 90, 120, 110], dmg: 55, stun: 46, bl: 13, push: 1, rng: [110, 230]
+      },
+      // vừa quạt vừa bật lùi ra, thả luồng gió quét sát sàn
+      kh: {
+        name: 'Hạc Trắng Lui Bước', s: 7, a: 9, r: 18, cd: 65, pose: 'slash', lv: 3, air: 1, rng: [0, 200],
+        dien: 'batu-kh', lao: { at: 10, vx: -7, vy: 9 }, box: [0, -20, 165, 210], dmg: 72, stun: 24, bl: 14,
+        push: 8, kd: 1,
+        spawn: [{ at: 11, k: 'gioquet', x: 70, y: 34, vx: 11, w: 90, h: 60, dmg: 40, stun: 20, bl: 13, push: 12, low: 1, kd: 1, life: 40 }]
+      },
       s2: {
-        name: 'THÁI CỰC XOAY VẦN', s: 9, a: 54, r: 20, pose: 'spin', lv: 4, rng: [0, 650],
-        // gió xoáy ép từ hai phía vào giữa
-        spawn: [0, 1, 2, 3, 4, 5].map(i => ({
-          at: 10 + i * 8,
-          k: 'tornado', aim: 1, kep: 1,
-          x: i % 2 ? 170 : -170,
-          y: 115, vx: i % 2 ? -12 : 12, w: 90, h: 200, dmg: 60, stun: 29, bl: 15, push: 1,
-          kd: i === 5 ? 1 : 0,
-          big: 1
-        }))
+        name: 'THÁI CỰC ĐỒ', s: 12, a: 56, r: 24, pose: 'spin', lv: 4, rng: [0, 450], dien: 'batu-s2',
+        // vòng âm dương hút đối thủ vào giữa rồi hất tung ra
+        box: [-40, 0, 520, 250], n: 7, gap: 8, dmg: 52, stun: 26, bl: 15, push: 4, pull: 1, kd: 1
       }
     },
 
@@ -70,14 +64,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đi chậm, chờ đối thủ ra đòn rồi phản lại. Quạt gió đẩy người ta ra xa để thở.',
-      gap: { sp: 380, un: 120, su: 380, ti: 170, kh: 250, s2: 380 },
-      sp: 'Quạt ra một cột gió xoáy đi chậm, đẩy đối thủ ra xa.',
-      un: 'Khép quạt chờ: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-      su: 'Múa trọn bài quyền, tung ba cột gió liền nhau, cột cuối đánh ngã.',
-      ti: 'Lướt tới xoè quạt hai phát, phát cuối đánh ngã.',
-      kh: 'Đang nhảy thì phóng một vầng gió quạt bay chéo xuống.',
-      s2: 'Sáu cột gió ép từ hai phía vào giữa, cột cuối đánh ngã.'
+      how: 'Đi chậm. Đứng xa thì ngồi hít thở nạp khí, khí đầy thì cú trúng kế tiếp đau hơn hẳn. Thả cầu khí rồi đi theo sau, điểm huyệt để mở combo.',
+      gap: { sp: 260, un: 380, su: 170, ti: 190, kh: 140, s2: 380 },
+      sp: 'Đẩy ra một quả cầu khí trôi rất chậm, trúng hai lần. Bà Tư đi theo sau nó để ép đối thủ.',
+      un: 'Đứng tấn hít thở, giữ phím Chiêu để nạp tiếp. Cú trúng kế tiếp mạnh thêm, khí đầy thì hơn gấp rưỡi.',
+      su: 'Múa trọn bài quyền, vừa tiến vừa đánh sáu thế quanh người, thế cuối đánh ngã.',
+      ti: 'Bước tới điểm một ngón tay. Đau ít nhưng đối thủ đứng cứng rất lâu, đánh tiếp thoải mái.',
+      kh: 'Đang nhảy thì quạt một cái rồi bật lùi ra, để lại luồng gió quét sát sàn phải ngồi đỡ.',
+      s2: 'Mở vòng âm dương trước mặt, hút đối thủ vào và xoay bảy vòng rồi hất văng.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -102,10 +96,10 @@
       noel('#2f7a52', {
         nk: 'turtle', nkc: '#f4f6fb', santa: 1, khan: '#d3222e', quat: '#d3222e',
         chieu: {
-          col: '#9fe0c0', mau: ['#ffffff', '#9fe0c0', '#d3222e'], dan: { tornado: 'bongtuyet', trang: 'keogay' },
+          col: '#9fe0c0', mau: ['#ffffff', '#9fe0c0', '#d3222e'], 
           ten: {
-            sp: 'Quạt Tuyết Đầu Mùa', un: 'Ủ Ấm Thắng Lạnh', su: 'BÀI TẬP ĐÊM GIÁNG SINH',
-            ti: 'Bước Tuyết Xoè Quạt', kh: 'Kẹo Gậy Buông Rơi', s2: 'BÔNG TUYẾT XOAY VẦN'
+            sp: 'Cầu Tuyết Lững Lờ', un: 'Thở Ra Khói Lạnh', su: 'BÀI TẬP ĐÊM GIÁNG SINH',
+            ti: 'Ngón Tay Băng Giá', kh: 'Hạc Tuyết Lui Bước', s2: 'VÒNG XOÁY ĐÊM ĐÔNG'
           },
           anMung: { say: 'Noel lạnh cũng phải tập nghe chưa!', k: 'bongtuyet', go: 'rain', cs: ['#ffffff', '#9fe0c0', '#d3222e'] }
         }

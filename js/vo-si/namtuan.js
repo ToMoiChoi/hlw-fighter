@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1080, walk: 4.1, jump: 16.5, pow: 1.08,
+      id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1045, walk: 4.1, jump: 16.5, pow: 1.08,
       reach: 1.03,
       sp: {
         name: 'Định Vị Sét', s: 10, a: 1, r: 36, pose: 'point', dien: 'namtuan-sp', lv: 3,

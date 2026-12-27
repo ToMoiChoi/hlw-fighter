@@ -1,65 +1,48 @@
-// Urin: Ném quà – gài bẫy. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/luat/so-lieu.js.
+// Urin: Gài hộp quà – bấm nổ từ xa. Toàn bộ dữ liệu của võ sĩ này; bảng chú giải tên viết tắt ở đầu js/luat/so-lieu.js.
 (function (G) {
   const { them, st, air, fin, END, UP, wearing, noel } = G.VoSi;
   them({
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'urin', name: 'Urin', tag: 'Ném quà – gài bẫy', hp: 1000, walk: 4.2, jump: 17, pow: 1, reach: 1.02,
+      id: 'urin', name: 'Urin', tag: 'Gài quà – bấm nổ', hp: 1140, walk: 4.6, jump: 17, pow: 1.13, reach: 1.02,
       sp: {
-        name: 'Quà Nảy', s: 13, a: 1, r: 21, pose: 'toss', lv: 3,
-        spawn: [
-          {
-            at: 13, k: 'gift', x: 80, y: 150, vx: 10, vy: 3, g: 0.5, bn: 1, w: 62, h: 62, dmg: 74, stun: 21,
-            bl: 15, push: 8
-          }
-        ]
+        // bấm nút: mọi hộp đã gài nổ cùng lúc, tay kia bắn pháo giấy đuổi người đứng gần
+        name: 'Bấm Nút Nổ', s: 9, a: 5, r: 13, pose: 'point', lv: 3, kich: 'hopqua', box: [10, 40, 290, 210],
+        dmg: 72, stun: 22, bl: 15, push: 10, dien: 'urin-sp', rng: [0, 290]
       },
       un: {
-        name: 'Hộp Quà Lò Xo', s: 12, a: 1, r: 17, cd: 170, pose: 'slam', lv: 3, rng: [170, 520],
+        // gài tối đa 3 hộp, hộp nằm im tới khi bấm nút
+        name: 'Gài Hộp Quà', s: 14, a: 1, r: 14, cd: 55, pose: 'slam', lv: 3, dien: 'urin-un', rng: [150, 600],
         spawn: [
           {
-            at: 12, k: 'trap', x: 120, y: 30, vx: 0, w: 74, h: 60, dmg: 52, stun: 30, bl: 14, push: 3,
-            lift: 1, wait: 14, life: 200
+            at: 14, k: 'hopqua', x: 130, y: 32, vx: 0, w: 66, h: 60, dmg: 0, stun: 0, bl: 0, push: 0, vo: 1,
+            toiDa: 3, life: 480,
+            con: { k: 'phaohoa', y: 105, w: 230, h: 230, dmg: 84, stun: 28, bl: 16, push: 8, life: 10 }
           }
         ]
       },
       su: {
-        name: 'QUÀ KHỔNG LỒ', s: 8, a: 42, r: 20, pose: 'cheer', lv: 4,
-        spawn: [
-          {
-            at: 8, k: 'bigbox', aim: 1, x: 0, y: 430, vx: 0, vy: -24, land: 1, w: 250, h: 230, dmg: 64,
-            stun: 30, bl: 16, push: 2, n: 5, gap: 6, life: 75, kd: 1, big: 1
-          }
-        ]
+        name: 'HỘP HỀ BẬT NẮP', s: 9, a: 30, r: 22, pose: 'cheer', lv: 4, box: [0, 0, 265, 300], n: 4, gap: 8,
+        dmg: 86, stun: 28, bl: 15, push: 5, kd: 1, dien: 'urin-su'
       },
       ti: {
-        name: 'Quà Lăn Sát Đất', s: 14, a: 1, r: 23, cd: 70, pose: 'slam', lv: 3, rng: [200, 560],
-        spawn: [
-          {
-            at: 14, k: 'gift', x: 90, y: 38, vx: 13, w: 66, h: 66, dmg: 72, stun: 21, bl: 14, push: 8, low: 1, kd: 1,
-            life: 60
-          }
-        ]
+        // chui vào thùng các tông chạy tới (né đạn bay cao), hết đà thì bật nắp hất lên
+        name: 'Thùng Hàng Biết Đi', s: 9, a: 20, r: 18, cd: 65, pose: 'dash', lv: 3, cr: 1, vx: 9.5,
+        box: [0, 0, 95, 170], dmg: 82, stun: 24, bl: 14, push: 5, lift: 1, dien: 'urin-ti', rng: [110, 280]
       },
       kh: {
-        name: 'Quà Rơi Trúng Đầu', s: 9, a: 1, r: 25, cd: 65, pose: 'toss', lv: 3, air: 1, rng: [40, 230],
-        spawn: [
-          {
-            at: 10, k: 'gift', theo: 1, x: 40, y: 60, vx: 6, vy: -3, g: 0.6, bn: 1, w: 70, h: 70, dmg: 72,
-            stun: 22, bl: 14, push: 6
-          }
-        ]
+        name: 'Găng Lò Xo', s: 8, a: 9, r: 18, cd: 55, pose: 'toss', lv: 3, air: 1, high: 1, box: [0, -50, 205, 240],
+        dmg: 88, stun: 24, bl: 14, push: 9, kd: 1, dien: 'urin-kh', rng: [40, 210]
       },
       s2: {
-        name: 'BÃO QUÀ GIAO GẤP', s: 9, a: 56, r: 20, pose: 'cheer', lv: 4, rng: [0, 650],
-        spawn: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({
-          at: 10 + i * 7,
-          k: 'gift', aim: 1,
-          x: [0, 90, -90, 40, -40, 70, -70, 0][i],
-          y: 550, vx: 0, vy: -17, w: 88, h: 88, dmg: 52, stun: 30, bl: 14, push: 1,
-          kd: i === 7 ? 1 : 0,
-          big: 1
+        // kích hết hộp đã gài rồi pháo nổ dây chuyền chạy về phía trước
+        name: 'TIỆC NỔ DÂY CHUYỀN', s: 14, a: 44, r: 24, pose: 'slam', lv: 4, kich: 'hopqua', dien: 'urin-s2',
+        rng: [0, 640],
+        spawn: [0, 1, 2, 3, 4, 5].map(i => ({
+          at: 16 + i * 7,
+          k: 'phaohoa', x: 115 + i * 115, y: 120, vx: 0, w: 150, h: 240, dmg: 72, stun: 30, bl: 14, push: 2,
+          kd: i === 5 ? 1 : 0, life: 10, big: 1
         }))
       }
     },
@@ -88,13 +71,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đặt hộp quà lò xo giữ đất, rồi ném quà ép đối thủ bước vào bẫy. Bẫy bật lên thì chạy tới đánh tiếp trên không.',
-      gap: { sp: 380, un: 120, su: 380, ti: 360, kh: 130, s2: 360 }, sp: 'Ném hộp quà bay cong, chạm đất thì nảy lên một lần.',
-      un: 'Đặt hộp quà lò xo trước mặt trong khoảng 3 giây. Ai chạm vào sẽ bị hất tung.',
-      su: 'Hộp quà khổng lồ rơi xuống đầu đối thủ, đánh 5 lần.',
-      ti: 'Đẩy hộp quà lăn sát đất. Phải ngồi mới đỡ được.',
-      kh: 'Đang nhảy thì thả hộp quà xuống, chạm đất còn nảy thêm một lần.',
-      s2: 'Tám hộp quà giao gấp rơi như mưa quanh đối thủ, hộp cuối đánh ngã.'
+      how: 'Gài tối đa 3 hộp quà quanh sân, dụ đối thủ bước tới gần rồi bấm Chiêu cho nổ. Hộp không tự nổ, đỡ được nhưng phải đoán đúng lúc.',
+      gap: { sp: 400, un: 150, su: 190, ti: 230, kh: 120, s2: 420 },
+      sp: 'Bấm nút: mọi hộp đã gài nổ cùng lúc, đồng thời bắn một loạt pháo giấy trước mặt. Chưa gài hộp nào thì chỉ có pháo giấy.',
+      un: 'Quỳ xuống gài một hộp quà ở phía trước. Hộp nằm im chờ bấm nút, trên sân nhiều nhất 3 hộp, gài thêm thì hộp cũ nhất biến mất.',
+      su: 'Hộp quà khổng lồ mọc trước mặt, chú hề lò xo bật ra đập liên tiếp 4 cái, cái cuối đánh ngã.',
+      ti: 'Chui vào thùng các tông chạy tới, né được đạn bay cao, rồi bật nắp hất đối thủ lên.',
+      kh: 'Đang nhảy thì mở hộp, găng đấm lò xo vọt chéo xuống. Phải đứng mới đỡ được, trúng thì đánh ngã.',
+      s2: 'Đập cần kích: mọi hộp đã gài nổ, rồi pháo nổ dây chuyền chạy từ chân mình ra xa.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -113,10 +97,10 @@
       noel('#7ac143', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 'yeutinh', hopLung: '#8a4fd0', shoe: '#d3222e',
         chieu: {
-          col: '#9be04a', mau: ['#9be04a', '#8a4fd0', '#d3222e'], dan: { trap: 'hopbatngo' },
+          col: '#9be04a', mau: ['#9be04a', '#8a4fd0', '#d3222e'], dan: { hopqua: 'hopbatngo' },
           ten: {
-            sp: 'Bánh Gừng Nảy', un: 'Cây Thông Lò Xo', su: 'QUÀ ĐÊM THÁNH',
-            ti: 'Bánh Gừng Lăn', kh: 'Bánh Rơi Trúng Đầu', s2: 'BÃO BÁNH GỪNG'
+            sp: 'Rung Chuông Nổ Quà', un: 'Gài Quà Dưới Cây Thông', su: 'CHÚ HỀ ĐÊM THÁNH',
+            ti: 'Thùng Quà Biết Đi', kh: 'Găng Len Lò Xo', s2: 'PHÁO ĐÊM GIÁNG SINH'
           },
           anMung: { say: 'Đứa nào ngoan mới có bánh!', k: 'hopbatngo', go: 'fount', cs: ['#9be04a', '#8a4fd0', '#d3222e'] }
         }
@@ -127,18 +111,18 @@
         nk: 'collar', nkc: '#ffd23c', that: '#ffd23c', vayN: ['#ff9ac0', 0.66], kinhTran: '#ff9a3c',
         mat: { iris: '#3f7fd0', to: 1, mi: 1, may: 0.7, xech: 0.18 },
         chieu: {
-          col: '#d48bff', mau: ['#ff8fb4', '#d48bff', '#ffffff'], dan: { gift: 'bantay', trap: 'bantay', bigbox: 'chanto' },
+          col: '#d48bff', mau: ['#ff8fb4', '#d48bff', '#ffffff'], dan: { hopqua: 'bantay' },
           ten: {
-            sp: 'Seis Fleur', un: 'Hana Hana: Vườn Tay', su: 'GIGANTESCO MANO: STOMP',
-            ti: 'Ocho Fleur: Quét Chân', kh: 'Veinte Fleur', s2: 'CIEN FLEUR: MƯA TAY'
+            sp: 'Seis Fleur: Clutch', un: 'Hana Hana: Gài Tay', su: 'GIGANTESCO FLEUR',
+            ti: 'Ocho Fleur: Luồn Thùng', kh: 'Veinte Fleur: Vươn Tay', s2: 'CIEN FLEUR: NỞ HOA'
           },
           moTa: {
-            sp: 'Ném bàn tay hoa bay cong, chạm đất thì nảy lên một lần.',
-            un: 'Mọc bàn tay từ mặt sàn, chờ khoảng 3 giây. Ai bước vào sẽ bị hất tung.',
-            su: 'Bàn chân khổng lồ mọc từ trên trời giẫm xuống đầu đối thủ, đánh 5 lần.',
-            ti: 'Cho bàn tay lăn sát đất quét chân. Phải ngồi mới đỡ được.',
-            kh: 'Đang nhảy thì thả bàn tay xuống, chạm đất còn nảy thêm một lần.',
-            s2: 'Tám bàn tay rơi như mưa cánh hoa quanh đối thủ, bàn cuối đánh ngã.'
+            sp: 'Búng tay: mọi bàn tay đã cài bung ra cùng lúc, đồng thời tung một loạt cánh hoa trước mặt.',
+            un: 'Cài một bàn tay xuống sàn phía trước, nằm im chờ lệnh, nhiều nhất 3 bàn.',
+            su: 'Vật khổng lồ mọc trước mặt bật ra đập liên tiếp 4 cái, cái cuối đánh ngã.',
+            ti: 'Nấp trong thùng chạy tới, né được đạn bay cao, rồi bật nắp hất đối thủ lên.',
+            kh: 'Đang nhảy thì vươn cú đấm chéo xuống. Phải đứng mới đỡ được, trúng thì đánh ngã.',
+            s2: 'Mọi bàn tay đã cài bung ra, rồi hoa nổ dây chuyền chạy từ chân mình ra xa.'
           },
           anMung: { say: 'Fufufu. Lịch sử sẽ nhớ trận này.', k: 'bantay', go: 'orbit', cs: ['#ff8fb4', '#d48bff', '#ffffff'] }
         }
@@ -158,8 +142,8 @@
         chieu: {
           col: '#ffd23c',
           mau: ['#ffd23c', '#d3222e', '#ffffff'],
-          dan: { gift: 'thiep', trap: 'hopbatngo', bigbox: 'hopbatngo' },
-          ten: { sp: 'Ném Lì Xì', un: 'Bánh Chưng Gài Bẫy', su: 'LỘC RƠI ĐẦY ĐẦU', ti: 'Lăn Phong Bao', kh: 'Rải Lộc', s2: 'MƯA LÌ XÌ' },
+          dan: { hopqua: 'hopbatngo' },
+          ten: { sp: 'Châm Ngòi Pháo', un: 'Gài Hộp Mứt', su: 'ÔNG ĐỊA BẬT NẮP', ti: 'Thùng Mứt Biết Đi', kh: 'Đấm Lộc Lò Xo', s2: 'PHÁO DÂY GIAO THỪA' },
           anMung: { say: 'Mừng tuổi nè, mở ra đi!', k: 'thiep', go: 'rain', cs: ['#ffd23c', '#d3222e', '#ffffff'] }
         }
       }),
@@ -179,8 +163,7 @@
         chieu: {
           col: '#4fd0e0',
           mau: ['#4fd0e0', '#ff8fb4', '#ffffff'],
-          dan: { gift: 'ball' },
-          ten: { sp: 'Chuyền Bóng Biển', un: 'Hộp Cát Bất Ngờ', su: 'RƯƠNG KHO BÁU', ti: 'Lăn Phao', kh: 'Đập Bóng Trên Lưới', s2: 'MƯA BÓNG CHUYỀN' },
+          ten: { sp: 'Thổi Còi Nổ Cát', un: 'Chôn Hộp Dưới Cát', su: 'RƯƠNG HỀ BÃI BIỂN', ti: 'Thùng Đá Biết Đi', kh: 'Găng Phao Lò Xo', s2: 'PHÁO HOA BÃI BIỂN' },
           anMung: { say: 'Ai thua đi lấy nước dừa!', k: 'ball', go: 'fount', cs: ['#4fd0e0', '#ff8fb4', '#ffffff'] }
         }
       })

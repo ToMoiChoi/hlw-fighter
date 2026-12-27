@@ -1,7 +1,7 @@
 // Luật đánh (4/6): trúng đòn, đỡ, quật, đạn
 (function (G) {
   const {
-    IN, WORLD, CH, still, POOL, KHUNG, GO_QUAT, HOI_DO, BAO, set, free, hurt, hits, atkBox, qBox, gain
+    IN, WORLD, CH, still, vien, POOL, KHUNG, GO_QUAT, HOI_DO, BAO, set, free, hurt, hits, atkBox, qBox, gain
   } = G.Luat;
 
   // Gỡ quật: hai người bật ra, không ai mất máu
@@ -102,10 +102,19 @@
       s.ev.push(['block', di, hx, hy]);
     } else {
       d.tv = 0;
-      const dmg = Math.max(
+      let dmg = Math.max(
         1,
         Math.round(h.dmg * (d.combo < 7 ? 1 - d.combo * 0.09 : Math.max(0.25, 0.4 - (d.combo - 7) * 0.02)))
       );
+      if (a.khi > 0) {
+        dmg += Math.round((dmg * a.khi) / 150);
+        a.khi = 0;
+      }
+      if (h.doiNo && d.so > 0) {
+        dmg += d.so;
+        d.so = 0;
+      }
+      if (h.ghi) d.so = Math.min(300, d.so + h.ghi);
       d.combo++;
       d.xe = 0; // trúng đòn thì văng xe
       if (h.cham) d.cham = h.cham;
@@ -198,6 +207,8 @@
           end: m.end,
           jug: m.jug,
           wrap: m.wrap,
+          ghi: m.ghi,
+          doiNo: m.doiNo,
           cham: m.cham,
           lag: m.lag
         },
@@ -237,6 +248,10 @@
       }
       q.age++;
       if (q.wait > 0) q.wait--;
+      if (q.tron) {
+        const o = s.p[1 - q.o];
+        if (o.y === 0 && Math.abs(o.x - q.x) < q.w / 2 + 30) o.cham = Math.max(o.cham, 2);
+      }
       if (q.tuong > 0 && ((q.x < 45 && q.vx < 0) || (q.x > WORLD - 45 && q.vx > 0))) {
         q.tuong--;
         q.vx = -q.vx;
@@ -247,12 +262,7 @@
         // vật dựng tại chỗ bắn viên con về phía đối thủ
         const h = s.p[1 - q.o].x > q.x ? 1 : -1,
           v = q.con;
-        moi.push({
-          o: q.o, x: q.x + h * (v.x || 0), y: v.y, vx: v.vx * h, vy: 0, w: v.w, h: v.h, k: v.k, dmg: v.dmg,
-          stun: v.stun, bl: v.bl, push: v.push, kd: v.kd || 0, n: 1, gap: 1, wait: 0, life: v.life || 60, big: 0,
-          d: h, age: 0, low: v.low || 0, g: 0, bn: 0, ret: 0, lift: 0, truot: 0, cham: v.cham || 0,
-          lag: v.lag || 0, land: 0, vo: 0, nhip: 0, con: 0, tuong: 0
-        });
+        moi.push(vien(q.o, q.x, h, v));
         s.ev.push(['shoot', q.o, q.x, h]);
       }
       if (q.y < 20 || q.x < -120 || q.x > WORLD + 120) q.life = 0;
@@ -298,7 +308,9 @@
           lift: q.lift,
           truot: q.truot,
           cham: q.cham,
-          lag: q.lag
+          lag: q.lag,
+          ghi: q.ghi,
+          doiNo: q.doiNo
         },
         o.x - q.d * 15,
         Math.min(Math.max(q.y, hb[1] + 25), hb[1] + hb[3] - 25),

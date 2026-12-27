@@ -1,7 +1,7 @@
 // Luật đánh (5/6): đi lại, nhảy, rơi, đẩy nhau
 (function (G) {
   const {
-    IN, WORLD, VIEW, GRAV, CH, set, free, gone, start, tha, pick, tach, strike, hurt, XE_NHANH, HUC
+    IN, WORLD, VIEW, GRAV, CH, set, free, gone, start, tha, pick, kich, tach, strike, hurt, XE_NHANH, HUC
   } = G.Luat;
 
   // Cập nhật một người chơi: đi lại, ra đòn, choáng, rồi trọng lực
@@ -103,6 +103,14 @@
         if (m.lao && p.sf === m.lao.at) {
           p.vx = m.lao.vx * p.dir;
           p.vy = m.lao.vy;
+        }
+        // đu lụa: bám theo đối thủ
+        if (m.du && p.sf >= m.du[0] && p.sf < m.du[1])
+          p.vx = p.dir * Math.min(34, Math.max(0, (o.x - p.x) * p.dir - m.du[2]) / (m.du[1] - p.sf));
+        if (m.kich && p.sf === m.s) kich(s, i, m.kich);
+        if (on && m.nap) {
+          p.khi = Math.min(100, p.khi + m.nap);
+          if (m.giu && p.pi & IN.S && p.khi < 100 && p.sf === m.s + m.a - 1) p.sf--; // còn giữ phím thì nạp tiếp
         }
         if (on && m.hoi && p.hp > 0) p.hp = Math.min(c.hp, p.hp + m.hoi);
         if (m.moc && p.sf === m.s) {
