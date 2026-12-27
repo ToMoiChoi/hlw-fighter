@@ -1,6 +1,6 @@
 // Đồ dùng chung cho các file võ sĩ. Nạp trước mọi file trong thư mục này và trước sim.js.
 // Thêm võ sĩ mới: chép một file có sẵn, đổi nội dung, rồi thêm thẻ <script> vào cuối nhóm vo-si trong index.html.
-// File này và phần chiSo, donNoi, combo thuộc luật đánh: phải tất định, đổi thì tăng PRE trong js/net.js.
+// File này và phần chiSo, donNoi, combo thuộc luật đánh: phải tất định, đổi thì tăng PRE trong js/luat/net.js.
 (function (G) {
   const ds = [],
     them = v => ds.push(v),
@@ -35,7 +35,7 @@
   // Đồ Noel và trang phục mới: rauNoel râu trắng; khan khăn quàng (màu); denNhay dây đèn; tuiQua bao quà (màu); chuong chuông cổ;
   //   haoQuang vòng sáng (màu); keoGay cầm kẹo gậy; muiCaRot mũi cà rốt; hat yeutinh mũ yêu tinh; lua xe bốc lửa
   // hopLung hộp đeo lưng, coDua cờ đua, tach ly cacao, canBot cây cán bột, xeTruot xe trượt tuyết; saoDinh, chupTai, noTo, tiara, vuongChau, vongLa, cayNon đội đầu
-  // anMung của skin huyền thoại có thêm p, hop, bay (lơ lửng), fx (cảnh quanh người thắng, CANH ở ve-2d/dang.js)
+  // anMung của skin huyền thoại có thêm p, hop, bay (lơ lửng), fx (cảnh quanh người thắng, CANH ở ve-chung/dang.js)
   // chieu không có moTa thì dùng lời mô tả của bản gốc
   // mat có thêm: kieu tron | sac (mắt kiểu One Piece), mauMay màu lông mày, cuoi cười nhe răng
   // chieu có thêm: day hai màu dải lụa, trum hiệu ứng thay cho trùm chăn

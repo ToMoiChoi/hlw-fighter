@@ -1,4 +1,4 @@
-// Bộ vẽ 2D: vẽ trọn một khung hình từ các phần trong js/ve-2d/. Máy có WebGL thì render3d.js thay thế
+// Bộ vẽ 2D: vẽ trọn một khung hình từ các phần trong js/ve-2d/. Máy có WebGL thì ve-3d/khung-hinh.js thay thế
 (function (G) {
   const {
     tt, CH, WORLD, W, H, FLOOR, TAU, LOOK, WIN, skin, skins, dress, lookOf, winHop, winAt, call, combo,

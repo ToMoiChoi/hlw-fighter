@@ -42,6 +42,7 @@
     m.fov = (Math.atan((Math.tan((15 * PI) / 180) * 16) / 9 / ti) * 360) / PI;
     m.updateProjectionMatrix();
   };
+  let quaDaChinh = false;
   function size() {
     const c = gl.domElement,
       w = c.clientWidth || 1280,
@@ -354,11 +355,15 @@
     dress: R2.dress,
     chieu: R2.chieu,
     is3d: true,
-    qua: G.Ve3.qua, // màn mở quà gacha
+    get qua() {
+      return G.Ve3.qua; // màn mở quà gacha, mo-qua.js tải sau
+    },
     // Vẽ màn mở quà thay cho trận đấu, n = số nhịp 1/60 giây đã trôi qua
     veQua(c, n) {
       veCho();
       size();
+      // mo-qua.js tải sau nên size() chưa chỉnh ống kính cho sân khấu này
+      if (!quaDaChinh) ongKinh(G.Ve3.qua.cam), (quaDaChinh = true);
       while (n-- > 0) G.Ve3.qua.nhip();
       G.Ve3.qua.mayQuay();
       gl.render(G.Ve3.qua.sc, G.Ve3.qua.cam);

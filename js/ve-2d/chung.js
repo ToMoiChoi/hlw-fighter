@@ -26,7 +26,7 @@
   const skin = [0, 0],
     looks = {},
     skins = ci => ['Gốc', ...SKINS[CH[ci].id].map(k => k.n)],
-    deo = [{}, {}], // đồ bựa đang đeo của hai bên, xem js/do-bua.js
+    deo = [{}, {}], // đồ bựa đang đeo của hai bên, xem js/du-lieu/do-bua.js
     dress = (a, b, da, db) => {
       skin[0] = a || 0;
       skin[1] = b || 0;

@@ -3,7 +3,7 @@
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.resolve(__dirname, '../../../..'), [part, arg] = process.argv.slice(2);
 if (!part) {
-  load('sim'); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing', 'do', 'chieu'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
+  load(); const N = Sim.CH.length, todo = [...Sim.CH.map((_, i) => 'balance ' + i), 'net', 'combo', 'timing', 'do', 'chieu'], rs = []; // mỗi võ sĩ một tiến trình, chừa lại 1 nhân CPU
   const run = j => new Promise(done => {
     const c = spawn(process.execPath, [__filename, ...j.split(' ')]); let out = '';
     c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d); c.on('close', code => done({ j, code, out }));
@@ -20,7 +20,7 @@ if (!part) {
     console.log(Sim.CH.map((c, i) => `${c.id} ${Math.round(100 * w[i] / g[i])}%`).join('  ')); process.exit(bad);
   });
 } else {
-  load('sim', 'ai', 'info', 'net'); const { IN, CH } = Sim, HIT = ['light', 'heavy', 'throw'];
+  load('giao-dien/dien-thu'); const { IN, CH } = Sim, HIT = ['light', 'heavy', 'throw'];
   const KEY = { P: IN.P, K: IN.K, S: IN.S, D: IN.D | IN.S, X: IN.X }, LAST = { S: 'special', D: 'unique', X: 'super' };
   if (part === 'combo') { // mọi combo x mọi đối thủ x giữa sân / sát tường
     CH.forEach((c, i) => c.cb.forEach((cb, n) => { const res = new Set(); for (let o = 0; o < CH.length; o++) for (const wall of [0, 1]) {
@@ -63,8 +63,8 @@ if (!part) {
     console.log(JSON.stringify([w, g]));
   } else { console.error('Không có phần: ' + part); process.exitCode = 1; }
 }
-function load(...fs_) { // file võ sĩ nạp trước, đúng thứ tự trong index.html
-  const vs = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/js\/(vo-si\/[\w-]+)\.js/g)].map(m => m[1]);
-  for (const f of [...vs, ...fs_]) (0, eval)(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8'));
+function load(...them) { // file võ sĩ và luật nạp đúng thứ tự trong index.html
+  const ds = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/js\/((?:vo-si|luat)\/[\w-]+)\.js/g)].map(m => m[1]);
+  for (const f of [...ds, ...them]) (0, eval)(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8'));
 }
 function arena(a, b) { const s = Sim.create(a, b, { training: 1 }); while (s.ph !== 'fight') Sim.step(s, 0, 0); s.p[0].x = 797; s.p[1].x = 902; return s; }
