@@ -32,7 +32,13 @@
     H = 0,
     ratio = Math.min(2, Math.max(devicePixelRatio || 1, 1.5)), // máy yếu thì adapt() tự hạ
     slow = 0,
-    lastT = 0;
+    lastT = 0,
+    tb = 0, // thời gian trung bình một khung hình (ms)
+    tbDau = 0, // trung bình lúc bắt đầu phải hạ
+    khoa = false; // thôi tự hạ
+  const netNhat = ratio,
+    netThap = coarse ? 1 : 0.6, // màn điện thoại nhỏ, dưới 1 là nhoè hẳn
+    doRung = coarse ? 0.5 : 1; // cầm tay thì rung nhẹ thôi cho đỡ chóng mặt
   // Khung hình không phải lúc nào cũng 16:9: điện thoại cầm ngang tràn ra hai bên, cầm dọc thì cao hơn.
   // rong: bề ngang thấy được so với khung 16:9 cùng chiều cao; ti: tỉ lệ ngang/dọc, không quá 16:9
   let rong = 1,
@@ -70,23 +76,29 @@
     const t = performance.now(),
       d = t - lastT;
     lastT = t;
-    if (d > 200) return;
+    if (khoa || d > 200) return;
+    tb = tb ? tb * 0.95 + d * 0.05 : d;
     slow = slow * 0.98 + (d > 21 ? 1 : 0) * 0.02;
-    if (slow > 0.6) {
-      slow = 0;
-      if (ratio > 1) {
-        ratio = Math.max(1, ratio - 0.5);
-        W = 0;
-      } else if (gl.shadowMap.enabled && sun.shadow.mapSize.x > 512) {
-        sun.shadow.mapSize.set(512, 512);
-        if (sun.shadow.map) {
-          sun.shadow.map.dispose();
-          sun.shadow.map = null;
-        }
-      } else if (ratio > 0.6) {
-        ratio -= 0.2;
-        W = 0;
+    if (slow <= 0.6) return;
+    slow = 0;
+    if (!tbDau) tbDau = tb;
+    if (ratio > 1) {
+      ratio = Math.max(1, ratio - 0.5);
+      W = 0;
+    } else if (tb > tbDau * 0.9) {
+      // bớt điểm ảnh rồi mà không nhanh hơn: máy đang bị giới hạn 30 hình/giây (tiết kiệm pin), hạ nữa chỉ xấu thêm
+      ratio = netNhat;
+      W = 0;
+      khoa = true;
+    } else if (gl.shadowMap.enabled && sun.shadow.mapSize.x > 512) {
+      sun.shadow.mapSize.set(512, 512);
+      if (sun.shadow.map) {
+        sun.shadow.map.dispose();
+        sun.shadow.map = null;
       }
+    } else if (ratio > netThap) {
+      ratio = Math.max(netThap, ratio - 0.2);
+      W = 0;
     }
   }
   // Dựng dần sân và võ sĩ còn thiếu cho trận s, mỗi lần gọi một món. Trả về số món còn lại, 0 là xong.
@@ -234,9 +246,9 @@
       rays.position.z = -0.9;
     }
     const D = zoom / 2 / Math.tan((15 * PI) / 180) / (16 / 9),
-      sx = (Math.random() - 0.5) * tt.shake,
-      sy = (Math.random() - 0.5) * tt.shake;
-    tt.shake *= 0.86;
+      sx = (Math.random() - 0.5) * tt.shake * doRung,
+      sy = (Math.random() - 0.5) * tt.shake * doRung;
+    tt.shake *= Math.pow(0.86, nhip); // tắt theo thời gian, máy chậm không bị rung lâu hơn
     cam.position.set(cx + Math.sin(yawCam) * D + sx, cy + 0.35 + sy, Math.cos(yawCam) * D);
     cam.lookAt(cx + sx, cy + sy, 0);
     sun.position.set(cx + 3.5, 9, 7);
@@ -264,8 +276,8 @@
     eye.x += (x - eye.x) * e;
     eye.y += (1.25 + top * 0.35 - eye.y) * e;
     const D = (eye.w * (ti < 1.6 ? 0.72 : 1)) / v.zoom / 2 / Math.tan((15 * PI) / 180) / (16 / 9),
-      sx = (Math.random() - 0.5) * tt.shake,
-      sy = (Math.random() - 0.5) * tt.shake,
+      sx = (Math.random() - 0.5) * tt.shake * doRung,
+      sy = (Math.random() - 0.5) * tt.shake * doRung,
       sn = Math.sin(v.yaw),
       cs = Math.cos(v.yaw);
     if (!hold) tt.shake *= 0.86;

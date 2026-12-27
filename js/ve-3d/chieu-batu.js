@@ -275,7 +275,7 @@
         h.position.set(dir * 1.7 + Math.cos(a) * r * dir, 1.45 + Math.sin(a) * r * 0.62, 0.5);
         h.scale.setScalar(0.05 + k * 0.1);
       });
-      if (sf >= m.s && sf < het) c.lac(2);
+      if (sf >= m.s && sf < het) c.lac(0.12);
     }
   };
 
