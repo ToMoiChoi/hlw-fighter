@@ -10,7 +10,7 @@
     sun = new T.DirectionalLight(0xffffff, 2.2);
   scene.add(hemi, sun, sun.target);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(coarse ? 512 : 2048, coarse ? 512 : 2048);
+  sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 6, bottom: -3, near: 1, far: 30 });
   sun.shadow.bias = -0.002;
   sun.shadow.normalBias = 0.03;

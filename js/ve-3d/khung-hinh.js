@@ -30,7 +30,7 @@
   // ---------- khung hình ----------
   let W = 0,
     H = 0,
-    ratio = coarse ? 1.5 : Math.min(2, Math.max(devicePixelRatio || 1, 1.5)), // điện thoại vẽ ít điểm ảnh cho đỡ nóng; máy yếu thì adapt() tự hạ
+    ratio = Math.min(2, Math.max(devicePixelRatio || 1, 1.5)), // máy yếu thì adapt() tự hạ
     slow = 0,
     lastT = 0,
     tb = 0, // thời gian trung bình một khung hình (ms)

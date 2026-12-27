@@ -33,6 +33,14 @@
   gl.shadowMap.type = T.PCFShadowMap;
   gl.shadowMap.autoUpdate = true;
 
+  // Hiệu ứng, đạn chờ dùng đang ẩn chiếm phần lớn cảnh: khỏi tính lại vị trí mỗi khung hình. Hiện ra thì tính ngay
+  const tinhViTri = T.Object3D.prototype.updateMatrixWorld;
+  T.Object3D.prototype.updateMatrixWorld = function (ep) {
+    if (this.visible) tinhViTri.call(this, ep);
+    else this.matrixWorldNeedsUpdate = true;
+  };
+  G.kiemViTri = tinhViTri;
+
   // ---------- vật liệu & khối ----------
   // ba nấc sáng tối, mép giữa hai nấc mượt chứ không răng cưa
   const ramp = new T.DataTexture(
