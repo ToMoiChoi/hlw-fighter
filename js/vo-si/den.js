@@ -5,10 +5,10 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 1040, walk: 4.5, jump: 17.2, pow: 1,
+      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 980, walk: 4.5, jump: 17.2, pow: 1,
       reach: 1.03,
       sp: {
-        name: 'Gối Bay Vòng', s: 12, a: 1, r: 20, pose: 'toss', lv: 3, rng: 470,
+        name: 'Gối Bay Vòng', s: 12, a: 1, r: 20, pose: 'toss', lv: 3, rng: 470, dien: 'den-sp',
         spawn: [
           {
             at: 12, k: 'pillow', x: 80, y: 130, vx: 15, ret: 0.3, w: 78, h: 60, dmg: 76, stun: 21, bl: 14,
@@ -16,36 +16,31 @@
           }
         ]
       },
+      // nằm ngủ: hồi 1 máu mỗi khung, hở sườn suốt giấc
       un: {
-        name: 'Trùm Chăn', s: 17, a: 4, r: 27, cd: 140, pose: 'throw', lv: 3, vx: 9, thr: 1, wrap: 1,
-        box: [0, 40, 125, 170], dmg: 108, stun: 20, bl: 0, push: 9, kd: 1, rng: [60, 150]
+        name: 'Ngủ Nướng', s: 10, a: 96, r: 22, cd: 480, pose: 'guard', lv: 3, cr: 1, hoi: 1, rng: [430, 900],
+        dien: 'den-un'
       },
       su: {
-        name: 'ĐẠI CHIẾN GỐI', s: 9, a: 60, r: 20, pose: 'toss', lv: 4,
-        spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({
-          at: 10 + i * 8,
-          k: 'pil', x: 60,
-          y: [130, 170, 90, 150, 110, 185, 125][i],
-          vx: 14, w: 84, h: 66, dmg: 54, stun: 27, bl: 15, push: 3,
-          kd: i === 6 ? 1 : 0,
-          big: 1
-        }))
+        name: 'GỐI KHỔNG LỒ', s: 16, a: 30, r: 24, pose: 'slam', lv: 4, box: [0, 0, 330, 300], n: 3, gap: 10,
+        dmg: 92, stun: 30, bl: 16, push: 2, kd: 1, cham: 150, dien: 'den-su'
       },
       ti: {
-        name: 'Đập Gối Gọi Dậy', s: 18, a: 7, r: 22, cd: 60, pose: 'swing', lv: 3, high: 1, vx: 13,
-        box: [0, 30, 150, 200], dmg: 92, stun: 23, bl: 15, push: 10, kd: 1, rng: [110, 230]
+        name: 'Trùm Chăn', s: 18, a: 10, r: 24, cd: 130, pose: 'throw', lv: 3, vx: 11, thr: 1, wrap: 1, cham: 150,
+        box: [0, 40, 125, 170], dmg: 108, stun: 20, bl: 0, push: 9, kd: 1, rng: [110, 240], dien: 'den-ti'
       },
       kh: {
         name: 'Rơi Bịch Xuống Giường', s: 10, a: 40, r: 19, cd: 60, pose: 'pounce', lv: 3, air: 1, high: 1,
         lao: { at: 10, vx: 5, vy: -18 }, tre: 17, box: [-50, -10, 150, 120], dmg: 86, stun: 23, bl: 15, push: 8, kd: 1,
-        rng: [0, 190]
+        cham: 100, rng: [0, 190], dien: 'den-kh'
       },
       s2: {
-        name: 'NGÁY LONG TRỜI', s: 12, a: 54, r: 24, pose: 'cast', lv: 4, rng: [0, 550],
+        name: 'NGÁY LONG TRỜI', s: 12, a: 54, r: 24, pose: 'cast', lv: 4, rng: [0, 550], dien: 'den-s2',
         spawn: [0, 1, 2, 3].map(i => ({
           at: 13 + i * 14,
           k: 'zzz', x: 90, y: 130, vx: 10, w: 110, h: 170, dmg: 50, stun: 28, bl: 15, push: 4, n: 2, gap: 6,
           kd: i === 3 ? 1 : 0,
+          cham: 180,
           big: 1
         }))
       }
@@ -67,7 +62,7 @@
     combo: [
       ['Đập Báo Thức', 'PPP', 'a3'],
       ['Tung Chăn', 'PKKS', 'b2'],
-      ['Ngủ Nướng', 'PPX'],
+      ['Cáu Ngủ', 'PPX'],
       ['Bảy Giấc Mơ', 'PKKKPKP', 'je'],
       ['Mơ Thấy Gối', 'PKKKPKS'],
       ['Mất Ngủ', 'PKKKPKX']
@@ -75,14 +70,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Ném gối giữ khoảng cách. Đối thủ cứ đứng đỡ thì bước tới trùm chăn, vì chăn không đỡ được.',
-      gap: { sp: 330, un: 130, su: 380, ti: 190, kh: 90, s2: 380 },
-      sp: 'Ném gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
-      un: 'Bước tới trùm chăn quật ngã. Không đỡ được, nhưng ra chậm và nhảy lên là né được.',
-      su: 'Ném liền 7 chiếc gối ở nhiều độ cao, chiếc cuối đánh ngã.',
-      ti: 'Bước tới bổ gối từ trên xuống. Ra chậm nhưng phải đứng mới đỡ được.',
-      kh: 'Đang nhảy thì buồn ngủ quá, rơi cả người xuống đè đối thủ. Phải đứng mới đỡ được.',
-      s2: 'Ngáy ra 4 tiếng Z khổng lồ, mỗi tiếng trúng tối đa 2 lần.'
+      how: 'Ném gối giữ khoảng cách, rảnh tay thì nằm ngủ hồi máu. Đối thủ cứ đứng đỡ thì trùm chăn. Ai dính tiếng ngáy, chăn hay gối to đều buồn ngủ, đi chậm một nửa.',
+      gap: { sp: 330, un: 220, su: 240, ti: 190, kh: 90, s2: 380 },
+      sp: 'Xoay một vòng ném gối, gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
+      un: 'Trải nệm nằm ngủ hồi máu. Ngủ say không đỡ được gì, bị đánh là tỉnh, nên chỉ ngủ khi đứng xa.',
+      su: 'Vác chiếc gối to hơn người đập xuống, gối nảy ba lần. Trúng thì buồn ngủ, đi chậm.',
+      ti: 'Giăng chăn xông tới trùm kín đối thủ. Không đỡ được, trúng thì ngã và đi chậm. Nhảy lên là né được.',
+      kh: 'Đang nhảy thì ngủ gật, ôm cả giường rơi xuống đè đối thủ. Phải đứng mới đỡ được, trúng thì đi chậm.',
+      s2: 'Ngồi bệt ngủ, ngáy ra 4 chữ Z khổng lồ. Ai trúng thì đi chậm rất lâu.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -105,8 +100,8 @@
         chieu: {
           col: '#e8a860', mau: ['#d99a52', '#ffffff', '#7a4a24'], dan: { pillow: 'banhgung', pil: 'banhgung' },
           ten: {
-            sp: 'Bánh Gừng Bay Vòng', un: 'Trùm Chăn Lò Sưởi', su: 'ĐẠI CHIẾN BÁNH GỪNG',
-            ti: 'Gõ Kẹo Gậy', kh: 'Rơi Bịch Vào Tất', s2: 'NGÁY RA BÃO TUYẾT'
+            sp: 'Bánh Gừng Bay Vòng', un: 'Ngủ Bên Lò Sưởi', su: 'GỐI BÁNH GỪNG KHỔNG LỒ',
+            ti: 'Trùm Chăn Giáng Sinh', kh: 'Rơi Bịch Vào Tất', s2: 'NGÁY RA BÃO TUYẾT'
           },
           anMung: { say: 'Ăn bánh xong… ngủ tới Tết… Zzz', k: 'banhgung', go: 'orbit', cs: ['#d99a52', '#ffffff', '#7a4a24'] }
         }
@@ -121,16 +116,16 @@
           col: '#ff9ac8', mau: ['#ffffff', '#ff9ac8', '#c9b0e8'], trum: 'hontrum',
           dan: { pillow: 'honam', pil: 'honam', zzz: 'honam' },
           ten: {
-            sp: 'Negative Hollow', un: 'Ám Hồn Rũ Rượi', su: 'ĐẠI TIỆC HỒN MA',
-            ti: 'Dù Gõ Đầu', kh: 'Công Chúa Ma Hạ Cánh', s2: 'TOKUHOLLOW'
+            sp: 'Negative Hollow', un: 'Công Chúa Ma Chợp Mắt', su: 'GỐI MA KHỔNG LỒ',
+            ti: 'Ám Hồn Rũ Rượi', kh: 'Công Chúa Ma Hạ Cánh', s2: 'TOKUHOLLOW'
           },
           moTa: {
             sp: 'Thả hồn ma bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
-            un: 'Bước tới cho ba hồn ma ám lấy đối thủ. Không đỡ được, nhưng ra chậm và nhảy lên là né được.',
-            su: 'Thả liền 7 hồn ma ở nhiều độ cao, hồn cuối đánh ngã.',
-            ti: 'Bước tới gõ dù từ trên xuống. Ra chậm nhưng phải đứng mới đỡ được.',
-            kh: 'Đang nhảy thì buông mình rơi xuống. Phải đứng mới đỡ được.',
-            s2: 'Bốn hồn ma khổng lồ lướt tới, mỗi hồn trúng tối đa 2 lần.'
+            un: 'Nằm chợp mắt hồi máu. Bị đánh là tỉnh, nên chỉ ngủ khi đứng xa.',
+            su: 'Vác chiếc gối khổng lồ đập xuống, gối nảy ba lần. Trúng thì đi chậm.',
+            ti: 'Xông tới cho hồn ma ám lấy đối thủ. Không đỡ được, trúng thì ngã và đi chậm. Nhảy lên là né được.',
+            kh: 'Đang nhảy thì buông mình rơi xuống. Phải đứng mới đỡ được, trúng thì đi chậm.',
+            s2: 'Ngồi bệt ngủ, bốn hồn ma khổng lồ lướt tới. Ai trúng thì đi chậm rất lâu.'
           },
           anMung: { say: 'Horo horo horo! Chán đời chưa?', k: 'honam', go: 'orbit', cs: ['#ffffff', '#ff9ac8', '#c9b0e8'] }
         }
@@ -152,7 +147,7 @@
           col: '#ffcf3c',
           mau: ['#ffcf3c', '#3f9c5a', '#c9202f'],
           dan: { pillow: 'hopbatngo', pil: 'hopbatngo' },
-          ten: { sp: 'Bánh Chưng Bay Vòng', un: 'Chăn Ủ Bánh', su: 'ĐẠI CHIẾN BÁNH CHƯNG', ti: 'Đũa Cả Gõ Đầu', kh: 'Ngã Vào Nồi', s2: 'NGÁY RỀN GIAO THỪA' },
+          ten: { sp: 'Bánh Chưng Bay Vòng', un: 'Gục Bên Bếp Lửa', su: 'BÁNH CHƯNG KHỔNG LỒ', ti: 'Chăn Ủ Bánh', kh: 'Ngã Vào Nồi', s2: 'NGÁY RỀN GIAO THỪA' },
           anMung: { say: 'Bánh chín chưa… gọi sau Tết nha… Zzz', k: 'hopbatngo', go: 'orbit', cs: ['#ffcf3c', '#3f9c5a', '#c9202f'] }
         }
       }),
@@ -175,7 +170,7 @@
           col: '#4fd0e0',
           mau: ['#4fd0e0', '#ffe9b8', '#ff8a5c'],
           dan: { pillow: 'ball', pil: 'ball', zzz: 'locbot' },
-          ten: { sp: 'Bóng Biển Bay Vòng', un: 'Đắp Khăn Tắm', su: 'SÓNG LƯỜI', ti: 'Dù Gõ Đầu', kh: 'Nằm Phịch Xuống Cát', s2: 'NGÁY RA SÓNG THẦN' },
+          ten: { sp: 'Bóng Biển Bay Vòng', un: 'Ngủ Phơi Nắng', su: 'PHAO GỐI KHỔNG LỒ', ti: 'Đắp Khăn Tắm', kh: 'Nằm Phịch Xuống Cát', s2: 'NGÁY RA SÓNG THẦN' },
           anMung: { say: 'Biển êm quá… cho ngủ thêm tí… Zzz', k: 'ball', go: 'rain', cs: ['#4fd0e0', '#ffe9b8', '#ff8a5c'] }
         }
       })

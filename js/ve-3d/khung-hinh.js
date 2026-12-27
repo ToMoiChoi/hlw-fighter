@@ -129,6 +129,7 @@
           if (q.k === 'flask') them(i, 'pool'); // bình vỡ ra thành vũng
         }
     });
+    G.Ve3.nongChieu(s);
     const thu = Object.assign({}, s, { pr, stop: 1, flash: -1 });
     drawFighter(thu, 0);
     drawFighter(thu, 1);
@@ -343,6 +344,7 @@
         g.visible = false;
       }
     tt.shake = 0;
+    G.Ve3.xoaChieu();
     cx = 0;
     zoom = 12;
     slots.forEach(v => {

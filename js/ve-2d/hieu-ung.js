@@ -238,7 +238,17 @@
     c.save();
     c.translate(q.x, FLOOR - q.y);
     const d = q.d;
-    if (q.k === 'chat' || q.k === 'noti') {
+    // đạn của chiêu riêng: bản 2D dự phòng chỉ vẽ khối màu đúng cỡ
+    const mau = { gaibong: '#4a2f94', vetchem: '#8d7bff', chaytrang: '#ffe08a', trangbong: '#ffd84a', xeship: '#22a34a', pinggoi: '#35d0c8', pingchuot: '#ffffff' }[q.k];
+    if (mau) {
+      c.fillStyle = mau;
+      c.strokeStyle = '#1b1020';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.ellipse(0, 0, q.w / 2, q.h / 2, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    } else if (q.k === 'chat' || q.k === 'noti') {
       const w = q.w / 2,
         h = q.h / 2;
       path(

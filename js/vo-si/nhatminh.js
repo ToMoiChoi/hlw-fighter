@@ -5,40 +5,47 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1080, walk: 5.3, jump: 18.5, pow: 1.08,
-      reach: 1.03,
+      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1040, walk: 5.3, jump: 18.5, pow: 1.08,
+      reach: 1.03, nhayDoi: 1, // thỏ đạp không khí: nhảy thêm được một lần khi đang trên không
+      // Lộn một vòng tới trước như bánh xe, gót chân quét ba lần
       sp: {
-        name: 'Thỏ đá liên hoàn', s: 8, a: 24, r: 11, pose: 'flurry', lv: 3, vx: 8, box: [10, 60, 130, 110],
-        n: 4, gap: 6, dmg: 34, stun: 20, bl: 14, push: 5, kd: 1
+        name: 'Bánh Xe Trăng', s: 8, a: 22, r: 11, pose: 'kick', lv: 3, hop: 9, vx: 8, box: [0, 10, 135, 150],
+        n: 3, gap: 6, dmg: 42, stun: 20, bl: 14, push: 5, kd: 1, dien: 'nhatminh-sp'
       },
+      // Lộn ngược đạp vầng trăng, chặn người đang nhảy
       un: {
-        name: 'Thỏ Đạp Trăng', s: 6, a: 14, r: 24, cd: 80, pose: 'moonkick', lv: 3,
+        name: 'Thỏ Đạp Trăng', s: 6, a: 14, r: 24, cd: 80, pose: 'kick', lv: 3,
         leap: { at: 6, vy: 14, vx: 4 }, box: [-10, 70, 125, 170], dmg: 88, stun: 22, bl: 13, push: 7, kd: 1,
-        rng: [0, 120]
+        rng: [0, 120], dien: 'nhatminh-un'
       },
+      // Ba cái chày giã trăng nện xuống đầu đối thủ
       su: {
-        name: 'MƯA CÀ RỐT', s: 10, a: 50, r: 16, pose: 'cheer', lv: 4,
-        spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({
-          at: 10 + i * 7,
-          k: 'carrot', aim: 1,
-          x: [0, -70, 70, 0, -40, 40, 0][i],
-          y: 560, vx: 0, vy: -17, w: 70, h: 90, dmg: 66, stun: 30, bl: 14, push: 1,
-          kd: i === 6 ? 1 : 0,
-          big: 1
+        name: 'THỎ NGỌC GIÃ BÁNH', s: 10, a: 50, r: 16, pose: 'slam', lv: 4, dien: 'nhatminh-su',
+        spawn: [0, 1, 2].map(i => ({
+          at: [10, 27, 44][i],
+          k: 'chaytrang', aim: 1, x: 0, y: 520, vx: 0, vy: -24, w: 150, h: 170, dmg: [70, 70, 110][i],
+          stun: 34, bl: 16, push: 1, kd: i === 2 ? 1 : 0, big: 1
         }))
       },
+      // Chui xuống đất đào tới, chỉ còn đôi tai nhô lên; không trúng đòn khi đang ở dưới
       ti: {
-        name: 'Thỏ Trượt Cỏ', s: 9, a: 14, r: 21, cd: 60, pose: 'ckick', lv: 3, cr: 1, low: 1, vx: 14,
-        box: [0, 0, 130, 60], dmg: 78, stun: 22, bl: 13, push: 7, kd: 1, rng: [130, 290]
+        name: 'Thỏ Đào Hang', s: 8, a: 18, r: 21, cd: 60, pose: 'ckick', lv: 3, cr: 1, low: 1, ghost: 1, vx: 14,
+        box: [-20, 0, 120, 90], dmg: 78, stun: 22, bl: 13, push: 7, kd: 1, rng: [130, 290], dien: 'nhatminh-ti', fx: 'rieng'
       },
+      // Cắm đầu khoan xuống bằng củ cà rốt khổng lồ
       kh: {
-        name: 'Thỏ Đạp Mây', s: 7, a: 40, r: 15, cd: 60, pose: 'jkick', lv: 3, air: 1, high: 1,
-        lao: { at: 7, vx: 12, vy: -15 }, tre: 13, box: [0, -10, 110, 110], dmg: 76, stun: 22, bl: 14, push: 7, kd: 1,
-        rng: [110, 320]
+        name: 'Mũi Khoan Cà Rốt', s: 7, a: 40, r: 15, cd: 60, pose: 'jkick', lv: 3, air: 1, high: 1,
+        lao: { at: 7, vx: 12, vy: -15 }, tre: 13, box: [-10, -20, 120, 130], n: 2, gap: 3, dmg: 44, stun: 22,
+        bl: 12, push: 5, kd: 1, rng: [110, 320], dien: 'nhatminh-kh', fx: 'rieng'
       },
+      // Sút ba vầng trăng nảy tưng tưng khắp sân
       s2: {
-        name: 'VẠN CƯỚC NGỌC THỐ', s: 8, a: 54, r: 24, pose: 'flurry', lv: 4, vx: 6, box: [0, 50, 145, 160], n: 9,
-        gap: 6, dmg: 48, stun: 25, bl: 14, push: 6, kd: 1, rng: [0, 330]
+        name: 'SÚT TUNG TRĂNG RẰM', s: 8, a: 46, r: 20, pose: 'kick', lv: 4, rng: [0, 500], dien: 'nhatminh-s2',
+        spawn: [0, 1, 2].map(i => ({
+          at: [10, 24, 40][i],
+          k: 'trangbong', x: 80, y: [70, 130, 190][i], vx: [11, 10, 12][i], vy: [9, 4, 0][i], g: 0.7, bn: 3,
+          w: 110, h: 140, n: 2, gap: 7, dmg: 36, stun: 32, bl: 15, push: 2, kd: i === 2 ? 1 : 0, big: 1
+        }))
       }
     },
 
@@ -67,13 +74,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Nhanh nhất và nhảy cao nhất. Áp sát ra đòn rồi rút, thấy ai nhảy vào thì đá móc lên.',
-      gap: { sp: 150, un: 90, su: 350, ti: 230, kh: 220, s2: 200 }, sp: 'Lao tới đá liền 4 cú, cú cuối đánh ngã.',
-      un: 'Đá móc bay lên rất nhanh, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
-      su: 'Gọi 7 củ cà rốt rơi xuống đúng chỗ đối thủ.',
-      ti: 'Trượt dài sát đất rồi quét ngã đối thủ. Phải ngồi mới đỡ được.',
-      kh: 'Đang nhảy thì đạp mây lao chéo xuống. Phải đứng mới đỡ được.',
-      s2: 'Vừa lao tới vừa đá liền 9 cú, cú cuối đánh ngã.'
+      how: 'Nhanh nhất, nhảy cao nhất và nhảy được hai lần (bấm nhảy thêm khi đang trên không). Đổi hướng giữa trời để đối thủ không biết đỡ phía nào.',
+      gap: { sp: 160, un: 90, su: 350, ti: 210, kh: 220, s2: 260 },
+      sp: 'Nhún một cái, lộn tròn tới trước như bánh xe, gót chân quét ba lần, lần cuối đánh ngã.',
+      un: 'Lộn ngược đạp vầng trăng bay vút lên, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
+      su: 'Thỏ ngọc giã bánh: ba cái chày khổng lồ lần lượt nện xuống đúng chỗ đối thủ đứng.',
+      ti: 'Chui xuống đất đào tới, chỉ còn đôi tai nhô lên. Ở dưới không bị trúng đòn. Phải ngồi mới đỡ được.',
+      kh: 'Đang nhảy thì hoá mũi khoan cà rốt cắm chéo xuống, khoan nhiều nhát. Phải đứng mới đỡ được.',
+      s2: 'Sút liền ba vầng trăng rằm nảy tưng tưng ở ba độ cao, quả cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -93,10 +101,10 @@
       noel('#a0592d', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 'sung', muiHong: '#ff2a3a', longQuan: '#f4ead8', duoi: '#f4ead8',
         chieu: {
-          col: '#ff7a2e', mau: ['#a0592d', '#ff2a3a', '#f4ead8'], dan: { carrot: 'quachau' },
+          col: '#ff7a2e', mau: ['#a0592d', '#ff2a3a', '#f4ead8'],
           ten: {
-            sp: 'Vó Lộc Liên Hoàn', un: 'Lộc Đạp Trăng', su: 'MƯA KẸO GẬY',
-            ti: 'Lộc Trượt Tuyết', kh: 'Lộc Đạp Mây', s2: 'VẠN VÓ KÉO XE'
+            sp: 'Lộc Lộn Nhào', un: 'Lộc Đạp Trăng', su: 'CHÀY KẸO NOEL',
+            ti: 'Lộc Đào Tuyết', kh: 'Mũi Khoan Giáng Sinh', s2: 'SÚT TRĂNG TUYẾT'
           },
           anMung: { say: 'Thỏ đổi nghề làm tuần lộc rồi!', k: 'quachau', go: 'fount', cs: ['#a0592d', '#ff2a3a', '#f4ead8'] }
         }
@@ -110,16 +118,16 @@
         chieu: {
           col: '#ffd23c', mau: ['#ffe04a', '#ffffff', '#ff8a24'],
           ten: {
-            sp: 'Electro Liên Cước', un: 'Thỏ Đạp Trăng: Electro', su: 'MƯA CÀ RỐT ZOU',
-            ti: 'Thỏ Trượt Cỏ', kh: 'Vuốt Thỏ Bổ Nhào', s2: 'SULONG: TRĂNG TRÒN'
+            sp: 'Electro Bánh Xe', un: 'Thỏ Đạp Trăng: Electro', su: 'CHÀY ĐIỆN ZOU',
+            ti: 'Đào Hang Electro', kh: 'Mũi Khoan Electro', s2: 'SULONG: TRĂNG TRÒN'
           },
           moTa: {
-            sp: 'Lao tới đá liền 4 cú toé điện, cú cuối đánh ngã.',
-            un: 'Đá móc thẳng lên trời, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
-            su: 'Bảy củ cà rốt từ đảo voi Zou cắm xuống đúng chỗ đối thủ.',
-            ti: 'Trượt dài sát đất rồi quét ngã đối thủ. Phải ngồi mới đỡ được.',
-            kh: 'Đang nhảy thì lao chéo xuống. Phải đứng mới đỡ được.',
-            s2: 'Nhìn trăng tròn, vừa lao tới vừa đánh liền 9 cú, cú cuối đánh ngã.'
+            sp: 'Lộn tròn tới trước toé điện, gót chân quét ba lần, lần cuối đánh ngã.',
+            un: 'Lộn ngược đá thẳng lên trời, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',
+            su: 'Ba cây chày tích điện lần lượt nện xuống đúng chỗ đối thủ.',
+            ti: 'Chui xuống đất đào tới, chỉ còn đôi tai nhô lên. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì xoáy người khoan chéo xuống nhiều nhát. Phải đứng mới đỡ được.',
+            s2: 'Nhìn trăng tròn, sút liền ba vầng trăng nảy khắp sân, quả cuối đánh ngã.'
           },
           anMung: { say: 'Garchu! Cà rốt của tớ đâu?', k: 'carrot', go: 'orbit', cs: ['#ffe04a', '#ffffff', '#ff8a24'] }
         }
@@ -128,8 +136,8 @@
       wearing('🧧 Tết: Áo Dài Hoa Đào', '#e8456a', '#fff3e2', {
         vayN: ['#e8456a'], nk: 'turtle', nkc: '#c81f2e', that: '#ffd23c', tiara: '#ffd23c', taiTho: ['#fff3e2', '#ffb0b8'], shoe: '#c81f2e',
         chieu: {
-          col: '#ff6f91', mau: ['#ff8fb4', '#ffd23c', '#ffffff'], dan: { carrot: 'keomut' },
-          ten: { sp: 'Liên Cước Du Xuân', un: 'Thỏ Đạp Cành Đào', su: 'MƯA KẸO ĐẦU NĂM', ti: 'Trượt Chân Chúc Tết', kh: 'Én Liệng Đầu Xuân', s2: 'VẠN CÁNH ĐÀO BAY' },
+          col: '#ff6f91', mau: ['#ff8fb4', '#ffd23c', '#ffffff'],
+          ten: { sp: 'Lộn Vòng Du Xuân', un: 'Thỏ Đạp Cành Đào', su: 'GIÃ BÁNH GIẦY ĐẦU NĂM', ti: 'Chui Gầm Chúc Tết', kh: 'Pháo Thăng Thiên Cà Rốt', s2: 'SÚT TUNG TRĂNG XUÂN' },
           anMung: { say: 'Chúc mừng năm mới, lì xì đâu?', k: 'keomut', go: 'rain', cs: ['#ff8fb4', '#ffd23c', '#ffffff'] }
         }
       }),
@@ -137,8 +145,8 @@
       wearing('🏖️ Thỏ đi biển', '#ffd95c', '#2fb8e8', {
         sl: '#f6cdb0', fore: '#f6cdb0', cang: '#f6cdb0', hat: 'rom', vayN: ['#2fb8e8'], duoi: '#ffffff', shoe: '#ff8a5a',
         chieu: {
-          col: '#ffb02e', mau: ['#ffe04a', '#ffffff', '#4fd0ff'], dan: { carrot: 'nuoc' },
-          ten: { sp: 'Đá Cát Liên Hoàn', un: 'Đạp Sóng Lên Trời', su: 'MƯA NƯỚC BIỂN', ti: 'Trượt Cát', kh: 'Hải Âu Bổ Nhào', s2: 'SÓNG THẦN THỎ CON' },
+          col: '#4fd0ff', mau: ['#ffe04a', '#ffffff', '#4fd0ff'],
+          ten: { sp: 'Lộn Trên Cát', un: 'Đạp Sóng Lên Trời', su: 'CHÀY DỪA BÃI BIỂN', ti: 'Đào Cát Trốn Nắng', kh: 'Mũi Khoan Nhảy Cầu', s2: 'SÚT BÓNG BIỂN' },
           anMung: { say: 'Ai chậm chân thì đi mua kem!', k: 'nuoc', go: 'orbit', cs: ['#ffe04a', '#4fd0ff', '#ffffff'] }
         }
       })

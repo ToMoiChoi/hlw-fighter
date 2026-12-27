@@ -75,6 +75,8 @@
         ret: q.ret || 0,
         lift: q.lift || 0,
         truot: q.truot || 0,
+        cham: q.cham || 0,
+        lag: q.lag || 0,
         land: q.land || 0
       });
       if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
@@ -105,6 +107,11 @@
       }
     }
     if (!air && (cr || b & IN.D) && b & IN.S && lv < 3) {
+      // còn bóng thì bấm lại chiêu độc nhất là đổi chỗ, không chờ hồi
+      if (p.bg > 0) {
+        start(s, i, 'doi');
+        return true;
+      }
       if (p.uc === 0 && !(CH[p.c].un.spawn && s.pr.some(q => q.o === i))) {
         start(s, i, 'unique');
         p.uc = CH[p.c].un.cd;

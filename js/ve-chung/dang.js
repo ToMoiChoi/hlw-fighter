@@ -132,6 +132,21 @@
       ...vong(4, j => ['hopchay', [-2.6, -1.6, 1.6, 2.6][j], ((t * 0.07 + j) % 4) + 0.8, -1, 0.55, t * 0.15 + j])
     ]
   };
+  // Dáng riêng của từng chiêu, khai ở js/ve-chung/dien-<võ sĩ>.js.
+  // DIEN[tên] = [[khung bắt đầu, { p: tên dáng trong P hoặc dáng tự khai, quay, to, cao, k }], ...], tên là m.dien của chiêu
+  //   quay: xoay người quanh trục đứng (radian, cộng thẳng); to: phóng to/thu nhỏ [rộng, cao]; cao: nhấc lên (đơn vị 100px); k: tốc độ chuyển dáng
+  // quay, to, cao có thể là hàm của số khung hình tính từ đầu đoạn
+  const DIEN = {};
+  function dienAt(m, sf) {
+    const L = m && m.dien && DIEN[m.dien];
+    if (!L) return null;
+    let j = 0;
+    while (j + 1 < L.length && L[j + 1][0] <= sf) j++;
+    const [at, d] = L[j],
+      t = sf - at,
+      v = x => (typeof x === 'function' ? x(t) : x);
+    return { p: typeof d.p === 'string' ? P[d.p] : d.p, k: d.k, quay: v(d.quay) || 0, to: v(d.to), cao: v(d.cao) || 0 };
+  }
   const flat = q => [q.t, q.F[0], q.F[1], q.B[0], q.B[1], q.f[0], q.f[1], q.b[0], q.b[1], q.rot || 0];
   // Chọn dáng theo trạng thái người chơi. Trả về [các góc, tốc độ chuyển dáng]; bản 3D dùng chung
   function poseOf(p, an) {
@@ -181,6 +196,8 @@
       const m = CH[p.c].mv[p.mv],
         on = n >= m.s - 2 && n < m.s + m.a + 5;
       k = on ? 0.7 : p.ch ? 0.5 : 0.35; // đòn nối vào thế nhanh hơn
+      const d = dienAt(m, n);
+      if (d && d.p) return [flat(d.p), d.k || 0.6];
       const pre =
         {
           kick: 'kickw', cast: 'castw', swing: 'swingw', whip: 'swingw', ckick: 'crouch', cpunch: 'crouch',
@@ -198,5 +215,5 @@
     return [flat(q), k];
   }
 
-  Object.assign(G.Ve2, { winHop, winAt, poseOf, CANH });
+  Object.assign(G.Ve2, { winHop, winAt, poseOf, CANH, P, DIEN, dienAt });
 })(window);

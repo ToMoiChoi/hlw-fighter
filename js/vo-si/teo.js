@@ -5,36 +5,41 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'teo', name: 'Tèo', tag: 'Shipper – tốc độ, áp sát', hp: 1060, walk: 4.9, jump: 17.6, pow: 1.04, reach: 0.98,
+      id: 'teo', name: 'Tèo', tag: 'Shipper – tốc độ, áp sát', hp: 1090, walk: 4.9, jump: 17.6, pow: 1.04, reach: 0.98,
       sp: {
-        name: 'Ném Đơn Hàng', s: 12, a: 1, r: 21, pose: 'toss', lv: 3,
-        spawn: [{ at: 12, k: 'goihang', x: 80, y: 140, vx: 17, w: 70, h: 56, dmg: 70, stun: 20, bl: 14, push: 8 }]
+        name: 'Còi Hơi Xin Đường', s: 12, a: 6, r: 19, pose: 'point', lv: 3, dien: 'teo-sp',
+        box: [10, 30, 225, 230], dmg: 82, stun: 22, bl: 14, push: 16, rng: [80, 240]
       },
       un: {
-        name: 'Quét Chân Chống', s: 8, a: 5, r: 13, cd: 90, pose: 'ckick', lv: 3, cr: 1, low: 1, vx: 9,
-        box: [0, 0, 180, 55], dmg: 80, stun: 22, bl: 18, push: 14, kd: 1, rng: [60, 160]
+        name: 'Nổ Máy Bốc Đầu', s: 10, a: 16, r: 14, cd: 420, pose: 'dash', lv: 3, dien: 'teo-un', xe: 300, vx: 9,
+        box: [0, 0, 140, 200], dmg: 52, stun: 22, bl: 16, push: 12, rng: [170, 600]
       },
       su: {
-        name: 'BOM HÀNG', s: 8, a: 42, r: 20, pose: 'point', lv: 4,
+        name: 'BOM HÀNG', s: 8, a: 42, r: 20, pose: 'point', lv: 4, dien: 'teo-su',
         spawn: [
           {
-            at: 8, k: 'bom', aim: 1, x: 0, y: 100, vx: 0, w: 230, h: 200, dmg: 64, stun: 30, bl: 16, push: 2,
-            n: 5, gap: 6, wait: 6, life: 70, kd: 1, big: 1
+            at: 8, k: 'bom', aim: 1, x: 0, y: 120, vx: 0, w: 220, h: 240, dmg: 70, stun: 30, bl: 16, push: 2,
+            n: 4, gap: 10, wait: 8, life: 80, kd: 1, big: 1, cham: 150
           }
         ]
       },
       ti: {
-        name: 'Vượt Đèn Vàng', s: 12, a: 18, r: 14, cd: 100, pose: 'dash', lv: 3, vx: 17,
-        box: [0, 0, 150, 170], dmg: 98, stun: 24, bl: 22, push: 20, kd: 1, rng: [200, 330]
+        name: 'Drift Ôm Cua', s: 10, a: 18, r: 18, cd: 90, pose: 'dash', lv: 3, dien: 'teo-ti', cr: 1, low: 1, vx: 13,
+        box: [-20, 0, 195, 75], dmg: 92, stun: 22, bl: 18, push: 14, kd: 1, rng: [90, 250]
       },
       kh: {
-        name: 'Bay Ổ Gà', s: 10, a: 40, r: 19, cd: 60, pose: 'dash', lv: 3, air: 1, high: 1,
-        lao: { at: 10, vx: 14, vy: -9 }, tre: 18, box: [-30, 0, 170, 130], dmg: 84, stun: 23, bl: 18, push: 14,
-        kd: 1, rng: [120, 300]
+        name: 'Lộn Vòng Ổ Gà', s: 8, a: 24, r: 16, cd: 60, pose: 'dash', lv: 3, dien: 'teo-kh', air: 1, high: 1, hop: 9,
+        tre: 14, box: [-100, -30, 210, 200], n: 2, gap: 10, dmg: 52, stun: 23, bl: 16, push: 9, kd: 1, rng: [0, 150]
       },
       s2: {
-        name: 'NĂM SAO ĐI ANH', s: 10, a: 36, r: 22, pose: 'dash', lv: 4, vx: 14, n: 6, gap: 6,
-        box: [-20, 0, 190, 200], dmg: 56, stun: 30, bl: 16, push: 3, kd: 1, rng: [0, 420]
+        name: 'NĂM SAO ĐI ANH', s: 10, a: 36, r: 22, pose: 'point', lv: 4, dien: 'teo-s2', rng: [0, 700],
+        // năm bạn shipper phóng xe từ sau lưng Tèo cán qua, mỗi xe một sao
+        spawn: [0, 1, 2, 3, 4].map(i => ({
+          at: 12 + i * 8,
+          k: 'xeship', x: -150, y: 80, vx: 17, w: 60, h: 150, dmg: 58, stun: 30, bl: 14, push: 2,
+          kd: i === 4 ? 1 : 0,
+          big: 1
+        }))
       }
     },
 
@@ -62,14 +67,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Chạy nhanh, phóng xe vào áp sát rồi quét chân. Đòn hơi ngắn, phải chịu khó áp sát.',
-      gap: { sp: 380, un: 170, su: 380, ti: 300, kh: 80, s2: 360 },
-      sp: 'Phóng gói bưu kiện bay thẳng, rất nhanh.',
-      un: 'Trượt người quét chân chống. Phải ngồi mới đỡ được.',
-      su: 'Giao một kiện hàng tới chân đối thủ, chớp mắt là nổ, đánh 5 lần.',
-      ti: 'Lên xe máy húc thẳng tới, đánh ngã.',
-      kh: 'Đang nhảy thì phóng xe bay chéo xuống. Phải đứng mới đỡ được.',
-      s2: 'Rồ ga cán qua đối thủ, đánh 6 lần, phát cuối đánh ngã.'
+      how: 'Ngồi + Chiêu để lên xe: chạy gần gấp đôi, lao vào ai là húc ngã, trúng đòn thì văng xe. Còi đẩy ra, drift đánh chân.',
+      gap: { sp: 170, un: 180, su: 330, ti: 180, kh: 90, s2: 320 },
+      sp: 'Bóp còi hơi thổi bay đối thủ đứng trước mặt. Không phải đạn nên không bị đánh bật.',
+      un: 'Đạp nổ máy, bốc đầu chồm tới rồi ngồi xe 5 giây: chạy rất nhanh, lao vào đối thủ là húc ngã. Trúng đòn thì mất xe.',
+      su: 'Gọi khách không nghe máy, cả chồng hàng bom đổ xuống đầu đối thủ. Trúng thì ôm hàng đi chậm một lúc.',
+      ti: 'Lên xe quét đuôi sát đất, đánh ngã. Phải ngồi mới đỡ được.',
+      kh: 'Đang nhảy thì lộn cả người lẫn xe một vòng, trúng cả trước lẫn sau. Phải đứng mới đỡ được.',
+      s2: 'Huýt còi gọi năm bạn shipper phóng từ sau lưng cán qua, bạn cuối đánh ngã. Nhảy cao thì né được.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -88,10 +93,10 @@
       noel('#23408e', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 'baohiem', non: '#e8eef6', cayNon: 1, xeTruot: 1, xe: '#c0262e',
         chieu: {
-          col: '#6a8cff', mau: ['#6a8cff', '#c0262e', '#e8eef6'], dan: { goihang: 'thiep' },
+          col: '#6a8cff', mau: ['#6a8cff', '#c0262e', '#e8eef6'],
           ten: {
-            sp: 'Giao Quà Tận Tay', un: 'Quét Tuyết', su: 'QUÀ NỔ GIỜ CHÓT',
-            ti: 'Xe Trượt Vượt Tuyết', kh: 'Bay Qua Ống Khói', s2: 'NĂM SAO GIÁNG SINH'
+            sp: 'Còi Tuần Lộc', un: 'Giục Xe Trượt Tuyết', su: 'QUÀ BỊ TỪ CHỐI',
+            ti: 'Trượt Băng Ôm Cua', kh: 'Lộn Qua Ống Khói', s2: 'NĂM SAO GIÁNG SINH'
           },
           anMung: { say: 'Quà tới rồi, cho em năm sao!', k: 'thiep', go: 'fount', cs: ['#6a8cff', '#c0262e', '#e8eef6'] }
         }
@@ -101,18 +106,18 @@
         sl: '#d3202e', fore: '#1b1822', nk: 'turtle', nkc: '#1b1822', shoe: '#ffc81e', non: '#ffc81e',
         thung: '#1b1822', coDua: 1, xe: '#ffb01e', lua: 1,
         chieu: {
-          col: '#ff7a1e', mau: ['#ffe04a', '#ff7a1e', '#ff3b2e'], dan: { goihang: 'hopchay' },
+          col: '#ff7a1e', mau: ['#ffe04a', '#ff7a1e', '#ff3b2e'],
           ten: {
-            sp: 'Đơn Cháy Máy', un: 'Đốt Lốp', su: 'BOM HÀNG HOẢ TỐC',
-            ti: 'Vượt Đèn Đỏ', kh: 'Phi Xe Lửa', s2: 'CUỐC XE ĐỊA NGỤC'
+            sp: 'Còi Hú Cháy Máy', un: 'Đốt Lốp Bốc Đầu', su: 'BOM HÀNG HOẢ TỐC',
+            ti: 'Drift Toé Lửa', kh: 'Lộn Vòng Lửa', s2: 'BINH ĐOÀN HOẢ TỐC'
           },
           moTa: {
-            sp: 'Phóng một kiện hàng bốc cháy bay thẳng, rất nhanh.',
-            un: 'Trượt người quét chân. Phải ngồi mới đỡ được.',
-            su: 'Giao một kiện hàng tới chân đối thủ, chớp mắt là nổ, đánh 5 lần.',
-            ti: 'Lên xe lửa húc thẳng tới, đánh ngã.',
-            kh: 'Đang nhảy thì phóng xe lửa bay chéo xuống. Phải đứng mới đỡ được.',
-            s2: 'Rồ ga bốc lửa cán qua đối thủ, đánh 6 lần, phát cuối đánh ngã.'
+            sp: 'Bóp còi hú thổi bay đối thủ đứng trước mặt.',
+            un: 'Đốt lốp bốc đầu chồm tới rồi ngồi xe lửa 5 giây: chạy rất nhanh, lao vào là húc ngã.',
+            su: 'Khách không nghe máy, chồng hàng đổ xuống đầu đối thủ. Trúng thì đi chậm một lúc.',
+            ti: 'Quét đuôi xe lửa sát đất, đánh ngã. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì lộn cả xe lửa một vòng. Phải đứng mới đỡ được.',
+            s2: 'Gọi năm shipper hoả tốc phóng từ sau lưng cán qua, người cuối đánh ngã.'
           },
           anMung: { p: ['dash', 'vsign', 34], hop: 0.5, spin: 0, bay: 0, fx: 'hoatoc', say: 'Giao trong một nốt nhạc!', k: 'hopchay', go: 'orbit', cs: ['#ffe04a', '#ff7a1e', '#ff3b2e'] }
         }
@@ -131,8 +136,8 @@
         chieu: {
           col: '#ffd23c',
           mau: ['#ffd23c', '#d3222e', '#ffffff'],
-          dan: { goihang: 'hopbatngo' },
-          ten: { sp: 'Giao Giỏ Quà Tết', un: 'Quét Sân Đón Xuân', su: 'PHÁO NỔ GIỜ CHÓT', ti: 'Phóng Xe Về Quê', kh: 'Bay Qua Chợ Hoa', s2: 'CHUYẾN CUỐI NĂM' },
+         
+          ten: { sp: 'Còi Xin Đường Về Quê', un: 'Nổ Máy Về Tết', su: 'ĐƠN TẾT BỊ BOM', ti: 'Ôm Cua Chợ Hoa', kh: 'Lộn Qua Cành Đào', s2: 'ĐOÀN XE CUỐI NĂM' },
           anMung: { say: 'Đơn cuối rồi, em về quê ăn Tết!', k: 'thiep', go: 'fount', cs: ['#ffd23c', '#d3222e', '#ffffff'] }
         }
       }),
@@ -152,8 +157,8 @@
         chieu: {
           col: '#4fd0e0',
           mau: ['#4fd0e0', '#ff9a3c', '#ffffff'],
-          dan: { goihang: 'ball' },
-          ten: { sp: 'Ném Bóng Tận Lều', un: 'Quét Cát', su: 'QUẢ DỪA HẸN GIỜ', ti: 'Lướt Xe Trên Sóng', kh: 'Nhảy Cầu Cảng', s2: 'NĂM SAO BÃI BIỂN' },
+         
+          ten: { sp: 'Còi Phao Cứu Hộ', un: 'Phóng Xe Trên Cát', su: 'NGỒI CHỜ GIỮA NẮNG', ti: 'Drift Cát Văng', kh: 'Lộn Sóng', s2: 'NĂM SAO BÃI BIỂN' },
           anMung: { say: 'Ship ra tận phao số không luôn!', k: 'ball', go: 'orbit', cs: ['#4fd0e0', '#ff9a3c', '#ffffff'] }
         }
       })

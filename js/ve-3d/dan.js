@@ -10,8 +10,10 @@
     fx = grp(scene);
   // dựng khối 3D cho một loại đạn
   function mkShot(k) {
-    const g = grp(scene);
-    if (!khoiTrangPhuc(k, g) && !khoiDoVat(k, g)) khoiPhep(k, g);
+    const g = grp(scene),
+      d = G.Ve3.DAN[k];
+    if (d) d.tao(g);
+    else if (!khoiTrangPhuc(k, g) && !khoiDoVat(k, g)) khoiPhep(k, g);
     return g;
   }
   function drawShots(s) {
@@ -23,7 +25,10 @@
         g = L[i - 1] || (L[i - 1] = mkShot(k));
       g.visible = true;
       g.position.set(wx(q.x), q.y / 100, 0.05);
-      if (g.b) {
+      const rieng = G.Ve3.DAN[k];
+      if (rieng) {
+        if (rieng.ve) rieng.ve(g, q, s);
+      } else if (g.b) {
         g.rotation.y = q.d * 0.35;
         g.rotation.z = Math.sin(q.age * 0.3) * 0.08;
       } else if (k === 'boom') g.scale.setScalar(Math.min(1, q.age / 6) * (1 + Math.sin(q.age * 1.5) * 0.08));

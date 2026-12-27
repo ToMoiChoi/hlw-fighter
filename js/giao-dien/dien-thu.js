@@ -176,7 +176,11 @@
         if (k === 'win') return f > 200 ? null : [0, 0];
         const calm = p => p.st === 'idle' || p.st === 'crouch';
         rest = f > at + 6 && calm(s.p[0]) && calm(s.p[1]) && !s.pr.length ? rest + 1 : 0;
-        if (rest > 25 || f > 330) return null;
+        const doi = k === 'un' && CH[i].doi; // chiêu cắm bóng: diễn luôn lần bấm thứ hai
+        if (rest > 25 && (!doi || f > at + 110)) return null;
+        if (f > 330) return null;
+        if (doi && f > at + 40 && f < at + 90)
+          return [f < at + 64 ? IN.R : f < at + 72 ? IN.D : f < at + 75 ? IN.D | IN.S : 0, 0];
         return [
           f >= at && f < at + 3
             ? key

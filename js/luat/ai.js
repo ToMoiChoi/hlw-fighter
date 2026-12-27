@@ -86,6 +86,8 @@
         dat = p.y === 0;
       if (go && p.meter >= 100 && c.s2.rng && tam(c.s2) && r() < L.sup * 0.45) hold = IN.D | IN.X;
       else if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
+      else if (p.bg > 0 && dat && Math.abs(p.bx - o.x) < d && r() < 0.3) hold = IN.D | IN.S;
+      else if (c.nhayDoi && !dat && !p.nj && r() < 0.3) hold = IN.U | fw;
       else if (go && !dat && p.cd === 0 && tam(c.kh) && r() < 0.45) hold = IN.S;
       else if (go && dat && p.cd === 0 && tam(c.ti) && r() < 0.22) hold = fw | IN.S;
       else if (go && p.uc === 0 && !c.un.ctr && d >= c.un.rng[0] && d <= c.un.rng[1] && r() < 0.3)

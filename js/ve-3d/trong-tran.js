@@ -71,8 +71,9 @@
     if (f.yaw === null) f.yaw = ty;
     f.yaw += (ty - f.yaw) * 0.22;
     f.raise += ((up ? 0.75 : 0) - f.raise) * 0.3;
+    const dien = G.Ve2.dienAt(m, p.sf);
     const X = wx(p.x) + (s.stop && s.flash < 0 && p.st === 'hit' ? (tt.now % 2 ? 0.05 : -0.05) : 0),
-      Y = p.y / 100 + (won ? winHop(p, won) : 0),
+      Y = p.y / 100 + (won ? winHop(p, won) : 0) + (dien ? dien.cao : 0),
       mood = ['hit', 'knock', 'down'].includes(p.st)
         ? 'hurt'
         : p.st === 'atk' || p.st === 'win'
@@ -84,8 +85,12 @@
       spin: m && m.pose === 'spin' && on ? p.sf * 0.6 : won && won.spin ? p.sf * won.spin : 0,
       vee: LOOK[CH[p.c].id].tayV && !chieuCua(s, i) && (up || p.st === 'win')
     });
+    if (dien) f.root.rotation.y += dien.quay;
+    const to = dien && dien.to;
+    f.root.scale.set(to ? to[0] : 1, to ? to[1] : 1, to ? to[0] : 1);
+    G.Ve3.veChieu(s, i, m, X, Y);
     if (f.xe) {
-      f.xe.visible = (p.st === 'atk' && ['ti', 'kh', 's2'].includes(p.mv)) || !!(won && won.fx === 'hoatoc'); // thắng thì ngồi trên xe
+      f.xe.visible = p.xe > 0 || (p.st === 'atk' && ['ti', 'kh', 's2'].includes(p.mv)) || !!(won && won.fx === 'hoatoc'); // thắng thì ngồi trên xe
       f.xe.position.y = Y - f.root.position.y; // gốc người ở hông, xe đặt xuống sàn
       if (f.xe.visible && !s.stop && lookOf(p.c, skin[i]).lua) burst(X - p.dir * 0.7, Y + 0.35, 4, [0xffe04a, 0xff7a1e, 0xff3b2e], 5);
     }

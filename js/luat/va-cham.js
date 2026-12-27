@@ -98,6 +98,9 @@
         Math.round(h.dmg * (d.combo < 7 ? 1 - d.combo * 0.09 : Math.max(0.25, 0.4 - (d.combo - 7) * 0.02)))
       );
       d.combo++;
+      d.xe = 0; // trúng đòn thì văng xe
+      if (h.cham) d.cham = h.cham;
+      if (h.lag) d.lag = h.lag;
       d.hp = Math.max(0, d.hp - dmg);
       gain(d, 5);
       if (!h.sup) gain(a, 8);
@@ -185,7 +188,9 @@
           pull: m.pull,
           end: m.end,
           jug: m.jug,
-          wrap: m.wrap
+          wrap: m.wrap,
+          cham: m.cham,
+          lag: m.lag
         },
         o.x - p.dir * 20,
         y,
@@ -262,7 +267,9 @@
           sup: q.big,
           proj: 1,
           lift: q.lift,
-          truot: q.truot
+          truot: q.truot,
+          cham: q.cham,
+          lag: q.lag
         },
         o.x - q.d * 15,
         Math.min(Math.max(q.y, hb[1] + 25), hb[1] + hb[3] - 25),

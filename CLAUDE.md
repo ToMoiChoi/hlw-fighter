@@ -28,6 +28,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 | `js/vendor/` | Three.js, PeerJS |
 
 ## Nhớ khi sửa
+- Chiêu có hình riêng: `dien: '<võ sĩ>-<chiêu>'` trong `js/vo-si/`, dáng nhiều nhịp ở `js/ve-chung/dien-<võ sĩ>.js` (`DIEN`), hiệu ứng 3D ở `js/ve-3d/chieu-<võ sĩ>.js` (khung và chú giải ở `chieu-rieng.js`). Cơ chế riêng (`nhayDoi`, `moc`, `xe`, `hoi`, `cham`, `lag`) chú giải ở đầu `luat/so-lieu.js`. Bản 2D chỉ có dáng, chưa có hiệu ứng riêng.
 - Mỗi nhóm file dùng chung một object: `G.Luat`, `G.Ve2`, `G.Ve3`, `G.GD` (giao diện). Biến bị gán lại và dùng ở nhiều file nằm trong `tt` của nhóm, khai báo ở `chung.js`. Thứ tự thẻ `<script>` trong `index.html` là thứ tự phụ thuộc.
 - Đổi luật trong `js/luat/`, hoặc `chiSo`, `donNoi`, `combo` trong `js/vo-si/` → tăng `PRE` trong `js/luat/net.js`.
 - Đổi js/css → tăng `?v=` trong `index.html`.
@@ -45,7 +46,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v13`, file `?v=40`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
+- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v14`, file `?v=41`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
 - Đi ải 3 phần, mỗi phần 10 ải (`PHAN1`–`PHAN3` trong `di-ai.js`), tiến độ lưu riêng (`hlw-di-ai`, `hlw-di-ai-2`, `hlw-di-ai-3`). 11 thành tựu, lưu ở `hlw-thanh-tuu`, không đụng luật đánh.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
@@ -54,6 +55,8 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - 2026-12-27 thêm ba võ sĩ Bà Tư (`batu`), Bác Gang (`bacgang`), Ping (`ping`): tỉ lệ thắng 45–47%, chưa có bộ One Piece, Tết, đi biển và chưa xuất hiện trong đi ải. 12 võ sĩ cũ có thêm hai trang phục Tết và đi biển.
 
 ## Còn phải làm
+- [ ] Làm chiêu và hiệu ứng riêng cho 10 võ sĩ còn lại (đợt 2, 3); đã xong Vịt, Nhật Minh, Dền, Tèo, Ping
+- [ ] Đánh tay thử cơ chế mới, nhất là siêu 2 của Vịt (khó né hơn) và lag của Ping
 - [ ] Thử trên điện thoại thật (mới thử bằng chế độ giả lập của Chrome), nhất là iPhone
 - [ ] Đánh thử bằng tay để kiểm tra cảm giác nối đòn
 - [ ] Thử online giữa hai máy thật
@@ -61,6 +64,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/luat/so-lieu.js`)
 
 ## Nhật ký
+- 2026-12-27: Đợt 1 chiêu riêng: Vịt (cắm bóng rồi đổi chỗ), Nhật Minh (nhảy hai lần, thỏ và trăng), Dền (ngủ hồi máu, làm chậm), Tèo (xe máy), Ping (gây lag). Mỗi người 6 chiêu có dáng và hiệu ứng 3D riêng. Máy đấu máy 46–56%. Phòng online lên `v14`.
 - 2026-12-27: Thêm Bà Tư, Bác Gang, Ping (mỗi người 3 trang phục chọn thêm) và 24 trang phục Tết, đi biển cho 12 võ sĩ cũ. Màn chọn võ sĩ 8 cột. Phòng online lên `v13`.
 - 2026-12-27: Thêm 11 thành tựu (nút 🏅 ở trang chủ, thưởng kẹo, 6 danh hiệu riêng) và Đi ải Phần 3 "Trong Hũ Kẹo" 10 chương, trùm cuối Vua Sâu Răng. File `?v=39`. Luật đánh không đổi.
 - 2026-12-27: Tách `sim.js`, `dan.js`, `hieu-ung-chieu.js` và `style.css` (thành `css/`); cốt truyện, gacha, cảnh mở quà chuyển sang tải sau. Đã đối chiếu: 132 trận máy đấu máy cho kết quả y hệt từng khung hình, khối đạn và hiệu ứng không đổi.

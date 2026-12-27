@@ -25,7 +25,10 @@
     dir: i ? -1 : 1,
     hp: CH[c].hp,
     meter: 0, st: 'idle', sf: 0, mv: '', nh: 0, hit: 0, stun: 0, pi: 0, b: 0, bt: 0, combo: 0, cd: 0, uc: 0,
-    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0, nu: 0
+    inv: 0, crb: 0, b2: 0, bm: 0, ch: 0, jg: 0, gw: 0, gl: 0, tv: 0, tk: 0, nu: 0,
+    // cơ chế riêng: đã nhảy lần hai; vị trí và thời gian của bóng; thời gian đi xe, hồi húc; bị chậm, bị lag
+    nj: 0, bx: 0, bg: 0, xe: 0, xcd: 0, cham: 0, lag: 0,
+    ha: 0, hb: 0, hc: 0 // 12 khung phím gần nhất, mỗi khung 8 bit
   });
   // Trạng thái cả trận
   //   f, t         tổng số khung hình, số khung hình trong giai đoạn hiện tại
@@ -88,6 +91,13 @@
       a(p.tv);
       a(p.tk);
       a(p.st.length);
+      a(p.nj);
+      a(p.bx);
+      a(p.bg);
+      a(p.xe);
+      a(p.cham);
+      a(p.lag);
+      a(p.ha % 65536);
     }
     for (const q of s.pr) {
       a(q.x);

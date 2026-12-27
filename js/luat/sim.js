@@ -2,7 +2,7 @@
 (function (G) {
   const {
     IN, WORLD, VIEW, CH, BUF, NHO_NHAY, CHUAN, CHO_CHUAN, KO_CHUAN, player, create, clone, hash, set, free,
-    queue, combat, move, bodies
+    queue, combat, move, bodies, TRE_LAG
   } = G.Luat;
 
   // Hết hiệp: ai còn tỉ lệ máu cao hơn thì thắng
@@ -27,7 +27,12 @@
     const fight = s.ph === 'fight';
     for (let i = 0; i < 2; i++) {
       const p = s.p[i],
-        n = fight ? (i ? i1 : i0) : 0,
+        tho = fight ? (i ? i1 : i0) : 0;
+      // nhớ phím 12 khung gần nhất; đang bị lag thì dùng phím của TRE_LAG khung trước
+      p.hc = (p.hc << 8) | (p.hb >>> 24);
+      p.hb = (p.hb << 8) | (p.ha >>> 24);
+      p.ha = (p.ha << 8) | (tho & 255);
+      const n = p.lag > 0 ? (([p.ha, p.hb, p.hc][TRE_LAG >> 2] >>> (8 * (TRE_LAG % 4))) & 255) | (tho & KO_CHUAN) : tho,
         d = n & ~p.pi & 240,
         e = d & (IN.S | IN.X) ? d | (n & IN.D) : d; // nhớ luôn việc đang ngồi khi bấm Chiêu, Siêu
       if (p.bm > 0) p.bm--;

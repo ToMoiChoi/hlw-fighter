@@ -1,7 +1,7 @@
 // Luật đánh (5/6): đi lại, nhảy, rơi, đẩy nhau
 (function (G) {
   const {
-    IN, WORLD, VIEW, GRAV, CH, set, free, gone, start, tha, pick, tach, strike
+    IN, WORLD, VIEW, GRAV, CH, set, free, gone, start, tha, pick, tach, strike, hurt, XE_NHANH, HUC
   } = G.Luat;
 
   // Cập nhật một người chơi: đi lại, ra đòn, choáng, rồi trọng lực
@@ -17,11 +17,18 @@
     if (p.gw > 0) p.gw--;
     if (p.gl > 0) p.gl--;
     if (p.nu > 0) p.nu--;
+    if (p.bg > 0) p.bg--;
+    if (p.xe > 0) p.xe--;
+    if (p.xcd > 0) p.xcd--;
+    if (p.cham > 0) p.cham--;
+    if (p.lag > 0) p.lag--;
+    if (p.y === 0) p.nj = 0;
     if (p.tv) return goQuat(s, i);
     if (p.bt > 0 && --p.bt === 0) p.b = p.b2 = 0;
     const R = inp & IN.R ? 1 : 0,
       L = inp & IN.L ? 1 : 0,
-      dx = R - L;
+      dx = R - L,
+      nhanh = (p.cham > 0 ? 0.5 : 1) * (p.xe > 0 ? XE_NHANH : 1);
     if (free(p)) {
       p.combo = 0;
       p.jg = 0;
@@ -31,7 +38,7 @@
           p.nu = 0;
           set(p, 'jump');
           p.vy = c.jump;
-          p.vx = dx * (c.walk + 1.6);
+          p.vx = dx * (c.walk + 1.6) * nhanh;
           p.y = 0.01;
           s.ev.push(['jump', i]);
         } else if (inp & IN.D) {
@@ -39,13 +46,20 @@
           p.vx = 0;
         } else {
           if (p.st !== 'idle') set(p, 'idle');
-          p.vx = dx * (dx === p.dir ? c.walk : c.walk * 0.8);
+          p.vx = dx * (dx === p.dir ? c.walk : c.walk * 0.8) * nhanh;
         }
       }
     } else if (p.st === 'jump') {
       // nhảy qua đầu thì quay lại phía đối thủ, để đòn trên không không đánh ngược hướng
       if (Math.abs(o.x - p.x) > 12) p.dir = o.x > p.x ? 1 : -1;
-      pick(s, i, 0);
+      // nhảy lần hai: bấm nhảy thêm khi đang trên không
+      if (!pick(s, i, 0) && c.nhayDoi && !p.nj && p.nu > 0 && p.sf > 6) {
+        p.nj = 1;
+        p.nu = 0;
+        p.vy = c.jump * 0.8;
+        p.vx = dx * (c.walk + 1.6) * nhanh;
+        s.ev.push(['jump2', i, p.x, p.y]);
+      }
     }
     else if (p.st === 'atk') {
       const m = c.mv[p.mv];
@@ -76,6 +90,23 @@
           p.vx = m.lao.vx * p.dir;
           p.vy = m.lao.vy;
         }
+        if (on && m.hoi && p.hp > 0) p.hp = Math.min(c.hp, p.hp + m.hoi);
+        if (m.moc && p.sf === m.s) {
+          p.bx = p.x;
+          p.bg = m.moc;
+          s.ev.push(['moc', i, p.x, p.dir]);
+        }
+        if (m.ve && p.sf === m.ve) {
+          s.ev.push(['vanish', i, p.x, p.dir]);
+          p.x = p.bx;
+          p.bg = 0;
+          if (o.x !== p.x) p.dir = o.x > p.x ? 1 : -1;
+          s.ev.push(['appear', i, p.x, p.dir]);
+        }
+        if (m.xe && p.sf === m.s) {
+          p.xe = m.xe;
+          s.ev.push(['xe', i, p.x, p.dir]);
+        }
         if (m.van && m.tele && p.sf === m.van[0]) s.ev.push(['vanish', i, p.x, p.dir]);
         if (m.tele === p.sf) {
           // hiện ra sau lưng; sát tường thì hiện ngay trước mặt
@@ -105,6 +136,13 @@
       if (p.sf > 16) {
         set(p, 'idle');
         p.inv = 10;
+      }
+    }
+    // đang đi xe mà lao vào đối thủ thì húc
+    if (p.xe > 0 && p.xcd === 0 && (free(p) || p.st === 'jump') && p.vx * (o.x - p.x) > 0 && Math.abs(o.x - p.x) < 115 && p.y < 120 && s.ph === 'fight') {
+      if (hurt(o)) {
+        p.xcd = 60;
+        strike(s, i, HUC, o.x, 110, true, p.vx > 0 ? 1 : -1);
       }
     }
     // vật lý

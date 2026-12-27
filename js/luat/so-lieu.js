@@ -25,6 +25,12 @@
   //   truot         trúng thì ngã trượt dài; kep: độ lệch x của đạn aim lật theo hướng người đánh (đạn kẹp hai bên)
   //   spawn         đạn được tạo ra; theo = độ cao tính từ người đánh; at = khung hình tạo, k = loại đạn, aim = canh theo vị trí đối thủ
 
+  // Cơ chế riêng:  nhayDoi (chỉ số võ sĩ) nhảy được lần hai trên không
+  //   moc           chiêu cắm bóng, giữ ngần này khung; bấm lại chiêu đó thì ra đòn c.doi, tới khung ve thì về chỗ bóng
+  //   xe            chiêu cho leo lên xe ngần này khung: chạy nhanh, đụng là húc ngã; trúng đòn thì văng xe
+  //   hoi           máu hồi mỗi khung trong lúc chiêu có hiệu lực
+  //   cham, lag     trúng đòn (không đỡ được) thì đi chậm / phím bị trễ ngần này khung
+  //   dien          tên dáng và hiệu ứng riêng của chiêu (chỉ là hình, không đụng luật)
   // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 Ngồi + Siêu, pow hệ số sát thương, reach hệ số tầm đánh
   //             mv toàn bộ đòn theo tên, cb danh sách combo (cả hai được ghép ở vòng lặp sau COMBO)
   // Người chơi: xem player(). Trận đấu: xem create() (cả hai ở trang-thai.js)
@@ -82,6 +88,7 @@
   // Ghép BASE + STR (đòn nối) + sáu chiêu thành c.mv, và COMBO thành c.cb
   for (const c of CH) {
     c.mv = { special: c.sp, super: c.su, unique: c.un, ti: c.ti, kh: c.kh, s2: c.s2, riposte: RIPOSTE };
+    if (c.doi) c.mv.doi = c.doi;
     for (const k in BASE) {
       const b = BASE[k];
       c.mv[k] = Object.assign({}, b, {
@@ -108,10 +115,13 @@
     GO_QUAT = 18, // khung hình để bấm đấm + đá gỡ quật
     HOI_DO = 4, // đỡ thường được hồi sớm hơn bl ngần này khung
     BAO = 0.05, // phần sát thương chiêu còn bào qua khi đỡ
-    KO_CHUAN = 256; // chỉ máy chơi dùng: bấm lùi nhưng không tính đỡ chuẩn
+    KO_CHUAN = 256;
+  const TRE_LAG = 10, // bị gây lag thì phím trễ ngần này khung (tối đa 11)
+    XE_NHANH = 1.9, // hệ số tốc độ khi đi xe
+    HUC = { dmg: 45, stun: 20, bl: 14, push: 14, kd: 1 }; // cú húc bằng xe // chỉ máy chơi dùng: bấm lùi nhưng không tính đỡ chuẩn
 
   Object.assign(G.Luat, {
     IN, WORLD, VIEW, GRAV, CH, still, POOL, BUF, CAO_KH, NHO_NHAY, CHUAN, CHO_CHUAN, KHUNG, GO_QUAT, HOI_DO,
-    BAO, KO_CHUAN
+    BAO, KO_CHUAN, TRE_LAG, XE_NHANH, HUC
   });
 })(typeof window === 'undefined' ? globalThis : window);
