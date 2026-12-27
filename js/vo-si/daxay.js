@@ -5,50 +5,41 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1045, walk: 3.5, jump: 16.5, pow: 1.05,
+      id: 'daxay', name: 'Đá Xay', tag: 'Đô vật – chậm mà trâu', hp: 1005, walk: 3.5, jump: 16.5, pow: 1.02,
       reach: 1.02,
+      // Đô vật: các chiêu lao vào đều có giáp (ăn đòn không khựng), Ngồi + Chiêu là đòn túm không đỡ được
       sp: {
-        name: 'Bong bóng chat', s: 14, a: 1, r: 20, pose: 'cast', lv: 3,
-        spawn: [{ at: 14, k: 'chat', x: 80, y: 130, vx: 7, w: 74, h: 60, dmg: 72, stun: 22, bl: 16, push: 9 }]
+        name: 'Chưởng Sumo', s: 9, a: 5, r: 22, giap: 1, pose: 'cast', lv: 3, vx: 6, box: [0, 50, 175, 190],
+        dmg: 68, stun: 22, bl: 16, push: 17, dien: 'daxay-sp'
       },
       un: {
-        name: 'Cối Đá Nghiền', s: 22, a: 5, r: 15, cd: 110, pose: 'slam', lv: 3,
-        leap: { at: 4, vy: 8.5, vx: 5 }, box: [-40, 0, 170, 150], dmg: 56, stun: 22, bl: 17, push: 4,
-        rng: [120, 420],
-        spawn: [
-          {
-            at: 23, k: 'quake', x: 110, y: 27, vx: 10, w: 90, h: 50, dmg: 66, stun: 24, bl: 18, push: 7,
-            low: 1, kd: 1, life: 48
-          }
-        ]
+        name: 'Bế Bổng Ném Cối', s: 11, a: 7, r: 24, cd: 160, giap: 1, thr: 1, kd: 1, pose: 'throw', lv: 3, vx: 9,
+        box: [0, 40, 125, 150], dmg: 112, stun: 20, bl: 0, push: 20, rng: [60, 190], dien: 'daxay-un'
       },
       su: {
-        name: 'BÃO THÔNG BÁO', s: 8, a: 60, r: 22, pose: 'cast', lv: 4,
-        spawn: [0, 1, 2, 3, 4, 5].map(i => ({
-          at: 10 + i * 9,
-          k: 'noti', x: 70,
-          y: [150, 95, 180, 70, 160, 110][i],
-          vx: 13, w: 56, h: 50, dmg: 55, stun: 26, bl: 16, push: 4,
-          kd: i === 5 ? 1 : 0,
-          big: 1
-        }))
+        name: 'BÃO SUPLEX', s: 8, a: 40, r: 24, giap: 1, pose: 'throw', lv: 4, vx: 7, box: [0, 0, 175, 330],
+        n: 4, gap: 10, dmg: 70, stun: 30, bl: 15, push: 2, kd: 1, dien: 'daxay-su'
       },
       ti: {
-        name: 'Tàu Hoả Húc Tường', s: 13, a: 12, r: 21, cd: 60, pose: 'head', lv: 3, vx: 13, box: [0, 60, 120, 130],
-        dmg: 88, stun: 22, bl: 15, push: 15, kd: 1, rng: [120, 260]
+        name: 'Tàu Hoả Húc Tường', s: 13, a: 12, r: 21, cd: 60, giap: 1, pose: 'head', lv: 3, vx: 13,
+        box: [0, 60, 120, 130], dmg: 76, stun: 22, bl: 15, push: 15, kd: 1, rng: [120, 260], dien: 'daxay-ti'
       },
       kh: {
-        name: 'Thiên Thạch Cối Đá', s: 9, a: 40, r: 20, cd: 60, pose: 'slam', lv: 3, air: 1, high: 1,
-        lao: { at: 9, vx: 4, vy: -20 }, tre: 18, box: [-60, -10, 140, 130], dmg: 74, stun: 22, bl: 15, push: 9,
-        kd: 1, rng: [0, 170],
-        dap: [1, -1].map(h => ({
-          k: 'quake', x: 70 * h, y: 27, vx: 9 * h, w: 80, h: 50, dmg: 40, stun: 20, bl: 13, push: 6, low: 1,
-          kd: 1, life: 22
-        }))
+        name: 'Đè Bụng Bự', s: 9, a: 40, r: 22, cd: 60, giap: 1, pose: 'slam', lv: 3, air: 1, high: 1,
+        lao: { at: 9, vx: 6, vy: -18 }, tre: 20, box: [-80, -20, 170, 130], dmg: 80, stun: 22, bl: 15, push: 9,
+        kd: 1, rng: [0, 190], dien: 'daxay-kh'
       },
       s2: {
-        name: 'CỐI XAY NGÀN CÂN', s: 10, a: 56, r: 26, pose: 'spin', lv: 4, vx: 6, box: [-90, 20, 210, 210], n: 7,
-        gap: 8, dmg: 62, stun: 26, bl: 15, push: 4, kd: 1, fx: 'wind', rng: [0, 330]
+        name: 'ĐỊA CHẤN NGÀN CÂN', s: 8, a: 50, r: 30, giap: 1, pose: 'slam', lv: 4,
+        leap: { at: 8, vy: 16, vx: 5 }, tre: 28, box: [-70, -10, 160, 150], dmg: 115, stun: 26, bl: 15, push: 10,
+        kd: 1, rng: [0, 430], dien: 'daxay-s2',
+        // chạm đất thì cột đá trồi lần lượt ra hai bên
+        dap: [0, 1, 2, 3, 4].flatMap(k =>
+          [1, -1].map(h => ({
+            k: 'cotda', x: h * (90 + k * 130), y: 90, vx: 0, w: 100, h: 180, dmg: 85, stun: 28, bl: 16, push: 6,
+            kd: 1, wait: 2 + k * 6, life: 26 + k * 6, big: 1
+          }))
+        )
       }
     },
 
@@ -77,13 +68,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đi chậm nhưng đòn nặng. Thả bong bóng chat để ép đối thủ, rồi nhảy dập khi họ đứng đỡ.',
-      gap: { sp: 380, un: 230, su: 380, ti: 230, kh: 60, s2: 220 }, sp: 'Thả một bong bóng chat bay chậm về phía trước.',
-      un: 'Nhảy lên dập xuống, tạo sóng đất chạy tới. Sóng đất phải ngồi mới đỡ được.',
-      su: 'Bắn liên tiếp 6 thông báo ở nhiều độ cao, phát cuối đánh ngã.',
-      ti: 'Cúi đầu chạy như tàu hoả, húc văng đối thủ ra xa. Bị đỡ thì dễ ăn đòn trả.',
-      kh: 'Từ trên không rơi thẳng xuống như thiên thạch, chạm đất toả sóng đất ra hai bên.',
-      s2: 'Quay cả người như cối xay và lăn tới, đánh 7 lần, lần cuối đánh ngã.'
+      how: 'Đô vật: đi chậm nhưng các chiêu lao vào không bị khựng khi ăn đòn. Đối thủ đứng thủ thì bế bổng mà ném.',
+      gap: { sp: 150, un: 170, su: 150, ti: 230, kh: 60, s2: 220 },
+      sp: 'Bước tới vỗ hai lòng bàn tay, đẩy đối thủ lùi xa. Đang vận chưởng ăn đòn không bị khựng.',
+      un: 'Lao tới túm lấy, xoay một vòng rồi ném văng. Không đỡ được, nhưng hụt nếu đối thủ đang nhảy hoặc đang choáng.',
+      su: 'Lao vào quật liên tiếp 4 lần giữa võ đài, lần cuối đánh ngã. Ăn đòn không khựng.',
+      ti: 'Cúi đầu chạy như tàu hoả, ăn đòn vẫn chạy tiếp, húc văng đối thủ. Bị đỡ thì dễ ăn đòn trả.',
+      kh: 'Từ trên không giang tay đè cả bụng xuống, đỡ phải đứng. Ăn đòn giữa đường vẫn rơi tiếp.',
+      s2: 'Nhảy lên giậm một cú long trời, cột đá trồi lần lượt ra hai bên.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -101,10 +93,9 @@
       noel('#c81f2e', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, rauNoel: 1, tuiQua: '#8a5a34', that: '#1b1822',
         chieu: {
-          col: '#ff4438', mau: ['#c81f2e', '#ffffff', '#8a5a34'], dan: { chat: 'cautuyet', noti: 'tatnoel' },
-          ten: {
-            sp: 'Ném Cầu Tuyết', un: 'Ống Khói Sập', su: 'BÃO CHUÔNG NGÂN',
-            ti: 'Xe Trượt Húc Tường', kh: 'Ông Già Rơi Ống Khói', s2: 'CỐI XAY ĐÊM GIÁNG SINH'
+          col: '#ff4438', mau: ['#c81f2e', '#ffffff', '#8a5a34'], ten: {
+            sp: 'Chưởng Găng Đỏ', un: 'Vác Bao Quà', su: 'VẬT LỘN ĐÊM NOEL',
+            ti: 'Xe Trượt Húc Tường', kh: 'Ông Già Rơi Ống Khói', s2: 'ĐỊA CHẤN GIÁNG SINH'
           },
           anMung: { say: 'Hô hô hô! Cối đá phát quà đây!', k: 'tatnoel', go: 'rain', cs: ['#c81f2e', '#ffffff', '#8a5a34'] }
         }
@@ -116,18 +107,17 @@
         nanh: 1, rau: 'jinbe', muiTo: 1, seo: 'set', choang: '#1b1822', coChoang: '#1b1822',
         mat: { kieu: 'sac', iris: '#1b1020', may: 2.4, xech: 0.35, mauMay: '#ffc83c', meu: 1 },
         chieu: {
-          col: '#3fa0ff', mau: ['#8fdcff', '#3fa0ff', '#ffffff'], dan: { chat: 'nuoc', noti: 'nuoc' },
-          ten: {
-            sp: 'Yarinami', un: 'Gosenmaigawara Seiken', su: 'MURASAME',
-            ti: 'Samehada Shotei', kh: 'Soshark', s2: 'BURAIKAN'
+          col: '#3fa0ff', mau: ['#8fdcff', '#3fa0ff', '#ffffff'], ten: {
+            sp: 'Samehada Shotei', un: 'Ippon Seoi', su: 'MURASAME',
+            ti: 'Tàu Cá Mập', kh: 'Soshark', s2: 'BURAIKAN'
           },
           moTa: {
-            sp: 'Phóng một khối nước bay chậm về phía trước.',
-            un: 'Nhảy lên đấm xuống, tạo sóng đất chạy tới. Sóng đất phải ngồi mới đỡ được.',
-            su: 'Bắn liên tiếp 6 khối nước ở nhiều độ cao, khối cuối đánh ngã.',
-            ti: 'Cúi người lao tới tung chưởng, đẩy văng đối thủ ra xa. Bị đỡ thì dễ ăn đòn trả.',
-            kh: 'Từ trên không lao thẳng xuống như cá mập, chạm đất toả sóng đất ra hai bên.',
-            s2: 'Xoáy như dòng hải lưu và lao tới, đánh 7 lần, lần cuối đánh ngã.'
+            sp: 'Bước tới tung hai chưởng da cá mập, đẩy đối thủ lùi xa. Đang vận chưởng ăn đòn không khựng.',
+            un: 'Lao tới túm lấy rồi quật qua vai. Không đỡ được, nhưng hụt nếu đối thủ đang nhảy hoặc đang choáng.',
+            su: 'Lao vào quật liên tiếp 4 lần như sóng dồn, lần cuối đánh ngã.',
+            ti: 'Cúi người lao tới như cá mập, ăn đòn vẫn lao tiếp, húc văng đối thủ. Bị đỡ thì dễ ăn đòn trả.',
+            kh: 'Từ trên không giang tay đè xuống, đỡ phải đứng.',
+            s2: 'Nhảy lên giậm một cú, cột đá đáy biển trồi lần lượt ra hai bên.'
           },
           anMung: { say: 'Biển cả đang gọi tên chúng ta!', k: 'nuoc', go: 'orbit', cs: ['#8fdcff', '#3fa0ff', '#ffffff'] }
         }
@@ -136,8 +126,7 @@
       wearing('🧧 Tết: Ông Địa', '#c81f2e', '#ffd23c', {
         hoNguc: 1, beo: 1.4, that: '#ffd23c', cang: '#f0c09a', shoe: '#1b1822',
         chieu: {
-          col: '#ffc22e', mau: ['#c81f2e', '#ffd23c', '#ffffff'], dan: { chat: 'quachau', noti: 'thiep' },
-          ten: { sp: 'Ném Pháo Đại', un: 'Ông Địa Ngồi Đất', su: 'MƯA LÌ XÌ', ti: 'Bụng Bự Húc Xuân', kh: 'Bánh Chưng Giáng Thế', s2: 'CỐI XAY ĐÓN GIAO THỪA' },
+          col: '#ffc22e', mau: ['#c81f2e', '#ffd23c', '#ffffff'], ten: { sp: 'Vỗ Bụng Đón Xuân', un: 'Ông Địa Bế Lộc', su: 'VẬT CẦU MAY', ti: 'Bụng Bự Húc Xuân', kh: 'Bánh Chưng Giáng Thế', s2: 'ĐỊA CHẤN GIAO THỪA' },
           anMung: { say: 'Năm mới phát tài, phát luôn cú đấm!', k: 'thiep', go: 'rain', cs: ['#c81f2e', '#ffd23c', '#ffffff'] }
         }
       }),
@@ -145,8 +134,7 @@
       wearing('🏖️ Cứu hộ biển', '#e8452e', '#e8452e', {
         sl: '#f0c09a', fore: '#f0c09a', cang: '#f0c09a', hoNguc: 1, kinhTran: '#1b1822', beo: 1.2, shoe: '#2f8fe8',
         chieu: {
-          col: '#2fb8e8', mau: ['#8fdcff', '#ffffff', '#e8452e'], dan: { chat: 'nuoc', noti: 'coca' },
-          ten: { sp: 'Ném Phao Nước', un: 'Sóng Đập Bờ', su: 'MƯA NƯỚC NGỌT', ti: 'Lao Ra Cứu Người', kh: 'Cắm Đầu Xuống Biển', s2: 'XOÁY NƯỚC BÃI TẮM' },
+          col: '#2fb8e8', mau: ['#8fdcff', '#ffffff', '#e8452e'], ten: { sp: 'Đẩy Sóng', un: 'Vớt Người Lên Bờ', su: 'VẬT LỘN VỚI SÓNG', ti: 'Lao Ra Cứu Người', kh: 'Đè Sóng Bãi Tắm', s2: 'ĐỊA CHẤN BÃI CÁT' },
           anMung: { say: 'Cấm bơi quá vạch phao!', k: 'nuoc', go: 'fount', cs: ['#8fdcff', '#ffffff', '#e8452e'] }
         }
       })

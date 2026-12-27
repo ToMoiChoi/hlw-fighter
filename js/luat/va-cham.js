@@ -37,6 +37,15 @@
       return;
     }
     const dm = d.st === 'atk' && CH[d.c].mv[d.mv];
+    if (dm && dm.giap && !h.thr && !h.sup && d.sf < dm.s + dm.a && d.hp > h.dmg) {
+      // Giáp: mất máu nhưng không khựng, đòn đang ra vẫn ra tiếp
+      d.hp -= h.dmg;
+      gain(d, 5);
+      gain(a, 8);
+      s.stop = Math.max(s.stop, 6);
+      s.ev.push(['shield', di, hx, hy]);
+      return;
+    }
     if (dm && dm.ctr && !h.thr && d.sf >= dm.s && d.sf < dm.s + dm.a) {
       // Khiên Nguyệt: nuốt đạn, phản đòn cận chiến
       if (h.proj) {
@@ -199,6 +208,7 @@
       ]);
     }
     for (const t of todo) strike(s, t[0], t[1], t[2], t[3], t[4], t[5]);
+    const moi = [];
     for (const q of s.pr) {
       if (q.ret) {
         q.vx -= q.ret * q.d;
@@ -227,8 +237,27 @@
       }
       q.age++;
       if (q.wait > 0) q.wait--;
+      if (q.tuong > 0 && ((q.x < 45 && q.vx < 0) || (q.x > WORLD - 45 && q.vx > 0))) {
+        q.tuong--;
+        q.vx = -q.vx;
+        q.d = -q.d;
+        s.ev.push(['bounce', q.o, q.x, q.y]);
+      }
+      if (q.nhip && q.age % q.nhip === 0) {
+        // vật dựng tại chỗ bắn viên con về phía đối thủ
+        const h = s.p[1 - q.o].x > q.x ? 1 : -1,
+          v = q.con;
+        moi.push({
+          o: q.o, x: q.x + h * (v.x || 0), y: v.y, vx: v.vx * h, vy: 0, w: v.w, h: v.h, k: v.k, dmg: v.dmg,
+          stun: v.stun, bl: v.bl, push: v.push, kd: v.kd || 0, n: 1, gap: 1, wait: 0, life: v.life || 60, big: 0,
+          d: h, age: 0, low: v.low || 0, g: 0, bn: 0, ret: 0, lift: 0, truot: 0, cham: v.cham || 0,
+          lag: v.lag || 0, land: 0, vo: 0, nhip: 0, con: 0, tuong: 0
+        });
+        s.ev.push(['shoot', q.o, q.x, h]);
+      }
       if (q.y < 20 || q.x < -120 || q.x > WORLD + 120) q.life = 0;
     }
+    s.pr.push(...moi);
     for (const q of s.pr)
       for (const r of s.pr)
         if (
@@ -247,7 +276,7 @@
           s.ev.push(['clash', 0, (q.x + r.x) / 2, (q.y + r.y) / 2]);
         }
     for (const q of s.pr) {
-      if (q.life <= 0 || q.wait > 0) continue;
+      if (q.life <= 0 || q.wait > 0 || q.vo) continue;
       const o = s.p[1 - q.o],
         hb = hurt(o);
       if (!hb || !hits(qBox(q), hb)) continue;

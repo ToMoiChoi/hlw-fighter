@@ -28,6 +28,7 @@
     p.b = next(p);
     p.bt = p.b ? BUF : 0;
     p.ch = ch ? 1 : 0;
+    if (m.an) s.pr = s.pr.filter(q => q.o !== i || q.k !== m.an);
     if (m.name && m.str) s.ev.push(['chain', i, mv]);
     if (!m.air) p.vx = 0;
     if (m.lao) {
@@ -77,7 +78,11 @@
         truot: q.truot || 0,
         cham: q.cham || 0,
         lag: q.lag || 0,
-        land: q.land || 0
+        land: q.land || 0,
+        vo: q.vo || 0,
+        nhip: q.nhip || 0,
+        con: q.con || 0,
+        tuong: q.tuong || 0
       });
       if (!im || !n) s.ev.push([q.k === 'boom' || q.k === 'quake' ? q.k : 'shoot', i, p.x, p.dir]);
     });

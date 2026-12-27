@@ -30,6 +30,12 @@
   //   xe            chiêu cho leo lên xe ngần này khung: chạy nhanh, đụng là húc ngã; trúng đòn thì văng xe
   //   hoi           máu hồi mỗi khung trong lúc chiêu có hiệu lực
   //   cham, lag     trúng đòn (không đỡ được) thì đi chậm / phím bị trễ ngần này khung
+  //   giap          đang khởi động và ra đòn thì ăn đòn không khựng (vẫn mất máu; quật và siêu thì vẫn đổ)
+  //   tung          từ khung này bấm đấm / đá là ra đòn nx dù chưa trúng ai; đòn nx có an: '<loại đạn>' thì xoá đạn đó
+  //   nay           {vx, vy}: chạm người (kể cả bị đỡ) thì bật ngược lên không, hồi lại chiêu trên không
+  //   batTuong      (chỉ số võ sĩ) đang trên không mà sát tường, bấm nhảy là đạp tường bật ra
+  // Đạn riêng:    vo: 1 vật dựng tại chỗ, không đụng ai; nhip + con: cứ nhip khung bắn một viên con về phía đối thủ;
+  //               tuong: số lần dội lại khi chạm tường
   //   dien          tên dáng và hiệu ứng riêng của chiêu (chỉ là hình, không đụng luật)
   // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 Ngồi + Siêu, pow hệ số sát thương, reach hệ số tầm đánh
   //             mv toàn bộ đòn theo tên, cb danh sách combo (cả hai được ghép ở vòng lặp sau COMBO)
@@ -75,7 +81,7 @@
     STR = G.VoSi.lay('donNoi'),
     COMBO = G.VoSi.lay('combo');
   // ret: đạn quay về như boomerang; land: rơi tới sàn thì nằm lại; wait: khung hình chờ trước khi có tác dụng; wrap: hiệu ứng trùm chăn
-  const still = q => q.k === 'pool' || q.k === 'trap' || q.k === 'da'; // vật nằm trên sàn: không va đạn, không bị đánh bật, không khoá Chiêu
+  const still = q => q.k === 'pool' || q.k === 'trap' || q.k === 'da' || !!q.vo; // vật nằm trên sàn: không va đạn, không bị đánh bật, không khoá Chiêu
   // un = chiêu độc nhất (Ngồi + Chiêu). leap: bật nhảy; van: khung tàng hình; tele: dịch chuyển; ctr: phản đòn; lift: hất tung; pull: kéo lại gần; rng: tầm máy dùng chiêu
   const RIPOSTE = {
     s: 5, a: 6, r: 18, pose: 'punch', lv: 3, van: [0, 8], vx: 20, box: [0, 10, 200, 230], dmg: 95, stun: 24,

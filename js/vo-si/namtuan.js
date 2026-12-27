@@ -8,54 +8,53 @@
       id: 'namtuan', name: 'Nam Tuấn', tag: 'Đánh xa – khoa học', hp: 1080, walk: 4.1, jump: 16.5, pow: 1.08,
       reach: 1.03,
       sp: {
-        name: 'Tia sáng', s: 12, a: 1, r: 19, pose: 'point', lv: 3,
+        name: 'Định Vị Sét', s: 10, a: 1, r: 36, pose: 'point', dien: 'namtuan-sp', lv: 3,
+        // đánh dấu chỗ đối thủ đứng, một nhịp sau sét giáng xuống đó
         spawn: [
-          { at: 13, k: 'beam', x: 90, y: 160, vx: 15, w: 96, h: 24, dmg: 82, stun: 20, bl: 14, push: 8 }
+          {
+            at: 8, k: 'sam', aim: 1, x: 0, y: 230, vx: 0, w: 70, h: 460, dmg: 50, stun: 22, bl: 14, push: 6,
+            wait: 14, life: 24
+          }
         ]
       },
       un: {
-        name: 'Bình Phản Ứng', s: 14, a: 1, r: 20, cd: 150, pose: 'toss', lv: 3, rng: [260, 600],
+        name: 'Trụ Điện Thử Nghiệm', s: 14, a: 1, r: 18, cd: 600, pose: 'slam', dien: 'namtuan-un', lv: 3,
+        rng: [200, 700],
+        // trụ không đụng ai, cứ 90 khung bắn một tia về phía đối thủ
         spawn: [
           {
-            at: 14, k: 'flask', x: 60, y: 190, vx: 8, vy: 10, g: 0.6, w: 44, h: 50, dmg: 48, stun: 20, bl: 13,
-            push: 6
+            at: 14, k: 'tru', x: 120, y: 60, vx: 0, w: 60, h: 120, dmg: 0, stun: 0, bl: 0, push: 0, life: 200,
+            vo: 1, nhip: 90,
+            con: { k: 'tiadien', x: 30, y: 135, vx: 15, w: 70, h: 30, dmg: 18, stun: 10, bl: 8, push: 2, life: 70 }
           }
         ]
       },
       su: {
-        name: 'THÍ NGHIỆM NỔ', s: 10, a: 46, r: 22, pose: 'cast', lv: 4,
-        spawn: [0, 1, 2, 3].map(i => ({
-          at: 12 + i * 11,
-          k: 'boom',
-          x: 130 + i * 150,
-          y: 100, vx: 0, w: 180, h: 200, dmg: 58, stun: 30, bl: 16, push: 9, n: 2, gap: 6, life: 16,
-          kd: i === 3 ? 1 : 0,
-          big: 1
-        }))
+        name: 'KHÉP KÍN MẠCH ĐIỆN', s: 10, a: 46, r: 22, pose: 'cast', dien: 'namtuan-su', lv: 4,
+        // các cột điện đánh từ hai phía khép dần vào đối thủ
+        spawn: [[0, 10, 200], [-240, 20, 190], [240, 20, 190], [-110, 30, 180], [110, 30, 180], [0, 46, 230]].map(
+          ([x, at, w], i) => ({
+            at, k: 'khep', aim: 1, x, y: 200, vx: 0, w, h: 400, dmg: i === 5 ? 68 : 46, stun: 30, bl: 16, push: 2,
+            n: i === 5 ? 2 : 1, gap: 6, life: 16,
+            kd: i === 5 ? 1 : 0,
+            big: 1
+          })
+        )
       },
       ti: {
-        name: 'Găng Tay Điện', s: 14, a: 6, r: 24, cd: 90, pose: 'cast', lv: 3, vx: 16, box: [0, 60, 135, 130],
-        dmg: 48, stun: 22, bl: 13, push: 5, lift: 1, rng: [90, 200]
+        name: 'Sốc Điện Hồi Sức', s: 10, a: 12, r: 20, cd: 90, pose: 'cast', dien: 'namtuan-ti', lv: 3,
+        leap: { at: 6, vy: 6.5, vx: 9 }, box: [0, 40, 125, 150], n: 2, gap: 6, dmg: 34, stun: 22, bl: 13, push: 5,
+        lift: 1, rng: [90, 220]
       },
       kh: {
-        name: 'Mưa Hoá Chất', s: 10, a: 1, r: 28, cd: 110, pose: 'toss', lv: 3, air: 1, rng: [60, 260],
-        spawn: [
-          {
-            at: 10, k: 'flask', theo: 1, x: 40, y: 70, vx: 5, vy: -2, g: 0.7, w: 50, h: 54, dmg: 40, stun: 21,
-            bl: 13, push: 6
-          }
-        ]
+        name: 'Lồng Faraday', s: 8, a: 16, r: 14, cd: 80, pose: 'cheer', dien: 'namtuan-kh', lv: 3, air: 1,
+        high: 1, lao: { at: 6, vx: -3, vy: 6 }, box: [-135, -50, 270, 260], dmg: 70, stun: 22, bl: 15, push: 17,
+        kd: 1, rng: [0, 190]
       },
       s2: {
-        name: 'TIA HUỶ DIỆT', s: 14, a: 56, r: 24, pose: 'point', lv: 4, rng: [0, 700],
-        spawn: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({
-          at: 15 + i * 7,
-          k: 'beam', x: 110,
-          y: 158 + (i % 3) * 9 - 9,
-          vx: 24, w: 110, h: 40, dmg: 38, stun: 27, bl: 14, push: 3,
-          kd: i === 7 ? 1 : 0,
-          big: 1
-        }))
+        name: 'PHÁO ĐIỆN TỪ', s: 20, a: 48, r: 26, pose: 'cast', dien: 'namtuan-s2', lv: 4, rng: [0, 700],
+        // một tia khổng lồ xuyên nửa sân, giật lùi người bắn
+        vx: -1.2, box: [60, 90, 1100, 120], n: 8, gap: 6, dmg: 34, stun: 27, bl: 14, push: 3, kd: 1
       }
     },
 
@@ -83,13 +82,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Mạnh ở tầm xa. Dùng vũng hoá chất chặn đường rồi bắn tia sáng từ sau vũng.',
-      gap: { sp: 380, un: 600, su: 350, ti: 180, kh: 200, s2: 420 }, sp: 'Bắn tia sáng bay nhanh nhất trong các loại đạn thường.',
-      un: 'Ném bình theo đường cong. Rơi xuống đất thì thành vũng hoá chất trong 2 giây.',
-      su: 'Bốn vụ nổ nối nhau từ gần ra xa.',
-      ti: 'Lướt tới áp găng tay điện vào đối thủ. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
-      kh: 'Đang nhảy thì thả bình hoá chất xuống, vỡ ra thành vũng trên sàn.',
-      s2: 'Bắn liên tục 8 tia sáng cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
+      how: 'Mạnh ở tầm xa. Dựng trụ điện cho nó tự bắn, rồi đứng sau đánh dấu sét để đối thủ không đứng yên được.',
+      gap: { sp: 380, un: 520, su: 350, ti: 190, kh: 90, s2: 420 },
+      sp: 'Đánh dấu chỗ đối thủ đang đứng, một nhịp sau sét giáng thẳng xuống đó. Bước đi chỗ khác thì né được.',
+      un: 'Dựng trụ điện trước mặt. Trụ cứ 1 giây rưỡi phóng một tia nhỏ về phía đối thủ, sống hơn 3 giây, dựng lại phải chờ lâu.',
+      su: 'Cột điện đánh từ hai phía khép dần vào giữa, cột cuối đánh ngã.',
+      ti: 'Bật tới áp hai tấm sốc điện, giật hai nhịp. Trúng thì hất tung, có thể đánh tiếp.',
+      kh: 'Trên không bung lồng điện tròn quanh người, giật văng mọi thứ ở gần, kể cả từ sau lưng.',
+      s2: 'Nạp điện rồi bắn một luồng khổng lồ xuyên nửa sân, giật tám nhịp, nhịp cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -109,10 +109,10 @@
       noel('#14532d', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, denNhay: 1, saoDinh: 1,
         chieu: {
-          col: '#5dff8a', mau: ['#5dff8a', '#ff3b4e', '#4fd0ff'], dan: { beam: 'denbong', flask: 'cauthuy' },
+          col: '#5dff8a', mau: ['#5dff8a', '#ff3b4e', '#4fd0ff'],
           ten: {
-            sp: 'Tia Băng Đèn Nháy', un: 'Bom Tuyết Phản Ứng', su: 'CHẬP ĐIỆN CÂY THÔNG',
-            ti: 'Găng Tay Đèn Nháy', kh: 'Mưa Tuyết Nhân Tạo', s2: 'TIA SÁNG ĐÊM THÁNH'
+            sp: 'Sét Đèn Nháy', un: 'Cây Thông Phát Điện', su: 'DÂY ĐÈN KHÉP VÒNG',
+            ti: 'Sốc Đèn Nháy', kh: 'Quả Châu Tích Điện', s2: 'PHÁO SÁNG ĐÊM THÁNH'
           },
           anMung: { say: 'Đấu nối đúng sơ đồ. Đèn sáng!', k: 'denbong', go: 'orbit', cs: ['#5dff8a', '#ff3b4e', '#4fd0ff'] }
         }
@@ -123,17 +123,8 @@
         // Trang phục đặc biệt: đổi hình và tên chiêu, sát thương và tầm đánh vẫn như thường
         chieu: {
           col: '#ffd23c', mau: ['#ffe04a', '#ff3b4e', '#ffffff'],
-          dan: { beam: 'setdien', flask: 'banhrang', pool: 'machdien', boom: 'nodien' },
-          ten: { sp: 'Tia Sét Bách Khoa', un: 'Bánh Răng Cơ Khí', su: 'BẢO VỆ ĐỒ ÁN',
-            ti: 'Dí Điện Hội Đồng', kh: 'Bánh Răng Rơi', s2: 'DÒNG ĐIỆN CAO THẾ'
-          },
-          moTa: {
-            sp: 'Phóng tia sét vàng bay rất nhanh.',
-            un: 'Ném bánh răng theo đường cong. Rơi xuống đất thì thành bảng mạch rò điện trong 2 giây.',
-            su: 'Bốn cột sét bánh răng nổ nối nhau từ gần ra xa.',
-            ti: 'Lướt tới dí điện vào đối thủ. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
-            kh: 'Đang nhảy thì thả bánh răng xuống, chạm đất thành bảng mạch rò điện.',
-            s2: 'Phóng liên tục 8 tia sét cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
+          ten: { sp: 'Sét Bách Khoa', un: 'Cột Điện Đồ Án', su: 'BẢO VỆ ĐỒ ÁN',
+            ti: 'Dí Điện Hội Đồng', kh: 'Lồng Bánh Răng', s2: 'DÒNG ĐIỆN CAO THẾ'
           },
           anMung: { p: ['vsign', 'castw', 30], hop: 0.15, spin: 0, bay: 0.35, fx: 'bachkhoa', say: 'Đồ án 10 điểm!', k: 'banhrang', go: 'orbit', cs: ['#ffd23c', '#c8202f', '#ffffff'] }
         }
@@ -144,18 +135,10 @@
         hoNguc: 1, dayXich: '#ffd23c', mayDo: 0, tayTo: '#d8433a', kinhTran: '#23202c', beo: 1.22,
         mat: { kieu: 'tron', may: 1.7, xech: 0.3, cuoi: 1, mauMay: '#2f9fcc' },
         chieu: {
-          col: '#3fb8e8', mau: ['#4fe0ff', '#ffe04a', '#ffffff'], dan: { flask: 'coca' },
+          col: '#3fb8e8', mau: ['#4fe0ff', '#ffe04a', '#ffffff'],
           ten: {
-            sp: 'Franky Laser', un: 'Cola Phản Lực', su: 'COUP DE VENT',
-            ti: 'Strong Right', kh: 'Thả Cola', s2: 'FRANKY RADICAL BEAM'
-          },
-          moTa: {
-            sp: 'Bắn tia laser bay nhanh nhất trong các loại đạn thường.',
-            un: 'Ném chai cola theo đường cong. Rơi xuống đất thì sủi thành vũng trong 2 giây.',
-            su: 'Bốn luồng khí nén nổ nối nhau từ gần ra xa.',
-            ti: 'Phóng nắm đấm thép ở cự ly gần. Trúng thì hất tung, đứng gần có thể đánh tiếp.',
-            kh: 'Đang nhảy thì thả chai cola xuống, vỡ ra thành vũng trên sàn.',
-            s2: 'Bắn liên tục 8 tia cực nhanh ngang tầm ngực, tia cuối đánh ngã.'
+            sp: 'Franky Thunder', un: 'Trạm Nạp Cola', su: 'COUP DE VENT',
+            ti: 'Franky Shock', kh: 'Franky Shield', s2: 'FRANKY RADICAL BEAM'
           },
           anMung: { say: 'Tuần này tôi cũng SUPERRR!', k: 'coca', go: 'orbit', cs: ['#4fe0ff', '#ffe04a', '#ffffff'] }
         }
@@ -164,8 +147,8 @@
       wearing('🧧 Tết: Kỹ Sư Pháo Hoa', '#c81f2e', '#1b1822', {
         nk: 'collar', nkc: '#ffd23c', coat: 1, chu: ['CHÚC', 'MỪNG', '#ffd23c'], khan: '#ffd23c', shoe: '#ffd23c',
         chieu: {
-          col: '#ffd23c', mau: ['#ff3b4e', '#ffd23c', '#5dff8a'], dan: { beam: 'denbong', flask: 'quachau' },
-          ten: { sp: 'Tia Pháo Sáng', un: 'Pháo Dây Thử Nghiệm', su: 'BẮN PHÁO HOA GIAO THỪA', ti: 'Châm Ngòi', kh: 'Pháo Rơi Từ Trời', s2: 'PHÁO HOA TẦM THẤP' },
+          col: '#ff5a3c', mau: ['#ff3b4e', '#ffd23c', '#5dff8a'],
+          ten: { sp: 'Pháo Thăng Thiên', un: 'Trụ Pháo Hoa', su: 'PHÁO HOA KHÉP VÒNG', ti: 'Châm Ngòi Đôi', kh: 'Vòng Pháo Chuột', s2: 'PHÁO HOA TẦM THẤP' },
           anMung: { say: 'Pháo nổ đúng không giờ!', k: 'quachau', go: 'fount', cs: ['#ff3b4e', '#ffd23c', '#5dff8a'] }
         }
       }),
@@ -173,8 +156,8 @@
       wearing('🏖️ Du lịch biển', '#3fb8a8', '#e8d8b0', {
         pt: ['plaid', '#3fb8a8', '#f4f6fb', '#ff8a5a'], sl: '#3fb8a8', fore: '#e9b78f', cang: '#e9b78f', hoNguc: 1, hat: 'rom', mayDo: 0, coat: 0, shoe: '#8a5a34',
         chieu: {
-          col: '#4fd0ff', mau: ['#4fe0ff', '#ffffff', '#ffe04a'], dan: { beam: 'denbong', flask: 'coca', pool: 'pool' },
-          ten: { sp: 'Súng Nước Áp Lực', un: 'Lon Nước Lắc Mạnh', su: 'THỬ NGHIỆM SÓNG LỚN', ti: 'Vỗ Lưng Cháy Nắng', kh: 'Đổ Nước Từ Trên', s2: 'VÒI RỒNG BÃI BIỂN' },
+          col: '#4fd0ff', mau: ['#4fe0ff', '#ffffff', '#ffe04a'],
+          ten: { sp: 'Sét Ngoài Khơi', un: 'Cọc Điện Bãi Tắm', su: 'BÃO ĐIỆN SÓNG LỚN', ti: 'Vỗ Lưng Tê Tái', kh: 'Phao Cách Điện', s2: 'VÒI RỒNG BÃI BIỂN' },
           anMung: { say: 'Đã tính giờ thuỷ triều!', k: 'coca', go: 'orbit', cs: ['#4fe0ff', '#ffffff', '#ffe04a'] }
         }
       })

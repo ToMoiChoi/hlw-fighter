@@ -239,15 +239,20 @@
     c.translate(q.x, FLOOR - q.y);
     const d = q.d;
     // đạn của chiêu riêng: bản 2D dự phòng chỉ vẽ khối màu đúng cỡ
-    const mau = { gaibong: '#4a2f94', vetchem: '#8d7bff', chaytrang: '#ffe08a', trangbong: '#ffd84a', xeship: '#22a34a', pinggoi: '#35d0c8', pingchuot: '#ffffff' }[q.k];
+    const mau = { gaibong: '#4a2f94', vetchem: '#8d7bff', chaytrang: '#ffe08a', trangbong: '#ffd84a', xeship: '#22a34a', pinggoi: '#35d0c8', pingchuot: '#ffffff', cotda: '#8c8478', lencuon: '#f0567a', bongtung: '#fdfaf0', bongthang: '#fff2c0', bongnay: '#c8ff6a', gayxoay: '#d99a4e', quacau: '#fff3da', sam: '#ffe04a', tru: '#8a93a8', tiadien: '#4fe0ff', khep: '#4fe0ff' }[q.k];
     if (mau) {
       c.fillStyle = mau;
       c.strokeStyle = '#1b1020';
       c.lineWidth = 4;
       c.beginPath();
-      c.ellipse(0, 0, q.w / 2, q.h / 2, 0, 0, Math.PI * 2);
+      // cột điện cao che mất người: vẽ mảnh và trong; sét đang chờ giáng thì chỉ đánh dấu dưới sàn
+      const cot = q.k === 'sam' || q.k === 'khep',
+        cho = q.k === 'sam' && q.wait > 0;
+      if (cot) c.globalAlpha = 0.6;
+      c.ellipse(0, cho ? q.y - 4 : 0, cho ? q.w / 2 : cot ? q.w / 6 : q.w / 2, cho ? 8 : q.h / 2, 0, 0, Math.PI * 2);
       c.fill();
       c.stroke();
+      c.globalAlpha = 1;
     } else if (q.k === 'chat' || q.k === 'noti') {
       const w = q.w / 2,
         h = q.h / 2;

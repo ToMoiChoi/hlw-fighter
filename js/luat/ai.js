@@ -38,13 +38,14 @@
       // đối thủ đang khựng trước mặt (vừa bị đỡ chuẩn): đánh trả
       if (o.st === 'hit' && o.y === 0 && o.stun > 9 && d < 175 && (p.st === 'idle' || p.st === 'crouch') && r() < L.atk)
         return IN.K;
-      const threat = (o.st === 'atk' && d < 330) || s.pr.some(q => q.o !== me && Math.abs(q.x - p.x) < 220);
+      const threat = (o.st === 'atk' && d < 330) || s.pr.some(q => q.o !== me && !q.vo && Math.abs(q.x - p.x) < 220);
       if (threat) {
         const key = o.st === 'atk' ? s.f - o.sf : 1;
         if (Math.abs(key - last) > 1) {
           last = key;
           guard = r() < L.block ? 1 : 0;
           par = r() < L.par ? 0 : 256;
+          if (guard && c.un.reflect && p.uc === 0 && o.st !== 'atk' && r() < 0.35) guard = 2;
           if (guard && c.un.ctr && p.uc === 0 && o.st === 'atk' && d < 240 && r() < 0.18) guard = 2;
         }
         if (guard === 2) {
@@ -56,6 +57,8 @@
           return par | bk | (m && m.high ? 0 : IN.D);
         }
       } else last = -1;
+      const dm = p.st === 'atk' && c.mv[p.mv];
+      if (dm && dm.tung && p.sf >= dm.tung && r() < L.combo * 0.25) return (tap = !tap) ? (r() < 0.5 ? IN.P : IN.K) : 0;
       if (p.st === 'atk' && p.hit && r() < L.combo * 0.3) {
         const nx = c.mv[p.mv].nx || {},
           light = p.mv === 'punch' || p.mv === 'cpunch',
@@ -87,6 +90,7 @@
       if (go && p.meter >= 100 && c.s2.rng && tam(c.s2) && r() < L.sup * 0.45) hold = IN.D | IN.X;
       else if (go && p.meter >= 100 && d < sur && r() < L.sup) hold = IN.X;
       else if (p.bg > 0 && dat && Math.abs(p.bx - o.x) < d && r() < 0.3) hold = IN.D | IN.S;
+      else if (c.batTuong && !dat && (p.x < 90 || p.x > 1610) && r() < 0.5) hold = IN.U;
       else if (c.nhayDoi && !dat && !p.nj && r() < 0.3) hold = IN.U | fw;
       else if (go && !dat && p.cd === 0 && tam(c.kh) && r() < 0.45) hold = IN.S;
       else if (go && dat && p.cd === 0 && tam(c.ti) && r() < 0.22) hold = fw | IN.S;

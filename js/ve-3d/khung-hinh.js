@@ -123,8 +123,8 @@
     const pr = [],
       them = (o, k) => pr.push({ o, k, x: 850, y: 100, vx: 1, vy: 0, d: 1, age: 9, life: 60 });
     s.p.forEach((p, i) => {
-      for (const m of ['sp', 'un', 'su', 'ti', 'kh', 's2'].map(k => CH[p.c][k]))
-        for (const q of [...(m.spawn || []), ...(m.dap || [])]) {
+      for (const m of Object.values(CH[p.c].mv))
+        for (const q of [...(m.spawn || []), ...(m.dap || []), ...(m.spawn || []).flatMap(v => v.con || [])]) {
           them(i, q.k);
           if (q.k === 'flask') them(i, 'pool'); // bình vỡ ra thành vũng
         }

@@ -176,6 +176,11 @@
         if (k === 'win') return f > 200 ? null : [0, 0];
         const calm = p => p.st === 'idle' || p.st === 'crouch';
         rest = f > at + 6 && calm(s.p[0]) && calm(s.p[1]) && !s.pr.length ? rest + 1 : 0;
+        // chiêu dội đạn: cho đối thủ bắn một viên để thấy dội lại
+        if (k === 'un' && CH[i].un.reflect && s.p[1].x - s.p[0].x > 200 && f === at - 4)
+          G.Luat.tha(s, 1, [{ k: 'chat', x: 80, y: 130, vx: 9, w: 70, h: 60, dmg: 50, stun: 20, bl: 12, push: 6 }]);
+        const tung = k === 'sp' && CH[i].sp.tung; // chiêu tung: diễn luôn cú vụt theo sau
+        if (tung && f >= at + tung + 3 && f < at + tung + 6) return [IN.P, 0];
         const doi = k === 'un' && CH[i].doi; // chiêu cắm bóng: diễn luôn lần bấm thứ hai
         if (rest > 25 && (!doi || f > at + 110)) return null;
         if (f > 330) return null;

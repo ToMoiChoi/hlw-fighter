@@ -7,41 +7,30 @@
     chiSo: {
       id: 'moon', name: 'Mon', tag: 'Cân bằng – dễ chơi', hp: 1000, walk: 4.4, jump: 17, pow: 1, reach: 1.02,
       sp: {
-        name: 'Sóng chữ V', s: 13, a: 1, r: 23, pose: 'vsign', lv: 3,
-        spawn: [{ at: 12, k: 'vee', x: 80, y: 150, vx: 10, w: 62, h: 70, dmg: 70, stun: 21, bl: 15, push: 9 }]
+        name: 'Khiên Xích Nguyệt', dien: 'moon-sp', s: 14, a: 8, r: 19, pose: 'whip', lv: 3,
+        box: [-150, 60, 380, 190], dmg: 80, stun: 22, bl: 15, push: 12
       },
-      un: { name: 'Khiên Nguyệt', s: 4, a: 20, r: 26, cd: 150, pose: 'guard', lv: 3, ctr: 1, rng: [0, 0] },
+      // dội đạn: hộp cao hơn người để đạn rơi từ trên cũng không lọt. rng [0,0]: máy chỉ bật khi thấy đạn
+      un: {
+        name: 'Khiên Nguyệt', dien: 'moon-un', s: 4, a: 22, r: 16, cd: 100, pose: 'guard', lv: 3, reflect: 1,
+        box: [-40, 0, 185, 310], dmg: 50, stun: 22, bl: 14, push: 16, rng: [0, 0]
+      },
       su: {
-        name: 'DOUBLE PEACE', s: 10, a: 34, r: 24, pose: 'vsign', lv: 4,
-        spawn: [0, 1].map(i => ({
-          at: 12 + i * 18,
-          k: 'bigvee', x: 90, y: 130, vx: 12, w: 130, h: 180, dmg: 58, stun: 28, bl: 16, push: 5, n: 3,
-          gap: 6, kd: i, big: 1
-        }))
+        name: 'ĐẠI KHIÊN NGUYỆT', dien: 'moon-su', s: 10, a: 34, r: 24, pose: 'guard', lv: 4, reflect: 1, vx: 6,
+        box: [-200, 0, 470, 310], n: 4, gap: 9, dmg: 66, stun: 28, bl: 16, push: 5, kd: 1
       },
       ti: {
-        name: 'Gót Trăng Khuyết', s: 11, a: 10, r: 20, cd: 60, pose: 'axe', lv: 3, high: 1, vx: 13,
-        box: [0, 30, 130, 200], dmg: 84, stun: 22, bl: 14, push: 9, kd: 1, rng: [120, 250]
+        name: 'Lướt Khiên', dien: 'moon-ti', s: 10, a: 16, r: 20, cd: 60, pose: 'ckick', lv: 3, low: 1, vx: 14,
+        box: [0, 0, 135, 70], dmg: 70, stun: 22, bl: 14, push: 6, lift: 1, rng: [110, 280]
       },
       kh: {
-        name: 'Trăng Rơi', s: 9, a: 1, r: 24, cd: 65, pose: 'slash', lv: 3, air: 1, rng: [140, 380],
-        spawn: [
-          {
-            at: 10, k: 'trang', theo: 1, x: 60, y: 110, vx: 11, vy: -7, w: 80, h: 80, dmg: 72, stun: 21, bl: 14,
-            push: 8
-          }
-        ]
+        name: 'Vòng Khiên Bay', dien: 'moon-kh', s: 8, a: 16, r: 20, cd: 65, pose: 'spin', lv: 3, air: 1, high: 1,
+        reflect: 1, lao: { at: 8, vx: 5, vy: 9 }, box: [-125, 10, 250, 190], n: 2, gap: 8, dmg: 48, stun: 22,
+        bl: 14, push: 8, kd: 1, rng: [0, 180]
       },
       s2: {
-        name: 'ĐÊM TRĂNG VỠ', s: 10, a: 52, r: 20, pose: 'cheer', lv: 4, rng: [0, 650],
-        spawn: [0, 1, 2, 3, 4, 5, 6].map(i => ({
-          at: 10 + i * 7,
-          k: 'trang', aim: 1,
-          x: [0, 80, -80, 40, -40, 60, 0][i],
-          y: 540, vx: 0, vy: -16, w: 88, h: 90, dmg: 56, stun: 30, bl: 14, push: 1,
-          kd: i === 6 ? 1 : 0,
-          big: 1
-        }))
+        name: 'GƯƠNG TRĂNG PHẢN CHIẾU', dien: 'moon-s2', s: 18, a: 49, r: 24, pose: 'guard', lv: 4, reflect: 1,
+        box: [20, 40, 680, 200], n: 7, gap: 7, dmg: 47, stun: 26, bl: 14, push: 3, kd: 1, rng: [0, 650]
       }
     },
 
@@ -61,7 +50,7 @@
     combo: [
       ['Trăng Lưỡi Liềm', 'PPK', 'a3'],
       ['Trăng Lên', 'PKPS', 'b2'],
-      ['Hai Lần Hoà Bình', 'PKX'],
+      ['Trăng Hộ Thể', 'PKX'],
       ['Bảy Tuần Trăng', 'PKPKPKK', 'je'],
       ['Trăng Tròn', 'PKPKPKS'],
       ['Nguyệt Thực', 'PKPKPKX']
@@ -69,13 +58,14 @@
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Không quá mạnh hay yếu ở điểm nào, hợp người mới. Đoán đúng lúc đối thủ đánh để phản đòn.',
-      gap: { sp: 380, un: 120, su: 380, ti: 210, kh: 260, s2: 350 }, sp: 'Bắn sóng hình chữ V về phía trước.',
-      un: 'Thủ thế: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-      su: 'Bắn hai chữ V khổng lồ, mỗi chữ trúng tối đa 3 lần.',
-      ti: 'Bước dài rồi bổ gót chân từ trên xuống. Phải đứng mới đỡ được.',
-      kh: 'Đang nhảy thì chém ra một vầng trăng khuyết bay chéo xuống.',
-      s2: 'Bảy mảnh trăng vỡ rơi xuống quanh đối thủ, mảnh cuối đánh ngã.'
+      how: 'Võ sĩ khiên: đoán đúng lúc đối thủ bắn thì dội đạn ngược lại, áp sát bằng cú lướt khiên quét chân.',
+      gap: { sp: 200, un: 420, su: 260, ti: 210, kh: 170, s2: 420 },
+      sp: 'Quăng khiên buộc xích trăng một vòng qua đầu, đập trúng cả phía sau lẫn phía trước và trên cao.',
+      un: 'Dựng khiên trước mặt: đạn bay tới bị dội ngược về người bắn, ai đứng sát thì bị khiên hất ra. Không chặn được Quật.',
+      su: 'Khiên phình thành vòm trăng khổng lồ lăn tới, dội mọi viên đạn, đánh 4 lần, lần cuối đánh ngã.',
+      ti: 'Đạp lên khiên lướt sát sàn, hất chân đối thủ lên để đánh tiếp. Phải ngồi mới đỡ được.',
+      kh: 'Đang nhảy thì bật cao thêm, hai chiếc khiên xoay quanh người quét trúng và dội đạn. Phải đứng mới đỡ được.',
+      s2: 'Giơ khiên làm gương hứng ánh trăng rồi phản ra một luồng sáng dài, đánh 7 lần, lần cuối đánh ngã.'
     },
 
     // Màu và kiểu trang phục gốc
@@ -95,10 +85,10 @@
       noel('#bfe3ff', {
         nk: 'crew', pt: null, ps: 0, pl: 0, btn: 0, santa: 0, hat: 0, haoQuang: '#ffd84a', canh: ['#ffffff', '#8fdcff'], leg: '#bfe3ff',
         chieu: {
-          col: '#a8c8ff', mau: ['#ffffff', '#a8c8ff', '#ffd84a'], dan: { vee: 'bongtuyet', bigvee: 'caythong', trang: 'saobac' },
+          col: '#a8c8ff', mau: ['#ffffff', '#a8c8ff', '#ffd84a'],
           ten: {
-            sp: 'Sóng Bông Tuyết', un: 'Khiên Hào Quang', su: 'CÂY THÔNG HOÀ BÌNH',
-            ti: 'Gót Sao Giáng Sinh', kh: 'Sao Đỉnh Thông Rơi', s2: 'ĐÊM SAO BETHLEHEM'
+            sp: 'Xích Chuông Tuyết', un: 'Khiên Hào Quang', su: 'VÒM HÀO QUANG',
+            ti: 'Ván Trượt Tuyết', kh: 'Vòng Nguyệt Quế Xoay', s2: 'GƯƠNG SAO BETHLEHEM'
           },
           anMung: { say: 'Giáng sinh hoà bình nhé mọi người!', k: 'bongtuyet', go: 'rain', cs: ['#ffffff', '#a8c8ff', '#ffd84a'] }
         }
@@ -109,17 +99,16 @@
         kinh: ['vuong', '#5a9fd6'], pr: '#4fb0ee', mien: '#8fe0ff', choang: '#2f62ab', truong: '#8fe0ff',
         chieu: {
           col: '#8fdcff', manh: 'bangvo', mau: ['#ffffff', '#8fdcff', '#4fa8f0'],
-          dan: { vee: 'saobang', bigvee: 'vuongmien', trang: 'saobang' },
-          ten: { sp: 'Sao Băng Giá', un: 'Khiên Hoa Tuyết', su: 'VƯƠNG MIỆN ĐÊM ĐÔNG',
-            ti: 'Gót Băng Nứt', kh: 'Sao Băng Rơi', s2: 'BÃO SAO BĂNG'
+          ten: { sp: 'Xích Khiên Băng', un: 'Khiên Hoa Tuyết', su: 'VÒM BĂNG VĨNH CỬU',
+            ti: 'Lướt Khiên Băng', kh: 'Lốc Khiên Tuyết', s2: 'GƯƠNG BĂNG CỰC QUANG'
           },
           moTa: {
-            sp: 'Phóng một ngôi sao băng xoay tròn về phía trước.',
-            un: 'Dựng khiên hoa tuyết: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-            su: 'Gọi hai vương miện băng khổng lồ, mỗi cái trúng tối đa 3 lần.',
-            ti: 'Bước dài rồi bổ gót chân phủ băng từ trên xuống. Phải đứng mới đỡ được.',
-            kh: 'Đang nhảy thì phóng một ngôi sao băng bay chéo xuống.',
-            s2: 'Bảy ngôi sao băng rơi xuống quanh đối thủ, ngôi cuối đánh ngã.'
+            sp: 'Quăng khiên băng buộc xích một vòng qua đầu, đập trúng cả trước, sau và trên cao.',
+            un: 'Dựng khiên hoa tuyết: đạn bay tới bị dội ngược lại, ai đứng sát thì bị hất ra. Không chặn được Quật.',
+            su: 'Vòm băng khổng lồ lăn tới, dội mọi viên đạn, đánh 4 lần, lần cuối đánh ngã.',
+            ti: 'Đạp lên khiên băng lướt sát sàn, hất chân đối thủ lên. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì bật cao thêm, hai khiên băng xoay quanh người quét trúng và dội đạn.',
+            s2: 'Khiên băng hứng ánh trăng rồi phản ra luồng cực quang dài, đánh 7 lần, lần cuối đánh ngã.'
           },
           anMung: { p: ['guard', 'point', 46], hop: 0, spin: 0, bay: 0.5, fx: 'bangthan',
             say: 'Mùa đông đã đến!', k: 'saobang', go: 'orbit', cs: ['#8fdcff', '#ffffff', '#4fa8f0']
@@ -132,18 +121,18 @@
         hoNguc: 1, seoX: 1, that: '#ffd23c', longQuan: '#f4f6fb', hat: 'rom', seo: 'ma',
         mat: { kieu: 'tron', may: 0.7, xech: 0.05, cuoi: 1 },
         chieu: {
-          col: '#ff4a4f', mau: ['#ffe04a', '#ff4a4f', '#ffffff'], dan: { vee: 'namdam', bigvee: 'namdam', trang: 'namdam' },
+          col: '#ff4a4f', mau: ['#ffe04a', '#ff4a4f', '#ffffff'],
           ten: {
-            sp: 'Gomu Gomu no Pistol', un: 'Haki Vũ Trang', su: 'GOMU GOMU NO ELEPHANT GUN',
-            ti: 'Gomu Gomu no Ono', kh: 'Gomu Gomu no Rifle', s2: 'GOMU GOMU NO STORM'
+            sp: 'Gomu Gomu no Muchi', un: 'Gomu Gomu no Fuusen', su: 'GIGANT FUUSEN',
+            ti: 'Gomu Gomu no Sori', kh: 'Gomu Gomu no Hanabi', s2: 'GOMU GOMU NO BAZOOKA'
           },
           moTa: {
-            sp: 'Phóng nắm đấm cao su bay thẳng về phía trước.',
-            un: 'Gồng Haki: chặn được đạn, bị đánh gần thì phản đòn ngay. Không chặn được Quật.',
-            su: 'Tung hai nắm đấm khổng lồ, mỗi cái trúng tối đa 3 lần.',
-            ti: 'Kéo dài chân rồi bổ gót từ trên xuống. Phải đứng mới đỡ được.',
-            kh: 'Đang nhảy thì phóng nắm đấm chéo xuống.',
-            s2: 'Bảy nắm đấm trút xuống như bão, nắm cuối đánh ngã.'
+            sp: 'Quăng cánh tay cao su một vòng qua đầu, quật trúng cả trước, sau và trên cao.',
+            un: 'Phồng người như bong bóng: đạn bay tới bị dội ngược lại, ai đứng sát thì bị hất ra. Không chặn được Quật.',
+            su: 'Quả bóng cao su khổng lồ lăn tới, dội mọi viên đạn, đánh 4 lần, lần cuối đánh ngã.',
+            ti: 'Lướt sát sàn như xe trượt, hất chân đối thủ lên. Phải ngồi mới đỡ được.',
+            kh: 'Đang nhảy thì bật cao thêm và xoay tay quanh người, quét trúng và dội đạn.',
+            s2: 'Tung luồng chưởng cao su dài, đánh 7 lần, lần cuối đánh ngã.'
           },
           anMung: { say: 'Tôi sẽ trở thành Vua Hải Tặc!', k: 'namdam', go: 'orbit', cs: ['#ffe04a', '#ff4a4f', '#ffffff'] }
         }
@@ -151,10 +140,10 @@
       wearing('Tết: Áo Dài Đỏ', '#c8161d', '#f4ead0', {
         nk: 'turtle', nkc: '#ffd23c', btn: 1, shoe: '#3a1418', haoQuang: '#ffd23c', tuiQua: '#d3222e',
         chieu: {
-          col: '#ffd23c', mau: ['#ffd23c', '#ff4a4f', '#ffffff'], dan: { vee: 'quachau', bigvee: 'hopbatngo', trang: 'thiep' },
+          col: '#ffd23c', mau: ['#ffd23c', '#ff4a4f', '#ffffff'],
           ten: {
-            sp: 'Lì Xì Bay', un: 'Khiên Bánh Chưng', su: 'ĐẠI LỘC TỚI NHÀ',
-            ti: 'Gót Xông Đất', kh: 'Lộc Trời Rơi', s2: 'MƯA LÌ XÌ'
+            sp: 'Xích Mâm Đồng', un: 'Khiên Bánh Chưng', su: 'ĐẠI LỘC TỚI NHÀ',
+            ti: 'Lướt Xông Đất', kh: 'Mâm Quả Xoay', s2: 'GƯƠNG LỘC ĐẦU NĂM'
           },
           anMung: { say: 'Năm mới hoà bình, lì xì đâu?', k: 'thiep', go: 'rain', cs: ['#ffd23c', '#ff4a4f', '#ffffff'] }
         }
@@ -162,10 +151,10 @@
       wearing('Đi Biển: Cứu Hộ', '#ffb02e', '#e0362e', {
         sl: '#ecba92', fore: '#ecba92', cang: '#ecba92', shoe: '#2f8fd8', nk: 'crew', nkc: '#e0362e', kinhTran: '#3fb8e8', chu: ['CỨU', 'HỘ', '#e0362e'],
         chieu: {
-          col: '#3fb8e8', mau: ['#3fb8e8', '#ffffff', '#ffb02e'], dan: { vee: 'nuoc', bigvee: 'nuoc', trang: 'trang' },
+          col: '#3fb8e8', mau: ['#3fb8e8', '#ffffff', '#ffb02e'],
           ten: {
-            sp: 'Súng Nước', un: 'Phao Cứu Sinh', su: 'SÓNG THẦN HAI LỚP',
-            ti: 'Gót Lướt Sóng', kh: 'Nhảy Cứu Hộ', s2: 'MƯA BÃO BIỂN'
+            sp: 'Quăng Phao Dây', un: 'Phao Cứu Sinh', su: 'SÓNG THẦN CUỐN TỚI',
+            ti: 'Lướt Ván Sóng', kh: 'Nhảy Cứu Hộ', s2: 'GƯƠNG BIỂN NẮNG'
           },
           anMung: { say: 'Tắm biển hoà bình nhé, đừng ra xa!', k: 'nuoc', go: 'fount', cs: ['#3fb8e8', '#ffffff', '#ffb02e'] }
         }

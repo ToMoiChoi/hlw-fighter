@@ -53,7 +53,14 @@
       // nhảy qua đầu thì quay lại phía đối thủ, để đòn trên không không đánh ngược hướng
       if (Math.abs(o.x - p.x) > 12) p.dir = o.x > p.x ? 1 : -1;
       // nhảy lần hai: bấm nhảy thêm khi đang trên không
-      if (!pick(s, i, 0) && c.nhayDoi && !p.nj && p.nu > 0 && p.sf > 6) {
+      // đạp tường: sát mép sân, bấm nhảy là bật ra phía trong
+      if (c.batTuong && (p.x <= 46 || p.x >= WORLD - 46) && p.nu > 0 && p.sf > 4) {
+        p.nu = p.cd = 0;
+        p.vy = c.jump;
+        p.vx = (p.x < WORLD / 2 ? 1 : -1) * (c.walk + 3);
+        p.sf = 0;
+        s.ev.push(['jump2', i, p.x, p.y]);
+      } else if (!pick(s, i, 0) && c.nhayDoi && !p.nj && p.nu > 0 && p.sf > 6) {
         p.nj = 1;
         p.nu = 0;
         p.vy = c.jump * 0.8;
@@ -72,7 +79,14 @@
         p.b & (p.mv === 'punch' || p.mv === 'cpunch' ? IN.K : IN.P)
       )
         start(s, i, 'throw');
-      else if (!(p.hit && p.sf > p.hit + 1 && pick(s, i, m.lv))) {
+      else if (m.nay && p.hit && p.sf > p.hit) {
+        set(p, 'jump');
+        p.vx = -p.dir * m.nay.vx;
+        p.vy = m.nay.vy;
+        p.y = Math.max(p.y, 0.01);
+        p.cd = 0;
+        s.ev.push(['jump2', i, p.x, p.y]);
+      } else if (!(((p.hit && p.sf > p.hit + 1) || (m.tung && p.sf >= m.tung)) && pick(s, i, m.lv))) {
         const on = p.sf >= m.s && p.sf < m.s + m.a;
         if (!m.air) p.vx = m.vx && on ? m.vx * p.dir : m.leap && p.y > 0 ? m.leap.vx * p.dir : p.vx * 0.7;
         if (p.ch && p.sf < m.s && p.y === 0)
