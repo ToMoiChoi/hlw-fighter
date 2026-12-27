@@ -6,6 +6,7 @@
   // ---- vòng lặp ----
   const emit = e => {
     Render.event(e, tt.st);
+    G.GD.ttSuKien(e);
     if (tt.mode !== 'demo' || (tt.pf && tt.pf.play)) Snd.play(e[0]);
   };
   // Một nhịp 1/60 giây: lấy phím theo chế độ chơi (online / hồ sơ võ sĩ / đấu thường) rồi gọi Sim.step
@@ -18,6 +19,7 @@
       if (!tt.over && tt.st.t > 90 && tt.sess.confirmed('over')) {
         tt.over = 1;
         result();
+        G.GD.ttKetThuc();
       }
       if (tt.over && tt.screen !== 'result') note('');
       else if (tt.over) note(tt.room && tt.room.lost ? 'Đang nối lại với đối thủ…' : '');
@@ -52,6 +54,7 @@
       } else if (!tt.over && tt.st.t > (tt.st.win < 0 ? 20 : 90)) {
         tt.over = 1;
         result();
+        G.GD.ttKetThuc();
       }
     }
   }
@@ -98,13 +101,14 @@
         me: tt.me,
         an: tt.screen === 'truyen',
         ai: tt.mode === 'leo' ? G.GD.tenAi() : '',
+        vai: tt.mode === 'leo' ? G.GD.vaiAi() : '',
         tags: tt.mode === 'net' ? (tt.me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null
       });
     if (n) {
       // vẽ thử một chân dung khi còn màn loading: lần vẽ đầu luôn chậm, để đến màn chọn võ sĩ thì bị khựng
       if (dau) Render.portrait(document.createElement('canvas'), G.GD.picks[0], G.GD.worn(0, G.GD.picks[0]));
       dau = 0;
-      taiMan();
+      if (!G.GD.dangNap) taiMan();
     }
   }
   $('#bSnd').onclick = e => {

@@ -7,11 +7,12 @@
   const MA_QUA = { VITVANG: 9999999 };
   const KHOA = 'hlw-gacha';
   // keo: số kẹo, co: { máy: [mã đã có] }, deo: đồ đang đeo, xui: số lượt chưa ra huyền thoại, ngay: ngày bới rác gần nhất, ma: các mã quà đã dùng
-  const luu = { keo: 200, co: {}, deo: {}, xui: 0, ngay: '', ma: [] };
+  const luu = { keo: 200, co: {}, deo: {}, xui: 0, luot: 0, ngay: '', ma: [] };
   try {
     const d = JSON.parse(localStorage.getItem(KHOA)) || {};
     if (Number.isFinite(d.keo) && d.keo >= 0) luu.keo = Math.floor(d.keo);
     if (typeof d.ngay === 'string') luu.ngay = d.ngay;
+    if (Number.isFinite(d.luot)) luu.luot = d.luot;
     for (const m in MAY) {
       const co = (d.co || {})[m];
       luu.co[m] = Array.isArray(co) ? co.filter(id => tim(m, id)) : [];

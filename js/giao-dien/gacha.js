@@ -158,7 +158,9 @@
     luu.keo -= gia;
     const kq = [];
     for (let i = 0; i < n; i++) kq.push(motLuot(n === 10 && i === 9 && kq.every(k => k.x.bac < 1) ? 1 : 0));
+    luu.luot += n;
     ghi(); // lưu trước khi diễn, tắt trang giữa chừng không mất đồ
+    G.GD.ttGacha();
     const cao = Math.max(...kq.map(k => k.x.bac)),
       canh = rnd(KICH.length),
       K = KICH[canh],

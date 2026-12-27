@@ -6,7 +6,7 @@
 
   function nap(ds, xong) {
     if (!ds.length) {
-      dang = false;
+      dang = G.GD.dangNap = false;
       taiMan();
       return xong();
     }
@@ -16,7 +16,7 @@
     t.onload = () => nap(ds.slice(1), xong);
     t.onerror = () => {
       t.remove();
-      dang = false;
+      dang = G.GD.dangNap = false;
       taiMan();
       G.GD.note('Chưa tải được, kiểm tra mạng rồi bấm lại.');
       setTimeout(() => G.GD.note(''), 3000);
@@ -26,7 +26,7 @@
   const giuCho = (ten, ds) => {
     const cho = (G.GD[ten] = (...a) => {
       if (dang) return;
-      dang = true;
+      dang = G.GD.dangNap = true; // main.js đừng tắt màn loading
       G.GD.note('');
       taiMan(60, 'Đang tải…');
       nap(ds, () => G.GD[ten] !== cho && G.GD[ten](...a));
@@ -34,6 +34,7 @@
   };
 
   giuCho('gacha', ['ve-3d/mo-qua', 'giao-dien/gacha']);
-  giuCho('keChuyen', ['giao-dien/cot-truyen']);
-  giuCho('soTay', ['giao-dien/cot-truyen']);
+  const truyen = ['giao-dien/cot-truyen-3', 'giao-dien/cot-truyen'];
+  giuCho('keChuyen', truyen);
+  giuCho('soTay', truyen);
 })(window);

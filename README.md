@@ -6,9 +6,10 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 
 ## Chế độ chơi
 - 🌐 **Chơi online với bạn**: tạo phòng, chép link mời, hai bên bấm sẵn sàng. Mạng dùng PeerJS với rollback netcode.
-- 🏯 **Đi ải**: hai phần cốt truyện, mỗi phần 10 ải khó dần, cuối phần là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
+- 🏯 **Đi ải**: ba phần cốt truyện, mỗi phần 10 ải khó dần, cuối phần là trùm. Chấm sao và lưu tiến độ riêng cho từng võ sĩ.
 - 🤖 **Đấu máy**: ba mức Dễ, Vừa, Khó.
 - 🎰 **Gacha bựa**: đánh trận kiếm kẹo, quay dép tổ ong, nồi cơm điện, bồn cầu đội đầu… Không dùng tiền thật, không tăng sức mạnh.
+- 🏅 **Thành tựu**: 11 mốc (đỡ chuẩn, combo dài, phá đảo…), thưởng kẹo, một số mở danh hiệu.
 - 👥 **2 người chung máy**
 - 🥊 **Luyện tập**
 - 📖 **Thông tin võ sĩ**: hồ sơ 3D, diễn thử chiêu và combo.
@@ -70,13 +71,13 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 | `js/luat/` | Luật đánh, phải tất định vì online chạy rollback: `so-lieu.js` (số chỉnh, đòn cơ bản, **bảng chú giải tên viết tắt**), `trang-thai.js`, `ra-don.js`, `va-cham.js`, `di-chuyen.js`, `sim.js` (một khung hình, xuất `G.Sim`). Dùng chung `G.Luat` |
 | `js/luat/ai.js` | Máy chơi |
 | `js/luat/net.js` | Online: rollback và phòng PeerJS |
-| `js/giao-dien/tai-sau.js` | Tải sau cốt truyện (`cot-truyen.js`), máy gacha (`gacha.js`) và cảnh mở quà (`ve-3d/mo-qua.js`) khi người chơi mở tới. `keo.js` giữ kẹo và đồ đang đeo, có ngay từ đầu |
+| `js/giao-dien/tai-sau.js` | Tải sau cốt truyện (`cot-truyen-3.js`, `cot-truyen.js`), máy gacha (`gacha.js`) và cảnh mở quà (`ve-3d/mo-qua.js`) khi người chơi mở tới. `keo.js` giữ kẹo và đồ đang đeo, có ngay từ đầu |
 | `css/` | Giao diện, chia theo màn. Thứ tự `<link>` trong `index.html` quyết định đè nhau; `dien-thoai.css` luôn cuối |
 | `js/du-lieu/do-bua.js` | Danh sách đồ gacha, tỉ lệ từng bậc. Khối 3D của đồ đội đầu ở `js/ve-3d/do-bua.js`; cảnh mở quà 3D ở `js/ve-3d/mo-qua.js` (`CANH`, cùng thứ tự với `KICH`); máy quay, lời thoại mở quà (`KICH`), kẹo, kho đồ ở `js/giao-dien/gacha.js` |
 | `js/ve-chung/` | `dang.js` (dáng đánh, ăn mừng) và `hud.js` (thanh máu, đồng hồ), cả 2D lẫn 3D cùng dùng. Gắn vào `G.Ve2` |
 | `js/ve-2d/` | Bộ vẽ 2D dự phòng, các file vẽ người trùng tên với bản 3D; `khung-hinh.js` ghép thành khung hình |
 | `js/ve-3d/` | Bộ vẽ 3D (Three.js): người (`nguoi.js` ghép từ `dau.js`, `mat.js` mắt miệng, `toc.js` kiểu tóc, `mu.js` mũ/tai/sừng, `than.js` áo theo thông số, `ao-goc.js` áo gốc riêng, `do-cam.js` đồ cầm), sân, đạn (`dan.js` cho đạn bay, khối ở `dan-*.js`), hiệu ứng (`hieu-ung*.js`, `su-kien.js`); chất liệu và ánh sáng viền của người ở `chatNguoi` trong `nguoi.js`; `khung-hinh.js` ghép thành khung hình |
-| `js/giao-dien/` | Phím bấm (`phim.js`: phím gốc `GOC`, bộ phím người chơi tự đổi, tên phím `tenPhim`; `cai-dat.js`: màn đổi phím; `cam-ung.js`: nút cảm ứng và màn chỉnh nút), menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại từng chương `CHUONG`, câu riêng từng võ sĩ `GIONG`), màn hồ sơ võ sĩ (`ho-so.js`; `dien-thu.js`: lời mô tả và diễn thử chiêu, combo), phòng online, `am-thanh.js` |
+| `js/giao-dien/` | Phím bấm (`phim.js`: phím gốc `GOC`, bộ phím người chơi tự đổi, tên phím `tenPhim`; `cai-dat.js`: màn đổi phím; `cam-ung.js`: nút cảm ứng và màn chỉnh nút), menu, đi ải (`di-ai.js`: danh sách ải, độ khó, tiến độ; `cot-truyen.js`: lời thoại Phần 1, 2 (`CHUONG`, `CHUONG2`), câu riêng từng võ sĩ `GIONG`; `cot-truyen-3.js`: thoại và câu riêng Phần 3), thành tựu (`thanh-tuu.js`: danh sách `DS`, theo dõi sự kiện trận, thưởng kẹo, mở danh hiệu `t-*` khai ở `du-lieu/do-bua.js`, không ra từ máy gacha), màn hồ sơ võ sĩ (`ho-so.js`; `dien-thu.js`: lời mô tả và diễn thử chiêu, combo), phòng online, `am-thanh.js` |
 | `js/main.js` | Vòng lặp 60Hz và khởi động. Vào trận thì gọi `Render.chuanBi` để dựng dần sân, võ sĩ sau màn loading (`taiMan` trong `index.html`) |
 | `js/vendor/` | Three.js, PeerJS |
 | `.claude/skills/hlw-combo/` | Skill và script kiểm tra combo, cân bằng |

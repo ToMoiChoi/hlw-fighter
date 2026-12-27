@@ -37,7 +37,7 @@
     if (tt.mode !== 'demo') demo();
     show(
       'home',
-      `<h1>KẸO HAY ĐÒN</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt wide" data-a="doi">⚙️ ${G.GD.tenCaiDat}</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
+      `<h1>KẸO HAY ĐÒN</h1>${msg ? `<p style="color:#ff9a8f">${msg}</p>` : '<p>Đại chiến đêm Halloween</p>'}<div class="menu"><button class="big" data-a="net">🌐 Chơi online với bạn</button><button data-a="leo">🏯 Đi ải</button><button data-a="cpu">🤖 Đấu máy</button><button data-a="two">👥 2 người chung máy</button><button class="alt" data-a="train">🥊 Luyện tập</button><button class="alt" data-a="who">📖 Thông tin võ sĩ</button><button class="alt" data-a="help">❔ Cách chơi</button><button class="alt" data-a="doi">⚙️ ${G.GD.tenCaiDat}</button><button class="alt" data-a="tuu">🏅 Thành tựu</button><button class="wide" data-a="gacha">🎰 Gacha bựa · ${G.GD.soKeo()} 🍬</button></div>`,
       {
         net: G.GD.online,
         leo: () => pick('leo'),
@@ -47,6 +47,7 @@
         who: () => G.GD.profile(picks[0], () => home()),
         help: () => help(() => home()),
         doi: () => G.GD.caiDatNut(() => home()),
+        tuu: () => G.GD.thanhTuu(),
         gacha: () => G.GD.gacha()
       }
     );
@@ -79,7 +80,7 @@
   function help(back) {
     show(
       'help',
-      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> 2 phần truyện, mỗi phần 10 ải, 3 ải cuối là trùm. Lưu riêng từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem ở Thông tin võ sĩ.${G.GD.coarse ? '' : '<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.'}</p><div class="row"><button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button data-a="b">Quay lại</button></div>`,
+      `<h2>Cách chơi</h2>${bangPhim()}<p><b>Đỡ:</b> giữ hướng lùi. Quét chân phải ngồi đỡ, đòn nhảy phải đứng đỡ. <b>Gỡ quật:</b> bấm ngay ĐẤM + ĐÁ.<br><b>Đỡ chuẩn:</b> bấm lùi ngay trước lúc đòn chạm thì không mất máu, đối thủ khựng lại cho bạn đánh trả.<br><b>Trang phục:</b> bấm 👕 ở màn chọn võ sĩ để đổi, chỉ khác hình chứ không khác sức mạnh.<br><b>Đi ải:</b> 3 phần truyện, mỗi phần 10 ải, 3 ải cuối là trùm. Lưu riêng từng võ sĩ.<br><b>Gacha bựa:</b> đánh trận kiếm kẹo 🍬 rồi quay đồ, chỉ để làm trò.<br><b>Combo:</b> đòn trúng thì bấm nút kế tiếp để nối. Xem ở Thông tin võ sĩ.${G.GD.coarse ? '' : '<br>Chơi online hoặc đấu máy dùng bộ phím nào cũng được.'}</p><div class="row"><button class="alt" data-a="doi">⚙️ ${G.GD.coarse ? 'Chỉnh nút' : 'Đổi phím'}</button><button data-a="b">Quay lại</button></div>`,
       { b: back, doi: () => G.GD.caiDatNut(() => help(back)) }
     );
   }

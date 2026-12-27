@@ -53,7 +53,7 @@
         al = i ? 'right' : 'left';
       txt(
         c,
-        C.name + (o.tags && o.tags[i] ? '  ' + o.tags[i] : ''),
+        ((i && o && o.vai) || C.name) + (o.tags && o.tags[i] ? '  ' + o.tags[i] : ''),
         x,
         dong(98),
         27 * z,

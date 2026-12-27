@@ -93,5 +93,15 @@
     return r;
   };
   const TAT = Object.values(mon);
+  // Danh hiệu mở bằng thành tựu (giao-dien/thanh-tuu.js): đeo được nhưng không nằm trong máy gacha
+  for (const [id, icon, ten, bac] of [
+    ['t-lan', '🦁', 'Đầu Lân Xóm Kẹo', 2],
+    ['t-xuoc', '✨', 'Da Còn Nguyên Tem', 2],
+    ['t-p1', '🕵️', 'Thám Tử Mộng Du', 1],
+    ['t-p2', '😴', 'Người Ngủ Đúng Giờ', 2],
+    ['t-p3', '🦷', 'Nha Sĩ Xứ Kẹo', 3],
+    ['t-basao', '🌟', 'Ba Sao Không Trượt', 3]
+  ])
+    mon[id + '@hieu'] = { id, may: 'hieu', icon, ten, bac };
   G.Bua = { BAC, MAY, TAT, tim, loc };
 })(window);

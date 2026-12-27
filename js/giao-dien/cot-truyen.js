@@ -327,7 +327,8 @@
   ];
   const TRUYEN = [
     { mo: MO_DAU, ch: CHUONG, sao: 'Manh mối' },
-    { mo: MO_DAU2, ch: CHUONG2, sao: 'Trang bí kíp' }
+    { mo: MO_DAU2, ch: CHUONG2, sao: 'Trang bí kíp' },
+    { mo: G.TruyenP3.mo, ch: G.TruyenP3.ch, sao: 'Tin ở Xứ Kẹo' } // cot-truyen-3.js
   ];
   // mo, ket: câu mở đầu và câu kết của Phần 1 (lúc phát hiện mất kẹo, lúc biết mình là thủ phạm)
   // mo2, ket2: như trên cho Phần 2 (lúc mất ổ khoá, lúc làm hoà với mình); mong: câu của bản mộng du
@@ -418,7 +419,9 @@
     }
   };
 
-  // ---- đã xem tới đâu: { mã võ sĩ: [mã cảnh] }, cảnh 't3' là trước ải 3, 's3' là sau ải 3 (đếm từ 0), Phần 2 thêm '2' ở đầu ----
+  for (const id in G.TruyenP3.giong) Object.assign(GIONG[id], G.TruyenP3.giong[id]);
+
+  // ---- đã xem tới đâu: { mã võ sĩ: [mã cảnh] }, cảnh 't3' là trước ải 3, 's3' là sau ải 3 (đếm từ 0), Phần 2, 3 thêm số phần ở đầu ----
   const KHOA = 'hlw-truyen';
   let xem = {};
   try {
@@ -442,7 +445,7 @@
     if (luc === 's') return K.sau;
     return [
       ...(n ? [] : TRUYEN[tt.phan].mo),
-      ...(a.c === picks[0] && a.id !== 'toi' ? [['ke', 'Khoan đã… sao kẻ này giống hệt {ten}?!', '👯']] : []),
+      ...(a.c === picks[0] && a.id !== 'toi' && !a.vai ? [['ke', 'Khoan đã… sao kẻ này giống hệt {ten}?!', '👯']] : []),
       ...K.truoc
     ];
   }
@@ -454,7 +457,7 @@
   function thoai(n, ds, xong) {
     const a = G.GD.dsAi()[n],
       c = picks[0],
-      sao = a.c === c && a.id !== 'toi';
+      sao = a.c === c && a.id !== 'toi' && !a.vai;
     let i = -1,
       dem = 0; // đồng hồ gõ chữ
     show(
@@ -516,7 +519,7 @@
   // Diễn cảnh 't' (trước) hoặc 's' (sau) của ải n nếu võ sĩ này chưa xem, rồi gọi xong
   function keChuyen(n, luc, xong) {
     const c = picks[0],
-      ma = (tt.phan ? '2' : '') + luc + n;
+      ma = (tt.phan ? tt.phan + 1 : '') + luc + n;
     if (daXem(c).includes(ma)) return xong();
     thoai(n, canh(n, luc), () => {
       ghi(c, ma);

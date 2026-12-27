@@ -1,0 +1,59 @@
+/* màn Thành tựu và dòng báo mở khoá */
+.tuu {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(34 * var(--h)), 1fr));
+    gap: calc(1.2 * var(--h));
+    width: 100%;
+}
+
+.tuu button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #3a2456;
+    color: #fff;
+}
+
+.tuu button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.tuu button.khoa {
+    opacity: .55;
+}
+
+.tuu em {
+    font-style: normal;
+    font-size: calc(6 * var(--h));
+}
+
+.tuu small {
+    font-weight: 400;
+}
+
+.tuu i {
+    font-size: calc(2 * var(--h));
+    color: #ffd83d;
+}
+
+#bao {
+    position: absolute;
+    top: 14%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+#bao p {
+    margin: calc(.5 * var(--h));
+    padding: calc(1 * var(--h)) calc(2.5 * var(--h));
+    background: #ffd83d;
+    color: #1b1020;
+    border-radius: 99px;
+    font-weight: 900;
+}
