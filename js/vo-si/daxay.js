@@ -45,30 +45,28 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2', P: 'u1' },
-      a2: st('elbow', 7, 3, 13, [10, 100, 115, 80], 44, 20, 5, { nx: { K: 'a3' } }),
-      a3: st('slam', 10, 4, 22, [0, 0, 140, 200], 72, 24, 9, END),
-      b2: st('head', 9, 4, 22, [10, 80, 125, 100], 66, 24, 14, END),
-      u1: st('upper', 8, 4, 21, [5, 60, 125, 170], 40, 22, 3, UP({ P: 'j1' })),
-      j1: air('elbow', 7, { P: 'j2' }),
-      j2: air('head', 7, { P: 'j3' }),
-      j3: air('elbow', 7, { K: 'je' }),
-      je: fin('slam')
+      // Nhịp đô vật: ít đòn, ra chậm, đòn nào cũng nặng
+      punch: { P: 'a2', K: 'u1' }, kick: { K: 'b2' },
+      a2: st('elbow', 9, 4, 19, [10, 90, 125, 100], 78, 26, 6, { lv: 2, dien: 'daxay-n1' }),
+      b2: st('head', 10, 4, 22, [10, 80, 135, 115], 100, 26, 20, Object.assign({ dien: 'daxay-n2' }, END)),
+      u1: st('upper', 10, 4, 20, [5, 60, 130, 175], 72, 24, 3, UP({ P: 'j1' })),
+      j1: Object.assign(air('head', 9, { K: 'je' }), { dmg: 66 }),
+      je: Object.assign(fin('slam'), { s: 10, dmg: 96, push: 18, dien: 'daxay-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Chày Giã Cối', 'PPK', 'a3'],
-      ['Húc Đổ Tường', 'PKK', 'b2'],
-      ['Xay Nhuyễn', 'PPX'],
-      ['Cối Xay Gió', 'PKPPPPK', 'je'],
-      ['Xay Trên Không', 'PKPPPS'],
-      ['Nghiền Thành Bột', 'PKPPPPX']
+      ['Chày Giã', 'PP', 'a2', 'Hai cú thôi: đấm rồi nện chỏ thật nặng.'],
+      ['Húc Đổ Tường', 'KK', 'b2', 'Đá rồi húc đầu, đẩy văng đối thủ ra xa.'],
+      ['Xay Nhuyễn', 'PPX', undefined, 'Đấm, nện chỏ rồi gọi luôn SIÊU. Cần đầy NỘ.'],
+      ['Cối Xay Gió', 'PKPK', 'je', 'Bốn đòn chậm và nặng: hất lên, húc trên không rồi đập xuống.'],
+      ['Xay Trên Không', 'PKPS', undefined, 'Hất lên, húc một cú rồi bồi CHIÊU.'],
+      ['Nghiền Thành Bột', 'PKPX', undefined, 'Hất lên, húc một cú rồi SIÊU. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đô vật: đi chậm nhưng các chiêu lao vào không bị khựng khi ăn đòn. Đối thủ đứng thủ thì bế bổng mà ném.',
+      how: 'Đô vật: đi chậm nhưng các chiêu lao vào không bị khựng khi ăn đòn. Đối thủ đứng thủ thì bế bổng mà ném. Đòn nối ít mà nặng: chỉ hai tới bốn nút, ra chậm, mỗi cú đau và đẩy rất mạnh.',
       gap: { sp: 150, un: 170, su: 150, ti: 230, kh: 60, s2: 220 },
       sp: 'Bước tới vỗ hai lòng bàn tay, đẩy đối thủ lùi xa. Đang vận chưởng ăn đòn không bị khựng.',
       un: 'Lao tới túm lấy, xoay một vòng rồi ném văng. Không đỡ được, nhưng hụt nếu đối thủ đang nhảy hoặc đang choáng.',

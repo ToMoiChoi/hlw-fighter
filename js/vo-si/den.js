@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 950, walk: 4.5, jump: 17.2, pow: 1,
+      id: 'den', name: 'Dền', tag: 'Ngái ngủ – phá thế thủ', hp: 920, walk: 4.5, jump: 17.2, pow: 1,
       reach: 1.03,
       sp: {
         name: 'Gối Bay Vòng', s: 12, a: 1, r: 20, pose: 'toss', lv: 3, rng: 470, dien: 'den-sp',
@@ -47,30 +47,31 @@
     },
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    // Đòn nối: ngái ngủ. Hai ba nhịp đầu lờ đờ (cho: chờ lâu mới nối được), nhịp cuối bật dậy cực nhanh và đau
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('elbow', 6, 3, 13, [10, 95, 120, 85], 37, 19, 4, { nx: { P: 'a3' } }),
-      a3: st('swing', 9, 4, 22, [0, 60, 155, 130], 62, 23, 14, END),
-      b2: st('high', 7, 4, 20, [10, 75, 125, 135], 42, 21, 3, UP({ K: 'j1' })),
-      j1: air('high', 6, { P: 'j2' }),
-      j2: air('elbow', 6, { K: 'j3' }),
-      j3: air('knee', 6, { P: 'je' }),
-      je: fin('swing')
+      punch: { P: 'a2', K: 'b2' }, kick: { K: 'c2' },
+      a2: st('elbow', 10, 4, 22, [10, 90, 125, 100], 34, 27, 3, { cho: 19, dien: 'den-n1', nx: { P: 'a3', K: 'bung' } }),
+      a3: st('high', 10, 4, 22, [5, 70, 135, 160], 36, 28, 2, Object.assign({ cho: 19, dien: 'den-n2' }, UP({ K: 'j1' }))),
+      b2: st('swing', 10, 4, 22, [0, 60, 155, 130], 46, 27, 4, { cho: 19, dien: 'den-n1' }),
+      c2: st('swing', 10, 4, 22, [0, 60, 155, 130], 48, 27, 4, { cho: 19, dien: 'den-n1' }),
+      bung: st('head', 4, 4, 20, [5, 40, 145, 170], 78, 24, 18, Object.assign({ dien: 'den-n3' }, END)),
+      j1: air('knee', 4, { K: 'je' }),
+      je: Object.assign(fin('head'), { s: 4, dmg: 82, dien: 'den-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Đập Báo Thức', 'PPP', 'a3'],
-      ['Tung Chăn', 'PKKS', 'b2'],
-      ['Cáu Ngủ', 'PPX'],
-      ['Bảy Giấc Mơ', 'PKKKPKP', 'je'],
-      ['Mơ Thấy Gối', 'PKKKPKS'],
-      ['Mất Ngủ', 'PKKKPKX']
+      ['Đập Báo Thức', 'PPK', 'bung', 'Ngáp, huých cùi chỏ thật chậm rồi giật mình húc đầu cực nhanh.'],
+      ['Tung Chăn', 'PKS', 'b2', 'Đấm, vung gối uể oải rồi ném gối theo. Đừng vội, bấm từng nhịp.'],
+      ['Cáu Ngủ', 'KKX', undefined, 'Đá, vung gối chậm rãi rồi nổi cáu bung siêu, cần đầy NỘ.'],
+      ['Bảy Giấc Mơ', 'PPPKK', 'je', 'Ba nhịp ngái ngủ rồi bừng tỉnh: hai cú cuối nhanh như chớp.'],
+      ['Mơ Thấy Gối', 'PPPKS', undefined, 'Lờ đờ, hất lên, gối rồi ném gối.'],
+      ['Mất Ngủ', 'PPPKX', undefined, 'Lờ đờ, hất lên, lên gối rồi kết bằng siêu.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Ném gối giữ khoảng cách, rảnh tay thì nằm ngủ hồi máu. Đối thủ cứ đứng đỡ thì trùm chăn. Ai dính tiếng ngáy, chăn hay gối to đều buồn ngủ, đi chậm một nửa.',
+      how: 'Ném gối giữ khoảng cách, rảnh tay thì nằm ngủ hồi máu. Đối thủ cứ đứng đỡ thì trùm chăn. Ai dính tiếng ngáy, chăn hay gối to đều buồn ngủ, đi chậm một nửa. Đòn nối kiểu ngái ngủ: mấy nhịp đầu phải bấm thong thả, nhịp cuối bật dậy cực nhanh và rất đau.',
       gap: { sp: 330, un: 220, su: 240, ti: 190, kh: 90, s2: 380 },
       sp: 'Xoay một vòng ném gối, gối bay ra rồi vòng về tay, nhảy qua vẫn có thể dính từ phía sau.',
       un: 'Trải nệm nằm ngủ hồi máu. Ngủ say không đỡ được gì, bị đánh là tỉnh, nên chỉ ngủ khi đứng xa.',

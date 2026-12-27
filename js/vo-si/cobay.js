@@ -42,29 +42,32 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('cross', 6, 3, 13, [10, 95, 125, 80], 37, 19, 4, { nx: { K: 'a3' } }),
-      a3: st('swing', 9, 4, 22, [0, 60, 150, 130], 62, 23, 14, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 122, 150], 41, 21, 3, UP({ P: 'j1' })),
+      punch: { P: 'a2' }, kick: { K: 'b2', P: 'c2' },
+      // gõ bàn tính: mỗi nhịp đau ít, ghi nợ (ghi), và phải hết nhịp (cho) mới gõ tiếp
+      a2: st('cross', 6, 3, 13, [10, 95, 125, 80], 30, 22, 4, { cho: 11, ghi: 14, dien: 'cobay-n1' }),
+      b2: st('knee', 7, 4, 17, [10, 75, 125, 115], 38, 22, 6, { lv: 2, cho: 12, ghi: 18 }),
+      c2: st('hook', 6, 3, 14, [10, 95, 135, 85], 28, 23, 3, { cho: 11, ghi: 12, dien: 'cobay-n1', nx: { P: 'c3', K: 'u1' } }),
+      c3: st('cross', 6, 3, 14, [10, 95, 140, 85], 28, 23, 3, { cho: 11, ghi: 12, dien: 'cobay-n2', nx: { K: 'c4' } }),
+      c4: st('slam', 9, 4, 22, [0, 0, 160, 200], 50, 24, 12, Object.assign({ ghi: 26, dien: 'cobay-n3' }, END)),
+      u1: st('upper', 7, 4, 20, [5, 70, 135, 170], 30, 24, 3, Object.assign({ cho: 11, ghi: 12 }, UP({ P: 'j1' }))),
       j1: air('hook', 6, { K: 'j2' }),
-      j2: air('high', 6, { K: 'j3' }),
-      j3: air('knee', 6, { P: 'je' }),
-      je: fin('slam')
+      j2: air('high', 6, { K: 'je' }),
+      je: st('slam', 8, 4, 22, [0, 0, 160, 260], 48, 24, 12, Object.assign({ ghi: 24, dien: 'cobay-n3' }, END))
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Trả Tiền Đây', 'PPK', 'a3'],
-      ['Khuấy Đều Tay', 'PKPS', 'b2'],
-      ['Ghi Ngay Vào Sổ', 'PPX'],
-      ['Bảy Cốc Liên Hoàn', 'PKPPKKP', 'je'],
-      ['Thêm Ca Nữa', 'PKPPKKS'],
-      ['Đòi Nợ Cuối Tháng', 'PKPPKKX']
+      ['Ghi Sổ Hai Dòng', 'PPS', undefined, 'Hai nhịp gõ chậm đều rồi rót trà. Nhịp nào cũng ghi thêm nợ.'],
+      ['Thiếu Hai Cốc', 'KKS', undefined, 'Mở bằng chân: đá, lên gối, rồi rót trà. Ba dòng nợ liền nhau.'],
+      ['Cộng Sổ Bốn Nhịp', 'KPPK', 'c4', 'Đá rồi gõ bàn tính từng nhịp một, nhịp thứ tư đập sổ đánh ngã. Đau ít nhưng nợ dày.'],
+      ['Sáu Dòng Sổ Nợ', 'KPKPKK', 'je', 'Đếm đều sáu nhịp: nhịp ba hất lên, ba nhịp sau cộng sổ trên không.'],
+      ['Tính Luôn Lãi', 'KPKPKS', undefined, 'Đếm đều năm nhịp rồi rót trà lên người đang lơ lửng.'],
+      ['Đòi Nợ Cuối Tháng', 'KPKPKX', undefined, 'Đếm đều năm nhịp ghi nợ rồi tung siêu chiêu. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Bán trà đá, giữ khoảng cách và ghi nợ: chiêu trúng thì sổ nợ hiện trên đầu đối thủ (tối đa 300K). Đòi bằng Tiến + Chiêu hoặc Ngồi + Siêu, trúng là mất luôn cả số nợ. Bị đỡ thì không ghi, không đòi được.',
+      how: 'Bán trà đá, giữ khoảng cách và ghi nợ: chiêu trúng thì sổ nợ hiện trên đầu đối thủ (tối đa 300K). Đòi bằng Tiến + Chiêu hoặc Ngồi + Siêu, trúng là mất luôn cả số nợ. Bị đỡ thì không ghi, không đòi được. Đòn nối gõ từng nhịp đều như bàn tính, mở mạnh nhất bằng ĐÁ, nhịp nào trúng cũng ghi thêm nợ.',
       gap: { sp: 270, un: 150, su: 300, ti: 190, kh: 150, s2: 220 },
       sp: 'Giơ ấm thật cao rót một vòi trà vòng cung dài. Trúng thì ghi thêm 35K vào sổ.',
       un: 'Đổ một bãi đá lạnh trước mặt trong khoảng 3 giây rưỡi. Ai bước vào sẽ ngã trượt dài và bị ghi 40K.',

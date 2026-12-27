@@ -51,3 +51,10 @@
     ]
   });
 })(window);
+
+// Dáng cho vài đòn nối đặc trưng (nhịp đánh riêng)
+(function (G) {
+  const { DIEN } = G.Ve2;
+  DIEN['namtuan-n1'] = [[0, { p: 'castw', k: 0.7 }], [6, { p: 'cast', k: 0.9, to: t => (t % 4 < 2 ? [1.08, 0.97] : [0.96, 1.03]), quay: t => (t % 4 < 2 ? 0.08 : -0.08) }], [18, { p: 'cast', k: 0.5 }], [28, { p: 'idle', k: 0.3 }]];
+  DIEN['namtuan-n2'] = [[0, { p: 'upw', k: 0.7, cao: 0.15 }], [8, { p: 'point', k: 1, to: t => (t % 4 < 2 ? [1.1, 0.96] : [0.96, 1.04]) }], [18, { p: 'idle', k: 0.3 }]];
+})(window);

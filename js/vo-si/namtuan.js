@@ -60,29 +60,30 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
+      // Nhịp nạp - xả: hai cú nhanh gọn rồi một tràng giật điện nhiều hit
       punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('hook', 6, 3, 12, [10, 100, 115, 80], 38, 19, 4, { nx: { P: 'a3' } }),
-      a3: st('cast', 8, 4, 21, [10, 70, 140, 110], 64, 22, 20, END),
-      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 44, 21, 3, UP({ P: 'j1' })),
-      j1: air('hook', 6, { K: 'j2' }),
-      j2: air('knee', 7, { P: 'j3' }),
-      j3: air('cross', 6, { P: 'je' }),
-      je: fin('cast')
+      a2: st('hook', 5, 3, 12, [10, 100, 120, 80], 34, 19, 3, { nx: { P: 'a3', K: 'k3' } }),
+      a3: st('cast', 6, 12, 14, [10, 60, 160, 130], 15, 22, 1, { lv: 2, n: 4, gap: 3, nx: { K: 'u1' }, dien: 'namtuan-n1' }),
+      k3: st('knee', 6, 4, 18, [10, 70, 125, 120], 46, 46, 1, { lv: 2, bl: 15 }),
+      b2: st('knee', 7, 4, 19, [10, 70, 115, 120], 60, 22, 20, END),
+      u1: st('upper', 7, 4, 19, [5, 60, 140, 175], 34, 22, 2, UP({ P: 'j1' })),
+      j1: Object.assign(air('hook', 6, { P: 'je' }), { stun: 52, jug: 7 }),
+      je: Object.assign(fin('cast'), { a: 8, n: 3, gap: 3, dmg: 24, dien: 'namtuan-n2' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Phản Ứng Đẩy', 'PPP', 'a3'],
-      ['Thăng Hoa', 'PKKS', 'b2'],
-      ['Phản Ứng Dây Chuyền', 'PPX'],
-      ['Bảy Bước Thí Nghiệm', 'PKKPKPP', 'je'],
-      ['Kết Tủa Ánh Sáng', 'PKKPKPS'],
-      ['Nổ Dây Chuyền', 'PKKPKPX']
+      ['Phản Ứng Đẩy', 'PPP', 'a3', 'Hai cú nhanh rồi xả điện giật liền bốn nhịp.'],
+      ['Thăng Hoa', 'PPKS', 'k3', 'Hai cú đấm, lên gối rồi gọi CHIÊU.'],
+      ['Phản Ứng Dây Chuyền', 'PPX', undefined, 'Hai cú nhanh rồi SIÊU. Cần đầy NỘ.'],
+      ['Sáu Bước Thí Nghiệm', 'PPPKPP', 'je', 'Nạp hai cú, giật bốn nhịp, hất lên rồi kết bằng ba tia điện trên không.'],
+      ['Kết Tủa Ánh Sáng', 'PPPKPS', undefined, 'Giật bốn nhịp, hất lên, đấm một cú rồi bồi CHIÊU.'],
+      ['Nổ Dây Chuyền', 'PPPKPX', undefined, 'Giật bốn nhịp, hất lên rồi SIÊU. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Mạnh ở tầm xa. Dựng trụ điện cho nó tự bắn, rồi đứng sau đánh dấu sét để đối thủ không đứng yên được.',
+      how: 'Mạnh ở tầm xa. Dựng trụ điện cho nó tự bắn, rồi đứng sau đánh dấu sét để đối thủ không đứng yên được. Đòn nối nạp rồi xả: hai cú đấm gọn, cú thứ ba giật điện nhiều nhịp, giật đủ mới nối tiếp được.',
       gap: { sp: 380, un: 520, su: 350, ti: 190, kh: 90, s2: 420 },
       sp: 'Đánh dấu chỗ đối thủ đang đứng, một nhịp sau sét giáng thẳng xuống đó. Bước đi chỗ khác thì né được.',
       un: 'Dựng trụ điện trước mặt. Trụ cứ 1 giây rưỡi phóng một tia nhỏ về phía đối thủ, sống hơn 3 giây, dựng lại phải chờ lâu.',

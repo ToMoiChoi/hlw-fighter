@@ -45,3 +45,11 @@
     [78, { p: an, k: 0.3 }]
   ];
 })(window);
+
+// Dáng cho vài đòn nối đặc trưng (nhịp đánh riêng)
+(function (G) {
+  const { DIEN } = G.Ve2;
+  DIEN['vit-n1'] = [[0, { p: 'kickw', k: 0.7, quay: -0.5 }], [5, { p: 'high', k: 1, quay: 0.45, to: [0.9, 1.04] }], [12, { p: 'idle', k: 0.4 }]];
+  DIEN['vit-n2'] = [[0, { p: 'wind2', k: 0.7, quay: 0.5 }], [5, { p: 'cross', k: 1, quay: -0.45, to: [0.9, 1.04] }], [12, { p: 'idle', k: 0.4 }]];
+  DIEN['vit-n3'] = [[0, { p: 'jump', k: 0.8, quay: t => t * 0.8 }], [8, { p: 'high', k: 1, quay: t => Math.PI * 2, cao: 0.3 }], [20, { p: 'idle', k: 0.3 }]];
+})(window);

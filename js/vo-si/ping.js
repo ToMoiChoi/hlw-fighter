@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'ping', name: 'Ping', tag: 'Game thủ – gây lag', hp: 1010, walk: 4.9, jump: 17.6, pow: 1.08, reach: 1.04,
+      id: 'ping', name: 'Ping', tag: 'Game thủ – gây lag', hp: 965, walk: 4.9, jump: 17.6, pow: 1.08, reach: 1.04,
       sp: {
         name: 'Gói Tin Trễ', s: 11, a: 1, r: 20, pose: 'point', lv: 3, dien: 'ping-sp',
         spawn: [{ at: 11, k: 'pinggoi', x: 80, y: 145, vx: 14, w: 66, h: 66, dmg: 62, stun: 20, bl: 14, push: 7, lag: 90 }]
@@ -36,29 +36,31 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('cross', 5, 3, 12, [10, 100, 118, 80], 36, 19, 4, { nx: { K: 'a3' } }),
-      a3: st('knee', 8, 4, 21, [10, 70, 125, 120], 60, 22, 13, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 118, 150], 40, 21, 3, UP({ K: 'j1' })),
-      j1: air('knee', 6, { P: 'j2' }),
-      j2: air('cross', 6, { P: 'j3' }),
-      j3: air('elbow', 6, { K: 'je' }),
-      je: fin('slam')
+      punch: { P: 'a2' }, kick: { K: 'b2' },
+      // chớp nhoáng theo đợt: hai đòn cực nhanh, đứng chờ một nhịp (cho), lại hai đòn cực nhanh
+      a2: st('cross', 4, 3, 17, [10, 100, 125, 80], 36, 27, 3, { cho: 15, dien: 'ping-n2', nx: { K: 'a3' } }),
+      a3: st('knee', 4, 3, 11, [10, 70, 130, 120], 36, 19, 3, { dien: 'ping-n1', nx: { K: 'a4' } }),
+      a4: st('upper', 4, 4, 22, [5, 60, 135, 170], 40, 27, 3, Object.assign({ cho: 14, lag: 45, dien: 'ping-n2' }, UP({ P: 'j1' }))),
+      b2: st('high', 6, 3, 13, [10, 75, 130, 135], 34, 21, 4, { lv: 2, nx: { K: 'b3' } }),
+      b3: st('knee', 5, 4, 17, [10, 70, 130, 130], 40, 23, 6, { lv: 2, cho: 11, lag: 45, dien: 'ping-n2' }),
+      j1: air('cross', 5, { P: 'j2' }),
+      j2: st('elbow', 5, 4, 20, [0, 50, 145, 190], 30, 28, 3, { lv: 2, jug: 7, gap: 99, cho: 12, dien: 'ping-n2', nx: { K: 'je' } }),
+      je: st('slam', 5, 4, 22, [0, 0, 160, 260], 56, 24, 12, Object.assign({ lag: 60, dien: 'ping-n1' }, END))
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Bấm Nhanh Tay', 'PPK', 'a3'],
-      ['Mở Giao Tranh', 'PKPS', 'b2'],
-      ['Tất Tay', 'PPX'],
-      ['Chuỗi Hạ Gục', 'PKPKPPK', 'je'],
-      ['Khoá Mõm Bằng Meme', 'PKPKPPS'],
-      ['Pha Lật Kèo', 'PKPKPPX']
+      ['Hai Cú Một Đợt', 'PPKK', 'a4', 'Tạch tạch, chờ, tạch tạch. Cú cuối hất lên và gây lag.'],
+      ['Mở Giao Tranh', 'PKKS', 'b3', 'Đấm rồi hai cước, cước sau gây lag, bắn thêm gói tin.'],
+      ['Tất Tay', 'PPKX', 'a3', 'Một đợt hai cú, chờ, một gối rồi tất tay siêu chiêu. Cần đầy NỘ.'],
+      ['Chuỗi Hạ Gục', 'PPKKPPK', 'je', 'Ba đợt tạch tạch cách nhau một nhịp chờ, cú cuối gây lag lâu.'],
+      ['Khoá Mõm Bằng Meme', 'PPKKPPS', undefined, 'Ba đợt chớp nhoáng, kết bằng gói tin.'],
+      ['Pha Lật Kèo', 'PPKKPPX', undefined, 'Ba đợt chớp nhoáng rồi siêu chiêu. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Máu ít, chạy nhanh. Làm đối thủ bị lag (bấm phím bị trễ) bằng gói tin hoặc rút dây mạng, rồi lướt pixel vào đánh.',
+      how: 'Máu ít, chạy nhanh. Làm đối thủ bị lag (bấm phím bị trễ) bằng gói tin hoặc rút dây mạng, rồi lướt pixel vào đánh. Đòn nối đánh theo đợt: hai cú cực nhanh, khựng một nhịp chờ, rồi hai cú nữa. Đòn kết làm đối thủ lag.',
       gap: { sp: 380, un: 330, su: 420, ti: 240, kh: 260, s2: 400 },
       sp: 'Bắn một gói tin. Trúng thì đối thủ bị lag: phím bấm trễ một lúc. Đỡ được thì không lag.',
       un: 'Cúi xuống giật dây mạng, sóng mất kết nối quét dọc sàn rất xa. Trúng là lag lâu. Nhảy qua hoặc đỡ được.',

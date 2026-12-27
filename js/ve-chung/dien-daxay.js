@@ -60,3 +60,11 @@
     [78, { p: 'crouch', k: 0.3 }]
   ];
 })(window);
+
+// Dáng cho vài đòn nối đặc trưng (nhịp đánh riêng)
+(function (G) {
+  const { DIEN } = G.Ve2;
+  DIEN['daxay-n1'] = [[0, { p: 'upw', k: 0.55, to: [1.05, 1.02] }], [9, { p: 'elbow', k: 0.95, to: [1.14, 0.93] }], [24, { p: 'idle', k: 0.3 }]];
+  DIEN['daxay-n2'] = [[0, { p: 'crouch', k: 0.55, to: [1.08, 0.9] }], [9, { p: 'head', k: 0.95, to: [1.12, 1] }], [27, { p: 'idle', k: 0.3 }]];
+  DIEN['daxay-n3'] = [[0, { p: 'upw', k: 0.6, cao: t => Math.min(0.3, t * 0.04) }], [9, { p: 'slam', k: 1, to: [1.18, 0.88] }], [27, { p: 'idle', k: 0.3 }]];
+})(window);

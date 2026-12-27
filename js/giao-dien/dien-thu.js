@@ -57,6 +57,7 @@
         .join(' → ')
     }));
   const comboText = i => k => {
+    if (CH[i].cb[k].text) return CH[i].cb[k].text; // lời riêng khai trong combo của võ sĩ
     const keys = CH[i].cb[k].keys,
       end = keys[keys.length - 1];
     if (k > 2)

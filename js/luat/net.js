@@ -122,7 +122,7 @@
     }
   }
 
-  const PRE = 'hlw-fighter-v16-',
+  const PRE = 'hlw-fighter-v17-',
     AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   // Phòng chờ và đường truyền PeerJS: tạo phòng, vào phòng, đo độ trễ, tự nối lại
   class Room {

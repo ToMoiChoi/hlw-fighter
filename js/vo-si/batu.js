@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'batu', name: 'Bà Tư', tag: 'Dưỡng sinh – nạp khí', hp: 1050, walk: 3.7, jump: 16.6, pow: 1.05, reach: 1.04,
+      id: 'batu', name: 'Bà Tư', tag: 'Dưỡng sinh – nạp khí', hp: 1010, walk: 3.7, jump: 16.6, pow: 1.05, reach: 1.04,
       sp: {
         name: 'Cầu Khí Lững Lờ', s: 13, a: 1, r: 20, pose: 'toss', lv: 3, dien: 'batu-sp',
         spawn: [
@@ -42,29 +42,28 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('cross', 6, 3, 12, [10, 95, 122, 80], 36, 19, 4, { nx: { K: 'a3' } }),
-      a3: st('swing', 9, 4, 21, [0, 60, 145, 130], 60, 22, 13, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 118, 150], 40, 21, 3, UP({ P: 'j1' })),
-      j1: air('slash', 7, { P: 'j2' }),
-      j2: air('hook', 6, { K: 'j3' }),
-      j3: air('high', 6, { K: 'je' }),
-      je: fin('swing')
+      punch: { P: 'a2' }, kick: { P: 'b2', K: 'c2' },
+      // thái cực: ít nút, mỗi đòn chậm mà trúng nhiều lần (n, gap), trúng đủ mới nối được
+      a2: st('cross', 8, 13, 13, [0, 70, 135, 120], 22, 22, 2, { n: 3, gap: 6, lv: 2, dien: 'batu-n1' }),
+      b2: st('swing', 9, 15, 15, [-20, 50, 170, 150], 20, 22, 3, Object.assign({ n: 3, gap: 7, dien: 'batu-n2' }, END)),
+      c2: st('hook', 8, 8, 14, [0, 70, 140, 120], 24, 23, 2, { n: 2, gap: 7, dien: 'batu-n1', nx: { P: 'c3' } }),
+      c3: st('upper', 8, 7, 18, [0, 50, 145, 180], 24, 24, 2, Object.assign({ n: 2, gap: 6, dien: 'batu-n2' }, UP({ P: 'je' }))),
+      je: st('swing', 8, 13, 20, [0, 30, 165, 260], 22, 26, 3, Object.assign({ n: 3, gap: 6, jug: 5, dien: 'batu-n2' }, END))
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Vươn Vai', 'PPK', 'a3'],
-      ['Hít Vào Thở Ra', 'PKPS', 'b2'],
-      ['Đủ Một Hiệp Tập', 'PPX'],
-      ['Bát Đoạn Cẩm', 'PKPPPKK', 'je'],
-      ['Gió Sớm Công Viên', 'PKPPPKS'],
-      ['Sống Khoẻ Trăm Tuổi', 'PKPPPKX']
+      ['Vân Thủ', 'PP', 'a2', 'Hai nút là đủ: đấm rồi xoay tay đẩy ba nhịp êm.'],
+      ['Quét Lá Đa', 'KP', 'b2', 'Đá rồi múa quạt một vòng ba nhịp, nhịp cuối đánh ngã.'],
+      ['Đủ Một Hiệp Tập', 'PPX', undefined, 'Vân thủ ba nhịp, trúng đủ thì tung bài quyền. Cần đầy NỘ.'],
+      ['Bát Đoạn Cẩm', 'KKPP', 'je', 'Bốn nút thong thả, mỗi nút hai ba nhịp: đẩy, nâng lên trời rồi múa tiếp.'],
+      ['Gió Sớm Công Viên', 'KKPS', undefined, 'Nâng đối thủ lên bằng hai nhịp rồi đẩy cầu khí vào.'],
+      ['Sống Khoẻ Trăm Tuổi', 'KKPX', undefined, 'Nâng đối thủ lên rồi mở siêu chiêu. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đi chậm. Đứng xa thì ngồi hít thở nạp khí, khí đầy thì cú trúng kế tiếp đau hơn hẳn. Thả cầu khí rồi đi theo sau, điểm huyệt để mở combo.',
+      how: 'Đi chậm. Đứng xa thì ngồi hít thở nạp khí, khí đầy thì cú trúng kế tiếp đau hơn hẳn. Thả cầu khí rồi đi theo sau, điểm huyệt để mở combo. Đòn nối là thái cực quyền: chỉ vài nút, mỗi nút đánh hai ba nhịp chậm, đợi trúng đủ nhịp rồi mới ra đòn kế.',
       gap: { sp: 260, un: 380, su: 170, ti: 190, kh: 140, s2: 380 },
       sp: 'Đẩy ra một quả cầu khí trôi rất chậm, trúng hai lần. Bà Tư đi theo sau nó để ép đối thủ.',
       un: 'Đứng tấn hít thở, giữ phím Chiêu để nạp tiếp. Cú trúng kế tiếp mạnh thêm, khí đầy thì hơn gấp rưỡi.',

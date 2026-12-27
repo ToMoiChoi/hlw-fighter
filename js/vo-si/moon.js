@@ -36,29 +36,31 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('cross', 6, 3, 12, [15, 100, 118, 80], 36, 19, 5, { nx: { K: 'a3' } }),
-      a3: st('high', 8, 4, 20, [10, 80, 135, 110], 60, 22, 11, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 115, 150], 40, 21, 3, UP({ K: 'j1' })),
-      j1: air('high', 7, { P: 'j2' }),
-      j2: air('cross', 6, { K: 'j3' }),
-      j3: air('knee', 6, { K: 'je' }),
-      je: fin('high')
+      // Nhịp khiên: cú nào cũng phải qua đủ một nhịp (cho) rồi mới nối, đập khiên rất nặng
+      punch: { P: 'a2', K: 'q2' }, kick: { P: 'k2' },
+      a2: st('cross', 8, 4, 18, [15, 100, 122, 85], 38, 22, 4, { cho: 15, nx: { K: 'a3' } }),
+      q2: st('high', 8, 4, 18, [10, 80, 132, 115], 46, 22, 4, { lv: 2, cho: 15 }),
+      a3: st('guard', 10, 4, 22, [10, 30, 145, 170], 86, 24, 21, Object.assign({ vx: 8, dien: 'moon-n1' }, END)),
+      k2: st('cross', 8, 4, 18, [15, 100, 125, 85], 30, 22, 3, { cho: 15, nx: { P: 'k3' }, dien: 'moon-n2' }),
+      k3: st('guard', 8, 4, 18, [10, 60, 130, 140], 32, 22, 3, { lv: 2, cho: 15, nx: { K: 'u1' }, dien: 'moon-n2' }),
+      u1: st('upper', 8, 4, 19, [5, 60, 125, 175], 36, 22, 3, UP({ P: 'j1' })),
+      j1: air('high', 7, { K: 'je' }),
+      je: Object.assign(fin('guard'), { s: 9, dmg: 68, push: 18, dien: 'moon-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Trăng Lưỡi Liềm', 'PPK', 'a3'],
-      ['Trăng Lên', 'PKPS', 'b2'],
-      ['Trăng Hộ Thể', 'PKX'],
-      ['Bảy Tuần Trăng', 'PKPKPKK', 'je'],
-      ['Trăng Tròn', 'PKPKPKS'],
-      ['Nguyệt Thực', 'PKPKPKX']
+      ['Trăng Lưỡi Liềm', 'PPK', 'a3', 'Hai nhịp đều rồi đập khiên, hất đối thủ văng xa.'],
+      ['Trăng Lên', 'KPS', 'k2', 'Đá, đấm theo nhịp rồi quăng khiên bằng CHIÊU.'],
+      ['Trăng Hộ Thể', 'PKX', undefined, 'Đấm, đá rồi SIÊU. Cần đầy NỘ.'],
+      ['Sáu Tuần Trăng', 'KPPKPK', 'je', 'Mở bằng đá, giữ nhịp đều: hai cú khiên, hất lên rồi đập khiên trên không.'],
+      ['Trăng Tròn', 'KPPKPS', undefined, 'Mở bằng đá, hất lên ở nút thứ tư rồi bồi CHIÊU.'],
+      ['Nguyệt Thực', 'KPPKPX', undefined, 'Mở bằng đá, hất lên rồi SIÊU. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Võ sĩ khiên: đoán đúng lúc đối thủ bắn thì dội đạn ngược lại, áp sát bằng cú lướt khiên quét chân.',
+      how: 'Võ sĩ khiên: đoán đúng lúc đối thủ bắn thì dội đạn ngược lại, áp sát bằng cú lướt khiên quét chân. Đòn nối đánh theo nhịp đều như gõ khiên: bấm dồn cũng được nhớ, nhưng đòn chỉ ra đúng nhịp; chuỗi dài mở bằng ĐÁ.',
       gap: { sp: 200, un: 420, su: 260, ti: 210, kh: 170, s2: 420 },
       sp: 'Quăng khiên buộc xích trăng một vòng qua đầu, đập trúng cả phía sau lẫn phía trước và trên cao.',
       un: 'Dựng khiên trước mặt: đạn bay tới bị dội ngược về người bắn, ai đứng sát thì bị khiên hất ra. Không chặn được Quật.',

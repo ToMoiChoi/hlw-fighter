@@ -47,14 +47,13 @@
     },
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    // Đòn nối: thưa và rộng. Ít nút, gậy với xa, phải chờ hết đà vung (cho) mới vung tiếp
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('hook', 7, 3, 13, [10, 95, 140, 85], 36, 20, 4, { nx: { P: 'a3' } }),
-      a3: st('swing', 9, 5, 22, [0, 60, 175, 130], 62, 24, 17, END),
-      b2: st('upper', 8, 4, 21, [5, 60, 140, 170], 42, 22, 3, UP({ P: 'j1' })),
-      j1: air('hook', 7, { P: 'j2' }),
-      j2: air('upper', 7, { P: 'j3' }),
-      j3: air('hook', 7, { K: 'je' }),
+      punch: { P: 'a2' }, kick: { P: 'u1', K: 'b2' },
+      a2: st('swing', 9, 4, 20, [0, 60, 190, 110], 48, 24, 7, { dien: 'tiendao-n1', nx: { K: 'u1' } }),
+      b2: st('swing', 10, 5, 22, [0, 30, 200, 150], 74, 25, 19, Object.assign({ dien: 'tiendao-n2' }, END)),
+      u1: st('upper', 9, 4, 21, [0, 60, 170, 180], 50, 24, 3, Object.assign({ dien: 'tiendao-n3' }, UP({ P: 'j1' }))),
+      j1: air('swing', 9, { K: 'je' }),
       je: fin('swing'),
       // hai cú vụt sau khi tung bóng
       vutthang: st('swing', 6, 3, 15, undefined, 0, 22, 0, {
@@ -74,17 +73,17 @@
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Ba Lần Vung', 'PPP', 'a3'],
-      ['Xúc Bóng Lên Trời', 'PKPD', 'b2'],
-      ['Ăn Điểm Trực Tiếp', 'PPX'],
-      ['Tâng Bóng Bảy Nhịp', 'PKPPPPK', 'je'],
-      ['Bóng Không Chạm Đất', 'PKPPPPD'],
-      ['Ghi Điểm Quyết Định', 'PKPPPPX']
+      ['Hai Gậy Quét Sân', 'KK', 'b2', 'Hai nhát thật rộng: đá rồi quét gậy, đánh văng ra xa.'],
+      ['Xúc Bóng Lên Trời', 'KPD', 'u1', 'Đá, xúc gậy hất lên, rồi Ngồi + Chiêu xúc thêm một lần nữa.'],
+      ['Ăn Điểm Trực Tiếp', 'PPX', undefined, 'Một đấm, một nhát gậy dài, cần đầy NỘ để HOME RUN.'],
+      ['Năm Nhịp Dài Tay', 'PPKPK', 'je', 'Năm nhịp thong thả, gậy với rất xa: hất lên, vụt trên không rồi đập xuống.'],
+      ['Bóng Không Chạm Đất', 'PPKPD', undefined, 'Năm nhịp, nhịp cuối xúc đất giữ người trên không thêm một lần.'],
+      ['Ghi Điểm Quyết Định', 'PPKPX', undefined, 'Bốn nhịp dài tay rồi kết bằng HOME RUN.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Bấm CHIÊU để tung bóng rồi chọn: ĐẤM vụt thẳng nhanh như tên bắn, ĐÁ vụt nảy sát đất phải ngồi đỡ. Không bấm gì thì bóng rơi, dùng để nhử. Áp sát thì xúc gậy hất tung.',
+      how: 'Bấm CHIÊU để tung bóng rồi chọn: ĐẤM vụt thẳng nhanh như tên bắn, ĐÁ vụt nảy sát đất phải ngồi đỡ. Không bấm gì thì bóng rơi, dùng để nhử. Áp sát thì xúc gậy hất tung. Đòn nối thưa mà rộng: ít nút, mỗi nhát gậy vung chậm nhưng với rất xa.',
       gap: { sp: 380, un: 140, su: 250, ti: 240, kh: 190, s2: 380 },
       sp: 'Tung bóng lên rồi bấm ĐẤM để vụt thẳng thật nhanh, hoặc ĐÁ để vụt bóng nảy sát đất phải ngồi đỡ.',
       un: 'Quét gậy từ đất lên trời, hất tung đối thủ để đánh tiếp và dội đạn bay ngược.',

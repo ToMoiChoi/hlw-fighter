@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'bacgang', name: 'Bác Gang', tag: 'Đầu bếp – chậm mà chắc', hp: 1095, walk: 3.6, jump: 16, pow: 1.02,
+      id: 'bacgang', name: 'Bác Gang', tag: 'Đầu bếp – chậm mà chắc', hp: 1115, walk: 3.6, jump: 16, pow: 1.02,
       reach: 1.02,
       sp: {
         name: 'Xóc Chảo Hất Tung', dien: 'bacgang-sp', s: 13, a: 5, r: 20, pose: 'upper', lv: 3, vx: 3,
@@ -56,28 +56,31 @@
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
       punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('elbow', 7, 3, 13, [10, 100, 130, 85], 40, 20, 4, { nx: { P: 'a3' } }),
-      a3: st('slam', 10, 4, 22, [0, 0, 160, 200], 68, 24, 14, END),
-      b2: st('upper', 8, 4, 21, [5, 60, 135, 170], 42, 22, 3, UP({ P: 'j1' })),
-      j1: air('hook', 7, { P: 'j2' }),
-      j2: air('slam', 7, { P: 'j3' }),
-      j3: air('hook', 7, { K: 'je' }),
-      je: fin('slam')
+      // băm thớt: ba nhát chặt cực nhanh, đẩy rất ít, rồi một cú chảo thật nặng
+      a2: st('cross', 4, 3, 11, [10, 90, 135, 95], 26, 19, 2, { dien: 'bacgang-n1', nx: { P: 'a3' } }),
+      a3: st('hook', 4, 3, 13, [10, 90, 135, 95], 28, 22, 2, { dien: 'bacgang-n2', nx: { K: 'k4' } }),
+      k4: st('slam', 10, 4, 20, [0, 0, 165, 220], 62, 26, 4, Object.assign({ cho: 14, dien: 'bacgang-n3' }, UP({ P: 'j1', K: 'k5' }))),
+      k5: st('upper', 9, 4, 22, [0, 30, 165, 240], 66, 24, 16, Object.assign({ dien: 'bacgang-n3' }, END)),
+      b2: st('elbow', 7, 3, 13, [10, 100, 135, 85], 36, 21, 3, { nx: { P: 'b3' } }),
+      b3: st('slam', 9, 4, 18, [0, 0, 160, 200], 46, 23, 6, { lv: 2, dien: 'bacgang-n3' }),
+      j1: air('hook', 6, { P: 'j2' }),
+      j2: air('cross', 6, { P: 'je' }),
+      je: st('slam', 9, 4, 22, [0, 0, 165, 260], 66, 24, 14, Object.assign({ dien: 'bacgang-n3' }, END))
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Ba Lần Gõ Chảo', 'PPP', 'a3'],
-      ['Dầu Bắn Lên Trời', 'PKPD', 'b2'],
-      ['Dọn Cả Mâm', 'PPX'],
-      ['Tung Chảo Bảy Lượt', 'PKPPPPK', 'je'],
-      ['Xào Trên Không', 'PKPPPPS'],
-      ['Cỗ Lớn Ra Lò', 'PKPPPPX']
+      ['Băm Rồi Đổ Dầu', 'PPPD', 'a3', 'Ba nhát chặt cực nhanh rồi tạt dầu ngay dưới chân.'],
+      ['Ba Chặt Hai Chảo', 'PPPKK', 'k5', 'Chặt chặt chặt, rồi hai cú chảo thật nặng, nghe rõ từng tiếng.'],
+      ['Dọn Cả Mâm', 'KPPX', 'b3', 'Đá, thúc, nện chảo rồi dọn mâm bằng siêu chiêu. Cần đầy NỘ.'],
+      ['Cỗ Bảy Món', 'PPPKPPP', 'je', 'Ba nhát băm, một cú chảo hất lên, ba cú trên không.'],
+      ['Xào Trên Không', 'PPPKPPS', undefined, 'Băm, hất lên, đảo hai cái rồi xóc chảo.'],
+      ['Cỗ Lớn Ra Lò', 'PPPKPPX', undefined, 'Băm, hất lên, đảo hai cái rồi ra siêu chiêu. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Đi chậm, đòn chắc. Đổ dầu ra sàn cho đối thủ đi chậm, rồi khò lửa hoặc cho nổ nồi để vũng dầu bùng cháy.',
+      how: 'Đi chậm, đòn chắc. Đổ dầu ra sàn cho đối thủ đi chậm, rồi khò lửa hoặc cho nổ nồi để vũng dầu bùng cháy. Đòn nối là băm thớt: ba nhát chặt liền tay cực nhanh, khựng một nhịp rồi giáng cú chảo nặng.',
       gap: { sp: 140, un: 200, su: 230, ti: 230, kh: 60, s2: 200 },
       sp: 'Xóc chảo từ dưới lên, hất đối thủ lên không để đánh tiếp.',
       un: 'Tạt dầu nóng ra trước mặt, đọng thành vũng làm đối thủ đứng trong đó đi chậm. Tối đa 2 vũng.',

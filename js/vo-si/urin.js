@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'urin', name: 'Urin', tag: 'Gài quà – bấm nổ', hp: 1140, walk: 4.6, jump: 17, pow: 1.13, reach: 1.02,
+      id: 'urin', name: 'Urin', tag: 'Gài quà – bấm nổ', hp: 1085, walk: 4.6, jump: 17, pow: 1.13, reach: 1.02,
       sp: {
         // bấm nút: mọi hộp đã gài nổ cùng lúc, tay kia bắn pháo giấy đuổi người đứng gần
         name: 'Bấm Nút Nổ', s: 9, a: 5, r: 13, pose: 'point', lv: 3, kich: 'hopqua', box: [10, 40, 290, 210],
@@ -48,30 +48,32 @@
     },
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    // Đòn nối: mở bằng ĐÁ. Đá rồi mới tới tay, mỗi bước lấn tới một đoạn
     donNoi: {
-      punch: { P: 'a2' }, kick: { P: 'b2' },
-      a2: st('hook', 6, 3, 12, [10, 100, 118, 80], 37, 19, 4, { nx: { K: 'a3' } }),
-      a3: st('knee', 8, 4, 21, [10, 70, 125, 120], 62, 22, 13, END),
-      b2: st('upper', 7, 4, 20, [5, 80, 118, 150], 41, 21, 3, UP({ K: 'j1' })),
-      j1: air('knee', 6, { P: 'j2' }),
-      j2: air('hook', 6, { P: 'j3' }),
-      j3: air('cross', 6, { K: 'je' }),
+      punch: { P: 'a2' }, kick: { K: 'b2', P: 'c2' },
+      a2: st('hook', 6, 3, 14, [10, 90, 118, 90], 52, 21, 8, END),
+      b2: st('knee', 9, 4, 18, [5, 50, 140, 140], 42, 22, 3, { vx: 4, dien: 'urin-n1', nx: { P: 'b3' } }),
+      b3: st('toss', 7, 4, 17, [5, 70, 150, 130], 42, 22, 3, { dien: 'urin-n2', nx: { P: 'u1' } }),
+      c2: st('upper', 8, 4, 20, [5, 60, 135, 180], 46, 23, 3, Object.assign({ dien: 'urin-n3' }, UP({}))),
+      u1: st('upper', 7, 4, 20, [5, 60, 135, 180], 36, 22, 2, Object.assign({ dien: 'urin-n3' }, UP({ K: 'j1' }))),
+      j1: air('high', 7, { K: 'j2' }),
+      j2: air('knee', 7, { P: 'je' }),
       je: fin('slam')
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Gói Quà Vội', 'PPK', 'a3'],
-      ['Thắt Nơ', 'PKPS', 'b2'],
-      ['Bóc Quà Sớm', 'PPX'],
-      ['Bảy Lớp Giấy Gói', 'PKPKPPK', 'je'],
-      ['Quà Chuyển Phát', 'PKPKPPS'],
-      ['Đêm Mở Quà', 'PKPKPPX']
+      ['Đá Thùng Hàng', 'KKP', 'b3', 'Hai cú chân rồi nện hộp quà vào mặt. Mở bằng ĐÁ chứ không phải đấm.'],
+      ['Thắt Nơ', 'KPS', 'c2', 'Đá, móc hất lên rồi bấm nút cho nổ.'],
+      ['Bóc Quà Sớm', 'KPX', undefined, 'Đá, móc rồi bung siêu, cần đầy NỘ.'],
+      ['Bảy Lớp Giấy Gói', 'KKPPKKP', 'je', 'Đá đôi, tay đôi, lại đá đôi rồi đập xuống. Đi từng cặp hai nút.'],
+      ['Quà Chuyển Phát', 'KKPPKKS', undefined, 'Ba cặp đòn rồi bấm nút: hộp gài sẵn dưới chân đối thủ sẽ nổ theo.'],
+      ['Đêm Mở Quà', 'KKPPKKX', undefined, 'Ba cặp đòn rồi kết bằng siêu.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Gài tối đa 3 hộp quà quanh sân, dụ đối thủ bước tới gần rồi bấm Chiêu cho nổ. Hộp không tự nổ, đỡ được nhưng phải đoán đúng lúc.',
+      how: 'Gài tối đa 3 hộp quà quanh sân, dụ đối thủ bước tới gần rồi bấm Chiêu cho nổ. Hộp không tự nổ, đỡ được nhưng phải đoán đúng lúc. Đòn nối mở bằng ĐÁ và đi theo cặp: đá đá, đấm đấm, đá đá.',
       gap: { sp: 400, un: 150, su: 190, ti: 230, kh: 120, s2: 420 },
       sp: 'Bấm nút: mọi hộp đã gài nổ cùng lúc, đồng thời bắn một loạt pháo giấy trước mặt. Chưa gài hộp nào thì chỉ có pháo giấy.',
       un: 'Quỳ xuống gài một hộp quà ở phía trước. Hộp nằm im chờ bấm nút, trên sân nhiều nhất 3 hộp, gài thêm thì hộp cũ nhất biến mất.',

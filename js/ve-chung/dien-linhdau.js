@@ -43,4 +43,10 @@
     [48, { p: vung, k: 0.9 }],
     [62, { p: liem, k: 0.3 }]
   ];
+
+  // đòn nối có nhịp riêng
+  DIEN['linhdau-n1'] = [[0, { p: 'wind2', k: 0.8 }], [3, { p: 'claw2', k: 1 }]];
+  DIEN['linhdau-n2'] = [[0, { p: 'claw', k: 1 }], [6, { p: 'claw2', k: 1, quay: t => Math.sin(t) * 0.25 }], [11, { p: 'claw', k: 0.5 }]];
+  DIEN['linhdau-n3'] = [[0, { p: 'crouch', k: 0.9 }], [4, { p: 'upper', k: 1, cao: t => Math.max(0, 0.45 - t * 0.035) }]];
+  DIEN['linhdau-n4'] = [[0, { p: 'axew', k: 0.9, cao: t => Math.min(0.4, t * 0.1), quay: t => t * 1.1 }], [6, { p: 'axe', k: 1 }]];
 })(window);

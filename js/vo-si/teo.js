@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'teo', name: 'Tèo', tag: 'Shipper – tốc độ, áp sát', hp: 1090, walk: 4.9, jump: 17.6, pow: 1.04, reach: 0.98,
+      id: 'teo', name: 'Tèo', tag: 'Shipper – tốc độ, áp sát', hp: 1160, walk: 4.9, jump: 17.6, pow: 1.04, reach: 0.98,
       sp: {
         name: 'Còi Hơi Xin Đường', s: 12, a: 6, r: 19, pose: 'point', lv: 3, dien: 'teo-sp',
         box: [10, 30, 225, 230], dmg: 82, stun: 22, bl: 14, push: 16, rng: [80, 240]
@@ -45,29 +45,33 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('hook', 5, 3, 12, [10, 100, 115, 80], 36, 19, 4, { nx: { P: 'a3' } }),
-      a3: st('knee', 8, 4, 21, [10, 70, 122, 120], 60, 22, 13, END),
-      b2: st('high', 7, 4, 20, [10, 75, 120, 135], 41, 21, 3, UP({ P: 'j1' })),
-      j1: air('cross', 6, { K: 'j2' }),
-      j2: air('high', 6, { P: 'j3' }),
-      j3: air('elbow', 6, { K: 'je' }),
-      je: fin('slam')
+      punch: { P: 'a2' }, kick: { P: 'b2' },
+      // xe ủi: đòn nào cũng lấn tới (vx), đẩy cả hai đi một quãng dài; muốn hất tung phải đến nút thứ tư
+      a2: st('hook', 5, 5, 11, [10, 100, 115, 80], 32, 20, 9, { vx: 7, nx: { P: 'a3', K: 'k3' } }),
+      a3: st('elbow', 6, 5, 12, [10, 90, 120, 100], 34, 21, 10, { vx: 7, dien: 'teo-n1', nx: { P: 'a4', K: 'u1' } }),
+      a4: st('head', 8, 6, 22, [10, 70, 130, 140], 56, 23, 18, Object.assign({ vx: 9, dien: 'teo-n2' }, END)),
+      k3: st('knee', 7, 5, 14, [10, 70, 125, 125], 40, 23, 8, { vx: 7, lv: 2, dien: 'teo-n1', nx: { P: 'a4' } }),
+      b2: st('elbow', 6, 5, 13, [10, 90, 130, 100], 38, 22, 9, { vx: 7, dien: 'teo-n1', nx: { P: 'b3' } }),
+      b3: st('head', 7, 5, 16, [10, 70, 130, 140], 40, 23, 10, { vx: 8, lv: 2, dien: 'teo-n2' }),
+      u1: st('high', 7, 4, 20, [10, 70, 130, 160], 40, 22, 4, Object.assign({ vx: 4 }, UP({ P: 'j1' }))),
+      j1: air('cross', 6, { P: 'j2' }),
+      j2: air('elbow', 6, { K: 'je' }),
+      je: st('slam', 8, 4, 22, [0, 0, 165, 260], 54, 24, 20, Object.assign({ vx: 6 }, END))
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Giao Hàng Nhanh', 'PPP', 'a3'],
-      ['Bấm Còi Inh Ỏi', 'PKKS', 'b2'],
-      ['Đơn Gấp', 'PPX'],
-      ['Bảy Đơn Một Chuyến', 'PKKPKPK', 'je'],
-      ['Ship Tận Mặt', 'PKKPKPS'],
-      ['Khách Không Nghe Máy', 'PKKPKPX']
+      ['Xe Ủi Vỉa Hè', 'PPPP', 'a4', 'Bốn cú đấm vừa đánh vừa lấn tới, cú cuối húc văng ra xa.'],
+      ['Bốc Đầu Giao Gấp', 'PPKP', 'a4', 'Ủi hai nhịp, lên gối bốc đầu rồi húc đầu văng ra xa.'],
+      ['Bấm Còi Ủi Tới', 'KPPS', 'b3', 'Đá mở đường, hai cú ủi vai rồi bóp còi thổi bay.'],
+      ['Chở Đi Khắp Phố', 'PPPKPPK', 'je', 'Ủi ba nhịp qua cả sân, tới nút thứ tư mới hất lên, đánh tiếp ba nhịp trên không.'],
+      ['Giao Tận Nóc Nhà', 'PPPKPPS', undefined, 'Ủi ba nhịp, hất lên muộn rồi kết bằng còi hơi.'],
+      ['Khách Không Nghe Máy', 'PPPKPPX', undefined, 'Ủi ba nhịp, hất lên rồi đổ hàng bom. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Ngồi + Chiêu để lên xe: chạy gần gấp đôi, lao vào ai là húc ngã, trúng đòn thì văng xe. Còi đẩy ra, drift đánh chân.',
+      how: 'Ngồi + Chiêu để lên xe: chạy gần gấp đôi, lao vào ai là húc ngã, trúng đòn thì văng xe. Còi đẩy ra, drift đánh chân. Đòn nối là kiểu xe ủi: cú nào cũng lấn tới đẩy đối thủ đi xa, tới nút thứ tư mới hất tung.',
       gap: { sp: 170, un: 180, su: 330, ti: 180, kh: 90, s2: 320 },
       sp: 'Bóp còi hơi thổi bay đối thủ đứng trước mặt. Không phải đạn nên không bị đánh bật.',
       un: 'Đạp nổ máy, bốc đầu chồm tới rồi ngồi xe 5 giây: chạy rất nhanh, lao vào đối thủ là húc ngã. Trúng đòn thì mất xe.',

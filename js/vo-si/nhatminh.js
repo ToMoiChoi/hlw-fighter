@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1040, walk: 5.3, jump: 18.5, pow: 1.08,
+      id: 'nhatminh', name: 'Nhật Minh', tag: 'Tốc độ – nhảy cao', hp: 1080, walk: 5.3, jump: 18.5, pow: 1.08,
       reach: 1.03, nhayDoi: 1, // thỏ đạp không khí: nhảy thêm được một lần khi đang trên không
       // Lộn một vòng tới trước như bánh xe, gót chân quét ba lần
       sp: {
@@ -51,30 +51,31 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('cross', 5, 3, 12, [15, 100, 115, 80], 37, 18, 4, { nx: { K: 'a3' } }),
-      a3: st('high', 7, 4, 20, [10, 70, 125, 140], 45, 21, 3, UP({ K: 'j1' })),
-      b2: st('knee', 5, 3, 13, [10, 70, 110, 90], 40, 19, 4, { lv: 2, nx: { K: 'b3' } }),
-      b3: st('axe', 8, 4, 21, [0, 0, 135, 210], 64, 22, 9, END),
-      j1: air('knee', 6, { K: 'j2' }),
-      j2: air('high', 6, { K: 'j3' }),
-      j3: Object.assign(air('knee', 6, { K: 'je' }), { stun: 44 }),
-      je: fin('axe')
+      // Nhịp thỏ: gần như chỉ đá; một đấm mở đường rồi đá liền năm cú trên không
+      punch: { K: 'u1' }, kick: { K: 'b2' },
+      u1: st('high', 6, 4, 18, [10, 70, 125, 140], 38, 22, 3, UP({ K: 'j1' })),
+      b2: st('knee', 5, 3, 13, [10, 70, 115, 95], 42, 19, 4, { lv: 2, nx: { K: 'b3' } }),
+      b3: st('axe', 8, 4, 21, [0, 0, 140, 210], 72, 22, 9, END),
+      j1: Object.assign(air('knee', 5, { K: 'j2' }), { dmg: 24, dien: 'nhatminh-n1' }),
+      j2: Object.assign(air('high', 5, { K: 'j3' }), { dmg: 24, dien: 'nhatminh-n2' }),
+      j3: Object.assign(air('knee', 5, { K: 'j4' }), { dmg: 24, dien: 'nhatminh-n1' }),
+      j4: Object.assign(air('high', 5, { K: 'je' }), { dmg: 24, stun: 44, dien: 'nhatminh-n2' }),
+      je: Object.assign(fin('axe'), { dmg: 52, dien: 'nhatminh-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Thỏ Giã Bánh', 'PKKK', 'b3'],
-      ['Thỏ Lên Cung Trăng', 'PPKD', 'a3'],
-      ['Bão Chân Thỏ', 'PKKS'],
-      ['Thỏ Bay Bảy Bước', 'PPKKKKK', 'je'],
-      ['Thỏ Nhảy Dây', 'PPKKKKS'],
-      ['Mùa Cà Rốt', 'PPKKKKX']
+      ['Thỏ Giã Bánh', 'KKK', 'b3', 'Ba cú đá dưới đất, cú rìu cuối đánh ngã.'],
+      ['Bão Chân Thỏ', 'KKS', undefined, 'Hai cú đá rồi nối thẳng vào CHIÊU.'],
+      ['Thỏ Đào Trăng', 'KKD', 'b2', 'Hai cú đá rồi nối Ngồi + CHIÊU.'],
+      ['Thỏ Bay Bảy Bước', 'PKKKKKK', 'je', 'Đấm, đá hất lên ngay nút thứ hai, rồi đá liền năm cú trên không.'],
+      ['Thỏ Nhảy Dây', 'PKKKKKS', undefined, 'Hất lên, đá bốn cú trên không rồi bồi CHIÊU.'],
+      ['Mùa Cà Rốt', 'PKKKKKX', undefined, 'Hất lên, đá bốn cú trên không rồi SIÊU. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Nhanh nhất, nhảy cao nhất và nhảy được hai lần (bấm nhảy thêm khi đang trên không). Đổi hướng giữa trời để đối thủ không biết đỡ phía nào.',
+      how: 'Nhanh nhất, nhảy cao nhất và nhảy được hai lần (bấm nhảy thêm khi đang trên không). Đổi hướng giữa trời để đối thủ không biết đỡ phía nào. Đòn nối gần như chỉ bấm ĐÁ: ĐẤM rồi ĐÁ là hất lên ngay, sau đó đá liên tiếp trên không.',
       gap: { sp: 160, un: 90, su: 350, ti: 210, kh: 220, s2: 260 },
       sp: 'Nhún một cái, lộn tròn tới trước như bánh xe, gót chân quét ba lần, lần cuối đánh ngã.',
       un: 'Lộn ngược đạp vầng trăng bay vút lên, chuyên chặn người đang nhảy. Đá hụt thì dễ bị đánh trả.',

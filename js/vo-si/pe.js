@@ -41,11 +41,14 @@
     },
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    // Đòn nối: múa xoay. Đấm đá xen kẽ, mỗi cú đá xoay quét trúng hai ba lần, trúng đủ mới nối tiếp
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('whip', 7, 4, 13, [0, 90, 190, 80], 26, 20, 2, { fx: 'ribbon', len: 1.9, nx: { P: 'a3' } }),
-      a3: st('upper', 8, 4, 20, [0, 70, 150, 160], 34, 22, 3, UP({ K: 'j1' })),
-      b2: st('axe', 9, 4, 21, [0, 0, 140, 210], 48, 22, 11, END),
+      punch: { K: 'a2' }, kick: { K: 'b2', P: 'c2' },
+      a2: st('high', 6, 9, 14, [-20, 60, 180, 130], 20, 21, 1, { n: 2, gap: 5, dien: 'pe-n1', nx: { P: 'a3' } }),
+      a3: st('whip', 7, 4, 19, [0, 60, 170, 170], 32, 23, 2, Object.assign({ fx: 'ribbon', len: 1.7, dien: 'pe-n2' }, UP({ K: 'j1' }))),
+      b2: st('high', 6, 9, 14, [-20, 60, 180, 130], 22, 21, 1, { n: 2, gap: 5, dien: 'pe-n1', nx: { K: 'b3' } }),
+      b3: st('high', 7, 14, 18, [-40, 40, 200, 160], 18, 23, 1.5, Object.assign({ n: 3, gap: 5, dien: 'pe-n3' }, END)),
+      c2: st('whip', 7, 4, 16, [0, 70, 200, 100], 36, 22, 3, { fx: 'ribbon', len: 2, dien: 'pe-n2' }),
       // hai cú nối sau Quất Lụa Hoa: ĐẤM giật họ về, ĐÁ đu mình tới
       keo: st('whip', 6, 5, 18, [0, 60, 420, 130], 32, 34, 3, {
         lv: 3, bl: 18, pull: 1, name: 'Giật Lụa Về', dien: 'pe-keo'
@@ -53,25 +56,25 @@
       duk: st('jkick', 16, 7, 14, [-20, 0, 170, 180], 68, 22, 10, {
         lv: 3, kd: 1, du: [3, 16, 70], leap: { at: 3, vy: 8, vx: 0 }, name: 'Đu Lụa Đạp Gót', dien: 'pe-duk'
       }),
-      j1: air('knee', 7, { P: 'j2' }),
-      j2: air('whip', 7, { K: 'j3' }),
-      j3: air('high', 7, { K: 'je' }),
-      je: fin('axe')
+      j1: Object.assign(air('high', 5, { K: 'j2' }), { a: 8, n: 2, gap: 4, dmg: 17, dien: 'pe-n1' }),
+      j2: air('knee', 6, { P: 'j3' }),
+      j3: air('whip', 6, { K: 'je' }),
+      je: Object.assign(fin('axe'), { dien: 'pe-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Múa Lụa', 'PPPS', 'a3'],
-      ['Gót Giày Vàng', 'PKK', 'b2'],
-      ['Vũ Điệu Lốc', 'PKX'],
-      ['Bảy Nhịp Ruy Băng', 'PPPKPKK', 'je'],
-      ['Lụa Bay', 'PPPKPKS'],
-      ['Vòng Xoáy Dạ Hội', 'PPPKPKX']
+      ['Múa Lụa', 'PKPS', 'a3', 'Đấm, đá xoay hai nhát, quất lụa hất lên rồi tung chiêu.'],
+      ['Gót Giày Xoay Tròn', 'KKK', 'b3', 'Ba vòng đá, càng xoay càng nhiều nhát, vòng cuối đánh ngã. Đợi quét xong mới sang vòng kế.'],
+      ['Vũ Điệu Lốc', 'KPX', undefined, 'Đá, quất lụa rồi bung siêu, cần đầy NỘ.'],
+      ['Bảy Nhịp Ruy Băng', 'PKPKKPK', 'je', 'Điệu múa xen kẽ tay chân: hất lên rồi xoay tiếp trên không.'],
+      ['Lụa Bay', 'PKPKKPS', undefined, 'Sáu nhịp múa rồi quất lụa kết màn.'],
+      ['Vòng Xoáy Dạ Hội', 'PKPKKPX', undefined, 'Sáu nhịp múa rồi kết bằng siêu.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Quất lụa rồi chọn: bấm ĐẤM để giật đối thủ về, bấm ĐÁ để đu mình tới. Ở xa thì quét chân, bị ép thì đu qua đầu.',
+      how: 'Quất lụa rồi chọn: bấm ĐẤM để giật đối thủ về, bấm ĐÁ để đu mình tới. Ở xa thì quét chân, bị ép thì đu qua đầu. Đòn nối là một điệu múa: đấm đá xen kẽ, mỗi cú đá xoay trúng nhiều nhát rồi mới nối tiếp được.',
       gap: { sp: 270, un: 200, su: 400, ti: 250, kh: 220, s2: 320 },
       sp: 'Quất dải lụa thật xa. Ngay sau đó (trúng hay hụt đều được) bấm ĐẤM để giật đối thủ về sát mình, hoặc ĐÁ để đu lụa bay tới đạp gót.',
       un: 'Móc lụa lên trần, đu vòng qua đầu đối thủ, đá trên đường bay rồi đáp xuống sau lưng. Phải đứng đỡ.',

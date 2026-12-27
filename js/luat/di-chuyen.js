@@ -1,7 +1,7 @@
 // Luật đánh (5/6): đi lại, nhảy, rơi, đẩy nhau
 (function (G) {
   const {
-    IN, WORLD, VIEW, GRAV, CH, set, free, gone, start, tha, pick, kich, tach, strike, hurt, XE_NHANH, HUC
+    IN, WORLD, VIEW, GRAV, CH, BUF, set, free, gone, start, tha, pick, kich, tach, strike, hurt, XE_NHANH, HUC
   } = G.Luat;
 
   // Cập nhật một người chơi: đi lại, ra đòn, choáng, rồi trọng lực
@@ -69,7 +69,10 @@
       }
     }
     else if (p.st === 'atk') {
-      const m = c.mv[p.mv];
+      const m = c.mv[p.mv],
+        // đòn nối nhiều hit phải trúng đủ, đòn có cho thì phải qua nhịp chờ, rồi mới nối được
+        cho = m.str && (p.nh < (m.n || 1) || p.sf < (m.cho || 0));
+      if (cho && p.hit && p.b) p.bt = BUF; // giữ phím bấm sớm trong lúc chờ
       if (
         p.sf <= 3 &&
         !p.ch &&
@@ -86,7 +89,7 @@
         p.y = Math.max(p.y, 0.01);
         p.cd = 0;
         s.ev.push(['jump2', i, p.x, p.y]);
-      } else if (!(((p.hit && p.sf > p.hit + 1) || (m.tung && p.sf >= m.tung)) && pick(s, i, m.lv))) {
+      } else if (!(((p.hit && p.sf > p.hit + 1 && !cho) || (m.tung && p.sf >= m.tung)) && pick(s, i, m.lv))) {
         const on = p.sf >= m.s && p.sf < m.s + m.a;
         if (!m.air) p.vx = m.vx && on ? m.vx * p.dir : m.leap && p.y > 0 ? m.leap.vx * p.dir : p.vx * 0.7;
         if (p.ch && p.sf < m.s && p.y === 0)

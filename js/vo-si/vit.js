@@ -5,7 +5,7 @@
     // Chỉ số và sáu chiêu: sp chiêu thường, un độc nhất (Ngồi + Chiêu), su siêu,
     // ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 siêu thứ hai (Ngồi + Siêu)
     chiSo: {
-      id: 'vit', name: 'Vịt', tag: 'Bí ẩn – cắm bóng, đổi chỗ', hp: 940, walk: 4.2, jump: 17, pow: 1,
+      id: 'vit', name: 'Vịt', tag: 'Bí ẩn – cắm bóng, đổi chỗ', hp: 1000, walk: 4.2, jump: 17, pow: 1,
       reach: 1.05,
       sp: {
         name: 'Lướt Xuyên Hồn', s: 10, a: 16, r: 15, pose: 'dash', lv: 3, vx: 17, ghost: 1, dien: 'vit-sp',
@@ -60,29 +60,30 @@
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
     donNoi: {
-      punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('cross', 5, 3, 12, [15, 100, 120, 80], 34, 18, 5, { nx: { P: 'a3' } }),
-      a3: st('slash', 7, 4, 20, [0, 60, 145, 130], 50, 22, 10, END),
-      b2: st('high', 8, 4, 20, [10, 80, 130, 130], 34, 21, 3, UP({ P: 'j1' })),
-      j1: air('cross', 6, { P: 'j2' }),
-      j2: air('slash', 7, { K: 'j3' }),
-      j3: air('high', 7, { P: 'je' }),
-      je: fin('slash')
+      // Nhịp zigzag: đổi đấm, đá liên tục, đòn nào cũng lướt tới
+      punch: { K: 'z2' }, kick: { P: 'y2' },
+      z2: st('high', 5, 3, 12, [10, 80, 130, 130], 40, 19, 4, { lv: 1, vx: 7, nx: { P: 'z3' }, dien: 'vit-n1' }),
+      y2: st('cross', 5, 3, 12, [15, 100, 125, 80], 42, 19, 4, { vx: 7, nx: { K: 'y3' }, dien: 'vit-n2' }),
+      y3: st('high', 6, 4, 20, [10, 70, 145, 140], 76, 22, 11, Object.assign({ vx: 6, dien: 'vit-n1' }, END)),
+      z3: st('cross', 5, 3, 12, [15, 90, 130, 100], 40, 20, 4, { lv: 2, vx: 7, nx: { K: 'z4' }, dien: 'vit-n2' }),
+      z4: st('upper', 6, 4, 19, [5, 70, 125, 160], 38, 21, 3, UP({ P: 'j1' })),
+      j1: air('cross', 6, { K: 'je' }),
+      je: Object.assign(fin('high'), { dmg: 74, dien: 'vit-n3' })
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Ba Nhát Bóng Đêm', 'PPP', 'a3'],
-      ['Bóng Hất Bóng Lướt', 'PKKS', 'b2'],
-      ['Màn Đêm Khép Lại', 'PKX'],
-      ['Bảy Bóng Ma', 'PKKPPKP', 'je'],
-      ['Bóng Đuổi Bóng', 'PKKPPKS'],
-      ['Đêm Không Lối Thoát', 'PKKPPKX']
+      ['Ba Nhát Bóng Đêm', 'PKP', 'z3', 'Đấm, đá, đấm: đổi tay đổi chân, lướt dần tới.'],
+      ['Bóng Đảo Chiều', 'KPK', 'y3', 'Mở bằng đá, đấm chen giữa rồi đá kết. Đòn cuối đánh ngã.'],
+      ['Màn Đêm Khép Lại', 'PKX', undefined, 'Đấm, đá rồi SIÊU. Cần đầy NỘ.'],
+      ['Bảy Bóng Ma', 'PKPKPK', 'je', 'Sáu nút so le đấm, đá: cú đá thứ tư hất lên, rồi đánh tiếp trên không.'],
+      ['Bóng Đuổi Bóng', 'PKPKPS', undefined, 'Đấm, đá so le rồi bồi CHIÊU trên đối thủ đang bay.'],
+      ['Đêm Không Lối Thoát', 'PKPKPX', undefined, 'Đấm, đá so le rồi SIÊU. Cần đầy NỘ.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Ít máu nhưng khó đoán. Cắm bóng ở một chỗ, đánh ở chỗ khác rồi bấm Ngồi + Chiêu lần nữa để về chỗ bóng mà chém.',
+      how: 'Ít máu nhưng khó đoán. Cắm bóng ở một chỗ, đánh ở chỗ khác rồi bấm Ngồi + Chiêu lần nữa để về chỗ bóng mà chém. Đòn nối đi zigzag: phải đổi ĐẤM, ĐÁ liên tục, đòn nhẹ nhưng lướt tới, đuổi theo đối thủ.',
       gap: { sp: 200, un: 110, su: 300, ti: 200, kh: 230, s2: 380 },
       sp: 'Lướt xuyên qua đối thủ để lại một vệt chém, lúc lướt không bị trúng đòn.',
       un: 'Cắm bóng xuống chân trong 4 giây, hất nhẹ ai đứng sát. Bấm Ngồi + Chiêu lần nữa: về chỗ bóng và xoay người chém.',

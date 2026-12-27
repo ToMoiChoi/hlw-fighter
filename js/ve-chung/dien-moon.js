@@ -45,3 +45,11 @@
     [80, { p: P.idle, k: 0.3 }]
   ];
 })(window);
+
+// Dáng cho vài đòn nối đặc trưng (nhịp đánh riêng)
+(function (G) {
+  const { DIEN } = G.Ve2;
+  DIEN['moon-n1'] = [[0, { p: 'guard', k: 0.6, to: [0.95, 1.02] }], [9, { p: 'dash', k: 0.95, to: [1.14, 0.96] }], [13, { p: 'guard', k: 0.9, to: [1.14, 0.96] }], [28, { p: 'idle', k: 0.3 }]];
+  DIEN['moon-n2'] = [[0, { p: 'guard', k: 0.7 }], [8, { p: 'cross', k: 0.95, quay: -0.25 }], [15, { p: 'guard', k: 0.6 }]];
+  DIEN['moon-n3'] = [[0, { p: 'upw', k: 0.6, cao: t => Math.min(0.5, t * 0.07) }], [9, { p: 'slam', k: 1, to: [1.15, 0.9] }], [24, { p: 'guard', k: 0.4 }]];
+})(window);

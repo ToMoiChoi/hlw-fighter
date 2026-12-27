@@ -54,4 +54,9 @@
     [70, { p: ngap, k: 0.25 }],
     [82, { p: 'idle', k: 0.35 }]
   ];
+
+  // đòn nối có nhịp riêng
+  DIEN['den-n1'] = [[0, { p: 'idle', k: 0.15 }], [5, { p: 'wind', k: 0.2 }], [10, { p: 'elbow', k: 0.6 }], [20, { p: 'idle', k: 0.12 }]];
+  DIEN['den-n2'] = [[0, { p: 'crouch', k: 0.2 }], [10, { p: 'high', k: 0.5, cao: t => Math.max(0, 0.15 - t * 0.012) }], [22, { p: 'idle', k: 0.15 }]];
+  DIEN['den-n3'] = [[0, { p: 'headw', k: 1, cao: () => 0.2 }], [4, { p: 'head', k: 1 }], [16, { p: 'head', k: 0.3 }]];
 })(window);

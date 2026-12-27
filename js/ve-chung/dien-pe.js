@@ -49,4 +49,9 @@
     [12, { p: quetDat, k: 0.9 }],
     [24, { p: cui, k: 0.35 }]
   ];
+
+  // đòn nối có nhịp riêng
+  DIEN['pe-n1'] = [[0, { p: 'kickw', k: 0.6 }], [5, { p: 'high', k: 1, quay: t => t * 0.63 }], [15, { p: 'idle', k: 0.4 }]];
+  DIEN['pe-n2'] = [[0, { p: 'swingw', k: 0.6, quay: t => -t * 0.07 }], [6, { p: 'whip', k: 0.9 }]];
+  DIEN['pe-n3'] = [[0, { p: 'kickw', k: 0.6, cao: t => t * 0.04 }], [6, { p: 'high', k: 1, quay: t => t * 0.63, cao: t => Math.max(0, 0.28 - t * 0.02) }], [21, { p: 'crouch', k: 0.4 }]];
 })(window);

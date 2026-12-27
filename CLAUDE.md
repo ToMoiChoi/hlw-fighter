@@ -46,7 +46,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v16`, file `?v=43`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
+- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) theo nhịp riêng (số nút, tốc độ, đòn nhiều hit `n`, nhịp chờ `cho`; lời mô tả là mục thứ tư trong `combo`) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v17`, file `?v=44`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
 - Đi ải 3 phần, mỗi phần 10 ải (`PHAN1`–`PHAN3` trong `di-ai.js`), tiến độ lưu riêng (`hlw-di-ai`, `hlw-di-ai-2`, `hlw-di-ai-3`). 11 thành tựu, lưu ở `hlw-thanh-tuu`, không đụng luật đánh.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
@@ -65,6 +65,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/luat/so-lieu.js`)
 
 ## Nhật ký
+- 2026-12-27: Đòn nối mỗi người một nhịp (Đá Xay ít mà nặng, Linh Đậu dài tới 8 nút, Ping đánh theo đợt…). Đòn nối nhiều hit phải trúng đủ mới nối; thêm `cho` để tạo nhịp chờ. Phòng online lên `v17`.
 - 2026-12-27: Đợt 3 chiêu riêng: Pe (đu lụa, kéo đối thủ), Urin (gài hộp quà rồi bấm nổ), Cô Bảy (ghi nợ, đòi nợ), Bà Tư (hít thở nạp khí, bỏ phản đòn), Bác Gang (đổ dầu, châm lửa). Cả 15 võ sĩ đã có chiêu riêng. Phòng online lên `v16`.
 - 2026-12-27: Đợt 2 chiêu riêng: Đá Xay (giáp, túm quật), Nam Tuấn (sét, trụ điện), Mon (khiên dội đạn, bỏ phản đòn), Tiến Đào (tung bóng rồi bấm đấm hoặc đá để vụt), Linh Đậu (mèo bật nhảy, đạp tường). Phòng online lên `v15`.
 - 2026-12-27: Đợt 1 chiêu riêng: Vịt (cắm bóng rồi đổi chỗ), Nhật Minh (nhảy hai lần, thỏ và trăng), Dền (ngủ hồi máu, làm chậm), Tèo (xe máy), Ping (gây lag). Mỗi người 6 chiêu có dáng và hiệu ứng 3D riêng. Máy đấu máy 46–56%. Phòng online lên `v14`.

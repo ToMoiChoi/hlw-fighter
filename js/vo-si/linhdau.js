@@ -45,33 +45,34 @@
     },
 
     // Đòn nối. punch/kick: bấm gì tiếp theo; a, b: chuỗi mặt đất; u: hất tung; j: trên không
+    // Đòn nối: nhanh và dài nhất. Cào liên tục, nhiều nhát trúng hai lần, bấm đấm một mạch tám nút
     donNoi: {
       punch: { P: 'a2' }, kick: { K: 'b2' },
-      a2: st('claw2', 4, 3, 11, [5, 90, 115, 90], 40, 17, 3, { nx: { P: 'a3' } }),
-      a3: st('claw', 5, 3, 12, [5, 90, 115, 90], 40, 18, 3, { gap: 99, nx: { P: 'a4', K: 'a5' } }),
-      a4: st('claw2', 5, 3, 13, [5, 90, 115, 90], 36, 19, 3, { nx: { K: 'a5' } }),
-      a5: st('axe', 8, 4, 20, [0, 0, 130, 210], 72, 22, 9, END),
-      b2: st('knee', 6, 4, 18, [5, 70, 110, 130], 54, 21, 3, UP({ P: 'j1' })),
-      j1: air('claw2', 5, { P: 'j2' }),
-      j2: air('claw', 5, { P: 'j3' }),
-      j3: air('claw2', 5, { P: 'j4' }),
-      j4: air('claw', 5, { K: 'je' }),
+      a2: st('claw2', 4, 3, 11, [5, 80, 125, 100], 30, 18, 2, { dien: 'linhdau-n1', nx: { P: 'a3' } }),
+      a3: st('claw', 4, 6, 11, [5, 80, 130, 100], 20, 20, 1.5, { n: 2, gap: 3, dien: 'linhdau-n2', nx: { P: 'a4' } }),
+      a4: st('claw2', 4, 3, 12, [5, 80, 125, 100], 30, 19, 2, { dien: 'linhdau-n1', nx: { P: 'u1', K: 'a5' } }),
+      a5: st('axe', 7, 4, 19, [0, 0, 140, 210], 66, 22, 9, Object.assign({ dien: 'linhdau-n4' }, END)),
+      u1: st('upper', 5, 4, 17, [5, 60, 125, 170], 34, 21, 2, Object.assign({ dien: 'linhdau-n3' }, UP({ P: 'j1' }))),
+      b2: st('knee', 5, 4, 16, [5, 60, 125, 130], 38, 20, 3, { nx: { K: 'b3' } }),
+      b3: st('high', 5, 4, 17, [5, 60, 135, 160], 52, 23, 5, { lv: 2, dien: 'linhdau-n4' }),
+      j1: Object.assign(air('claw', 4, { P: 'j2' }), { a: 6, n: 2, gap: 3, dmg: 18 }),
+      j2: Object.assign(air('claw2', 4, { P: 'je' }), { a: 6, n: 2, gap: 3, dmg: 18 }),
       je: fin('axe')
     },
 
     // [tên, phím, đòn mang tên]. P đấm, K đá, S chiêu, D ngồi + chiêu, X siêu
     combo: [
-      ['Mưa Vuốt', 'PPPPK', 'a5'],
-      ['Mèo Vờn Chuột', 'PKKS', 'b2'],
-      ['Vuốt Cuồng Phong', 'PPPX'],
-      ['Tám Vuốt Liên Hoàn', 'PKKPPPPK', 'je'],
-      ['Mèo Vồ Trên Không', 'PKKPPPPS'],
-      ['Cuồng Miêu', 'PKKPPPPX']
+      ['Mưa Vuốt', 'PPPPK', 'a5', 'Cào bốn phát liền tay rồi bổ chân xuống. Bấm nhanh cỡ nào cũng theo kịp.'],
+      ['Mèo Vờn Chuột', 'KKKS', 'b3', 'Ba cú chân dồn dập rồi vồ đạp mặt, bật ngược lên đánh tiếp.'],
+      ['Vuốt Cuồng Phong', 'PPPX', undefined, 'Ba nhịp cào rồi bung siêu, cần đầy NỘ.'],
+      ['Tám Vuốt Liên Hoàn', 'PPPPPPPP', 'je', 'Chỉ việc bấm ĐẤM tám lần thật nhanh: cào dưới đất, hất lên, cào tiếp trên không. Chuỗi dài nhất game.'],
+      ['Mèo Vồ Trên Không', 'PPPPPPPS', undefined, 'Bảy nhát cào rồi vồ đạp mặt.'],
+      ['Cuồng Miêu', 'PPPPPPPX', undefined, 'Bảy nhát cào rồi kết bằng siêu.']
     ],
 
     // Lời mô tả ở màn Thông tin võ sĩ; gap = khoảng cách khi diễn thử
     moTa: {
-      how: 'Mèo không đứng yên: vồ trúng là bật lên không, bấm Chiêu lần nữa để đạp đầu. Đang nhảy mà sát tường thì bấm nhảy để đạp tường bật ra.',
+      how: 'Mèo không đứng yên: vồ trúng là bật lên không, bấm Chiêu lần nữa để đạp đầu. Đang nhảy mà sát tường thì bấm nhảy để đạp tường bật ra. Đòn nối nhanh và dài nhất game: cứ bấm ĐẤM dồn dập, tới tám nút.',
       gap: { sp: 190, un: 330, su: 190, ti: 210, kh: 170, s2: 380 },
       sp: 'Chồm tới đạp vào mặt rồi bật ngược lên không, còn đang bay thì ra được chiêu trên không.',
       un: 'Hất cuộn len nảy trên sàn và dội lại khi đụng tường. Mỗi lúc chỉ có một cuộn.',

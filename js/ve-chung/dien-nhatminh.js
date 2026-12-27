@@ -46,3 +46,11 @@
     [60, { p: P.idle }]
   ];
 })(window);
+
+// Dáng cho vài đòn nối đặc trưng (nhịp đánh riêng)
+(function (G) {
+  const { DIEN } = G.Ve2;
+  DIEN['nhatminh-n1'] = [[0, { p: 'jump', k: 0.8 }], [4, { p: 'jkick', k: 1, cao: 0.45, quay: 0.25 }], [14, { p: 'jump', k: 0.4, cao: 0.25 }]];
+  DIEN['nhatminh-n2'] = [[0, { p: 'jump', k: 0.8, cao: 0.3 }], [4, { p: 'high', k: 1, cao: 0.55, quay: -0.35 }], [14, { p: 'jump', k: 0.4, cao: 0.25 }]];
+  DIEN['nhatminh-n3'] = [[0, { p: 'jump', k: 0.8, cao: t => Math.min(0.8, t * 0.12), quay: t => t * 0.8 }], [8, { p: 'axe', k: 1, cao: 0.5, quay: t => Math.PI * 2 }], [16, { p: 'crouch', k: 0.5 }]];
+})(window);

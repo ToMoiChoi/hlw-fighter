@@ -72,3 +72,12 @@
     ]
   });
 })(window);
+// Đòn nối riêng
+(function (G) {
+  const { DIEN } = G.Ve2;
+  const d = (t, F, B, f, b) => ({ t, F, B, f, b, rot: 0 });
+  const tach = d(0.3, [1.6, 1.7], [0.5, 2.1], [0.6, -0.1], [-0.5, -0.8]), // chọc tay như bấm chuột
+    cho = d(-0.15, [0.5, 2.3], [0.9, 2.5], [0.3, 0], [-0.3, -0.5]); // thu tay đứng chờ hồi chiêu
+  DIEN['ping-n1'] = [[0, { p: tach, k: 0.95 }], [9, { p: 'idle', k: 0.4 }]];
+  DIEN['ping-n2'] = [[0, { p: tach, k: 0.95 }], [8, { p: cho, k: 0.6 }], [18, { p: 'idle', k: 0.3 }]];
+})(window);

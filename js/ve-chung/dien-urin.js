@@ -37,4 +37,9 @@
     [50, { p: suyt, k: 0.3 }],
     [66, { p: 'idle', k: 0.25 }]
   ];
+
+  // đòn nối có nhịp riêng
+  DIEN['urin-n1'] = [[0, { p: 'kickw', k: 0.6 }], [8, { p: 'knee', k: 0.9, cao: t => Math.max(0, 0.25 - t * 0.025) }]];
+  DIEN['urin-n2'] = [[0, { p: 'swingw', k: 0.6 }], [6, { p: 'toss', k: 1 }], [18, { p: 'idle', k: 0.3 }]];
+  DIEN['urin-n3'] = [[0, { p: 'crouch', k: 0.7 }], [6, { p: 'upper', k: 0.9, cao: t => Math.max(0, 0.3 - t * 0.025) }]];
 })(window);

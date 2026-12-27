@@ -42,6 +42,7 @@
   // Đạn thêm:     toiDa: số viên cùng loại được có trên sân (quá thì bỏ viên cũ nhất); tron: 1 đối thủ đứng lên thì đi chậm
   // Đạn riêng:    vo: 1 vật dựng tại chỗ, không đụng ai; nhip + con: cứ nhip khung bắn một viên con về phía đối thủ;
   //               tuong: số lần dội lại khi chạm tường
+  //   cho           đòn nối: tới khung này mới huỷ sang đòn kế được (tạo nhịp chậm); đòn nối có n thì phải trúng đủ n
   //   dien          tên dáng và hiệu ứng riêng của chiêu (chỉ là hình, không đụng luật)
   // Võ sĩ (CH): sp chiêu thường, un chiêu độc nhất, su siêu, ti Tiến + Chiêu, kh Nhảy + Chiêu, s2 Ngồi + Siêu, pow hệ số sát thương, reach hệ số tầm đánh
   //             mv toàn bộ đòn theo tên, cb danh sách combo (cả hai được ghép ở vòng lặp sau COMBO)
@@ -113,9 +114,9 @@
       if (S[k].pose) c.mv[k] = Object.assign({}, S[k], { dmg: Math.round(S[k].dmg * c.pow) });
       else c.mv[k].nx = S[k];
     c.mv.cpunch.nx = S.punch;
-    c.cb = COMBO[c.id].map(([name, keys, last]) => {
+    c.cb = COMBO[c.id].map(([name, keys, last, text]) => {
       if (last) c.mv[last].name = name;
-      return { name, keys };
+      return { name, keys, text };
     });
   }
   const BUF = 12; // số khung hình nhớ phím bấm sớm

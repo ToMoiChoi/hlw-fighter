@@ -68,4 +68,9 @@
     [31, { p: theo, k: 0.5 }],
     [50, { p: 'idle', k: 0.2 }]
   ];
+
+  // đòn nối có nhịp riêng
+  DIEN['tiendao-n1'] = [[0, { p: 'swingw', k: 0.3 }], [9, { p: 'swing', k: 0.9 }], [20, { p: 'swing', k: 0.3 }]];
+  DIEN['tiendao-n2'] = [[0, { p: 'swingw', k: 0.4, quay: t => -t * 0.08 }], [9, { p: 'swing', k: 1, quay: t => -0.7 + Math.min(0.7, t * 0.2) }]];
+  DIEN['tiendao-n3'] = [[0, { p: 'crouch', k: 0.5 }], [8, { p: 'upper', k: 0.9, cao: t => Math.max(0, 0.3 - t * 0.02) }]];
 })(window);
