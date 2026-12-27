@@ -60,6 +60,7 @@
   }
   let last = performance.now(),
     dau = 1, // chưa vẽ xong khung hình đầu tiên
+    don = 0, // số nhịp chưa vẽ của trận nền
     acc = 0;
   // Mỗi lần màn hình vẽ lại: chạy đủ số nhịp tick đã trôi qua, rồi vẽ
   function frame(t) {
@@ -93,17 +94,19 @@
       Render.draw(ctx, tt.st, { stage: 'phong', view: v });
       v.hold = true;
     } else if (n && Render.qua && G.GD.dangMoQua()) Render.veQua(ctx, n);
-    else if (n)
+    // điện thoại: trận nền sau menu chỉ vẽ 30 hình/giây cho máy đỡ nóng, vào đánh khỏi bị bóp
+    else if (n && (don += n) >= (G.GD.coarse && tt.mode === 'demo' ? 2 : 1))
       Render.draw(ctx, tt.st, {
         stage: tt.stageNo,
-        nhip: n,
+        nhip: don,
+        nghi: G.GD.coarse && tt.mode === 'demo',
         ping: tt.mode === 'net' && tt.room ? tt.room.rtt : 0,
         me: tt.me,
         an: tt.screen === 'truyen',
         ai: tt.mode === 'leo' ? G.GD.tenAi() : '',
         vai: tt.mode === 'leo' ? G.GD.vaiAi() : '',
         tags: tt.mode === 'net' ? (tt.me ? ['', '(Bạn)'] : ['(Bạn)', '']) : null
-      });
+      }), (don = 0);
     if (n) {
       // vẽ thử một chân dung khi còn màn loading: lần vẽ đầu luôn chậm, để đến màn chọn võ sĩ thì bị khựng
       if (dau) Render.portrait(document.createElement('canvas'), G.GD.picks[0], G.GD.worn(0, G.GD.picks[0]));
