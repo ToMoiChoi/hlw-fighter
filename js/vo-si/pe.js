@@ -122,6 +122,28 @@
           },
           anMung: { say: 'Thế này là quấy rối đấy nhé!', k: 'bot', go: 'orbit', cs: ['#ffd9ee', '#ffffff', '#bfe9ff'] }
         }
+      }),
+      wearing('Tết: Múa Lụa Hoa Đào', '#ff8fb4', '#fff0e0', {
+        nk: 'turtle', nkc: '#c8161d', btn: 1, shoe: '#c8161d', vongLa: 1, vayN: ['#ff8fb4', 0.7, '#ffd23c'],
+        chieu: {
+          col: '#ff8fb4', mau: ['#ff8fb4', '#ffd23c', '#ffffff'], dan: { bow: 'vonghoa', tornado: 'tornado' },
+          ten: {
+            sp: 'Quất Lụa Đào', un: 'Lụa Đỏ Cầu Duyên', su: 'LỐC HOA NGÀY XUÂN',
+            ti: 'Điệu Múa Khai Xuân', kh: 'Lụa Đào Buông', s2: 'DẠ HỘI GIAO THỪA'
+          },
+          anMung: { say: 'Chúc khán giả năm mới rực rỡ!', k: 'vonghoa', go: 'rain', cs: ['#ff8fb4', '#ffd23c', '#ffffff'] }
+        }
+      }),
+      wearing('Đi Biển: Nàng Tiên Sóng', '#35c8c0', '#1f6f9f', {
+        sl: '#f3c6a6', fore: '#f3c6a6', cang: '#f3c6a6', shoe: '#ffe27a', nk: 'crew', nkc: '#ffffff', vayN: ['#1f6f9f', 0.55, '#bfe9ff'], tiara: '#8fe8ff',
+        chieu: {
+          col: '#5ad8e8', mau: ['#bfe9ff', '#ffffff', '#35c8c0'], dan: { bow: 'bot', tornado: 'locbot' },
+          ten: {
+            sp: 'Quất Dải Rong Biển', un: 'Trói Sóng Cuốn', su: 'LỐC BỌT ĐẠI DƯƠNG',
+            ti: 'Vũ Điệu Sóng Vỗ', kh: 'Lụa Biển Buông', s2: 'DẠ TIỆC BỌT BIỂN'
+          },
+          anMung: { say: 'Màn diễn mát rượi, hạ màn!', k: 'bot', go: 'orbit', cs: ['#bfe9ff', '#ffffff', '#35c8c0'] }
+        }
       })
     ],
 

@@ -142,6 +142,47 @@
           },
           anMung: { say: 'Fufufu. Lịch sử sẽ nhớ trận này.', k: 'bantay', go: 'orbit', cs: ['#ff8fb4', '#d48bff', '#ffffff'] }
         }
+      }),
+      // Tết: áo dài đỏ, bao lì xì. Chỉ đổi hình và tên chiêu
+      wearing('Tết Lì Xì', '#d3222e', '#f4ead8', {
+        sl: '#d3222e',
+        fore: '#d3222e',
+        nk: 'turtle',
+        nkc: '#ffd23c',
+        shoe: '#ffd23c',
+        pt: null,
+        ps: 0,
+        pl: 0,
+        vayN: ['#d3222e', 0.66, '#ffd23c'],
+        tiara: '#ffd23c',
+        chieu: {
+          col: '#ffd23c',
+          mau: ['#ffd23c', '#d3222e', '#ffffff'],
+          dan: { gift: 'thiep', trap: 'hopbatngo', bigbox: 'hopbatngo' },
+          ten: { sp: 'Ném Lì Xì', un: 'Bánh Chưng Gài Bẫy', su: 'LỘC RƠI ĐẦY ĐẦU', ti: 'Lăn Phong Bao', kh: 'Rải Lộc', s2: 'MƯA LÌ XÌ' },
+          anMung: { say: 'Mừng tuổi nè, mở ra đi!', k: 'thiep', go: 'rain', cs: ['#ffd23c', '#d3222e', '#ffffff'] }
+        }
+      }),
+      // Đi biển: mũ rơm, áo phao. Chỉ đổi hình và tên chiêu
+      wearing('Tiệc Bãi Biển', '#2fb5c4', '#f2c9a8', {
+        sl: '#f2c9a8',
+        fore: '#f2c9a8',
+        cang: '#f2c9a8',
+        shoe: '#ff9a3c',
+        hat: 'rom',
+        bui: 0,
+        pt: ['stripe', '#2fb5c4', '#ffffff', '#ff8fb4'],
+        ps: 0,
+        pl: 0,
+        vayN: ['#ff8fb4', 0.4, '#ffffff'],
+        vongLa: 1,
+        chieu: {
+          col: '#4fd0e0',
+          mau: ['#4fd0e0', '#ff8fb4', '#ffffff'],
+          dan: { gift: 'ball' },
+          ten: { sp: 'Chuyền Bóng Biển', un: 'Hộp Cát Bất Ngờ', su: 'RƯƠNG KHO BÁU', ti: 'Lăn Phao', kh: 'Đập Bóng Trên Lưới', s2: 'MƯA BÓNG CHUYỀN' },
+          anMung: { say: 'Ai thua đi lấy nước dừa!', k: 'ball', go: 'fount', cs: ['#4fd0e0', '#ff8fb4', '#ffffff'] }
+        }
       })
     ],
 

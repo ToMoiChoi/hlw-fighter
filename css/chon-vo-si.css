@@ -1,6 +1,6 @@
-/* 12 võ sĩ ở màn chọn: 6 cột thành hai hàng */
+/* 15 võ sĩ ở màn chọn: 8 cột thành hai hàng */
 .grid.vs {
-    grid-template-columns: repeat(6, 1fr)
+    grid-template-columns: repeat(8, 1fr)
 }
 
 .card {

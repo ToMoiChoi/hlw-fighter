@@ -158,6 +158,28 @@
           },
           anMung: { say: 'Worororo! Còn ai nữa không?', k: 'boro', go: 'orbit', cs: ['#ffe04a', '#ff6a24', '#a06bff'] }
         }
+      }),
+      wearing('Tết: Ông Đồ Gậy Vàng', '#1d2a5a', '#f4f0e4', {
+        nk: 'turtle', nkc: '#ffd23c', btn: 1, shoe: '#17131a', hat: 'chop', bang: 0, that: '#c8161d', bat: '#f0a81c',
+        chieu: {
+          col: '#ffb02e', mau: ['#ffd23c', '#ff6a24', '#c8161d'], dan: { lua: 'keogay', saochoi: 'khucgo', ball: 'quachau' },
+          ten: {
+            sp: 'Khai Bút Đầu Xuân', un: 'Pháo Nảy Sân Đình', su: 'HOME RUN GIAO THỪA',
+            ti: 'Du Xuân Hai Vòng', kh: 'Quất Vàng Rơi', s2: 'PHÁO HOA KHẮP XÓM'
+          },
+          anMung: { say: 'Chữ Phúc bay ra khỏi sân luôn!', k: 'quachau', go: 'fount', cs: ['#ffd23c', '#ff6a24', '#c8161d'] }
+        }
+      }),
+      wearing('Đi Biển: Bóng Chày Bãi Cát', '#1f9fd0', '#f2d9a0', {
+        sl: '#1f9fd0', fore: '#efc09a', cang: '#efc09a', shoe: '#e0782a', nk: 'ko', hoNguc: 1, pt: ['stripe', '#1f9fd0', '#ffffff', '#ffd23c'], kinhTran: '#ffb02e', bat: '#c98a4e',
+        chieu: {
+          col: '#3fd0e0', mau: ['#3fd0e0', '#ffffff', '#ffd23c'], dan: { lua: 'nuoc', saochoi: 'caythong', ball: 'ball' },
+          ten: {
+            sp: 'Vụt Sóng Biển', un: 'Bóng Chuyền Nảy Cát', su: 'HOME RUN RA KHƠI',
+            ti: 'Trượt Bãi Cát', kh: 'Đập Bóng Chuyền', s2: 'MƯA BÓNG BIỂN'
+          },
+          anMung: { say: 'Bóng rơi ngoài đảo rồi, khỏi nhặt!', k: 'ball', go: 'fount', cs: ['#3fd0e0', '#ffffff', '#ffd23c'] }
+        }
       })
     ],
 

@@ -137,6 +137,54 @@
           },
           anMung: { p: ['point', 'guard', 50], hop: 0, spin: 0, bay: 0.9, fx: 'trasua', say: 'Trẫm mời cả xóm trà sữa!', k: 'lytra', go: 'orbit', cs: ['#e0a0ff', '#ffd23c', '#d8a070'] }
         }
+      }),
+      // Tết: áo dài đỏ, gánh hàng hoa. Chỉ đổi hình và tên chiêu
+      wearing('Gánh Hoa Ngày Tết', '#c9202f', '#f4ead8', {
+        sl: '#c9202f',
+        fore: '#c9202f',
+        nk: 'turtle',
+        nkc: '#ffd23c',
+        btn: 1,
+        pt: null,
+        ps: 0,
+        pl: 0,
+        tapDe: 0,
+        shoe: '#ffd23c',
+        vayN: ['#c9202f', 0.66, '#ffd23c'],
+        vongChau: 0,
+        vuongChau: 0,
+        tiara: '#ffd23c',
+        quat: '#ffd23c',
+        chieu: {
+          col: '#ffd23c',
+          mau: ['#ffd23c', '#c9202f', '#ff9ac8'],
+          dan: { tra: 'vonghoa', dep: 'thiep', sono: 'hopbatngo' },
+          ten: { sp: 'Tung Vòng Hoa', un: 'Đổ Nước Đá Ngày Xuân', su: 'ĐÒI NỢ TRƯỚC GIAO THỪA', ti: 'Quạt Hoa Đào', kh: 'Phát Lộc Từ Trời', s2: 'DỌN NHÀ ĐÓN TẾT' },
+          anMung: { say: 'Nợ năm cũ trả hết mới được ăn Tết!', k: 'thiep', go: 'rain', cs: ['#ffd23c', '#c9202f', '#ff9ac8'] }
+        }
+      }),
+      // Đi biển: bán nước dừa. Chỉ đổi hình và tên chiêu
+      wearing('Nước Dừa Bãi Biển', '#3fa86a', '#e8d9b0', {
+        sl: '#eec1a0',
+        fore: '#eec1a0',
+        cang: '#eec1a0',
+        nk: 'crew',
+        btn: 0,
+        pt: ['stripe', '#3fa86a', '#ffffff', '#ffd23c'],
+        ps: 0,
+        pl: 0,
+        tapDe: '#e8d9b0',
+        shoe: '#ff9a3c',
+        hat: 'rom',
+        tach: '#3fa86a',
+        quat: 0,
+        chieu: {
+          col: '#7fd88a',
+          mau: ['#7fd88a', '#ffffff', '#ffd23c'],
+          dan: { tra: 'nuoc', sono: 'ball', dep: 'dep' },
+          ten: { sp: 'Hắt Nước Dừa', un: 'Đổ Đá Bãi Cát', su: 'GHI SỔ TIỀN GHẾ BỐ', ti: 'Phang Tàu Dừa', kh: 'Dép Lào Giáng Thế', s2: 'DẸP GHẾ BỐ' },
+          anMung: { say: 'Ghế bố tính theo giờ nha cưng!', k: 'dep', go: 'orbit', cs: ['#7fd88a', '#ffffff', '#ffd23c'] }
+        }
       })
     ],
 

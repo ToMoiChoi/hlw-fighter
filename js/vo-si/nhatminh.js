@@ -123,6 +123,24 @@
           },
           anMung: { say: 'Garchu! Cà rốt của tớ đâu?', k: 'carrot', go: 'orbit', cs: ['#ffe04a', '#ffffff', '#ff8a24'] }
         }
+      }),
+      // 🧧 Tết: Áo Dài Hoa Đào: chỉ đổi hình và tên chiêu
+      wearing('🧧 Tết: Áo Dài Hoa Đào', '#e8456a', '#fff3e2', {
+        vayN: ['#e8456a'], nk: 'turtle', nkc: '#c81f2e', that: '#ffd23c', tiara: '#ffd23c', taiTho: ['#fff3e2', '#ffb0b8'], shoe: '#c81f2e',
+        chieu: {
+          col: '#ff6f91', mau: ['#ff8fb4', '#ffd23c', '#ffffff'], dan: { carrot: 'keomut' },
+          ten: { sp: 'Liên Cước Du Xuân', un: 'Thỏ Đạp Cành Đào', su: 'MƯA KẸO ĐẦU NĂM', ti: 'Trượt Chân Chúc Tết', kh: 'Én Liệng Đầu Xuân', s2: 'VẠN CÁNH ĐÀO BAY' },
+          anMung: { say: 'Chúc mừng năm mới, lì xì đâu?', k: 'keomut', go: 'rain', cs: ['#ff8fb4', '#ffd23c', '#ffffff'] }
+        }
+      }),
+      // 🏖️ Thỏ đi biển: chỉ đổi hình và tên chiêu
+      wearing('🏖️ Thỏ đi biển', '#ffd95c', '#2fb8e8', {
+        sl: '#f6cdb0', fore: '#f6cdb0', cang: '#f6cdb0', hat: 'rom', vayN: ['#2fb8e8'], duoi: '#ffffff', shoe: '#ff8a5a',
+        chieu: {
+          col: '#ffb02e', mau: ['#ffe04a', '#ffffff', '#4fd0ff'], dan: { carrot: 'nuoc' },
+          ten: { sp: 'Đá Cát Liên Hoàn', un: 'Đạp Sóng Lên Trời', su: 'MƯA NƯỚC BIỂN', ti: 'Trượt Cát', kh: 'Hải Âu Bổ Nhào', s2: 'SÓNG THẦN THỎ CON' },
+          anMung: { say: 'Ai chậm chân thì đi mua kem!', k: 'nuoc', go: 'orbit', cs: ['#ffe04a', '#4fd0ff', '#ffffff'] }
+        }
       })
     ],
 

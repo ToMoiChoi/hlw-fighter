@@ -124,6 +124,28 @@
           },
           anMung: { say: 'Kho báu là của tôi hết!', k: 'maydien', go: 'orbit', cs: ['#ffe04a', '#4fa8f0', '#ffffff'] }
         }
+      }),
+      wearing('Tết: Mèo Thần Tài', '#f6b81e', '#c8161d', {
+        nk: 'crew', nkc: '#c8161d', btn: 1, shoe: '#c8161d', chuong: 1, noTo: '#e0362e', tuiQua: '#c8161d',
+        chieu: {
+          col: '#ffc83c', mau: ['#ffc83c', '#ff4a4f', '#ffffff'], dan: { paw: 'chuongvang' },
+          ten: {
+            sp: 'Vồ Lì Xì', un: 'Vuốt Cào Lộc', su: 'CƠN LỐC TÀI LỘC',
+            ti: 'Mèo Lẻn Xông Nhà', kh: 'Mèo Rơi Trúng Lộc', s2: 'MƯA CHUÔNG THẦN TÀI'
+          },
+          anMung: { say: 'Meo! Lì xì của mèo đâu?', k: 'chuongvang', go: 'rain', cs: ['#ffc83c', '#ff4a4f', '#ffffff'] }
+        }
+      }),
+      wearing('Đi Biển: Mèo Sợ Nước', '#ff7aa8', '#2fb8c8', {
+        sl: '#f5ccb0', fore: '#f5ccb0', cang: '#f5ccb0', shoe: '#ffd23c', nk: 'crew', nkc: '#ffffff', pt: ['stripe', '#ff7aa8', '#ffffff', '#ffd23c'], vayN: ['#2fb8c8', 0.4, '#ffffff'], kinhTran: '#ff5fa2', duoi: '#7a4a2a',
+        chieu: {
+          col: '#2fd0d8', mau: ['#2fd0d8', '#ffffff', '#ff7aa8'], dan: { paw: 'nuoc' },
+          ten: {
+            sp: 'Tạt Nước Chạy Lẹ', un: 'Vuốt Rẽ Sóng', su: 'LỐC MÈO ƯỚT',
+            ti: 'Mèo Lướt Bãi Cát', kh: 'Mèo Rơi Trúng Phao', s2: 'MƯA NƯỚC MUỐI'
+          },
+          anMung: { say: 'Meo! Ai té nước, mèo nhớ mặt đó!', k: 'nuoc', go: 'orbit', cs: ['#2fd0d8', '#ffffff', '#ff7aa8'] }
+        }
       })
     ],
 

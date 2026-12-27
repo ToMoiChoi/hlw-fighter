@@ -156,6 +156,24 @@
           },
           anMung: { say: 'Yohohoho! Cho tôi xem… à mà thôi!', k: 'ghost', go: 'orbit', cs: ['#7fe8c8', '#ffffff', '#2a8f7a'] }
         }
+      }),
+      // 🧧 Tết: Thầy Đồ: chỉ đổi hình và tên chiêu
+      wearing('🧧 Tết: Thầy Đồ', '#1f2f5a', '#f4f6fb', {
+        sl: '#1f2f5a', fore: '#1f2f5a', nk: 'turtle', nkc: '#14203f', hat: 'chop', dai: '#c81f2e', choang: '#1f2f5a', coChoang: '#c81f2e', deoMatNa: 0, kinh: ['tron', '#1b1020'], shoe: '#1b1822',
+        chieu: {
+          col: '#e8452e', mau: ['#c81f2e', '#ffd23c', '#1b1020'], dan: { ghost: 'thiep' },
+          ten: { sp: 'Lướt Bút Qua Giấy', un: 'Chấm Mực Sau Lưng', su: 'MƯA CÂU ĐỐI', ti: 'Ba Nét Khai Bút', kh: 'Nghiên Mực Úp Đầu', s2: 'TRĂM CHỮ NHƯ Ý' },
+          anMung: { say: '… … … (viết chữ \"Thắng\")', k: 'thiep', go: 'orbit', cs: ['#c81f2e', '#ffd23c', '#ffffff'] }
+        }
+      }),
+      // 🏖️ Phao vịt đi tắm: chỉ đổi hình và tên chiêu
+      wearing('🏖️ Phao vịt đi tắm', '#2fb8e8', '#2f6fd8', {
+        sl: '#eec19d', fore: '#eec19d', cang: '#eec19d', deoMatNa: 0, kinhTran: '#1b1822', duoi: '#ffd21f', that: '#ffd21f', shoe: '#ff8a1c', hoNguc: 1,
+        chieu: {
+          col: '#4fd0ff', mau: ['#8fdcff', '#ffffff', '#ffd21f'], dan: { ghost: 'vitcon' },
+          ten: { sp: 'Lướt Ván', un: 'Lặn Một Hơi', su: 'SÓNG VỊT TRÀN BỜ', ti: 'Đạp Nước Ba Cái', kh: 'Nhảy Cầu', s2: 'ĐÀN VỊT RA KHƠI' },
+          anMung: { say: '… … … (thả phao)', k: 'vitcon', go: 'orbit', cs: ['#4fd0ff', '#ffffff', '#ffd21f'] }
+        }
       })
     ],
 

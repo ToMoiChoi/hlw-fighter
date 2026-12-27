@@ -131,6 +131,24 @@
           },
           anMung: { say: 'Biển cả đang gọi tên chúng ta!', k: 'nuoc', go: 'orbit', cs: ['#8fdcff', '#3fa0ff', '#ffffff'] }
         }
+      }),
+      // 🧧 Tết: Ông Địa: chỉ đổi hình và tên chiêu
+      wearing('🧧 Tết: Ông Địa', '#c81f2e', '#ffd23c', {
+        hoNguc: 1, beo: 1.4, that: '#ffd23c', cang: '#f0c09a', shoe: '#1b1822',
+        chieu: {
+          col: '#ffc22e', mau: ['#c81f2e', '#ffd23c', '#ffffff'], dan: { chat: 'quachau', noti: 'thiep' },
+          ten: { sp: 'Ném Pháo Đại', un: 'Ông Địa Ngồi Đất', su: 'MƯA LÌ XÌ', ti: 'Bụng Bự Húc Xuân', kh: 'Bánh Chưng Giáng Thế', s2: 'CỐI XAY ĐÓN GIAO THỪA' },
+          anMung: { say: 'Năm mới phát tài, phát luôn cú đấm!', k: 'thiep', go: 'rain', cs: ['#c81f2e', '#ffd23c', '#ffffff'] }
+        }
+      }),
+      // 🏖️ Cứu hộ biển: chỉ đổi hình và tên chiêu
+      wearing('🏖️ Cứu hộ biển', '#e8452e', '#e8452e', {
+        sl: '#f0c09a', fore: '#f0c09a', cang: '#f0c09a', hoNguc: 1, kinhTran: '#1b1822', beo: 1.2, shoe: '#2f8fe8',
+        chieu: {
+          col: '#2fb8e8', mau: ['#8fdcff', '#ffffff', '#e8452e'], dan: { chat: 'nuoc', noti: 'coca' },
+          ten: { sp: 'Ném Phao Nước', un: 'Sóng Đập Bờ', su: 'MƯA NƯỚC NGỌT', ti: 'Lao Ra Cứu Người', kh: 'Cắm Đầu Xuống Biển', s2: 'XOÁY NƯỚC BÃI TẮM' },
+          anMung: { say: 'Cấm bơi quá vạch phao!', k: 'nuoc', go: 'fount', cs: ['#8fdcff', '#ffffff', '#e8452e'] }
+        }
       })
     ],
 

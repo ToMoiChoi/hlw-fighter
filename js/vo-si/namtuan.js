@@ -159,6 +159,24 @@
           },
           anMung: { say: 'Tuần này tôi cũng SUPERRR!', k: 'coca', go: 'orbit', cs: ['#4fe0ff', '#ffe04a', '#ffffff'] }
         }
+      }),
+      // 🧧 Tết: Kỹ Sư Pháo Hoa: chỉ đổi hình và tên chiêu
+      wearing('🧧 Tết: Kỹ Sư Pháo Hoa', '#c81f2e', '#1b1822', {
+        nk: 'collar', nkc: '#ffd23c', coat: 1, chu: ['CHÚC', 'MỪNG', '#ffd23c'], khan: '#ffd23c', shoe: '#ffd23c',
+        chieu: {
+          col: '#ffd23c', mau: ['#ff3b4e', '#ffd23c', '#5dff8a'], dan: { beam: 'denbong', flask: 'quachau' },
+          ten: { sp: 'Tia Pháo Sáng', un: 'Pháo Dây Thử Nghiệm', su: 'BẮN PHÁO HOA GIAO THỪA', ti: 'Châm Ngòi', kh: 'Pháo Rơi Từ Trời', s2: 'PHÁO HOA TẦM THẤP' },
+          anMung: { say: 'Pháo nổ đúng không giờ!', k: 'quachau', go: 'fount', cs: ['#ff3b4e', '#ffd23c', '#5dff8a'] }
+        }
+      }),
+      // 🏖️ Du lịch biển: chỉ đổi hình và tên chiêu
+      wearing('🏖️ Du lịch biển', '#3fb8a8', '#e8d8b0', {
+        pt: ['plaid', '#3fb8a8', '#f4f6fb', '#ff8a5a'], sl: '#3fb8a8', fore: '#e9b78f', cang: '#e9b78f', hoNguc: 1, hat: 'rom', mayDo: 0, coat: 0, shoe: '#8a5a34',
+        chieu: {
+          col: '#4fd0ff', mau: ['#4fe0ff', '#ffffff', '#ffe04a'], dan: { beam: 'denbong', flask: 'coca', pool: 'pool' },
+          ten: { sp: 'Súng Nước Áp Lực', un: 'Lon Nước Lắc Mạnh', su: 'THỬ NGHIỆM SÓNG LỚN', ti: 'Vỗ Lưng Cháy Nắng', kh: 'Đổ Nước Từ Trên', s2: 'VÒI RỒNG BÃI BIỂN' },
+          anMung: { say: 'Đã tính giờ thuỷ triều!', k: 'coca', go: 'orbit', cs: ['#4fe0ff', '#ffffff', '#ffe04a'] }
+        }
       })
     ],
 

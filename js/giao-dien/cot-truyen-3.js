@@ -162,7 +162,10 @@
     urin: { mo3: 'Có người gửi quà từ trong hũ? Mở liền!', ket3: 'Tặng cậu hộp quà: trong đó là bàn chải, không có lò xo đâu.' },
     den: { mo3: 'Oáp… gõ nhỏ thôi, người ta đang ngủ.', ket3: 'Ngủ sớm, đánh răng rồi hẵng ngủ. Mình cũng mới nhớ ra.' },
     cobay: { mo3: 'Đứa nào gõ đó? Vô trỏng mà còn đòi mua trà hả?', ket3: 'Từ mai quán cô bán kèm bàn chải. Không mua không bán trà.' },
-    teo: { mo3: 'Có người gõ tức là có đơn. Em vào liền!', ket3: 'Đơn cuối trong ngày: một tuýp kem, giao tận miệng.' }
+    teo: { mo3: 'Có người gõ tức là có đơn. Em vào liền!', ket3: 'Đơn cuối trong ngày: một tuýp kem, giao tận miệng.' },
+    batu: { mo3: 'Gõ cửa phải xưng tên, con cái nhà ai mà vô phép thế?', ket3: 'Đánh răng xong rồi xuống sân, bà dạy cho bài thở.' },
+    bacgang: { mo3: 'Trong hũ có tiếng lục đục. Chắc lại có đứa đói!', ket3: 'Ăn xong thì đánh răng, không là bác không nấu nữa.' },
+    ping: { mo3: 'Hũ kẹo có map ẩn hả? Vào liền!', ket3: 'Đánh răng là nhiệm vụ hằng ngày đó. Bỏ ba trăm ngày thì mất chuỗi rồi.' }
   };
   G.TruyenP3 = { mo, ch, giong };
 })(window);

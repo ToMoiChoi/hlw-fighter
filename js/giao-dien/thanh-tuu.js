@@ -100,7 +100,7 @@
       'thanh-tuu',
       `<h2>🏅 Thành tựu · ${DS.filter(x => luu.co[x[0]]).length}/${DS.length}</h2><p>Đỡ chuẩn, gỡ quật, combo và không xước da chỉ tính khi đấu máy hoặc đi ải.</p><div class="tuu">${DS.map(
         ([id, icon, ten, cach, keo, hieu], i) =>
-          `<button class="${luu.co[id] ? '' : 'khoa'}" data-a="d" data-i="${i}" ${luu.co[id] && hieu ? '' : 'disabled'}><em>${icon}</em><b>${ten}</b><small>${cach} · ${keo} 🍬</small>${hieu ? `<i>${luu.co[id] ? (deo.hieu === hieu ? '✔ Đang đeo danh hiệu' : 'Bấm để đeo danh hiệu') : '🔒 Mở kèm danh hiệu'}</i>` : luu.co[id] ? '<i>✔ Đã đạt</i>' : ''}</button>`
+          `<button class="${luu.co[id] ? '' : 'khoa'}" data-a="d" data-i="${i}" ${luu.co[id] && hieu ? '' : 'disabled'}><em>${icon}</em><b>${ten}</b><small>${cach} · ${keo}\u00a0🍬</small>${hieu ? `<i>${luu.co[id] ? (deo.hieu === hieu ? '✔ Đang đeo danh hiệu' : 'Bấm để đeo danh hiệu') : '🔒 Mở kèm danh hiệu'}</i>` : luu.co[id] ? '<i>✔ Đã đạt</i>' : ''}</button>`
       ).join('')}</div><button class="sm off" data-a="b">◀ Trang chính</button>`,
       {
         d: b => {

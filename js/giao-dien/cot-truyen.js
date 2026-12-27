@@ -416,6 +416,27 @@
       mo2: 'Mất khoá hả? Để em chạy một cuốc, năm phút là tới!',
       ket2: 'Tắt ứng dụng, đi ngủ. Đơn nào cũng để mai giao.',
       mong: 'Anh chạy đơn cả ngày, đêm nào em cũng phải bấm còi trong mơ.'
+    },
+    batu: {
+      mo: 'Ăn kẹo trước khi tập là hỏng cả đường huyết. Đứa nào lấy, ra đây!',
+      ket: 'Ủa… hoá ra bà ăn? Thôi, mai tập bù thêm một tiếng.',
+      mo2: 'Mất khoá à? Để bà vừa đi bộ vừa tìm, tiện đủ mười nghìn bước.',
+      ket2: 'Khí huyết muốn lưu thông thì trước hết phải ngủ cho đủ.',
+      mong: 'Bà dậy tập từ bốn giờ sáng, thì tôi biết mơ vào lúc nào?'
+    },
+    bacgang: {
+      mo: 'Ai ăn vụng trước bữa cơm? Ra đây bác hỏi tội!',
+      ket: 'Hoá ra bác tự ăn vụng trong lúc nêm… nêm hơi nhiều lần.',
+      mo2: 'Mất khoá hả? Để bác lật tung cả cái bếp lên!',
+      ket2: 'Nồi nào cũng phải tắt lửa. Người cũng vậy, đến giờ là đi ngủ.',
+      mong: 'Bác nấu cho cả xóm ăn, mà quên để phần cho cái bụng ban đêm.'
+    },
+    ping: {
+      mo: 'Mất kẹo? Để mình check log, ba giây là ra thủ phạm.',
+      ket: 'Khoan… log ghi tài khoản của mình đăng nhập lúc 0 giờ?!',
+      mo2: 'Mất khoá hả? Nhiệm vụ phụ mới, nhận luôn.',
+      ket2: 'Tắt máy, đi ngủ. Rank để mai leo.',
+      mong: 'Cậu bảo "nốt ván này thôi" từ tám giờ tối. Tôi đợi tới đói meo.'
     }
   };
 

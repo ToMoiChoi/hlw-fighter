@@ -134,6 +134,50 @@
           },
           anMung: { say: 'Horo horo horo! Chán đời chưa?', k: 'honam', go: 'orbit', cs: ['#ffffff', '#ff9ac8', '#c9b0e8'] }
         }
+      }),
+      // Tết: áo gấm vàng, thức canh bánh. Chỉ đổi hình và tên chiêu
+      wearing('Canh Nồi Bánh Chưng', '#e8b02e', '#f4ead8', {
+        sl: '#e8b02e',
+        fore: '#e8b02e',
+        nk: 'turtle',
+        nkc: '#c9202f',
+        shoe: '#c9202f',
+        btn: 1,
+        pt: null,
+        ps: 0,
+        pl: 0,
+        khan: '#c9202f',
+        saoDinh: 0,
+        chieu: {
+          col: '#ffcf3c',
+          mau: ['#ffcf3c', '#3f9c5a', '#c9202f'],
+          dan: { pillow: 'hopbatngo', pil: 'hopbatngo' },
+          ten: { sp: 'Bánh Chưng Bay Vòng', un: 'Chăn Ủ Bánh', su: 'ĐẠI CHIẾN BÁNH CHƯNG', ti: 'Đũa Cả Gõ Đầu', kh: 'Ngã Vào Nồi', s2: 'NGÁY RỀN GIAO THỪA' },
+          anMung: { say: 'Bánh chín chưa… gọi sau Tết nha… Zzz', k: 'hopbatngo', go: 'orbit', cs: ['#ffcf3c', '#3f9c5a', '#c9202f'] }
+        }
+      }),
+      // Đi biển: ngủ phơi nắng. Chỉ đổi hình và tên chiêu
+      wearing('Ngủ Quên Trên Cát', '#ff8a5c', '#3f7fd0', {
+        sl: '#f2c9a8',
+        fore: '#f2c9a8',
+        cang: '#f2c9a8',
+        shoe: '#ffd23c',
+        nk: 'crew',
+        btn: 0,
+        pt: ['stripe', '#ff8a5c', '#ffe9b8', '#ffffff'],
+        ps: 0,
+        pl: 0,
+        hat: 'rom',
+        kinhTran: 0,
+        du: ['#2fb5c4', '#ffffff'],
+        pillow: 0,
+        chieu: {
+          col: '#4fd0e0',
+          mau: ['#4fd0e0', '#ffe9b8', '#ff8a5c'],
+          dan: { pillow: 'ball', pil: 'ball', zzz: 'locbot' },
+          ten: { sp: 'Bóng Biển Bay Vòng', un: 'Đắp Khăn Tắm', su: 'SÓNG LƯỜI', ti: 'Dù Gõ Đầu', kh: 'Nằm Phịch Xuống Cát', s2: 'NGÁY RA SÓNG THẦN' },
+          anMung: { say: 'Biển êm quá… cho ngủ thêm tí… Zzz', k: 'ball', go: 'rain', cs: ['#4fd0e0', '#ffe9b8', '#ff8a5c'] }
+        }
       })
     ],
 

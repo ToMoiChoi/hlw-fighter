@@ -147,6 +147,28 @@
           },
           anMung: { say: 'Tôi sẽ trở thành Vua Hải Tặc!', k: 'namdam', go: 'orbit', cs: ['#ffe04a', '#ff4a4f', '#ffffff'] }
         }
+      }),
+      wearing('Tết: Áo Dài Đỏ', '#c8161d', '#f4ead0', {
+        nk: 'turtle', nkc: '#ffd23c', btn: 1, shoe: '#3a1418', haoQuang: '#ffd23c', tuiQua: '#d3222e',
+        chieu: {
+          col: '#ffd23c', mau: ['#ffd23c', '#ff4a4f', '#ffffff'], dan: { vee: 'quachau', bigvee: 'hopbatngo', trang: 'thiep' },
+          ten: {
+            sp: 'Lì Xì Bay', un: 'Khiên Bánh Chưng', su: 'ĐẠI LỘC TỚI NHÀ',
+            ti: 'Gót Xông Đất', kh: 'Lộc Trời Rơi', s2: 'MƯA LÌ XÌ'
+          },
+          anMung: { say: 'Năm mới hoà bình, lì xì đâu?', k: 'thiep', go: 'rain', cs: ['#ffd23c', '#ff4a4f', '#ffffff'] }
+        }
+      }),
+      wearing('Đi Biển: Cứu Hộ', '#ffb02e', '#e0362e', {
+        sl: '#ecba92', fore: '#ecba92', cang: '#ecba92', shoe: '#2f8fd8', nk: 'crew', nkc: '#e0362e', kinhTran: '#3fb8e8', chu: ['CỨU', 'HỘ', '#e0362e'],
+        chieu: {
+          col: '#3fb8e8', mau: ['#3fb8e8', '#ffffff', '#ffb02e'], dan: { vee: 'nuoc', bigvee: 'nuoc', trang: 'trang' },
+          ten: {
+            sp: 'Súng Nước', un: 'Phao Cứu Sinh', su: 'SÓNG THẦN HAI LỚP',
+            ti: 'Gót Lướt Sóng', kh: 'Nhảy Cứu Hộ', s2: 'MƯA BÃO BIỂN'
+          },
+          anMung: { say: 'Tắm biển hoà bình nhé, đừng ra xa!', k: 'nuoc', go: 'fount', cs: ['#3fb8e8', '#ffffff', '#ffb02e'] }
+        }
       })
     ],
 

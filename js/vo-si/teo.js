@@ -116,6 +116,46 @@
           },
           anMung: { p: ['dash', 'vsign', 34], hop: 0.5, spin: 0, bay: 0, fx: 'hoatoc', say: 'Giao trong một nốt nhạc!', k: 'hopchay', go: 'orbit', cs: ['#ffe04a', '#ff7a1e', '#ff3b2e'] }
         }
+      }),
+      // Tết: áo đỏ, giao đơn cuối năm. Chỉ đổi hình và tên chiêu
+      wearing('Đơn Tết 29', '#d3222e', '#2a2028', {
+        sl: '#d3222e',
+        fore: '#d3222e',
+        nk: 'turtle',
+        nkc: '#ffd23c',
+        btn: 1,
+        shoe: '#ffd23c',
+        non: '#d3222e',
+        xe: '#ffd23c',
+        thung: '#ffd23c',
+        chieu: {
+          col: '#ffd23c',
+          mau: ['#ffd23c', '#d3222e', '#ffffff'],
+          dan: { goihang: 'hopbatngo' },
+          ten: { sp: 'Giao Giỏ Quà Tết', un: 'Quét Sân Đón Xuân', su: 'PHÁO NỔ GIỜ CHÓT', ti: 'Phóng Xe Về Quê', kh: 'Bay Qua Chợ Hoa', s2: 'CHUYẾN CUỐI NĂM' },
+          anMung: { say: 'Đơn cuối rồi, em về quê ăn Tết!', k: 'thiep', go: 'fount', cs: ['#ffd23c', '#d3222e', '#ffffff'] }
+        }
+      }),
+      // Đi biển: quần đùi, áo hoa. Chỉ đổi hình và tên chiêu
+      wearing('Giao Hàng Bãi Biển', '#2f9fd8', '#ff9a3c', {
+        sl: '#e9b896',
+        fore: '#e9b896',
+        cang: '#e9b896',
+        nk: 'collar',
+        nkc: '#ffffff',
+        btn: 1,
+        pt: ['plaid', '#2f9fd8', '#ffffff', '#ffd23c'],
+        shoe: '#3a2a28',
+        hat: 'rom',
+        thung: '#ffffff',
+        xe: '#2fb5c4',
+        chieu: {
+          col: '#4fd0e0',
+          mau: ['#4fd0e0', '#ff9a3c', '#ffffff'],
+          dan: { goihang: 'ball' },
+          ten: { sp: 'Ném Bóng Tận Lều', un: 'Quét Cát', su: 'QUẢ DỪA HẸN GIỜ', ti: 'Lướt Xe Trên Sóng', kh: 'Nhảy Cầu Cảng', s2: 'NĂM SAO BÃI BIỂN' },
+          anMung: { say: 'Ship ra tận phao số không luôn!', k: 'ball', go: 'orbit', cs: ['#4fd0e0', '#ff9a3c', '#ffffff'] }
+        }
       })
     ],
 

@@ -20,7 +20,7 @@
 }
 
 .tuu button.khoa {
-    opacity: .55;
+    opacity: .75;
 }
 
 .tuu em {
@@ -39,7 +39,7 @@
 
 #bao {
     position: absolute;
-    top: 14%;
+    top: 1%;
     left: 0;
     right: 0;
     z-index: 30;
@@ -50,8 +50,9 @@
 }
 
 #bao p {
-    margin: calc(.5 * var(--h));
-    padding: calc(1 * var(--h)) calc(2.5 * var(--h));
+    margin: calc(.3 * var(--h));
+    font-size: calc(2.4 * var(--h));
+    padding: calc(.6 * var(--h)) calc(2.5 * var(--h));
     background: #ffd83d;
     color: #1b1020;
     border-radius: 99px;

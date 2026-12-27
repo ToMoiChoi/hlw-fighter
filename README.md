@@ -31,6 +31,9 @@ Game đối kháng 3D chạy ngay trên trình duyệt, không cần cài đặt
 | Dền | Ngái ngủ, phá thế thủ |
 | Cô Bảy | Bán trà đá, giữ khoảng cách |
 | Tèo | Shipper, tốc độ, áp sát |
+| Bà Tư | Cụ bà dưỡng sinh, quạt giấy, phản đòn |
+| Bác Gang | Đầu bếp chậm mà chắc, đánh bật đạn |
+| Ping | Game thủ nhanh, gài bẫy |
 
 Mỗi người có 6 chiêu, trong đó 2 chiêu Siêu, và 6 combo riêng (3 ngắn, 3 dài đánh trên không), vài trang phục để chọn, 10 người đầu có thêm một bộ hoá trang nhân vật One Piece (Nam Tuấn có thêm Hoodie Bách Khoa, Mon có thêm Băng Thần, Tiến Đào có thêm Long Thần, Vịt có thêm Tử Thần và Vịt Vàng huyền thoại) và màn ăn mừng riêng khi thắng.
 

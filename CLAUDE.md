@@ -45,11 +45,13 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 12 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v12`, file `?v=39`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
+- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v13`, file `?v=40`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
 - Đi ải 3 phần, mỗi phần 10 ải (`PHAN1`–`PHAN3` trong `di-ai.js`), tiến độ lưu riêng (`hlw-di-ai`, `hlw-di-ai-2`, `hlw-di-ai-3`). 11 thành tựu, lưu ở `hlw-thanh-tuu`, không đụng luật đánh.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
 - Tỉ lệ thắng máy đấu máy lần đo gần nhất: Đá Xay 50, Vịt 49, Nhật Minh 52, Nam Tuấn 52, Mon 49, Tiến Đào 50, Linh Đậu 50, Pe 49, Urin 48, Dền 50, Cô Bảy 51, Tèo 49 (%, ba số cuối đo lại ngày 2026-12-27; lần đo đó 10 người cũ từ 46 đến 54).
+
+- 2026-12-27 thêm ba võ sĩ Bà Tư (`batu`), Bác Gang (`bacgang`), Ping (`ping`): tỉ lệ thắng 45–47%, chưa có bộ One Piece, Tết, đi biển và chưa xuất hiện trong đi ải. 12 võ sĩ cũ có thêm hai trang phục Tết và đi biển.
 
 ## Còn phải làm
 - [ ] Thử trên điện thoại thật (mới thử bằng chế độ giả lập của Chrome), nhất là iPhone
@@ -59,6 +61,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/luat/so-lieu.js`)
 
 ## Nhật ký
+- 2026-12-27: Thêm Bà Tư, Bác Gang, Ping (mỗi người 3 trang phục chọn thêm) và 24 trang phục Tết, đi biển cho 12 võ sĩ cũ. Màn chọn võ sĩ 8 cột. Phòng online lên `v13`.
 - 2026-12-27: Thêm 11 thành tựu (nút 🏅 ở trang chủ, thưởng kẹo, 6 danh hiệu riêng) và Đi ải Phần 3 "Trong Hũ Kẹo" 10 chương, trùm cuối Vua Sâu Răng. File `?v=39`. Luật đánh không đổi.
 - 2026-12-27: Tách `sim.js`, `dan.js`, `hieu-ung-chieu.js` và `style.css` (thành `css/`); cốt truyện, gacha, cảnh mở quà chuyển sang tải sau. Đã đối chiếu: 132 trận máy đấu máy cho kết quả y hệt từng khung hình, khối đạn và hiệu ứng không đổi.
 - 2026-12-27: Sắp xếp lại thư mục `js/`: `luat/` (sim, ai, net), `du-lieu/`, `ve-chung/`, mỗi bộ vẽ gom `khung-hinh.js` vào thư mục của nó, âm thanh và diễn thử vào `giao-dien/`. Luật đánh và hình không đổi. Nhật ký cũ bên dưới dùng đường dẫn cũ.
