@@ -46,7 +46,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - Thêm hoặc bớt file js trong `index.html` → sửa số file ở `TONG` cho thanh loading chạy đúng.
 
 ## Hiện trạng
-- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) theo nhịp riêng (số nút, tốc độ, đòn nhiều hit `n`, nhịp chờ `cho`; lời mô tả là mục thứ tư trong `combo`) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v17`, file `?v=47`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
+- 15 võ sĩ, mỗi người 6 combo (3 ngắn, 3 dài đánh trên không) theo nhịp riêng (số nút, tốc độ, đòn nhiều hit `n`, nhịp chờ `cho`; lời mô tả là mục thứ tư trong `combo`) và 6 chiêu: `sp` Chiêu, `un` Ngồi + Chiêu, `ti` Tiến + Chiêu, `kh` Nhảy + Chiêu, `su` Siêu, `s2` Ngồi + Siêu. Phòng online `v17`, file `?v=48`. Skin Noel của cả 12 người là bộ đặc biệt có chủ đề và tên chiêu riêng (`noel(...)` trong từng file võ sĩ); Cô Bảy có thêm 👑 Nữ Hoàng Trà Sữa, Tèo có 🔥 Shipper Hoả Tốc. Cô Bảy và Tèo chưa có bộ ☠️ One Piece, trong đi ải chỉ có mặt ở Phần 3.
 - Đi ải 3 phần, mỗi phần 10 ải (`PHAN1`–`PHAN3` trong `di-ai.js`), tiến độ lưu riêng (`hlw-di-ai`, `hlw-di-ai-2`, `hlw-di-ai-3`). 11 thành tựu, lưu ở `hlw-thanh-tuu`, không đụng luật đánh.
 - Trang phục (`trangPhuc`) và ăn mừng (`anMung`) khai báo ở `js/vo-si/<tên>.js`, chỉ là phần hình nên không cần tăng `PRE`.
 - Trang phục có thể kèm bộ chiêu riêng (`chieu`, xem `_chung.js` và Băng Thần trong `moon.js`, Hoodie Bách Khoa trong `namtuan.js`, Long Thần trong `tiendao.js`, Tử Thần và Vịt Vàng trong `vit.js`, bộ ☠️ One Piece ở cuối `trangPhuc` của cả 10 người): chỉ đổi hình, tên, mô tả chiêu; sát thương và tầm đánh giữ nguyên.
@@ -65,6 +65,7 @@ Xếp theo việc. Luồng chạy: `vo-si` (dữ liệu) → `luat` (tính trậ
 - [ ] Đánh tay để kiểm tra đỡ chuẩn và gỡ quật có vừa sức không (số chỉnh `CHUAN`, `GO_QUAT`, `KHUNG`… ở `js/luat/so-lieu.js`)
 
 ## Nhật ký
+- 2026-12-28: Sửa phòng online: chủ phòng rớt mạng một nhịp (chuyển app gửi link) không còn mất phòng; khách vào hụt rồi thử lại không bị báo đủ 2 người; khách tự thử lại 20 giây khi chủ phòng đang nối lại; tải lại trang thì bên kia được báo ngay. File `?v=48`. Luật đánh không đổi.
 - 2026-12-27: Trả độ nét và bóng đổ trên điện thoại về như cũ; thay vào đó bỏ việc tính vị trí cho vật thể 3D đang ẩn (khoảng 9/10 cảnh). File `?v=47`. Luật đánh không đổi.
 - 2026-12-27: Nhẹ máy cho điện thoại: vẽ ở tỉ lệ 1.5 thay vì 2, bóng đổ 512, trận nền sau menu vẽ 30 hình/giây. Máy tính giữ nguyên. File `?v=46`. Luật đánh không đổi.
 - 2026-12-27: Sửa lỗi bấm vào Ping ở màn chọn không ăn (bộ `chieu` gốc không có `ten`). Đỡ rung màn hình: chiêu Bà Tư rung quá tay, máy cảm ứng rung nhẹ một nửa. Đồ hoạ không còn tụt quá sâu khi điện thoại bị giới hạn 30 hình/giây. File `?v=45`. Luật đánh không đổi.

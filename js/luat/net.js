@@ -134,44 +134,55 @@
       this.conn = null;
       this.ever = false;
       this.dead = false;
+      this.mo = false; // đã từng nối được máy chủ ghép phòng
+      this.t0 = performance.now();
       const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => AB[v % AB.length]).join('');
       this.code = code || rnd(6);
       this.key = rnd(10);
       this.open();
       this.iv = setInterval(() => this.beat(), 500);
+      // điện thoại chuyển sang app khác (gửi link mời) thường bị ngắt mạng: quay lại thì nối lại ngay
+      this.hien = () => document.hidden || this.noiLai();
+      document.addEventListener('visibilitychange', this.hien);
+    }
+    noiLai() {
+      const p = this.peer;
+      if (!this.dead && !p.destroyed && p.disconnected) p.reconnect();
+    }
+    // Người thứ ba vào: báo đủ người rồi đóng
+    tuChoi(c) {
+      for (const t of [0, 100, 200]) setTimeout(() => c.open && c.send('{"t":"full"}'), t); // gói mất không được gửi lại
+      setTimeout(() => c.close(), 500);
     }
     open() {
       const opt = { debug: 0 },
         p = (this.peer = this.host ? new G.Peer(PRE + this.code, opt) : new G.Peer(opt));
       p.on('open', () => {
+        this.mo = true;
         if (this.host) this.cb.ready && this.cb.ready(this.code);
-        else this.join();
+        else if (!this.ever || this.lost) this.join();
       });
       p.on('connection', c => {
         const k = c.metadata && c.metadata.key;
         if (this.guest && this.guest !== k) {
-          c.on('open', () => {
-            for (const t of [0, 100, 200]) setTimeout(() => c.open && c.send('{"t":"full"}'), t); // gói mất không được gửi lại
-            setTimeout(() => c.close(), 500);
-          });
+          c.on('open', () => this.tuChoi(c));
           return;
         }
-        this.guest = k;
-        this.use(c);
+        this.use(c, k); // chỉ giữ chỗ khi đường truyền mở được, kẻo khách vào hụt rồi thử lại bị báo đủ người
       });
       p.on('disconnected', () => {
-        if (!this.dead)
-          setTimeout(() => {
-            if (!this.dead && !p.destroyed && p.disconnected) p.reconnect();
-          }, 1000);
+        if (!this.dead) setTimeout(() => this.noiLai(), 1000);
       });
       p.on('error', e => {
         if (this.dead) return;
         if (e.type === 'peer-unavailable') {
-          if (!this.ever) this.fail('Không tìm thấy phòng. Chủ phòng cần mở sẵn trang và giữ phòng.');
+          // chủ phòng có thể đang nối lại: thử thêm tới 20 giây rồi mới báo
+          if (this.ever) return;
+          if (performance.now() - this.t0 > 20000) this.fail('Không tìm thấy phòng. Chủ phòng cần mở sẵn trang và giữ phòng.');
+          else setTimeout(() => this.ever || this.join(), 1500);
         } else if (e.type === 'browser-incompatible')
           this.fail('Trình duyệt này không hỗ trợ chơi online. Hãy mở link bằng Chrome hoặc Safari.');
-        else if (!this.ever && ['network', 'server-error', 'socket-error', 'unavailable-id'].includes(e.type))
+        else if (!this.mo && ['network', 'server-error', 'socket-error', 'unavailable-id'].includes(e.type))
           this.fail('Không kết nối được máy chủ ghép phòng. Kiểm tra mạng rồi thử lại.');
       });
     }
@@ -186,11 +197,17 @@
         })
       );
     }
-    use(c) {
+    // k = khoá của khách (chỉ có ở máy chủ phòng)
+    use(c, k) {
       const old = this.pend;
       this.pend = c;
-      if (old && old !== c && old !== this.conn) old.close();
+      if (!this.host && old && old !== c && old !== this.conn) old.close();
       c.on('open', () => {
+        if (this.dead) return;
+        if (this.host) {
+          if (this.guest && this.guest !== k) return this.tuChoi(c);
+          this.guest = k;
+        }
         const o = this.conn;
         this.conn = c;
         if (o && o !== c) o.close();
@@ -201,6 +218,7 @@
         }
       });
       c.on('data', d => {
+        if (this.dead || (this.host && this.guest !== k)) return;
         let m;
         try {
           m = JSON.parse(d);
@@ -249,8 +267,12 @@
     }
     close(silent) {
       if (this.dead) return;
-      if (!silent) for (const t of [0, 100, 200]) setTimeout(() => this.send({ t: 'bye' }), t); // gửi lặp phòng khi mất gói
+      if (!silent) {
+        this.send({ t: 'bye' }); // gửi ngay: lúc đóng hoặc tải lại trang thì setTimeout không kịp chạy
+        for (const t of [100, 200]) setTimeout(() => this.send({ t: 'bye' }), t); // gửi lặp phòng khi mất gói
+      }
       this.dead = true;
+      document.removeEventListener('visibilitychange', this.hien);
       clearInterval(this.iv);
       const p = this.peer;
       setTimeout(() => p.destroy(), 300);
